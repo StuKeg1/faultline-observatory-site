@@ -115,6 +115,22 @@ test("post-24-October current records reconstruct pinned historical checkpoints 
 
 function atCheckpoint(record, date, rewindLater = true) {
   if (rewindLater) record = historicalRecord(record);
+  // D92 postdates the frozen receipts. Restore its exact predecessor only
+  // when reconstructing earlier checkpoints; retain canonical D92 unchanged.
+  if (record.id === "FR-AI-0002" && date < "2026-11-29" &&
+      record.provenanceReviewId === "LPR-001-D92") {
+    const restored = structuredClone(record);
+    assert.equal(restored.mutationLog[0]?.id, "M-017");
+    assert.equal(restored.mutationLog[0]?.field, "provenance_review");
+    assert.equal(restored.mutationLog[0]?.from, "LPR-001-D60");
+    assert.equal(restored.mutationLog[0]?.to, "LPR-001-D92");
+    assert.equal(restored.provenanceOutcome, "verified");
+    assert.equal(restored.provenanceRepairStatus, "not_required");
+    restored.lastProvenanceReview = "2026-10-24";
+    restored.provenanceReviewId = "LPR-001-D60";
+    restored.mutationLog.shift();
+    record = restored;
+  }
   // D81 is a governed provenance-only completion after the October receipts.
   // Restore its exact predecessor metadata before testing frozen record hashes.
   if (record.id === "FR-QE-0006" && date < "2026-11-15" &&
@@ -387,7 +403,7 @@ test("FR-AI-0002 retains the Day 1 correction after D32 without reassessment", (
   const afterD32 = atCheckpoint(FR_AI_0002, "2026-09-29");
   assert.equal(afterD32.provenanceReviewId, "LPR-001-D32");
   assert.equal(afterD32.provenanceRepairStatus, "completed");
-  assert.equal(FR_AI_0002.provenanceReviewId, "LPR-001-D60");
+  assert.equal(FR_AI_0002.provenanceReviewId, "LPR-001-D92");
   assert.equal(FR_AI_0002.provenanceRepairStatus, "not_required");
   assert.equal(current.pressureState, "escalating");
   assert.equal(current.verificationStage, "VS-02");
