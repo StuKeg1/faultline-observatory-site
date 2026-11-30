@@ -12,8 +12,8 @@
 export const FR_AI_0002 = {
   id: "FR-AI-0002",
   programme: "PROG-AI",
-  lastProvenanceReview: "2026-10-24",
-  provenanceReviewId: "LPR-001-D60",
+  lastProvenanceReview: "2026-11-29",
+  provenanceReviewId: "LPR-001-D92",
   provenanceOutcome: "verified",
   provenanceRepairStatus: "not_required",
 
@@ -260,6 +260,7 @@ export const FR_AI_0002 = {
   ],
 
   mutationLog: [
+    { id: "M-017", date: "2026-11-29", field: "provenance_review", from: "LPR-001-D60", to: "LPR-001-D92", note: "Third-cycle bounded LPR across nine existing evidence instances. Existing structured source attributions retained; no new sources added. Primary publisher or author evidence confirmed for IN-001, IN-005, IN-006, IN-008 and IN-009; IN-002, IN-003, IN-004 and IN-007 retain their prior source-backed attribution subject to publisher access limits. No established material discrepancy, new evidence admission or reassessment. Claim boundaries between bounded human-reviewed productivity and low-supervision multi-step reliability preserved. Pressure State ESCALATING and Verification Stage VS-02 unchanged. Canonical outcome verified / not_required." },
     {
       "id": "M-016",
       "date": "2026-10-31",
