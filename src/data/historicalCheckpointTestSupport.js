@@ -19,6 +19,26 @@ function withoutFipA03StageCorrection(record) {
 }
 // D94 is a provenance review with an unresolved bibliographic discrepancy.
 // Reconstruct the exact D62 predecessor for frozen historical checks only.
+// Test-only rewind of the approved IN-007 source-fidelity repair (M-018).
+// Frozen checkpoints must see the exact pre-repair instance and mutation order.
+function withoutRogueV2Repair(record) {
+  if (record.id !== "FR-AI-0003" || record.mutationLog[0]?.id !== "M-018") return record;
+  assert.equal(record.mutationLog[0].field, "reference_corrected");
+  const restored = structuredClone(record);
+  const instance = restored.instances.find(item => item.id === "IN-007");
+  assert.ok(instance, "ROGUE IN-007 must exist");
+  const revised = "high shutdown-rewiring rates among some tested models. The revised version qualifies the capability relationship: independent task capability does not itself guarantee corrigibility, and task success alone does not establish a general causal increase in human-control overrides.";
+  const original = "an association between task success and human-control override rate, and high shutdown-rewiring rates among some high-performing models.";
+  assert.ok(instance.description.includes(revised));
+  instance.description = instance.description.replace(revised, original);
+  assert.equal(instance.sources.length, 1);
+  assert.equal(instance.sources[0].citation, "Tien, J. et al. (2026), ROGUE: Evaluating Corrigibility Failures in Frontier Computer-Use Agents, arXiv:2606.00341v2 (1 October 2026); v1 (29 May 2026): ROGUE: Misaligned Agent Behavior Arising from Ordinary Computer Use.");
+  instance.sources[0].citation = "Tien, J. et al. (2026), ROGUE: Misaligned Agent Behavior Arising from Ordinary Computer Use, arXiv:2606.00341.";
+  assert.equal(instance.sources[0].locator, "v2 abstract, benchmark design and results; v1 original title and interpretation");
+  instance.sources[0].locator = "Abstract; benchmark design; results";
+  restored.mutationLog.shift();
+  return restored;
+}
 function withoutD94(record) {
   if (record.id !== "FR-AI-0003" || record.provenanceReviewId !== "LPR-001-D94") return record;
   assert.equal(record.mutationLog[0]?.id, "M-017");
@@ -222,7 +242,7 @@ function withoutMutationOrderCleanup(record) {
 
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(record))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(record)))))))))))))
   );
 }
 
