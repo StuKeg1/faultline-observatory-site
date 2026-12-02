@@ -53,7 +53,7 @@ test("metadata and all citations derive their version from the same projection",
   assert.equal(reference.latestMutationId, "M-013");
   assert.equal(reference.updateDate, "2026-12-02");
   assert.equal(reference.assessmentId, "AS-002");
-  assert.equal(reference.mutationCount, 12);
+  assert.equal(reference.mutationCount, 13);
   for (const text of [recordCitation(FR_QE_0001), currentAssessmentCitation(FR_QE_0001), evidenceInstanceCitation(FR_QE_0001, "IN-001")]) {
     assert.ok(text.includes(getRecordVersionLabel(reference)));
   }
