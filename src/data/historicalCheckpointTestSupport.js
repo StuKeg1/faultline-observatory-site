@@ -39,6 +39,21 @@ function withoutRogueV2Repair(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// D95 is a provenance-only PASS; restore the D63 predecessor in frozen checks.
+function withoutD95(record) {
+  if (record.id !== "FR-QE-0001" || record.provenanceReviewId !== "LPR-001-D95") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-013");
+  assert.equal(record.mutationLog[0]?.field, "provenance_review");
+  assert.equal(record.mutationLog[0]?.from, "LPR-001-D63");
+  assert.equal(record.mutationLog[0]?.to, "LPR-001-D95");
+  assert.equal(record.provenanceOutcome, "verified");
+  assert.equal(record.provenanceRepairStatus, "not_required");
+  const restored = structuredClone(record);
+  restored.lastProvenanceReview = "2026-10-27";
+  restored.provenanceReviewId = "LPR-001-D63";
+  restored.mutationLog.shift();
+  return restored;
+}
 function withoutD94(record) {
   if (record.id !== "FR-AI-0003" || record.provenanceReviewId !== "LPR-001-D94") return record;
   assert.equal(record.mutationLog[0]?.id, "M-017");
@@ -242,7 +257,7 @@ function withoutMutationOrderCleanup(record) {
 
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(record)))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(record))))))))))))))
   );
 }
 
