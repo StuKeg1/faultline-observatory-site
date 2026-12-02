@@ -12,12 +12,12 @@ import { getRecordReference, getRecordVersionLabel } from "./recordReference.js"
 test("record citation preserves FR ID and canonical URL", () => {
   assert.match(recordCitation(FR_QE_0001), /Frontier Record FR-QE-0001/);
   assert.match(recordCitation(FR_QE_0001), /https:\/\/faultlinewatch\.com\/the-record\/fr-qe-0001\/$/);
-  assert.match(recordCitation(FR_QE_0001), /Record as of M-012 \(2026-10-27\)/);
+  assert.match(recordCitation(FR_QE_0001), /Record as of M-013 \(2026-12-02\)/);
 });
 test("current assessment citation uses AS-ID and assessed date, not later mutation", () => {
   const citation = currentAssessmentCitation(FR_QE_0001);
   assert.match(citation, /assessment AS-002 \(assessed 2026-07-22\)/);
-  assert.match(citation, /Record as of M-012 \(2026-10-27\)/);
+  assert.match(citation, /Record as of M-013 \(2026-12-02\)/);
 });
 test("same-date assessment identities remain distinct in canonical history", () => {
   const history = getAssessmentHistory(FR_BT_0004);
@@ -50,10 +50,10 @@ test("missing provenance does not fabricate stored issue dates", () => {
 
 test("metadata and all citations derive their version from the same projection", () => {
   const reference = getRecordReference(FR_QE_0001);
-  assert.equal(reference.latestMutationId, "M-012");
-  assert.equal(reference.updateDate, "2026-10-27");
+  assert.equal(reference.latestMutationId, "M-013");
+  assert.equal(reference.updateDate, "2026-12-02");
   assert.equal(reference.assessmentId, "AS-002");
-  assert.equal(reference.mutationCount, 12);
+  assert.equal(reference.mutationCount, 13);
   for (const text of [recordCitation(FR_QE_0001), currentAssessmentCitation(FR_QE_0001), evidenceInstanceCitation(FR_QE_0001, "IN-001")]) {
     assert.ok(text.includes(getRecordVersionLabel(reference)));
   }
@@ -89,5 +89,5 @@ test("citation explains M-ID limitations and still retains version in citation t
   const ui = readFileSync(new URL("../components/RecordCitation.jsx", import.meta.url), "utf8");
   assert.match(ui, /current living record, not a preserved copy/);
   assert.match(ui, /M-ID identifies a logged change/);
-  assert.match(currentAssessmentCitation(FR_QE_0001), /Record as of M-012 \(2026-10-27\)/);
+  assert.match(currentAssessmentCitation(FR_QE_0001), /Record as of M-013 \(2026-12-02\)/);
 });

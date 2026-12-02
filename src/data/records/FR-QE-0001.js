@@ -11,8 +11,8 @@
 export const FR_QE_0001 = {
   id: "FR-QE-0001",
   programme: "PROG-QE",
-  lastProvenanceReview: "2026-10-27",
-  provenanceReviewId: "LPR-001-D63",
+  lastProvenanceReview: "2026-12-02",
+  provenanceReviewId: "LPR-001-D95",
   provenanceOutcome: "verified",
   provenanceRepairStatus: "not_required",
 
@@ -279,6 +279,14 @@ export const FR_QE_0001 = {
   ],
 
   mutationLog: [
+    {
+      id: "M-013",
+      date: "2026-12-02",
+      field: "provenance_review",
+      from: "LPR-001-D63",
+      to: "LPR-001-D95",
+      note: "Third-cycle bounded Legacy Provenance Review completed as PASS across all six existing evidence instances (IN-001 through IN-006). Primary papers and claimant publications support the cited identities and bounded interpretations: 2019 Sycamore measured run versus classical estimate; IBM 2.5-day counter-estimate; Pan/Zhang classical sampling advances; Zhao et al. later GPU counter-performance with energy-accounting limits; Willow below-threshold error correction; and Google's separately qualified Willow RCS estimate. All six instances already have structured sources; zero enrichment, zero unverifiable provenance and zero new discrepancies. Later scientific developments, if independently eligible, require Normal Record Review and were not admitted. Canonical outcome verified / not_required; assessment, pressure state and verification stage unchanged.",
+    },
     {
       id: "M-012",
       date: "2026-10-27",
