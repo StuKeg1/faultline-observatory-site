@@ -81,11 +81,15 @@ test("HTTP documentation example uses the same live corpus projection as MCP sea
   assert.equal(body.records[0].assessmentDate, getCurrentAssessment(record).date);
 });
 
-test("summary and full MCP views expose the same pending challenge as the public current assessment", () => {
+test("resolved challenge is preserved historically but absent from current public and MCP projections", () => {
   const record = ALL_RECORDS.find(r => r.id === "FR-AI-0008");
-  assert.deepEqual(recordSummary(record).verificationStageChallenge,
-    canonicalRecordView(record).currentAssessment.verificationStageChallenge);
-  assert.match(recordSummary(record).verificationStageChallenge.notice, /operator decision is pending/);
+  assert.equal(record.verificationStageChallenges[0].status, "awaiting_operator_decision");
+  assert.equal(record.verificationStageChallenges[1].resolvesChallengeId, "VSC-001");
+  assert.equal(record.verificationStageChallenges[1].status, "resolved");
+  assert.equal(recordSummary(record).verificationStageChallenge, undefined);
+  assert.equal(canonicalRecordView(record).currentAssessment.verificationStageChallenge, undefined);
+  assert.equal(canonicalRecordView(record).currentAssessment.id, "AS-005");
+  assert.equal(recordSummary(record).verificationStage, "VS-04");
   for (const other of ALL_RECORDS.filter(r => r.id !== record.id)) {
     assert.equal(recordSummary(other).verificationStageChallenge, undefined);
   }
