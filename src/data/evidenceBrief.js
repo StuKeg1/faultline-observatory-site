@@ -133,7 +133,7 @@ const NEWCOMER_FINDINGS = {
     assessmentId: "AS-005",
     supported: "Prominent reported candidates have not met the independent reproducibility standard for the claimed room-temperature capability.",
     uncertain: "Negative tests of particular candidates and preparation methods do not prove room-temperature superconductivity physically impossible or rule out every untested method.",
-    why: "Collapsed applies to the represented reproducibility claims, not to the possibility of the phenomenon. Earlier records had assigned an operational verification stage; that classification was later corrected to independent replication because testing a candidate is not operation of a reproduced capability.",
+    why: "Collapsed means the specific reported reproducibility claims failed independent checks; it does not mean room-temperature superconductivity is impossible. An earlier verification-stage label was corrected from operation to replication, because testing a candidate does not establish that the capability operated.",
   },
 };
 
