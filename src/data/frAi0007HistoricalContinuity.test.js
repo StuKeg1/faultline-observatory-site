@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { ALL_RECORDS } from "./corpus.js";
 import { getCurrentAssessment, getAssessmentHistory, getTransitionFeed } from "./derive.js";
-import { recordSummary, recordFull } from "./mcpProjection.js";
+import { recordSummary, canonicalRecordView } from "./mcpProjection.js";
 
 const record = ALL_RECORDS.find((candidate) => candidate.id === "FR-AI-0007");
 
@@ -47,8 +47,13 @@ test("recovered assessment flows into public and MCP projections, without a fals
   const history = getAssessmentHistory(record);
   assert.equal(history.at(-1).id, "AS-005");
   const transitions = getTransitionFeed(record);
-  assert.ok(!transitions.some((entry) => entry.id === "AS-005" && entry.from !== entry.to));
+  assert.ok(!transitions.some((entry) => entry.to?.id === "AS-005"));
   // Public and MCP share the canonical record; no second authored version may replace AS-005.
-  assert.equal(recordSummary(record).currentAssessment?.id ?? getCurrentAssessment(record).id, "AS-005");
-  assert.ok(recordFull(record));
+  const summary = recordSummary(record);
+  assert.equal(summary.pressureState, "fragmenting");
+  assert.equal(summary.verificationStage, "VS-03");
+  assert.equal(summary.assessmentDate, "2026-10-10");
+  assert.equal(summary.assessments, 5);
+  assert.equal(summary.evidenceInstances, 19);
+  assert.ok(JSON.stringify(canonicalRecordView(record)).includes("AS-005"));
 });
