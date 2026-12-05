@@ -305,7 +305,7 @@ export const FR_AI_0007 = {
           citation: "Xie, X. et al. From Scientific Observations to Mechanisms: Benchmarking Hypothesis Generation by AI Scientists. arXiv:2610.05197v1 (2026).",
           url: "https://arxiv.org/abs/2610.05197",
           doi: "10.48550/arXiv.2610.05197",
-          locator: "Main text and Table 2: benchmark construction, 300-task evaluation, agent and AI-scientist results; submitted 4 October 2026",
+          locator: "Sections 3.2–3.6 and 4.1–4.4; Tables 2–3: benchmark construction, human validation, 300-task evaluation and agent/AI-scientist results; submitted 4 October 2026",
         },
       ],
     },
@@ -403,6 +403,7 @@ export const FR_AI_0007 = {
   ],
 
   mutationLog: [
+    { id: "M-033", date: "2026-12-05", field: "reference_corrected", from: "IN-010 locator: Main text and Table 2", to: "IN-010 locator: Sections 3.2–3.6 and 4.1–4.4; Tables 2–3", note: "Accepted bounded IN-010 provenance review. Corrected the MechHypoBench primary-source locator: Table 2 concerns human task-construction evaluation, while the agent/AI-scientist benchmark scores are in Table 3. Source identity, DOI, evidence wording, assessment AS-005, pressure state FRAGMENTING and stage VS-03 are unchanged. Documentation-only source locator correction." },
     { id: "M-032", date: "2026-12-05", field: "historical_integrity_recovery", from: "IN-010 / AS-005 / M-020 absent", to: "IN-010 / AS-005 / M-020 restored", note: "Historical-integrity recovery of the previously approved MechHypoBench admission (commit b7af357, 2026-10-10), whose IN-010, AS-005 and M-020 were removed without a governed reversal in commit fc8c04e. Original objects restored verbatim with their original dates and identifiers; this 2026-12-05 mutation separately records the recovery action. All later instances and mutations remain preserved. AS-005 is the latest assessment, reaffirming FRAGMENTING / VS-03 without a state or stage transition. LPR-001-D72 was performed against a corpus missing IN-010 and is not represented as its provenance validation; IN-010 source provenance requires a future bounded review." },
     {
       id: "M-031",
