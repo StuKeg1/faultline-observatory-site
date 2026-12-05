@@ -198,16 +198,16 @@ test("FIP-A02 date-only qualification preserves canonical history and interpreta
 test("AI-0008 stage correction preserves historical assignments without a false 2024 operation date", () => {
   const record = ALL_RECORDS.find(r => r.id === "FR-AI-0008");
   const history = getAssessmentHistory(record);
-  assert.deepEqual(record.assessments.map(a => a.verificationStage), ["VS-03", "VS-03", "VS-03", "VS-05"]);
-  assert.deepEqual(history.map(a => a.verificationStage), ["VS-05", "VS-03", "VS-03", "VS-05"]);
+  assert.deepEqual(record.assessments.map(a => a.verificationStage), ["VS-03", "VS-03", "VS-03", "VS-05", "VS-04"]);
+  assert.deepEqual(history.map(a => a.verificationStage), ["VS-05", "VS-03", "VS-03", "VS-05", "VS-04"]);
   assert.equal(history[0].recordedDate, "2024-01-15");
   assert.equal(history[0].historicalEffectiveDate.precision, "unknown");
   assert.equal(history[0].date, "date uncertain (legacy)");
   assert.equal(getCurrentAssessment(record).changeKind, "verification_stage_correction");
   assert.equal(getCurrentAssessment(record).pressureState, "fragmenting");
   const current = getVerificationStages(record).find(s => s.status === "current");
-  assert.equal(current.vsCode, "VS-05");
-  assert.equal(current.date, "2026-10-18");
+  assert.equal(current.vsCode, "VS-04");
+  assert.equal(current.date, "2026-12-05");
   assert.deepEqual(getTransitionFeed(record), []);
 });
 
@@ -251,20 +251,21 @@ test("FR-QE-0001 remains outside the legacy stage overlay", () => {
   assert.equal(getCurrentAssessment(record).verificationStageProvenance, undefined);
 });
 
-test("pending challenge qualifies only the current assessment without creating a new stage", () => {
+test("historical pending challenge remains inspectable but resolved decision does not qualify the latest assessment", () => {
   const record = ALL_RECORDS.find(r => r.id === "FR-AI-0008");
   const before = JSON.stringify(record);
   const current = getCurrentAssessment(record);
-  assert.equal(record.assessments.length, 4);
-  assert.equal(current.id, "AS-004");
-  assert.equal(current.verificationStage, "VS-05");
-  assert.equal(current.verificationStageChallenge.assessmentId, current.id);
-  assert.equal(current.verificationStageChallenge.status, "awaiting_operator_decision");
+  assert.equal(record.assessments.length, 5);
+  assert.equal(record.assessments.at(-2).id, "AS-004");
+  assert.equal(record.assessments.at(-2).verificationStage, "VS-05");
+  assert.equal(record.verificationStageChallenges[0].assessmentId, "AS-004");
+  assert.equal(record.verificationStageChallenges[0].status, "awaiting_operator_decision");
+  assert.equal(record.verificationStageChallenges[1].resolvesChallengeId, "VSC-001");
+  assert.equal(record.verificationStageChallenges[1].status, "resolved");
+  assert.equal(current.id, "AS-005");
+  assert.equal(current.verificationStage, "VS-04");
+  assert.equal(current.verificationStageChallenge, undefined);
   assert.equal(getTransitionFeed(record).length, 0);
   assert.equal(JSON.stringify(record), before);
-  const subsequent = { ...record, assessments: [...record.assessments,
-    { ...record.assessments.at(-1), id: "AS-005", verificationStage: "VS-04" }] };
-  assert.equal(getCurrentAssessment(subsequent).verificationStageChallenge, undefined,
-    "a challenge to AS-004 must not qualify a later assessment automatically");
 });
 

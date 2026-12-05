@@ -38,8 +38,10 @@ test("source-check recency is separate from the assessment and all same-day upda
   const before = JSON.stringify(ai);
   assert.deepEqual(getRecordUpdateSummary({ ...ai, mutationLog: ai.mutationLog.filter(m => m.date <= "2026-10-18") }).labels, ["Record annotation updated", "Editorial correction recorded", "Verification Stage correction recorded (VS-03 → VS-05); Pressure State unchanged"]);
   assert.deepEqual(getRecordUpdateSummary({ ...ai, mutationLog: ai.mutationLog.filter(m => m.date <= "2026-10-19") }), { date: "2026-10-19", labels: ["Editorial correction recorded"] });
-  assert.equal(ai.assessments.at(-1).verificationStage, "VS-05");
-  assert.equal(ai.verificationStageChallenges.at(-1).status, "awaiting_operator_decision");
+  assert.equal(ai.assessments.at(-2).verificationStage, "VS-05");
+  assert.equal(ai.assessments.at(-1).verificationStage, "VS-04");
+  assert.equal(ai.verificationStageChallenges[0].status, "awaiting_operator_decision");
+  assert.equal(ai.verificationStageChallenges.at(-1).status, "resolved");
   assert.equal(JSON.stringify(ai), before);
 });
 
@@ -202,7 +204,8 @@ test("MASAI reports link the same trial in both directions without implying repl
   }
   const instance = { id: "IN-001", relationship: { type: "same_trial_report", relatedInstanceId: "missing", note: "Invalid" } };
   assert.deepEqual(evidenceRelationships({ instances: [instance] }, instance), []);
-  assert.equal(record.assessments.at(-1).verificationStage, "VS-05");
+  assert.equal(record.assessments.at(-2).verificationStage, "VS-05");
+  assert.equal(record.assessments.at(-1).verificationStage, "VS-04");
   assert.equal(record.verificationStageChallenges[0].status, "awaiting_operator_decision");
 });
 
@@ -284,7 +287,7 @@ test("editorial reading removes confusing phrases while preserving originals and
   const imaging = ALL_RECORDS.find(r => r.id === "FR-AI-0008");
   const history = getAssessmentHistory(imaging);
   const chronology = history.map(a => chronologicalReadingAssessment(imaging, a));
-  assert.deepEqual(chronology.map(a => a.verificationStage), ["VS-03", "VS-03", "VS-03", "VS-05"]);
+  assert.deepEqual(chronology.map(a => a.verificationStage), ["VS-03", "VS-03", "VS-03", "VS-05", "VS-04"]);
   assert.equal(history[0].verificationStage, "VS-05");
   assert.equal(chronology[0].verificationStageProvenance.effectiveStage, "VS-05");
   assert.doesNotMatch(assessmentReadingView(imaging, imaging.assessments.at(-1)).assessorNote, /converter date/);
