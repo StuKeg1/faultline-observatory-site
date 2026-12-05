@@ -93,7 +93,9 @@ test("post-assessment admissions count distinct known entries without inventing 
   assert.deepEqual(getRecordUpdateSummary({ ...ai, mutationLog: ai.mutationLog.filter(m => m.date <= "2026-10-19") }), { date: "2026-10-19", labels: ["Editorial correction recorded"] });
   assert.deepEqual(getRecordUpdateSummary({ ...ai, mutationLog: ai.mutationLog.filter(m => m.date <= "2026-10-24") }), { date: "2026-10-24", labels: ["2 evidence entries added"] });
   assert.deepEqual(getRecordUpdateSummary({ ...ai, mutationLog: ai.mutationLog.filter(m => m.date <= "2026-11-07") }), { date: "2026-11-07", labels: ["2 evidence entries added"] });
-  assert.deepEqual(getRecordUpdateSummary(ai), { date: "2026-11-28", labels: ["Evidence entry added"] });
+  // The 28 November admission is preserved; the new 5 December recovery has a distinct date.
+  assert.deepEqual(getRecordUpdateSummary({ ...ai, mutationLog: ai.mutationLog.filter(m => m.date <= "2026-11-28") }), { date: "2026-11-28", labels: ["Evidence entry added"] });
+  assert.deepEqual(getRecordUpdateSummary(ai), { date: "2026-12-05", labels: ["Record updated—see change log"] });
   assert.ok(ai.assessments.at(-1).date < "2026-10-17");
 });
 
