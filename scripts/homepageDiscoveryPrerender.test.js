@@ -43,3 +43,24 @@ test("homepage prerender preserves Refined A for every direct Frontier Record qu
   const openRecordCount = (html.match(/Follow the evidence/g) || []).length;
   assert.ok(openRecordCount >= recordEntries.length, "homepage prerender does not expose Follow the evidence for every direct record question");
 });
+
+test("homepage identity JSON-LD is valid, bounded, and absent from record pages", { skip }, () => {
+  const html = fs.readFileSync(INDEX, "utf8");
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json" data-faultline-identity="homepage">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1, "exactly one homepage identity graph");
+  const graph = JSON.parse(scripts[0][1]);
+  assert.equal(graph["@context"], "https://schema.org");
+  assert.deepEqual(graph["@graph"].map((entry) => entry["@type"]), ["Organization", "WebSite"]);
+  const [organization, website] = graph["@graph"];
+  assert.equal(organization.name, "Faultline Observatory");
+  assert.equal(organization.url, "https://faultlinewatch.com");
+  assert.deepEqual(organization.sameAs, ["https://x.com/FaultlineWatch"]);
+  assert.equal(website.url, "https://faultlinewatch.com/");
+  assert.equal(website.publisher["@id"], organization["@id"]);
+  assert.equal(html.includes('<link rel="canonical" href="https://faultlinewatch.com/"'), true);
+  const recordPage = path.join(ROOT, "dist", "the-record", "fr-qe-0005", "index.html");
+  assert.ok(fs.existsSync(recordPage), "record prerender must exist");
+  const recordHtml = fs.readFileSync(recordPage, "utf8");
+  assert.equal(recordHtml.includes('data-faultline-identity="homepage"'), false, "homepage schema leaked to record");
+  assert.equal(recordHtml.includes("ClaimReview"), false, "no unsupported ClaimReview markup");
+});
