@@ -12,10 +12,10 @@
 export const FR_AM_0004 = {
   id: "FR-AM-0004",
   programme: "PROG-AM",
-  lastProvenanceReview: "2026-10-30",
-  provenanceReviewId: "LPR-001-D66",
-  provenanceOutcome: "discrepancies_corrected",
-  provenanceRepairStatus: "completed",
+  lastProvenanceReview: "2026-12-05",
+  provenanceReviewId: "LPR-001-D98",
+  provenanceOutcome: "verified",
+  provenanceRepairStatus: "not_required",
 
   claim: {
     statement: "A commercially viable fusion power plant can generate net electricity at grid scale.",
@@ -304,6 +304,7 @@ export const FR_AM_0004 = {
   ],
 
   mutationLog: [
+    { id: "M-027", date: "2026-12-05", field: "provenance_review", from: "LPR-001-D66 discrepancies_corrected / completed", to: "LPR-001-D98 verified / not_required", note: "Third-cycle bounded provenance audit of all 11 existing evidence instances IN-001–IN-011. Source identities, quantitative results, chronology and claim-level limitations checked against primary laboratory, governmental, research, publisher and originating-organisation material. All 11 supported at the level of primary abstracts or source releases; IOP full text for IN-007 access-limited but DOI and original experiment details corroborated by Helical Fusion/NIFS-originating release. No newly identified material discrepancy, no structured-source enrichment, no wholly unverifiable instance and no new scientific evidence admitted. Distinctions preserved: target/plasma gain versus net electricity; ITER working baseline; DOE 2025 versus June 2026 roadmap; Helion contractual targets versus output; theoretical critiques versus experimental falsification. ESCALATING / VS-03 unchanged." },
     { id: "M-026", date: "2026-10-31", field: "provenance_status_reconciled", from: "LPR-001-D66 discrepancies_found / completed; missing comma before IN-008", to: "LPR-001-D66 discrepancies_corrected / completed; syntactically valid evidence array", note: "Governance and mechanical syntax repair after operator-approved D66 source corrections landed in M-021 / PR #218. Audit marker already existed on main; reconcile invalid status pairing under repository validator. Restore missing separator between IN-007 and IN-008 introduced in the later Normal Record Review; no scientific descriptions, evidence identity, assessment, state or stage changed. Original D66 receipt retains its original pending audit disposition." },
     { id: "M-025", date: "2026-10-30", field: "normal_record_review", from: "10 evidence instances / AS-007", to: "11 evidence instances / AS-008", note: "Operator-approved admission of two separately attributed peer-reviewed Helion-relevant theoretical critiques as grouped IN-011 and reaffirmation AS-008. Model-dependent challenge distinguished from experimental falsification; other fusion architectures not adjudicated. ESCALATING / VS-03 retained. All prior evidence and assessments preserved." },
     { id: "M-024", date: "2026-10-30", field: "normal_record_review", from: "9 evidence instances / AS-006", to: "10 evidence instances / AS-007", note: "Operator-approved Helion commercial-delivery timeline qualification admitted as IN-010 with reaffirming AS-007. 2028 initial operations distinguished from full 50 MW output and prospective later supply. ESCALATING / VS-03 unchanged; no demonstrated electricity or contractual breach inferred. Nicolas and Lackner technical critiques reserved as separate review candidate." },
