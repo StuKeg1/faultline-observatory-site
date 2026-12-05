@@ -225,7 +225,7 @@ function atCheckpoint(record, date, rewindLater = true) {
   }
   const statusAddedLater = record.mutationLog.some(mutation => mutation.date > date &&
     mutation.note?.includes("docs/reviews/EVIDENCE-STATUS-BATCH-3-2026-10-19.md"));
-  return {
+  const snapshot = {
     ...record,
     // Status metadata was added after these frozen receipts; preserve their
     // scientific-content hashes instead of accepting new hashes or waiving them.
@@ -248,6 +248,21 @@ function atCheckpoint(record, date, rewindLater = true) {
     assessments: record.assessments.filter(assessment => assessment.date <= date),
     mutationLog: record.mutationLog.filter(mutation => mutation.date <= date),
   };
+  // Historical snapshots from 11 Oct–28 Nov were taken after the accidental
+  // deletion in fc8c04e. Preserve their original signed/hash receipts by
+  // reconstructing what existed *then* instead of rewriting the receipts.
+  // The canonical record itself now restores the original 10 Oct objects.
+  if (record.id === "FR-AI-0007" && date >= "2026-10-11" && date < "2026-12-05") {
+    assert.equal(snapshot.instances.find(item => item.id === "IN-010")?.qualifiedEvent.includes("MechHypoBench"), true);
+    assert.equal(snapshot.assessments.find(item => item.id === "AS-005")?.date, "2026-10-10");
+    assert.equal(snapshot.mutationLog.find(item => item.id === "M-020")?.to, "IN-010 / AS-005");
+    return { ...snapshot,
+      instances: snapshot.instances.filter(item => item.id !== "IN-010"),
+      assessments: snapshot.assessments.filter(item => item.id !== "AS-005"),
+      mutationLog: snapshot.mutationLog.filter(item => item.id !== "M-020"),
+    };
+  }
+  return snapshot;
 }
 
 test("FR-BT-0001 AT-001 reclassification is receipted and remains editorial only", () => {
