@@ -24,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 import { createServer } from "vite";
 import { getIndexableRouteGroups } from "./route-manifest.js";
+import { withHomepageIdentitySchema } from "./homepageStructuredData.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)).replace(/scripts$/, "");
 const DIST = path.join(ROOT, "dist");
@@ -204,7 +205,7 @@ async function main() {
 
       const outDir = path.join(DIST, target.route);
       fs.mkdirSync(outDir, { recursive: true });
-      fs.writeFileSync(path.join(outDir, "index.html"), composePage(template, fragment), "utf8");
+      fs.writeFileSync(path.join(outDir, "index.html"), withHomepageIdentitySchema(composePage(template, fragment), target.route), "utf8");
       written += 1;
     }
 
