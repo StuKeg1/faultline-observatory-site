@@ -1,6 +1,12 @@
 # FIP-001 — Active hand-off
-**As-of:** 2026-11-20  
-**Programme:** FIP-001 / Wave 3 (D02 review; C01 deferred)  
+**Current controlling checkpoint (6 Dec 2026):** **Audit Stage 0 RATIFIED** as a controlled 111-reference plan by explicit founder/operator decision. **PR #326 remains draft/unmerged; Stage 1 N1 has not been separately authorised.**
+
+Read [Stage 0 operator ratification](receipts/AUDIT-STAGE0-2026-12-06-OPERATOR-RATIFICATION.md), [register](AUDIT-RECONCILIATION-REGISTER-v1.0.md), [matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md) and [23-item Operator Decision Log](AUDIT-STAGE0-OPERATOR-DECISION-LOG-2026-12-06.md) before resuming. Next administrative action: confirm final diff/CI and seek **separate PR #326 merge authorisation**. Only after that seek **separate Stage 1 N1 evidence-only authorisation**. C9–C11/R1–R3 are accepted residuals, not closed repairs. Reviewer was unable to read 6-Dec source and did no live/CI/control checks; same model family as original November auditor. INF-CF-001 remains separate.
+
+## Historical hand-off below (superseded for current programme status)
+
+**As-of:** 2026-12-06 (Stage 0 acceptance supplement; previous 20 Nov history retained)  
+**Programme:** FIP-001 / Audit Remediation Stage 0 ACCEPTED; original FIP Wave 3 history below  
 **Latest status (20 November 2026):** B02 ACCEPTED/CLOSED; C01 DEFERRED (newcomer, mobile, keyboard, screen-reader and AI proxy tests not performed); **D02 ACCEPTED/CLOSED — NON-PUBLIC SOURCE-TESTED CITATION PROTOTYPE**. Earlier A/D/B programme statuses remain as recorded in BACKLOG.md.
 
 ## FIP-D02 formal acceptance and closure (20 November 2026)
