@@ -1,4 +1,10 @@
 # FIP-001 — Active hand-off
+
+**Superseding correction (6 Dec 2026, draft pending merge authorisation):** Stage 0 ACCEPTED. PR #326 **MERGED at 20:49:30 UTC**, SHA `7dc61e08`, on the operator's exact **“yes authorised. merge”** instruction (chat message clock time unavailable). The prior entry showing no merge authority was historically true at ratification but stale after the later user instruction. N1 evidence-only work was carried out following exact **“execute”**; separately explicit Stage 1 authority was **not established**, contrary to the initial assistant inference. **Keep PR #327 unmerged.** [N1 post-merge authority reconciliation](receipts/N1-2026-12-06-POSTMERGE-AUTHORITY-RECONCILIATION.md). Next: separate approval of governance-correction PR; then N1-S0 identity/permission separation design and N1-S1 PR #326/#324 incident review; no protection, bot, CI, scientific or deployment changes authorised.
+
+## Previous hand-off preserved verbatim below
+
+# FIP-001 — Active hand-off
 **Current controlling checkpoint (6 Dec 2026):** **Audit Stage 0 RATIFIED** as a controlled 111-reference plan by explicit founder/operator decision. **PR #326 remains draft/unmerged; Stage 1 N1 has not been separately authorised.**
 
 Read [Stage 0 operator ratification](receipts/AUDIT-STAGE0-2026-12-06-OPERATOR-RATIFICATION.md), [register](AUDIT-RECONCILIATION-REGISTER-v1.0.md), [matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md) and [23-item Operator Decision Log](AUDIT-STAGE0-OPERATOR-DECISION-LOG-2026-12-06.md) before resuming. Next administrative action: confirm final diff/CI and seek **separate PR #326 merge authorisation**. Only after that seek **separate Stage 1 N1 evidence-only authorisation**. C9–C11/R1–R3 are accepted residuals, not closed repairs. Reviewer was unable to read 6-Dec source and did no live/CI/control checks; same model family as original November auditor. INF-CF-001 remains separate.

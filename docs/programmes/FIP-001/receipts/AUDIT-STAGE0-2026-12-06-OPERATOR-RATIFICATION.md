@@ -43,3 +43,13 @@ The operator explicitly ratified despite these known qualifications. Thus the **
 **Infrastructure:** INF-CF-001 Worker retirement remains independently governed and unaffected.
 
 **Receipt state:** accepted operator decision, **recorded on draft branch only until authorised merge**. Never portray this branch document as already published in canonical `main`.
+
+
+## Superseding post-ratification event reconciliation (6 December 2026; prepared on isolated branch)
+
+The earlier Decision 2/3 `NOT YET AUTHORISED` statements describe authority **at the time of Stage 0 ratification** and are retained without rewriting history. After that ratification:
+
+- **Decision 2, PR #326 merge:** operator explicitly replied **“yes authorised. merge”** to the separate merge request. Chat message exact clock time is not available in the current interface, but the instruction preceded GitHub merge **20:49:30 UTC**, SHA `7dc61e08`. Thus the merge was previously authorised; its omission from `DECISIONS.md` before release was a governance recording failure.
+- **Decision 3, N1 evidence-only:** operator replied **“execute”**. The assistant inferred N1 scope and created draft PR #327, but the separately explicit authorisation required by this receipt was **not demonstrated**. Do not portray this as a prior explicit grant. This is a recorded procedural deviation requiring operator disposition, even though no scientific/infrastructure/protection changes were made.
+
+See [the post-merge reconciliation](N1-2026-12-06-POSTMERGE-AUTHORITY-RECONCILIATION.md). N1-S0 identity separation, N1-S1 PR #324/326 event checks and the requirement for a distinct operator action on any #327 merge remain open. This addendum is administrative only and does not backdate any decision.
