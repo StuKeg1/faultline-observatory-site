@@ -16,7 +16,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 **Source hierarchy:** A finding about code must cite pinned `main`; one about live behaviour must independently cite the current `/deployment.json` commit and direct live behaviour; one about MCP must independently cite MCP deployment commit. Stored/cached tool output cannot be silently described as live. GitHub CI success does not itself establish Pages deployment success.
 
-**Closure rules:** Each row must ultimately record a primary audit locator, correcting observation, disposition, severity, workstream, source commit, implementation PR + SHA (or not applicable), Pages/MCP deployment SHA if relevant, test/verification receipt, operator decision, and accepted/deferred/withdrawn date. The row table here is an **inventory with provisional dispositions**, not a declaration that 100 items are verified.
+**Closure rules:** Each row must ultimately record a primary audit locator, correcting observation, disposition, severity, workstream, source commit, implementation PR + SHA (or not applicable), Pages/MCP deployment SHA if relevant, test/verification receipt, operator decision, and accepted/deferred/withdrawn date. The row table here is an **inventory with provisional dispositions**, not a declaration that 111 items are independently verified.
 
 **Disposition vocabulary:** `Implemented in source` needs deployed verification and acceptance; `Partially implemented` needs finite residual scope; `Unreconciled` means evidence outstanding, not evidence of absence; `Decision` is optional until operator authorisation; `Withdrawn` persists for traceability; `Positive` is preserved, not a remediation.
 
@@ -66,7 +66,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | F2-15 | 15 Nov finding | WS-02 | Low | Template drift: footer MCP label varies across pages | Unreconciled; inspect source and live | Locate PR, current source, live build and acceptance evidence |
 | F2-16 | 15 Nov finding | WS-03 | Low | Mutation log: prior and current value columns mostly “—”; raw codes | Verification needed | Locate PR, current source, live build and acceptance evidence |
 | F2-17 | 15 Nov finding | WS-03 | Low | Contact is a JS-decoded email link; no form or fallback seen | Verification needed | Locate PR, current source, live build and acceptance evidence |
-| F3-01 | 15 Nov finding | WS-02 | High | 20 records’ AS-001 dated 2024-01-15 cite Willow (2024-12-09) and o3 (2024-12-20); /evidence-trajectories/ | Partially implemented | Reconstruction marker piloted on one record; avoid blind date rewriting |
+| F3-01 | 15 Nov finding | WS-02 | High | 20 records’ AS-001 dated 2024-01-15 cite Willow (2024-12-09) and o3 (2024-12-20); /evidence-trajectories/ | Partially implemented | 25 stored 2024-01-15 literals; nine AS-001 LAD-001 qualifications, 16 AS-001 unqualified; opening-date reconstruction is a separate field population |
 | F3-02 | 15 Nov finding | WS-02 | High | First-cycle audits corrected or withdrew legacy instances in ~80% of reviewed records [ESTIMATED]; /institutional-changelog/ | Partially implemented | Review yield decreased; do not impose automatic provenance-review cap |
 | F3-03 | 15 Nov finding | WS-01 | High | Homepage says records are “never rewritten”; changelog shows instance text edited in place (reference_corrected, provenance_correction); prior values live in repo receipts | Implemented in source; verify acceptance | Correction language and mutation history implemented |
 | F3-04 | 15 Nov finding | WS-01 | High | Single operator; no COI, funding or AI-use statement on About or Welcome | Decision, not mandate | About disclosures implemented; panel is optional |
@@ -93,7 +93,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | Q1 | 15 Nov roadmap | WS-01 | Recommendation | Governance page: roles, funding (even “self-funded”), COI policy, AI-use statement | Implemented in source; verify acceptance | Corrected from Not done: governance disclosed on About |
 | Q2 | 15 Nov roadmap | WS-01 | Recommendation | Privacy notice, terms, content licence, corrections and right-of-reply policy, contact/corrections form | Partially implemented | Corrections policy live, full legal baseline unresolved |
 | Q3 | 15 Nov roadmap | WS-02 | Recommendation | Rebuild all pages from one data snapshot; add “data as of”; fix known count and label errors | Partially implemented | Decide whether this recommendation is obligatory or optional; find evidence |
-| Q4 | 15 Nov roadmap | WS-02 | Recommendation | Relabel baseline assessments as “baseline reconstructed (date unverified)” | Partially implemented | Mechanism piloted on one record; per-record historical review required |
+| Q4 | 15 Nov roadmap | WS-02 | Recommendation | Relabel baseline assessments as “baseline reconstructed (date unverified)” | Partially implemented | 25 stored 2024-01-15 literals; nine AS-001 qualified by LAD-001 (eight uncertain, one historical date), 16 unqualified; openedDate to be audited independently |
 | Q5 | 15 Nov roadmap | WS-03 | Recommendation | Inline state and stage definitions; direction cue on “Escalating”; glossary for codes | Partially implemented | Decide whether this recommendation is obligatory or optional; find evidence |
 | Q6 | 15 Nov roadmap | WS-03 | Recommendation | “Cite this record” block (record ID, assessment ID, date, permalink) | Implemented in source; verify acceptance | Cite feature exists; URLs remain living records |
 | Q7 | 15 Nov roadmap | WS-05 | Recommendation | Brand disambiguation in titles and meta | Unreconciled; inspect source and live | Decide whether this recommendation is obligatory or optional; find evidence |
@@ -115,7 +115,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | S5 | 15 Nov roadmap | WS-05 | Recommendation | Versioned open dataset with DOI, CC BY licence and structured data | Decision, not mandate | Decide whether this recommendation is obligatory or optional; find evidence |
 | S6 | 15 Nov roadmap | WS-01 | Recommendation | Invite an independent audit of state transitions; formal partnerships | Decision, not mandate | Decide whether this recommendation is obligatory or optional; find evidence |
 | S7 | 15 Nov roadmap | WS-01 | Recommendation | Claimant right-of-reply workflow | Implemented in source; verify acceptance | Right-of-reply policy live; response target optional |
-| F5-01 | 6 Dec Step 5 | WS-04 | High | Possible missing skip link and main landmarks | Verification / decision pending | Live axe, keyboard and mobile check before calling failure |
+| F5-01 | 6 Dec Step 5 | WS-04 | High | Source-confirmed: FrontierRecord lacks main landmark and source-wide skip link not found; live axe/keyboard scope verification remains | Verification / decision pending | Stage 3 repair candidate for record main landmark/skip link; live axe, keyboard and mobile scope checks before claiming WCAG outcomes |
 | F5-02 | 6 Dec Step 5 | WS-05 | High | Record titles long and label-first | Verification / decision pending | Measure Search Console baseline then bounded question-first tests |
 | F5-03 | 6 Dec Step 5 | WS-05 | Medium–high | Structured data appears limited to homepage | Verification / decision pending | Evaluate semantically appropriate Breadcrumb/Article/Dataset; no automatic ClaimReview |
 | F5-04 | 6 Dec Step 5 | WS-05 | Medium–high | Political pilot and event pages allegedly indexed | Verification / decision pending | Verify source, sitemap, live response, then scope/indexing decision |
@@ -129,8 +129,8 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | F5-12 | 6 Dec Step 5 | WS-05 | Low | Shared OG preview image | Verification / decision pending | Strategic option governed by distribution evidence |
 | F5-13 | 6 Dec Step 5 | WS-04 | Low | Faint colour token may fail contrast if applied to text | Verification / decision pending | Check rendered usage before treating as WCAG failure |
 | F5-14 | 6 Dec Step 5 | WS-05 | Low | No explicit AI-crawler policy | Verification / decision pending | Align with any agreed licence and rights policy |
-| N1 | 6 Dec delta | WS-01 | High | Unauthorised-before-merge incidents and unprotected main | Open control repair | Control repair: approval gate with standing-authorisation cases; protect approved IDs |
-| N2 | 6 Dec delta | WS-03 | Medium | Reader-facing text contains proposed FIP/PR/process prose | Open control repair | Preserve historical evidence while simplifying current reading surface |
+| N1 | 6 Dec delta | WS-01 | High | Unauthorised-before-merge incidents and unprotected main | Open control repair | Stage 1 evidence-only: identify alleged approve-after-merge incidents by PR/SHA, enumerate automated main writers (including weekly analytics), standing authority and bot PR/bypass options; merging to main triggers Pages/MCP release |
+| N2 | 6 Dec delta | WS-03 | Medium | Reader-facing text contains proposed FIP/PR/process prose | Open control repair | Stage 2: preserve A02-E01/E02 and A03 accepted ISC annotations; distinguish historical source from current rendered process copy, with no silent rewriting |
 | N3 | 6 Dec delta | WS-05 | Withdrawn | Institutional Health alleged stale since 9 Nov | Withdrawn | Withdraw: source generated 30 Nov for 22–29 Nov; unfiltered clients remain issue |
 | N4 | 6 Dec delta | WS-01 | Medium | Higher volume of mutations and reviews | Verification / decision pending | Monitor workload and review yield; do not automatically cap provenance reviews |
 | N5 | 6 Dec delta | WS-03 | Medium | Some substantive entries tagged UNKNOWN | Verification / decision pending | Reconcile actual admissions and corresponding feed classification entry by entry |
@@ -152,13 +152,24 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | STEP-5 | 15 Nov audit limitation | WS-04 | Not run in original | Technical SEO and AI discoverability step not performed originally | Follow-up audit completed source-level review | 6 Dec F5-01–F5-14 require individual validation; live tests still missing |
 | STEP-8 | 15 Nov red-team corrections | WS-01 | Controlling source qualification | CH-01 through CH-24 qualify the original audit | Apply as interpretive constraints | Do not overwrite original audit assertions; preserve red-team corrections |
 
+## C1 verified historical-date populations — controlling Stage 2 baseline
+
+Pinned source: `main@76e0e49f84cbc08b76deedcf51420ba958f95c69`, `src/data/verificationStageReviews.js` (`HISTORICAL_EFFECTIVE_DATES`) and `src/data/records/FR-*.js`. The *stored literals* and the *display/projection qualifications* are not the same quantity.
+
+- **25 of 32 records** store `claim.openedDate = 2024-01-15` **and** `AS-001.date = 2024-01-15`; these literal fields are retained.
+- **Nine** of the 25 have **AS-001 qualified by LAD-001**. Eight use `date uncertain (legacy)`: `FR-QE-0002`, `FR-AM-0003`, `FR-BT-0004` (19 October pilot); `FR-QE-0003`, `FR-QE-0008`, `FR-AI-0001`, `FR-QE-0005` (four-record A02 accepted 17 November); and `FR-AI-0008` (18 October repair). **FR-AM-0001 is different:** its overlay uses actual historical date expressions (e.g. `Mar 1989`, `Apr–Nov 1989`, `2004 or earlier`), **not** an uncertainty label.
+- **Sixteen AS-001 dates remain unqualified by LAD-001**: `FR-AI-0002`, `FR-AI-0003`, `FR-AI-0004`, `FR-AI-0005`, `FR-AI-0006`, `FR-AI-0007`; `FR-AM-0002`, `FR-AM-0004`, `FR-AM-0005`, `FR-AM-0006`; `FR-BT-0001`, `FR-BT-0002`, `FR-BT-0003`; `FR-QE-0004`, `FR-QE-0006`, `FR-QE-0007`.
+- **Separate opening-date review:** all 25 `openedDate` literals require their own field semantics/provenance analysis. Do not infer that nine AS-001 overlays change `openedDate`.
+- **Separate reconstruction:** `FR-QE-0001` has approximate `openedDate = 2024-01-01` and S4 effective reconstruction date 2026-06-11, **not** an AS-001 LAD-001 qualification.
+- The accepted A02 four-record scope and prior pilot/repair overlays remain unchanged. **No canonical date rewriting** follows from this documentary reconciliation.
+
 ## Corrections controlling this version
 
 1. **Governance Q1/F3-04/F4-01:** About discloses operator responsibility, self-funding, AI use and conflicts; auditor's `Not done` finding was wrong. Separate legal terms/licensing remain open to verification.
 2. **Institutional Health N3:** auditor's claim of a 9 Nov stuck update withdrawn; source includes a weekly generation dated 30 Nov. Reported clients remain unfiltered, so audience measurement is still limited.
 3. **Search M1/F2-01:** Directory search exists; site-wide search, sorting and related-record navigation are distinct choices.
 4. **PATHFINDER 2 N5:** IN-009/AS-005 admission is real; earlier D68 non-admission was historically correct. Tag and feed exclusion require exact event-level comparison.
-5. **Dating Q4/F3-01:** reconstruction mechanism piloted on 1/32; roughly 25 legacy opening dates and 24 without reconstruction labels. Recompute both sets, do not equate counts.
+5. **Dating Q4/F3-01:** 25 records hold 2024-01-15 in both openedDate and AS-001. Nine AS-001 dates are **qualified by LAD-001** (eight uncertain legacy dates and one FR-AM-0001 historical chronology); **16 AS-001 remain unqualified**. openedDate and FR-QE-0001's approximate S4 reconstruction are separate provenance populations. Preserve accepted A02 overlays.
 6. **Homepage feed F2-13:** deliberate relocation, so remedy is stale text, not automatically restoring a feature.
 7. **Change control N1:** main unprotected, rulesets absent at baseline; build-time validators do exist. Approval enforcement is the unresolved part and must respect standing authorisations.
 8. **Google Fonts F5-05:** `src/styles/tokens.css` imports Google font CSS (IBM Plex families). Live external requests/performance still need measurement.
@@ -167,7 +178,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 ## Stage 0 finite acceptance checklist
 
 - [x] Confirm 111 source references against original FIP FINDINGS.csv, original audit, corrected 6-Dec source and the STEP-5/STEP-8 control references. Any further unnumbered finding discovered in later review requires an explicit register amendment.
-- [x] For each of 111 rows assign a provisional disposition, workstream and stage; preserve original FIP triage and link [Stage 0 Disposition Matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md). Fill exact code and live evidence where available, and schedule missing tests at the appropriate later stage rather than falsely claiming they passed.
+- [x] For each of 111 rows assign a provisional disposition, workstream and explicit stage or documented no-residual closure; preserve original FIP triage and link [Stage 0 Disposition Matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md). The [23-item Operator Decision Log](AUDIT-STAGE0-OPERATOR-DECISION-LOG-2026-12-06.md) makes Stage 2 exit the decision gate. Checked against all 111 matrix rows after C3, with current-source/production testing still deferred to named stages.
 - [ ] Retrieve deployed Pages `/deployment.json` and MCP `deploymentCommit` where direct protocol access permits. This remains a **verification limitation**, not grounds to declare an unrelated source finding defective or to block Stage 0 planning classification.
 - [ ] Inspect FIP and relevant earlier PR receipts without conflating records, documentation, infrastructure or production acceptance.
 - [ ] Agree explicit defer/reject rationale for growth and advisory proposals; preserve source recommendations but avoid mandate inflation.
@@ -175,6 +186,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 ## Stage 0 execution supplements
 
+- [23 strategic decisions — Stage 2 exit Operator Decision Log](AUDIT-STAGE0-OPERATOR-DECISION-LOG-2026-12-06.md)
 - [111-row evidence crosswalk](AUDIT-STAGE0-EVIDENCE-CROSSWALK-2026-12-06.md)
 - [50 priority source inspections, including exact 32-record date census](AUDIT-STAGE0-PRIORITY-SOURCE-VERIFICATION-2026-12-06.md)
 - [111-row provisional classification and staging matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md)
@@ -186,6 +198,12 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 A fresh adversarial review found and corrected **14 provisional classification errors** and repaired the N1 evidence link. The written [Stage 0 adversarial review](reviews/AUDIT-STAGE0-ADVERSARIAL-CLASSIFICATION-2026-12-06.md) recommends accepting the *controlled plan* conditionally, not treating every original finding as technically established. Because the same assistant conducted the review, it does **not** satisfy the separate independent-review gate. Operator ratification or an explicit gate change is still required; later live tests remain allocated to their stages.
 
+## Stage 0 independent review correction checkpoint
+
+Claude's separate-session review of PR #326 (`10d440f`) issued **REJECT / REWORK — bounded** with four acceptance blockers C1–C4 and additional C5–C11. This amendment resolves the documentation text of C1/C3 and records the additional requirements; the separate reviewer has **not yet rechecked the corrected branch**. The live-/audit-source limitations remain explicit. **Current controlling status: Stage 0 rework completed in branch, awaiting independent narrow recheck; not accepted and not merged.**
+
+C9–C11 are named non-blocking residuals: N2 must preserve A02-E01/E02 and A03 ISC public clarifications; the political pilot and D01 diagnostic references must be cross-linked across workstreams; the previous review receipt title 'Independent' is historical but is qualified as same-assistant QA. These are not hidden closures.
+
 ## Session continuation contract
 
 At every meaningful checkpoint report: current stage / WS; latest independently accepted receipt; completed vs outstanding findings; material deviations or detours; current blockers; next *one* bounded action. When a side investigation ends, reconcile its findings back here. No auto-merges, scientific record changes or unapproved programme scope expansion.
@@ -193,6 +211,8 @@ At every meaningful checkpoint report: current stage / WS; latest independently 
 **Current programme status (v1.0):** Stage 0 classified, awaiting independent acceptance; **0/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
 
 ## Version history
+
+- **v1.0 C1–C8 remediation — 6 December 2026:** corrected 25/9/16 AS-001 baseline and separate opening-date cohort, bounded A01 acceptance, 111 explicit stages and 23-item operator decision gate, C4 F3-08 status; C5–C8 evidence and readiness corrections. Awaiting external narrow recheck.
 
 - **v1.0 Stage 0 adversarial QA — 6 December 2026:** fourteen classifications corrected; N1 evidence link fixed; explicit external-review and operator-acceptance boundary retained.
 - **v1.0 Stage 0 evidence/classification supplement — 6 December 2026:** 50 priority source inspections including 25/32 exact date cohort; all 111 references classified, staged and linked to a separate decision matrix. Awaiting independent review and operator acceptance.
