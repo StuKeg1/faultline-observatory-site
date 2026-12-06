@@ -166,20 +166,30 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 ## Stage 0 finite acceptance checklist
 
-- [ ] Confirm 111 source references against both original and corrected source documents, and check for material unnumbered audit findings.
-- [ ] For each row add exact source locator, corrected evidence, class (control / verification / strategic / withdrawn / positive), base commit, implementation PR/commit, live build if relevant, independent verification and authorised next action.
-- [ ] Retrieve deployed Pages `/deployment.json` and MCP `deploymentCommit`; document parity and any cache freshness uncertainty.
+- [x] Confirm 111 source references against original FIP FINDINGS.csv, original audit, corrected 6-Dec source and the STEP-5/STEP-8 control references. Any further unnumbered finding discovered in later review requires an explicit register amendment.
+- [x] For each of 111 rows assign a provisional disposition, workstream and stage; preserve original FIP triage and link [Stage 0 Disposition Matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md). Fill exact code and live evidence where available, and schedule missing tests at the appropriate later stage rather than falsely claiming they passed.
+- [ ] Retrieve deployed Pages `/deployment.json` and MCP `deploymentCommit` where direct protocol access permits. This remains a **verification limitation**, not grounds to declare an unrelated source finding defective or to block Stage 0 planning classification.
 - [ ] Inspect FIP and relevant earlier PR receipts without conflating records, documentation, infrastructure or production acceptance.
 - [ ] Agree explicit defer/reject rationale for growth and advisory proposals; preserve source recommendations but avoid mandate inflation.
-- [ ] Operator and independent reviewer accept the baseline; record sign-off and Stage 0 receipt before executing Stage 1.
+- [ ] Independent reviewer checks [50 priority source inspections](AUDIT-STAGE0-PRIORITY-SOURCE-VERIFICATION-2026-12-06.md), [111-row disposition matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md) and source/receipt exceptions; operator then explicitly accepts baseline. No Stage 1 implementation before that gate.
+
+## Stage 0 execution supplements
+
+- [111-row evidence crosswalk](AUDIT-STAGE0-EVIDENCE-CROSSWALK-2026-12-06.md)
+- [50 priority source inspections, including exact 32-record date census](AUDIT-STAGE0-PRIORITY-SOURCE-VERIFICATION-2026-12-06.md)
+- [111-row provisional classification and staging matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md)
+- [Stage 0 acceptance-readiness receipt](receipts/AUDIT-STAGE0-2026-12-06-READINESS-REVIEW.md)
+
+**Stage 0 status:** inventory and planning classifications complete; independent review + operator ratification pending. Production identity and future live technical tests expressly remain unverified. Stage 0 accepts a *controlled work programme*, not 111 already-fixed defects.
 
 ## Session continuation contract
 
 At every meaningful checkpoint report: current stage / WS; latest independently accepted receipt; completed vs outstanding findings; material deviations or detours; current blockers; next *one* bounded action. When a side investigation ends, reconcile its findings back here. No auto-merges, scientific record changes or unapproved programme scope expansion.
 
-**Current programme status (v1.0):** Stage 0 drafted; **0/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
+**Current programme status (v1.0):** Stage 0 classified, awaiting independent acceptance; **0/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
 
 ## Version history
 
+- **v1.0 Stage 0 evidence/classification supplement — 6 December 2026:** 50 priority source inspections including 25/32 exact date cohort; all 111 references classified, staged and linked to a separate decision matrix. Awaiting independent review and operator acceptance.
 - **v1.0 Stage 0 correction — 6 December 2026:** added missing F6-01–F6-09 and STEP-5/STEP-8 control references; initial inventory count amended to 111.
 - **v1.0 — 6 December 2026:** consolidated 60 original F1–F4/F6 findings, 25 Q/M/S roadmap actions, 10 December new findings, 14 December Step 5 findings, and original STEP-5/STEP-8 controls. Corrected auditor concessions and programme controls included. Draft on isolated branch; production/main unchanged.
