@@ -1,5 +1,7 @@
 # FIP-001 Stage 0 — Independent evidence-readiness review
 
+**Review-role qualification (C11):** This file's historical title contains “Independent”, but it was authored by the same ChatGPT assistant that prepared the register. It is internal readiness QA only, not Claude's separate-session external review or an independent acceptance decision.
+
 **Review date:** 6 December 2026 · **Decision:** **NOT ACCEPTED — EVIDENCE RECONCILIATION IN PROGRESS**  
 **Branch:** `audit/audit-reconciliation-register-v1-20261206`; **baseline `main`:** `76e0e49f84cbc08b76deedcf51420ba958f95c69`  
 **Scope:** documentation-only, without authority to merge, modify FCIF, admit evidence, alter site/Workers or change approval policy.
@@ -58,3 +60,14 @@ The first register was incomplete and its headline 100 count was not authoritati
 ## Internal adversarial review — final addendum (6 December 2026)
 
 [Review receipt](../reviews/AUDIT-STAGE0-ADVERSARIAL-CLASSIFICATION-2026-12-06.md): 14 premature strategic classifications were corrected and N1's malformed evidence URL repaired; the updated matrix still contains 111 unique IDs. This review was performed by the same assistant and **is not a separate independent reviewer acceptance**. **Gate decision: conditional recommendation only, Stage 0 remains unaccepted pending operator ratification and the agreed separate-review requirement or a deliberate change to that requirement.** Current Pages/MCP commit parity remains unverified; no scientific or production changes.
+
+
+## Claude separate-session review — corrective status (C8, 6 December 2026)
+
+**External review outcome at branch head `10d440f`: REJECT / REWORK — bounded**, four blockers C1–C4, required corrections C5–C8, explicit non-blocking residuals C9–C11. Claude independently checked main source and prior FIP receipts but **could not retrieve the corrected 6 December follow-up**, so N/F5 source claims were not validated against both audit texts. Claude also shares the original November auditor's model family. Those independence limitations must be stated in any eventual operator ratification; no claim of a full two-source review is justified.
+
+**Current controlling stage status:** **C1–C8 documentation rework prepared on isolated PR #326 branch; independent narrow re-check pending; Stage 0 NOT ACCEPTED.** Earlier `NOT READY` and `READY FOR REVIEW` statements are historical snapshots, not separate competing gates. The [master register](../AUDIT-RECONCILIATION-REGISTER-v1.0.md) controls current status. No merge/production, scientific or infrastructure changes.
+
+**C9–C11 accepted as named non-blocking residuals:** (C9) N2 copy changes must preserve A02-E01/E02 and accepted A03 ISC annotations; (C10) political pilot task and D01 four diagnostics must remain cross-referenced; (C11) this receipt's title requires the independence qualification given above. These must receive later-stage tracking; none creates a blanket implementation authorisation.
+
+**C3 stage checklist evidence:** all 111 matrix rows have either a named execution/verification stage, a documented no-residual accepted scope, or the Stage 2 exit operator decision gate. The separate [23-item Operator Decision Log](../AUDIT-STAGE0-OPERATOR-DECISION-LOG-2026-12-06.md) has PENDING decisions and no implied authorisation. Recheck this claim after the final diff.
