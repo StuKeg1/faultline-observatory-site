@@ -588,9 +588,9 @@ function EvidenceBrief({ brief }) {
   const state = brief.current.pressureState.toUpperCase();
   return (
     <aside className="evidence-brief" aria-labelledby="evidence-brief-title" data-evidence-brief-prototype="compatible">
-      <h2 id="evidence-brief-title">{brief.whatChanged ? "In brief" : "Read this record"}</h2>
+      <h2 id="evidence-brief-title">{brief.whatChanged || brief.assessmentChange ? "In brief" : "Read this record"}</h2>
       <p className="evidence-brief-context">
-        {brief.whatChanged
+        {brief.whatChanged || brief.assessmentChange
           ? "The State Warrant is the authoritative assessment."
           : "A guide to the record’s sections. The State Warrant gives the current assessment."}
       </p>
@@ -600,7 +600,15 @@ function EvidenceBrief({ brief }) {
           <p><strong>Supported:</strong> {brief.newcomerFinding.supported}</p>
           <p><strong>Not yet established:</strong> {brief.newcomerFinding.uncertain}</p>
           <p><strong>Why this state:</strong> {brief.newcomerFinding.why}</p>
+          {brief.newcomerFinding.statusNote && <p><strong>Record status:</strong> {brief.newcomerFinding.statusNote}</p>}
           <p className="evidence-brief-editorial-note">Reading aid derived from the current assessment; the State Warrant remains authoritative.</p>
+        </div>
+      )}
+      {brief.assessmentChange && (
+        <div>
+          <h3>Latest assessment change</h3>
+          <p><time dateTime={brief.assessmentChange.date}>{brief.assessmentChange.date}</time> · {brief.assessmentChange.finding} {brief.assessmentChange.consequence}</p>
+          <p><a href="#s-assessment-history">View assessment history</a></p>
         </div>
       )}
       {brief.whatChanged && (
