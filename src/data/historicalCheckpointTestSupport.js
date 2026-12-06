@@ -43,6 +43,21 @@ function withoutRogueV2Repair(record) {
 // D96 is a provenance-only PASS; rewind its governed marker for frozen historical receipts.
 // D97 is a provenance-only PASS; reconstruct D65 for frozen historical receipts.
 // D98 is a provenance-only PASS; rewind the D66 predecessor for frozen historical receipts.
+// Rewind the prospective D99 closure before restoring earlier historical receipts.
+// Frozen snapshots must continue to show the original unresolved D99 outcome.
+function withoutD99Closure(record) {
+  if (record.id !== "FR-AM-0005" || record.mutationLog[0]?.id !== "M-027") return record;
+  assert.equal(record.mutationLog[0].field, "provenance_review_completed");
+  assert.equal(record.provenanceReviewId, "LPR-001-D99");
+  assert.equal(record.lastProvenanceReview, "2026-12-06");
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
+  const restored = structuredClone(record);
+  restored.provenanceOutcome = "discrepancies_found";
+  restored.provenanceRepairStatus = "pending";
+  restored.mutationLog.shift();
+  return restored;
+}
 // Test-only rewind of M-026 sourceReference author spelling, before M-025
 // and M-024 rewinds. Preserve the prior checkpoint, never mutate snapshots.
 function withoutD99ResidualAuthorCorrection(record) {
@@ -379,7 +394,7 @@ function withoutMutationOrderCleanup(record) {
 
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(record)))))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(record))))))))))))))))))))))
   );
 }
 
