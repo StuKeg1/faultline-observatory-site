@@ -12,8 +12,8 @@
 export const FR_AM_0005 = {
   id: "FR-AM-0005",
   programme: "PROG-AM",
-  lastProvenanceReview: "2026-10-31",
-  provenanceReviewId: "LPR-001-D67",
+  lastProvenanceReview: "2026-12-06",
+  provenanceReviewId: "LPR-001-D99",
   provenanceOutcome: "discrepancies_found",
   provenanceRepairStatus: "pending",
 
@@ -217,6 +217,7 @@ export const FR_AM_0005 = {
   ],
 
   mutationLog: [
+    { id: "M-023", date: "2026-12-06", field: "provenance_review", from: "LPR-001-D67 discrepancies_found / pending", to: "LPR-001-D99 discrepancies_found / pending", note: "Third-cycle bounded provenance review of all seven existing instances. IN-001 retraction notices, IN-003 hydride publications, IN-006 Song arXiv submission history, and IN-007 DPG/Semenok preprint corroborated; LK-99 negative replication supported by primary published studies. Outstanding attribution defects remain: IN-002 sources include an expressly unrelated Guo paper and no identified primary replication citation; IN-004 and IN-005 rely on generic or incompletely identified citations; IN-006 lacks a structured primary preprint locator. These are referred for operator-approved bounded correction, not silently repaired. Existing D67 pending status preserved. No new evidence admitted, no assessment, state or stage change. Queue advancement records completed audit, not discrepancy resolution." },
     {
       id: "M-022",
       date: "2026-11-15",
