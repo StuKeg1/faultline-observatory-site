@@ -24,11 +24,13 @@
 /* Passport */
 .record-passport {
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* Give the claim priority; bound the metadata rail on wide displays. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(240px, 23vw, 320px));
   gap: 2rem;
   align-items: start;
   padding-bottom: 1.5rem;
 }
+.rp-main { min-width: 0; }
 .rp-programme {
   font-family: var(--mono);
   font-size: 10px;
@@ -165,7 +167,8 @@
   font-size: 11px;
   border-left: 1px solid var(--rule);
   padding-left: 2rem;
-  min-width: 200px;
+  min-width: 0;
+  max-width: 320px;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -173,12 +176,14 @@
 }
 .rp-meta-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   align-items: baseline;
 }
 .rp-status-label { color: var(--ink-mid); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
-.rp-status-value { color: var(--ink); font-weight: 500; }
+.rp-status-value { color: var(--ink); font-weight: 500; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.rp-meta-panel a { overflow-wrap: anywhere; }
 
 /* Record tabs */
 .record-tabs {
@@ -639,7 +644,7 @@
     -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
   }
 
-  .record-passport { grid-template-columns: 1fr; }
+  .record-passport { grid-template-columns: minmax(0, 1fr); }
   .rp-meta-panel { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
   .assessment-trajectory-steps { align-items: flex-start; }
   .assessment-trajectory-current { flex-basis: 100%; border-left: none; margin-left: 0; padding-left: 0; }
