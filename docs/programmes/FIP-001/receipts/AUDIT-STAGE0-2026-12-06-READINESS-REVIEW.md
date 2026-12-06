@@ -33,3 +33,23 @@ The first register was incomplete and its headline 100 count was not authoritati
 **Next action:** obtain direct production and MCP commit evidence, then systematically fill remaining per-item source/PR/deployment receipt cells with priority to High and Medium findings. Only after an independently reviewed evidence ledger and operator decision should Stage 0 be accepted and WS-01 begin.
 
 **This review is an assistant-performed QA, not a second independent human/agent sign-off.**
+
+
+## Stage 0 follow-on execution addendum (6 December 2026)
+
+**New evidence:** [Priority source verification](../AUDIT-STAGE0-PRIORITY-SOURCE-VERIFICATION-2026-12-06.md), linked to [111-row crosswalk](../AUDIT-STAGE0-EVIDENCE-CROSSWALK-2026-12-06.md). All source evidence is pinned to `main@76e0e49f` and does not imply live Pages or MCP parity.
+
+| Gate | Updated evidence | Result |
+|---|---|---|
+| Original references captured | 111 unique IDs present in both register and evidence crosswalk | PASS — index |
+| Priority source evidence | 50 individually sourced findings and crosswalk cells filled | PARTIAL — 61 initial/option/verification rows remain, and live tests pending |
+| Date cohort count | 32/32 record files read; exactly 25 `openedDate` and `AS-001.date` legacy literals, six contemporary dates, FR-QE-0001 exceptional S4 reconstruction | PASS — source cohort inventory only |
+| Existing authorisations | Predecessor A02/A04/B02/D02 receipts retained, with bounded acceptance semantics | PASS — cross-reference; no reopening |
+| Deployment parity | Web fetch returned errors for `https://faultlinewatch.com/deployment.json` and `https://mcp.faultlinewatch.com/health`; direct container HTTP DNS also unavailable | BLOCKED — exact latest public commit not verified |
+| Independent acceptance | The same assistant conducted QA; no independent review service or operator ratification of the updated register | NOT DONE |
+
+**Additional controls:** `src/pages/TheRecord.jsx` confirms URL query search and existing sorts (Updated, Most Mutations, ID); `src/data/pressureStates.js` intentionally retains legacy Audit filter; `src/pages/Stubs.jsx` and pressure-state definitions differ on Escalating; `src/pages/FrontierRecord.jsx` uses scroll-only buttons with ARIA tab roles; `src/styles/tokens.css` imports Google Fonts. Each becomes a scoped Stage 1–4 task only after appropriate authorisation.
+
+**Disposition:** Stage 0 is materially advanced, but still **IN PROGRESS**. Do not merge this draft as an accepted programme baseline without a clear review decision. The remaining documentation-only work can continue; the live accessibility, performance and indexing tests are intended for later stages, so they should not be mischaracterised as prerequisites to classifying the audit inventory.
+
+**Next bounded action:** independently validate the 50 priority source dispositions and classify the remaining 61 items into *established prior acceptance / source verification required / later live test / strategic decision / withdrawn*; explicitly record current deployment-SHA limitation. Then request operator acceptance of the Stage 0 *reconciled plan*, leaving deferred validation in its proper stage.
