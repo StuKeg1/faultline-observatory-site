@@ -28,6 +28,8 @@ test("IN-002 replaces unrelated Guo citation with sample-specific primary studie
   assert.ok(urls("IN-002").includes("https://www.nature.com/articles/d41586-023-02585-7"));
   assert.ok(evidence("IN-002").sources.some((s) => /in the tested samples/.test(s.locator)));
   assert.ok(!JSON.stringify(evidence("IN-002").sources).includes("three-dimensional topological material"));
+  assert.match(evidence("IN-002").sources[1].citation, /^Kumar et al\./);
+  assert.ok(evidence("IN-005").sources.some((source) => /^Kumar et al\./.test(source.citation)));
 });
 
 test("IN-004 editorial is identifiable without claiming formal policy", () => {
@@ -55,5 +57,6 @@ test("IN-006 links Ko and Song primary records with corrected title", () => {
   assert.ok(dois("IN-006").includes("10.48550/arXiv.2510.01273"));
   assert.ok(urls("IN-006").includes("https://arxiv.org/abs/2510.01273v2"));
   assert.ok(urls("IN-006").some((url) => url.includes("slac.stanford.edu/news/2025-02-04")));
+  assert.match(item.sources[1].citation, /In a first, researchers stabilize a promising new class of high-temperature superconductors at room pressure/);
   assert.match(item.sources.at(-1).locator, /single-team preprint/);
 });
