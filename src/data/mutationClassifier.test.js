@@ -121,6 +121,8 @@ test("the unresolved assessment reference and two unclassified clinical entries 
     // Exact historical recovery exceptions: fail closed rather than inventing homepage eligibility.
     "FR-AI-0007:M-032:historical_integrity_recovery",
     "FR-AI-0007:M-020:instance_and_assessment_appended",
+    // D99 source-only correction has no homepage eligibility until specified separately.
+    "FR-AM-0005:M-024:source_attribution_correction",
     "FR-BT-0004:M-020:evidence_admitted",
     "FR-BT-0004:M-019:bounded_correction",
   ]);
