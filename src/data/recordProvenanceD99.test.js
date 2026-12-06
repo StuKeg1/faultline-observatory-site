@@ -7,22 +7,26 @@ const evidence = (id) => record.instances.find((entry) => entry.id === id);
 const urls = (id) => evidence(id).sources.map((source) => source.url);
 const dois = (id) => evidence(id).sources.map((source) => source.doi).filter(Boolean);
 
-test("D99 correction is attribution-only and leaves review explicitly pending", () => {
+test("D99 attributed repairs retained and formal closure changes governance only", () => {
   assert.equal(record.instances.length, 7);
   assert.equal(record.assessments.at(-1).id, "AS-005");
   assert.equal(record.assessments.at(-1).verificationStage, "VS-04");
   assert.equal(record.assessments.at(-1).pressureState, "collapsed");
   assert.equal(record.status, "closed");
   assert.equal(record.provenanceReviewId, "LPR-001-D99");
-  assert.equal(record.provenanceOutcome, "discrepancies_found");
-  assert.equal(record.provenanceRepairStatus, "pending");
-  assert.equal(record.mutationLog[0].id, "M-026");
-  assert.equal(record.mutationLog[0].field, "editorial_correction");
-  assert.equal(record.mutationLog[1].id, "M-025");
-  assert.equal(record.mutationLog[1].field, "vector_corrected");
-  assert.equal(record.mutationLog[2].id, "M-024");
-  assert.equal(record.mutationLog[2].field, "source_attribution_correction");
-  assert.match(record.mutationLog[2].note, /No new evidence admitted/);
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
+  assert.equal(record.mutationLog[0].id, "M-027");
+  assert.equal(record.mutationLog[0].field, "provenance_review_completed");
+  assert.equal(record.mutationLog[0].from, "LPR-001-D99 discrepancies_found / pending");
+  assert.equal(record.mutationLog[0].to, "LPR-001-D99 discrepancies_corrected / completed");
+  assert.equal(record.mutationLog[1].id, "M-026");
+  assert.equal(record.mutationLog[1].field, "editorial_correction");
+  assert.equal(record.mutationLog[2].id, "M-025");
+  assert.equal(record.mutationLog[2].field, "vector_corrected");
+  assert.equal(record.mutationLog[3].id, "M-024");
+  assert.equal(record.mutationLog[3].field, "source_attribution_correction");
+  assert.match(record.mutationLog[3].note, /No new evidence admitted/);
 });
 
 test("IN-002 replaces unrelated Guo citation with sample-specific primary studies", () => {
@@ -75,15 +79,15 @@ test("IN-001 vector reflects two retractions without alleging established manipu
     "10.1038/s41586-022-05294-9",
     "10.1038/s41586-023-06774-2",
   ]);
-  assert.equal(record.mutationLog[1].from, "IN-001: contesting--data-manipulation-both-papers-retracted");
-  assert.equal(record.mutationLog[1].to, "IN-001: contesting--both-claims-retracted-data-integrity-and-provenance-concerns");
-  assert.match(record.mutationLog[1].note, /No evidence instance added/);
+  assert.equal(record.mutationLog[2].from, "IN-001: contesting--data-manipulation-both-papers-retracted");
+  assert.equal(record.mutationLog[2].to, "IN-001: contesting--both-claims-retracted-data-integrity-and-provenance-concerns");
+  assert.match(record.mutationLog[2].note, /No evidence instance added/);
   assert.equal(record.instances.length, 7);
   assert.equal(record.assessments.at(-1).verificationStage, "VS-04");
   assert.equal(record.assessments.at(-1).pressureState, "collapsed");
   assert.equal(record.status, "closed");
-  assert.equal(record.provenanceOutcome, "discrepancies_found");
-  assert.equal(record.provenanceRepairStatus, "pending");
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
 });
 
 test("D99 residual R1 lead-author correction is exact, append-only and preserves status", () => {
@@ -91,16 +95,16 @@ test("D99 residual R1 lead-author correction is exact, append-only and preserves
   assert.equal(item.sourceReference,
     "Guo, Li and Jia (2023), LK-99-like sample tests; Kumar et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis");
   assert.match(item.sources[1].citation, /^Kumar et al\./);
-  assert.match(record.mutationLog[0].from, /Karn et al\. \(2023\)/);
-  assert.match(record.mutationLog[0].to, /Kumar et al\. \(2023\)/);
-  assert.deepEqual(record.mutationLog.slice(0, 3).map(item => item.id), ["M-026", "M-025", "M-024"]);
+  assert.match(record.mutationLog[1].from, /Karn et al\. \(2023\)/);
+  assert.match(record.mutationLog[1].to, /Kumar et al\. \(2023\)/);
+  assert.deepEqual(record.mutationLog.slice(1, 4).map(item => item.id), ["M-026", "M-025", "M-024"]);
   assert.equal(record.assessments.at(-1).id, "AS-005");
-  assert.equal(record.provenanceOutcome, "discrepancies_found");
-  assert.equal(record.provenanceRepairStatus, "pending");
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
 });
 
 test("D99 residual R2 canonical review document exists at exact M-025 receipt path", () => {
-  const note = record.mutationLog[1].note;
+  const note = record.mutationLog[2].note;
   const path = "docs/reviews/FR-AM-0005-IN001-VECTOR-ALIGNMENT-SCOPE-2026-12-06.md";
   assert.ok(note.includes(path));
   const document = readFileSync(new URL("../../" + path, import.meta.url), "utf8");
@@ -108,4 +112,23 @@ test("D99 residual R2 canonical review document exists at exact M-025 receipt pa
   assert.match(document, /data-manipulation-both-papers-retracted/);
   assert.match(document, /both-claims-retracted-data-integrity-and-provenance-concerns/);
   assert.match(document, /Status:.*Investigation complete/);
+});
+
+test("D99 governance closure preserves existing science and historical trail", () => {
+  assert.equal(record.provenanceReviewId, "LPR-001-D99");
+  assert.equal(record.lastProvenanceReview, "2026-12-06");
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
+  assert.deepEqual(record.mutationLog.slice(0, 5).map(row => row.id), ["M-027", "M-026", "M-025", "M-024", "M-023"]);
+  assert.match(record.mutationLog[0].note, /No new evidence/);
+  assert.equal(record.instances.length, 7);
+  assert.equal(record.assessments.length, 5);
+  assert.equal(record.assessments.at(-1).id, "AS-005");
+  assert.equal(record.assessments.at(-1).pressureState, "collapsed");
+  assert.equal(record.assessments.at(-1).verificationStage, "VS-04");
+  assert.equal(record.status, "closed");
+  const closure = readFileSync(new URL("../../docs/provenance/LPR-001-D99-FR-AM-0005-CLOSURE-2026-12-06.md", import.meta.url), "utf8");
+  const audit = readFileSync(new URL("../../docs/reviews/LPR-001-D99-RESIDUAL-AUDIT-2026-12-06.md", import.meta.url), "utf8");
+  assert.match(closure, /discrepancies_corrected/);
+  assert.match(audit, /D99 NOT YET CLOSED/); // Frozen pre-closure receipt remains intact.
 });
