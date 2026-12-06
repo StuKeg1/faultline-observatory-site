@@ -29,13 +29,13 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | 3 | N2 process language and N6 glossary | Public clarity | Historical audit trail untouched; rendered summaries understandable and vocabulary consistent |
 | 4 | F5-01/F5-09 accessibility; F5-05 Google Fonts; F5-06/07 headers/performance | Verification then bounded repair | Known production SHA, axe + keyboard/mobile, actual network/font requests and HTTP headers, baseline metrics |
 | 5 | Q9 / F4-05, F5-02/F5-03 and indexing | Measured discovery | Human-filtered analytics and Search Console baseline; precision-preserving title/schema experiments |
-| 6 | All remaining findings, options and positives | Reconciliation | 100/100 receive independently reviewable resolution, explicit deferral or rejected-with-reason receipt |
+| 6 | All remaining findings, options and positives | Reconciliation | 111/111 receive independently reviewable resolution, explicit deferral or rejected-with-reason receipt |
 
 **Separate dependency:** INF-CF-001 redundant Worker is not this programme. PR #325 is a separate documentation receipt; scheduled deletion *decision* 5 January 2027; no Worker deletion, DNS or MCP modification authorised by this register.
 
-## Complete item inventory (100 source references)
+## Complete item inventory (111 source references)
 
-**Interpretation:** The 51 F1–F4 entries reproduce the original report's numbered finding propositions in shortened form. The 25 Q/M/S entries are *roadmap options*, not automatically defects. N1–N10 are follow-up deltas; F5-01–F5-14 are Step 5 technical findings. Original source descriptions are not updated to rewrite history; corrections are in the final column. This inventory is not an acceptance log.
+**Interpretation:** The 60 F1–F4/F6 entries reproduce the original report's numbered finding propositions in shortened form. The 25 Q/M/S entries are *roadmap options*, not automatically defects. N1–N10 are follow-up deltas; F5-01–F5-14 are Step 5 technical findings. Original source descriptions are not updated to rewrite history; corrections are in the final column. This inventory is not an acceptance log.
 
 | ID | Original source | WS | Original severity | Original claim or recommendation | Reconciled provisional state | Scope / next verification |
 |---|---|---|---|---|---|---|
@@ -140,6 +140,18 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 | N9 | 6 Dec delta | WS-02 | Positive | Stage confidence and evidence-since-assessment explanations | Positive / preserve | Preserve current effective approach |
 | N10 | 6 Dec delta | WS-05 | Positive | Improved state-aware meta descriptions | Positive / preserve | Preserve; verify deployment parity |
 
+| F6-01 | 15 Nov Step 6 | WS-05 | Original finding | Quantum Advantage Tracker overlap | Verify/adapt as applicable | Legacy FIP classification E/VERIFY; reconcile original Step 6 and accepted decisions |
+| F6-02 | 15 Nov Step 6 | WS-05 | Original finding | Competitive differentiation | Verify/adapt as applicable | Legacy FIP classification E/ADAPT; reconcile original Step 6 and accepted decisions |
+| F6-03 | 15 Nov Step 6 | WS-01 | Original finding | Governance peer comparison | Verify/adapt as applicable | Legacy FIP classification B/ADAPT; reconcile original Step 6 and accepted decisions |
+| F6-04 | 15 Nov Step 6 | WS-05 | Original finding | Reach and discovery estimates | Verify/adapt as applicable | Legacy FIP classification D/VERIFY; reconcile original Step 6 and accepted decisions |
+| F6-05 | 15 Nov Step 6 | WS-01 | Original finding | Independent reliability review | Verify/adapt as applicable | Legacy FIP classification B/ADAPT; reconcile original Step 6 and accepted decisions |
+| F6-06 | 15 Nov Step 6 | WS-05 | Original finding | Funding model | Strategic/deferred | Legacy FIP classification F/DEFER; reconcile original Step 6 and accepted decisions |
+| F6-07 | 15 Nov Step 6 | WS-05 | Original finding | AI answer-engine use | Verify/adapt as applicable | Legacy FIP classification D/ADAPT; reconcile original Step 6 and accepted decisions |
+| F6-08 | 15 Nov Step 6 | WS-05 | Original finding | Metaculus links | Strategic/deferred | Legacy FIP classification E/DEFER; reconcile original Step 6 and accepted decisions |
+| F6-09 | 15 Nov Step 6 | WS-05 | Original finding | Hindsight partnership | Strategic/deferred | Legacy FIP classification E/DEFER; reconcile original Step 6 and accepted decisions |
+| STEP-5 | 15 Nov audit limitation | WS-04 | Not run in original | Technical SEO and AI discoverability step not performed originally | Follow-up audit completed source-level review | 6 Dec F5-01–F5-14 require individual validation; live tests still missing |
+| STEP-8 | 15 Nov red-team corrections | WS-01 | Controlling source qualification | CH-01 through CH-24 qualify the original audit | Apply as interpretive constraints | Do not overwrite original audit assertions; preserve red-team corrections |
+
 ## Corrections controlling this version
 
 1. **Governance Q1/F3-04/F4-01:** About discloses operator responsibility, self-funding, AI use and conflicts; auditor's `Not done` finding was wrong. Separate legal terms/licensing remain open to verification.
@@ -154,7 +166,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 ## Stage 0 finite acceptance checklist
 
-- [ ] Confirm 100 IDs against both original and corrected source documents, and check for material unnumbered audit findings.
+- [ ] Confirm 111 source references against both original and corrected source documents, and check for material unnumbered audit findings.
 - [ ] For each row add exact source locator, corrected evidence, class (control / verification / strategic / withdrawn / positive), base commit, implementation PR/commit, live build if relevant, independent verification and authorised next action.
 - [ ] Retrieve deployed Pages `/deployment.json` and MCP `deploymentCommit`; document parity and any cache freshness uncertainty.
 - [ ] Inspect FIP and relevant earlier PR receipts without conflating records, documentation, infrastructure or production acceptance.
@@ -165,8 +177,9 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 At every meaningful checkpoint report: current stage / WS; latest independently accepted receipt; completed vs outstanding findings; material deviations or detours; current blockers; next *one* bounded action. When a side investigation ends, reconcile its findings back here. No auto-merges, scientific record changes or unapproved programme scope expansion.
 
-**Current programme status (v1.0):** Stage 0 drafted; **0/6 stages accepted**. Inventory **100/100 IDs captured**, but **0/100 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
+**Current programme status (v1.0):** Stage 0 drafted; **0/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
 
 ## Version history
 
-- **v1.0 — 6 December 2026:** consolidated 51 original F1–F4 findings, 25 Q/M/S roadmap actions, 10 December new findings and 14 December Step 5 technical findings. Corrected auditor concessions and programme controls included. Draft on isolated branch; production/main unchanged.
+- **v1.0 Stage 0 correction — 6 December 2026:** added missing F6-01–F6-09 and STEP-5/STEP-8 control references; initial inventory count amended to 111.
+- **v1.0 — 6 December 2026:** consolidated 60 original F1–F4/F6 findings, 25 Q/M/S roadmap actions, 10 December new findings, 14 December Step 5 findings, and original STEP-5/STEP-8 controls. Corrected auditor concessions and programme controls included. Draft on isolated branch; production/main unchanged.
