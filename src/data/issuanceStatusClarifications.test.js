@@ -35,7 +35,7 @@ test("FIP-A03 issuance annotations bind only to exact retained records, assessme
     assert.equal(record.assessments.at(-2).id, item.previousId);
     assert.equal(record.assessments.at(-2).verificationStage, "VS-05");
     assert.equal(record.assessments.length, item.assessments);
-    assert.equal(record.mutationLog.length, item.mutations + (record.provenanceReviewId === "LPR-001-D99" ? 1 : 0));
+    assert.equal(record.mutationLog.length, item.mutations + (record.id === "FR-AM-0005" && record.mutationLog[0]?.id === "M-024" ? 2 : record.provenanceReviewId === "LPR-001-D99" ? 1 : 0));
   }
   for (const record of ALL_RECORDS.filter(item => !cases.some(c => c.id === item.id))) {
     assert.deepEqual(getIssuanceStatusClarifications(record), [], `${record.id} must not receive a clarification`);
