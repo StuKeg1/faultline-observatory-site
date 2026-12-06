@@ -1,6 +1,6 @@
 # FIP-001 — Execution backlog
 Snapshot: 2026-11-20; initial priority, not a promise of fixed dates.
-**Status**: M0 ACCEPTED; FIP-A01 ACCEPTED WITH EXCEPTIONS; **FIP-A02 ACCEPTED WITH NON-BLOCKING EDITORIAL FOLLOW-UPS**; FIP-A03 ACCEPTED; FIP-A04 ACCEPTED; **FIP-A05 ACCEPTED — INTERNAL INVENTORY ONLY** (public correction percentages remain on HOLD); **FIP-D01 CLOSED — CONDITIONAL REVIEW ACCEPTED** (P2/R01 independently ACCEPTED; named crawler/answer-engine/schema/experimental metadata residuals deferred); **FIP-B01 G4 public disclosure published** (full package closure separately unrecorded); **FIP-B02 ACCEPTED/CLOSED**; **FIP-C01 DEFERRED — INTERACTIVE TESTS NOT PERFORMED**; **FIP-D02 ACCEPTED/CLOSED — NON-PUBLIC CITATION PROTOTYPE**; other items BACKLOG.
+**Status**: **AUDIT STAGE 0 ACCEPTED AS CONTROLLED BASELINE (6 Dec 2026; independent-review limitations and C9–C11/R1–R3 residuals recorded); PR #326 MERGE NOT AUTHORISED; STAGE 1 N1 NOT AUTHORISED**; M0 ACCEPTED; FIP-A01 ACCEPTED WITH EXCEPTIONS; **FIP-A02 ACCEPTED WITH NON-BLOCKING EDITORIAL FOLLOW-UPS**; FIP-A03 ACCEPTED; FIP-A04 ACCEPTED; **FIP-A05 ACCEPTED — INTERNAL INVENTORY ONLY** (public correction percentages remain on HOLD); **FIP-D01 CLOSED — CONDITIONAL REVIEW ACCEPTED** (P2/R01 independently ACCEPTED; named crawler/answer-engine/schema/experimental metadata residuals deferred); **FIP-B01 G4 public disclosure published** (full package closure separately unrecorded); **FIP-B02 ACCEPTED/CLOSED**; **FIP-C01 DEFERRED — INTERACTIVE TESTS NOT PERFORMED**; **FIP-D02 ACCEPTED/CLOSED — NON-PUBLIC CITATION PROTOTYPE**; other items BACKLOG.
 This backlog is sequenced for work, not a license for automated implementation.
 
 | ID | Package/Wave | Item | Audit sources | Dependency | Gate / successor |
@@ -29,3 +29,14 @@ Wave 3 and 4 additional items (selection transparency, coverage, competitors, fu
 - B01/B02: link to existing institutional notes, public policy and governance before creating duplicate material.
 - C01: browser, mobile, keyboard, screen reader and task-comprehension evidence; preserve evidence visibility.
 - D02: stable cite text includes record ID, assessment ID, date and permanent URL with provenance.
+
+
+## Audit Remediation Stage 0 acceptance — 6 December 2026
+
+**Operator ratified the programme baseline, not completion of the 111 findings.** [Stage 0 operator ratification](receipts/AUDIT-STAGE0-2026-12-06-OPERATOR-RATIFICATION.md); [111-ID register](AUDIT-RECONCILIATION-REGISTER-v1.0.md); [111-row disposition matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md); [Operator Decision Log](AUDIT-STAGE0-OPERATOR-DECISION-LOG-2026-12-06.md).
+
+- **Current programme:** Stage 0 ACCEPTED; WS-01 (N1) queued, **not authorised to execute**. The 23 strategic proposals require decisions at Stage 2 exit; no automatic implementation.
+- **Non-blocking residuals:** C9 A02/A03 annotation preservation; C10 political-pilot and D01 diagnostic crosswalk; C11 reviewer-role qualification; R1 F3-03/A04 prior-value diff decision trigger (Stage 2); R2 F4-08 X automation evidence check (Stage 1); R3 three source-document consistency corrections.
+- **Review limits:** Claude lacked the 6-Dec follow-up source, shared original November auditor's model family, and did not perform production, MCP, CI or protection checks. Operator explicitly accepted these limitations for *plan acceptance only*.
+- **Separate next authority:** after final PR diff/CI verification, explicitly authorise documentation-only **merge PR #326**. Stage 1 N1 evidence-only authorisation is another distinct approval.
+- **Preserve older receipts:** A01 count only (not parity), A02 four AS-001 date overlays, A04 public copy, B02 responses, C01 deferred, D02 non-public prototype.
