@@ -52,10 +52,11 @@ export const FR_AM_0005 = {
       description: "A South Korean team posted preprints claiming that LK-99, a copper-substituted lead-apatite material, was a room-temperature ambient-pressure superconductor. The claim prompted unusually rapid international replication attempts. Subsequent experimental and theoretical work did not confirm a superconducting transition or zero resistance in LK-99. Apparent partial levitation was not sufficient evidence of a Meissner effect, and impurity and magnetic explanations were investigated as alternatives; the record does not assign a single universal cause to every video or sample. LK-99 is therefore strong candidate-specific negative evidence: the claimed material did not yield independently reproduced room-temperature superconductivity.",
       vectors: ["contesting--global-replication-attempt-definitive-null"],
       date: "Jul–Aug 2023",
-      sourceReference: "Nature reporting and peer-reviewed LK-99 replication studies (2023)",
+      sourceReference: "Guo, Li and Jia (2023), LK-99-like sample tests; Karn et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis",
       sources: [
-        { citation: "Nature, ‘The search for room-temperature superconductors is heating up’ (2023)", locator: "Replication activity and absence of confirmed LK-99 superconductivity" },
-        { citation: "Guo et al., ‘Pressure-induced zero resistance in a three-dimensional topological material’ is not LK-99 evidence; LK-99 replication literature finds no superconducting transition", locator: "Candidate-specific negative replication evidence" },
+        { citation: "Guo, Li and Jia, ‘Ferromagnetic half levitation of LK-99-like synthetic samples’, Science China Physics, Mechanics & Astronomy 66, 107411 (2023)", url: "https://link.springer.com/article/10.1007/s11433-023-2201-9", doi: "10.1007/s11433-023-2201-9", locator: "Primary LK-99-like sample measurements: soft ferromagnetism explains half levitation; neither Meissner effect nor zero resistance observed in the tested samples" },
+        { citation: "Karn et al., ‘Absence of Superconductivity in LK-99 at Ambient Conditions’, ACS Omega 8 (2023), 41737–41743", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633996/", doi: "10.1021/acsomega.3c07383", locator: "Independent experimental LK-99-like sample characterisation; no superconductivity in the authors’ tested material" },
+        { citation: "Nature, ‘LK-99 isn’t a superconductor — how science sleuths solved the mystery’ (2023)", url: "https://www.nature.com/articles/d41586-023-02585-7", locator: "Secondary account of independent replication and explanations for the reported anomalies; not a primary study" },
       ],
     },
     {
@@ -77,9 +78,9 @@ export const FR_AM_0005 = {
       description: "The Dias retractions and LK-99 episode prompted intensive methodological scrutiny of extraordinary superconductivity claims. Published commentary and replication work emphasise the need to distinguish resistive transitions from convergent superconducting evidence, to disclose analysis choices and sample provenance, and to enable independent reproduction. The audit did not substantiate a 2023 Nature or Physical Review Letters institutional rule requiring a fixed universal trio of zero resistance, Meissner evidence and specific-heat anomaly in every claim. This instance is therefore limited to the documented methodological lesson: a credible room-temperature claim requires transparent primary measurements and independent replication, with the appropriate corroborating evidence assessed in context.",
       vectors: ["neutral--methodological-scrutiny-and-replication-expectation"],
       date: "2023",
-      sourceReference: "Post-LK-99 methodological commentary and replication literature",
+      sourceReference: "Nature Physics editorial, ‘Party like it’s LK-99’ (2023), and independent LK-99 sample tests (IN-002)",
       sources: [
-        { citation: "Nature Physics, commentary on the LK-99 episode and standards of evidence for superconductivity claims (2023)", locator: "Methodological scrutiny; not a formal universal three-signature rule" },
+        { citation: "Nature Physics, ‘Party like it’s LK-99’, 19, 1222 (2023), editorial", url: "https://www.nature.com/articles/s41567-023-02225-x", doi: "10.1038/s41567-023-02225-x", locator: "Editorial on public scrutiny, preprints and community testing of LK-99; not a binding journal policy or a universal three-signature rule" },
       ],
     },
     {
@@ -88,21 +89,25 @@ export const FR_AM_0005 = {
       description: "By 2024, no represented room-temperature-superconductivity candidate had produced independent reproducible evidence sufficient to establish the claim. LK-99 had failed intensive candidate-specific replication, while the earlier high-profile Dias-associated claims had been retracted. This supports the record's negative conclusion without converting those episodes into a field-wide measured null result across every material class or condition. The absence of a confirmed reproducible candidate is meaningful, but it remains distinct from proof that no future candidate can succeed.",
       vectors: ["contesting--represented-candidates-not-independently-reproduced"],
       date: "2024",
-      sourceReference: "Candidate-specific replication and retraction evidence represented in IN-001 and IN-002",
+      sourceReference: "Synthesis of IN-001 retraction notices and IN-002 independent LK-99 experiments; no additional standalone replication event",
       sources: [
-        { citation: "Nature reporting and peer-reviewed replication literature on LK-99; Nature retraction notices for Dias-associated claims", locator: "No represented candidate independently reproduced by 2024" },
+        { citation: "Nature, ‘Retraction Note: Room-temperature superconductivity in a carbonaceous sulfur hydride’ (2022)", url: "https://www.nature.com/articles/s41586-022-05294-9", doi: "10.1038/s41586-022-05294-9", locator: "Underlying retraction notice already represented in IN-001; synthesis source, not a new independent result" },
+        { citation: "Nature, ‘Retraction Note: Evidence of near-ambient superconductivity in a N-doped lutetium hydride’ (2023)", url: "https://www.nature.com/articles/s41586-023-06774-2", doi: "10.1038/s41586-023-06774-2", locator: "Underlying retraction notice already represented in IN-001; synthesis source" },
+        { citation: "Guo, Li and Jia, ‘Ferromagnetic half levitation of LK-99-like synthetic samples’ (2023)", url: "https://link.springer.com/article/10.1007/s11433-023-2201-9", doi: "10.1007/s11433-023-2201-9", locator: "Sample-specific negative LK-99 evidence already represented in IN-002; not an additional replication" },
+        { citation: "Karn et al., ‘Absence of Superconductivity in LK-99 at Ambient Conditions’ (2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633996/", doi: "10.1021/acsomega.3c07383", locator: "Experimental LK-99 negative result already represented in IN-002; not a separate instance" },
       ],
     },
     {
       id: "IN-006",
-      qualifiedEvent: "2025–26 activity — nickelate stabilisation, a new high-pressure record claim, and a field-wide roadmap",
+      qualifiedEvent: "2025–26 activity — nickelate stabilisation and a new high-pressure record claim",
       description: "Field activity continued after 2024. A Stanford/SLAC nickelate result was published in Nature in December 2024 and publicised by SLAC in February 2025; its transition temperature is far below room temperature, so it is broader materials-science context rather than evidence for this claim. A LaSc₂H₂₄ preprint submitted on 29 September 2025 reports resistance, magnetic-field-suppression and thirteen repeat-run measurements at 195–266 GPa, with onset temperatures up to 298 K. This is a substantive single-team high-pressure candidate, not a confirmed result: it remains an unreplicated preprint and does not establish reproducible room-temperature superconductivity. The claimed March 2026 PNAS field-wide roadmap was not verified and is removed. The instance records the candidate accurately without treating it as either confirmation or a duplicate new record.",
       vectors: ["partial--unreplicated-high-pressure-room-temperature-candidate"],
       date: "2025–26",
-      sourceReference: "Stanford/SLAC nickelate Nature publication (Dec 2024); LaSc₂H₂₄ preprint submitted 29 Sep 2025",
+      sourceReference: "Ko et al., Nature (published online 19 Dec 2024), and SLAC announcement (4 Feb 2025); Song et al., arXiv:2510.01273v2 (submitted 29 Sep, revised 6 Oct 2025)",
       sources: [
-        { citation: "SLAC National Accelerator Laboratory, nickelate superconductivity announcement (4 Feb 2025)", locator: "Ambient-pressure nickelate stability; transition temperature far below room temperature" },
-        { citation: "LaSc₂H₂₄ high-temperature-superconductivity preprint (submitted 29 Sep 2025)", locator: "195–266 GPa; onset up to 298 K; resistance, field suppression and thirteen repeat runs; no independent replication" },
+        { citation: "Ko et al., ‘Signatures of ambient pressure superconductivity in thin film La₃Ni₂O₇’, Nature 638, 935–940 (2025; first online 19 Dec 2024)", url: "https://www.nature.com/articles/s41586-024-08525-3", doi: "10.1038/s41586-024-08525-3", locator: "Primary ambient-pressure thin-film nickelate study; transition onset about 26–42 K, not room temperature; author correction noted 31 Mar 2026" },
+        { citation: "SLAC National Accelerator Laboratory, ‘First, researchers stabilize promising new class of high-temperature superconductors’ (4 Feb 2025)", url: "https://www6.slac.stanford.edu/news/2025-02-04-first-researchers-stabilize-promising-new-class-high-temperature-superconductors", locator: "Institutional account of the same Ko et al. nickelate study; not a separate research result" },
+        { citation: "Song et al., ‘Room-Temperature Superconductivity at 298 K in Ternary La-Sc-H System at High-pressure Conditions’, arXiv:2510.01273v2 (revised 6 Oct 2025; submitted 29 Sep 2025)", url: "https://arxiv.org/abs/2510.01273v2", doi: "10.48550/arXiv.2510.01273", locator: "Primary single-team preprint: 195–266 GPa, onset up to 298 K and thirteen within-team runs; unreplicated claim, not independent confirmation" },
       ],
     },
     {
@@ -217,6 +222,7 @@ export const FR_AM_0005 = {
   ],
 
   mutationLog: [
+    { id: "M-024", date: "2026-12-06", field: "source_attribution_correction", from: "IN-002/004/005/006 generic or unrelated attribution; IN-006 obsolete roadmap title", to: "Verified primary/editorial source locators and aligned IN-006 title", note: "Bounded D99 attribution repair proposal: Guo/Karn LK-99 experiment identifiers, Nature Physics editorial, IN-005 inherited source trail, and Ko/SLAC/Song source locators added. All new attributions are explicitly verified substitutions, not recovered original D22 citations. No new evidence admitted or assessment/pressure state/stage changed. D99 discrepancies_found/pending marker remains until independent acceptance; IN-001 vector discrepancy remains separately pending. See docs/reviews/LPR-001-D99-ATTRIBUTION-REPAIR-PROPOSAL-2026-12-06.md." },
     { id: "M-023", date: "2026-12-06", field: "provenance_review", from: "LPR-001-D67 discrepancies_found / pending", to: "LPR-001-D99 discrepancies_found / pending", note: "Third-cycle bounded provenance review of all seven existing instances. IN-001 retraction notices, IN-003 hydride publications, IN-006 Song arXiv submission history, and IN-007 DPG/Semenok preprint corroborated; LK-99 negative replication supported by primary published studies. Outstanding attribution defects remain: IN-002 sources include an expressly unrelated Guo paper and no identified primary replication citation; IN-004 and IN-005 rely on generic or incompletely identified citations; IN-006 lacks a structured primary preprint locator. These are referred for operator-approved bounded correction, not silently repaired. Existing D67 pending status preserved. No new evidence admitted, no assessment, state or stage change. Queue advancement records completed audit, not discrepancy resolution." },
     {
       id: "M-022",
