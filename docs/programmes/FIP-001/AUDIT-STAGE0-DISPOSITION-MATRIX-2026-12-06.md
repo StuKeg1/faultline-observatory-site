@@ -147,10 +147,16 @@ F2-15 and F4-09 are now **Stage 3 verification**, not bounded acceptance under A
 | STEP-5 | WS-04 | Later-stage verification | Stages 3 and 4: technical audit source pass completed; live accessibility/performance/indexing/headers remain required verification | Follow-up audit completed source-level review |
 | STEP-8 | WS-01 | Positive/control reference | Stage 5: use red-team CH-01–CH-24 as controlling interpretive checks at programme acceptance. | Apply as interpretive constraints |
 
+## Claude external review — residual obligations C9–C11
+
+- **C9 / N2 (Stage 2):** preserve A02-E01/E02 provenance notes and accepted A03 ISC public annotations. Any reader-facing revision requires a prospective clarification and separately authorised scope.
+- **C10 / political pilot (Stage 4):** treat F4-03/Q8/F5-04 as one bounded scope/indexing investigation. D01 diagnostic residuals remain grouped with relevant F5-03, F5-11, F5-14 and F6-07 work; a source-review closure did not establish live deployment outcomes.
+- **C11 / review independence:** historical Stage 0 readiness receipt was produced by ChatGPT; its title does not establish external independence. Claude separate-session review concluded REJECT / REWORK with original-auditor model-family commonality and unavailability of the 6 Dec follow-up text. Operator ratification must specify both limits.
+
 ## Outstanding Stage 0 acceptance requirements
 
 This matrix completes **planning classification**, not full scientific adjudication, technical validation or live parity. The 50 pinned-source rows in the priority ledger and their source references are separately recorded. Prior FIP acceptances are bounded and may not be overwritten by an arbitrary new status. An independent reviewer must check the mappings and existing evidence receipts before the operator ratifies Stage 0.
 
 A source/production/MCP deployment SHA check remains blocked by unavailable raw HTTP endpoints in the tools tested, and belongs in the verification evidence record. Axe, keyboard, Search Console, Lighthouse and actual browser fonts are allocated to their respective later stages; they are not asserted passed.
 
-**Stage 0 verdict:** **READY FOR INDEPENDENT CLASSIFICATION REVIEW, NOT YET ACCEPTED.** Next: independently review the 111 dispositions, challenge priority and source assignments, then ratify the programme baseline. No merge or production changes approved here.
+**Historical status (before Claude's review):** READY FOR INDEPENDENT CLASSIFICATION REVIEW, NOT YET ACCEPTED. **Superseding C1–C8 checkpoint:** documentation rework committed; **independent narrow re-check pending, Stage 0 not accepted**. The master register is the single controlling current status. No merge or production changes authorised.
