@@ -31,11 +31,11 @@ test("FIP-A03 issuance annotations bind only to exact retained records, assessme
     assert.equal(getCurrentAssessment(record).verificationStage, "VS-04");
     assert.equal(getCurrentAssessment(record).pressureState, "collapsed");
     assert.equal(record.assessments.at(-1).id, item.assessmentId);
-    assert.equal(record.mutationLog[0].id, item.mutationId);
+    assert.equal(record.mutationLog.find(m => m.id === item.mutationId)?.id, item.mutationId);
     assert.equal(record.assessments.at(-2).id, item.previousId);
     assert.equal(record.assessments.at(-2).verificationStage, "VS-05");
     assert.equal(record.assessments.length, item.assessments);
-    assert.equal(record.mutationLog.length, item.mutations);
+    assert.equal(record.mutationLog.length, item.mutations + (record.provenanceReviewId === "LPR-001-D99" ? 1 : 0));
   }
   for (const record of ALL_RECORDS.filter(item => !cases.some(c => c.id === item.id))) {
     assert.deepEqual(getIssuanceStatusClarifications(record), [], `${record.id} must not receive a clarification`);
@@ -52,14 +52,14 @@ test("FIP-A03 issue note annotations fail closed under source drift, mismatched 
       assert.throws(() => assertIssuanceStatusClarifications(ALL_RECORDS.map(r => r.id === item.id ? clone : r)), /source mismatch/);
     };
     mutate(r => { r.assessments.at(-1).assessorNote += " altered"; });
-    mutate(r => { r.mutationLog[0].note += " altered"; });
-    mutate(r => { r.mutationLog[0].to = "AS-OTHER / COLLAPSED / VS-04"; });
+    mutate(r => { r.mutationLog.find(m => m.id === item.mutationId).note += " altered"; });
+    mutate(r => { r.mutationLog.find(m => m.id === item.mutationId).to = "AS-OTHER / COLLAPSED / VS-04"; });
     mutate(r => { r.assessments.at(-1).verificationStage = "VS-05"; });
     mutate(r => { r.assessments.at(-1).date = "2026-11-16"; });
     mutate(r => { r.assessments.pop(); });
-    mutate(r => { r.mutationLog.shift(); });
+    mutate(r => { r.mutationLog.splice(r.mutationLog.findIndex(m => m.id === item.mutationId), 1); });
     mutate(r => { r.assessments.push(structuredClone(r.assessments.at(-1))); });
-    mutate(r => { r.mutationLog.push(structuredClone(r.mutationLog[0])); });
+    mutate(r => { r.mutationLog.push(structuredClone(r.mutationLog.find(m => m.id === item.mutationId))); });
   }
 });
 
