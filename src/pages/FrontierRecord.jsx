@@ -806,10 +806,6 @@ export default function FrontierRecord() {
                 </div>
               )}
               <div className="rp-meta-row">
-                <span className="rp-status-label">Last Assessment</span>
-                <span className="rp-status-value">{recordReference.assessedDate}</span>
-              </div>
-              <div className="rp-meta-row">
                 <span className="rp-status-label">Last updated</span>
                 <span className="rp-status-value">{recordReference.updateDate ?? "—"}{recordReference.latestMutationId ? ` · ${recordReference.latestMutationId}` : ""}</span>
               </div>

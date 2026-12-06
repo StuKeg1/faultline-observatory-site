@@ -80,6 +80,8 @@ test("metadata shows a single last-updated row, without redundant version or mut
   const page = readFileSync(new URL("../pages/FrontierRecord.jsx", import.meta.url), "utf8");
   const panel = page.slice(page.indexOf('<aside className="rp-meta-panel"'), page.indexOf("</aside>", page.indexOf('<aside className="rp-meta-panel"')));
   assert.match(panel, /Last updated/);
+  assert.doesNotMatch(panel, /Last Assessment|recordReference\.assessedDate/);
+  assert.match(page, /Assessed \{current\.date\}/);
   assert.match(panel, /recordReference\.updateDate/);
   assert.match(panel, /recordReference\.latestMutationId/);
   assert.doesNotMatch(panel, /Record version|Mutation Count|Latest record update/);
