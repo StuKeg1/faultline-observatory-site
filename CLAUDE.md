@@ -28,7 +28,7 @@ CI (`.github/workflows/ci.yml`) runs under `.nvmrc`'s Node version (via `actions
 
 There is no `dist/` deploy step to run locally — Cloudflare Pages builds and deploys automatically on push to `main`.
 
-PRs also show a **Cloudflare Workers Builds** check. This is a separate, mis-scoped Cloudflare integration (different account ID than the real Cloudflare Pages deploy) that fails regardless of what changed. Ignore failures on this check — the checks that matter are GitHub Actions CI and the **Cloudflare Pages** deploy check.
+PRs may also show **Cloudflare Workers Builds** for the separate `faultline-observatory-site` Worker (`*.sjoerdkeg.workers.dev`). **Do not treat that Worker as the site's production Pages deployment:** DNS for `faultlinewatch.com` points to `faultline-observatory-site.pages.dev` (verified 6 Dec 2026), while `mcp.faultlinewatch.com` is served by the distinct `faultline-mcp` Worker. The separate Worker once failed `npx wrangler versions upload` for lack of an assets entry point; an isolated test fixed that Worker build, but was closed without merging (PR #318). Ignore its failure **as evidence of a Pages website failure**, but diagnose the integration if necessary instead of treating every future failure as inevitable. Check GitHub CI, Cloudflare **Pages** deployment and live routing/content separately. See OPERATIONS.md's canonical Cloudflare infrastructure map.
 
 ## Architecture
 
