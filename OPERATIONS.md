@@ -137,18 +137,33 @@ Not:
 | Framework | Vite + React SPA |
 | Deploy | Cloudflare Pages — auto-deploy on push to `main` |
 | Live site | `https://faultlinewatch.com` |
-| Preview URL | `https://faultline-observatory-site.sjoerdkeg.workers.dev` |
+| Pages project target | `https://faultline-observatory-site.pages.dev` (confirmed from apex DNS; actual Pages deployment status must be checked separately) |
+| Distinct Worker URL | `https://faultline-observatory-site.sjoerdkeg.workers.dev` (**not** the website's Pages preview) |
 | Local dev | `npm run dev` → `localhost:5173` |
 
 ---
 
 ## Cloudflare / Public Infrastructure
 
-| | |
-|---|---|
-| Zone | `faultlinewatch.com` |
-| MCP endpoint | `https://mcp.faultlinewatch.com/mcp` |
-| MCP Worker | `faultline-mcp` — stateless Cloudflare Worker |
+**Verified infrastructure inventory — 6 December 2026 (Cloudflare dashboard DNS and Worker overview).** This is the canonical operational map for diagnosing build/deploy notifications; verify again before changing infrastructure.
+
+| Resource | Verified routing / deployment | Responsibility |
+|---|---|---|
+| Public apex `faultlinewatch.com` | Proxied CNAME → `faultline-observatory-site.pages.dev` | Public website on **Cloudflare Pages**, not the similarly named Worker |
+| Pages project target | `faultline-observatory-site.pages.dev` | Actual Pages deployment destination inferred from the apex CNAME; use **Pages deployment history**, not Workers Builds, to verify production |
+| Separate Worker `faultline-observatory-site` | `faultline-observatory-site.sjoerdkeg.workers.dev`; dashboard **Custom domains: none**, **Routes: none** | Separate Workers static-assets build/deployment pipeline; **not verified as public website origin** |
+| MCP hostname `mcp.faultlinewatch.com` | Cloudflare **Worker** record → `faultline-mcp` | Independent MCP service at `https://mcp.faultlinewatch.com/mcp` |
+| `www.faultlinewatch.com` | No www DNS record shown; Cloudflare dashboard reports www unavailable | Not a working alternate website hostname; do not assume www redirect exists |
+
+**Build/deployment interpretation:**
+
+- Public website source: `StuKeg1/faultline-observatory-site`, `main`; Vite prerender output `dist/`; Cloudflare **Pages Functions** in `functions/[[path]].js` and `functions/the-record/[[recordId]].js` enforce canonical paths, redirects, 404 and noindex rules. Do not deploy its assets alone to Workers and assume routing parity.
+- The separate `faultline-observatory-site` **Workers Builds** dashboard uses `npm run build` then `npx wrangler versions upload`. On 6 December it failed with **Missing entry-point to Worker script or to assets directory**. A temporary `wrangler.jsonc` declaring `assets.directory: "./dist"` made Workers build `7b0b9d97` Ready, but did not establish Pages Function parity. **PR #318 was closed unmerged**; this configuration is not in canonical `main`.
+- **Do not conflate the green/red status of this separate Worker with the live Pages website.** Pages deployment verification must confirm the released commit and live pages; GitHub CI alone and Workers Builds alone are insufficient.
+- The Worker project's necessity is **not established**. Do not delete its deployment, disable its integration, alter DNS, change its route or move the website without a separate inventory/approval. The DNS CNAME proves the public apex targets Pages; it does not by itself verify the Pages deployment's newest commit.
+- For an affected website release: check GitHub CI; the **Cloudflare Pages** production deployment; live `https://faultlinewatch.com` content and version; and the `npm run smoke:live` routing gate where relevant. For MCP releases, verify `faultline-mcp` separately.
+
+**Investigation evidence:** Cloudflare DNS Records (6 Dec 2026); Workers project overview and failed build `6d85be59`; successful Worker-only build `7b0b9d97`; closed infrastructure investigation PR #318. These are diagnostic references, not production release authorisation.
 
 Secrets and account-level credentials are not recorded in OPERATIONS.md. If a release requires Cloudflare or GitHub secrets, the Release Manifest must name the required secret keys but not their values.
 
