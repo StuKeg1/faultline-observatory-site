@@ -53,3 +53,8 @@ The first register was incomplete and its headline 100 count was not authoritati
 **Disposition:** Stage 0 is materially advanced, but still **IN PROGRESS**. Do not merge this draft as an accepted programme baseline without a clear review decision. The remaining documentation-only work can continue; the live accessibility, performance and indexing tests are intended for later stages, so they should not be mischaracterised as prerequisites to classifying the audit inventory.
 
 **Next bounded action:** independently validate the 50 priority source dispositions and classify the remaining 61 items into *established prior acceptance / source verification required / later live test / strategic decision / withdrawn*; explicitly record current deployment-SHA limitation. Then request operator acceptance of the Stage 0 *reconciled plan*, leaving deferred validation in its proper stage.
+
+
+## Internal adversarial review — final addendum (6 December 2026)
+
+[Review receipt](../reviews/AUDIT-STAGE0-ADVERSARIAL-CLASSIFICATION-2026-12-06.md): 14 premature strategic classifications were corrected and N1's malformed evidence URL repaired; the updated matrix still contains 111 unique IDs. This review was performed by the same assistant and **is not a separate independent reviewer acceptance**. **Gate decision: conditional recommendation only, Stage 0 remains unaccepted pending operator ratification and the agreed separate-review requirement or a deliberate change to that requirement.** Current Pages/MCP commit parity remains unverified; no scientific or production changes.
