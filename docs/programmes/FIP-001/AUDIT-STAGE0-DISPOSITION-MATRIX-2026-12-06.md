@@ -9,15 +9,19 @@
 | Class | Count |
 |---|---:|
 | Bounded prior acceptance | 14 |
-| Source/receipt verification pending | 21 |
+| Source/receipt verification pending | 28 |
 | Reframe / exact wording | 2 |
 | Source-confirmed/partial repair | 13 |
-| Later-stage verification | 17 |
-| Strategic/optional proposal | 36 |
+| Later-stage verification | 21 |
+| Prior implementation / residual | 6 |
 | Withdrawn/declined | 2 |
-| Prior implementation / residual | 3 |
+| Strategic/optional proposal | 22 |
 | Positive/control reference | 3 |
 | **Total** | **111** |
+
+## Review corrections — obligation versus optional enhancement
+
+The initial triage put some fact-verification obligations inside the strategic category. The acceptance review separates the **necessary test of an auditor allegation** from **optional design responses**. It also preserves governance disclosure as already sourced while leaving an external panel elective. Fourteen classifications were corrected; no scientific judgment, FCIF state, deployment or implementation was changed.
 
 ## Full classification (review before operator acceptance)
 
@@ -53,20 +57,20 @@
 | F3-01 | WS-02 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Partially implemented |
 | F3-02 | WS-02 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Partially implemented |
 | F3-03 | WS-01 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Implemented in source; verify acceptance |
-| F3-04 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
-| F3-05 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Open candidate |
-| F3-06 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Verification needed |
+| F3-04 | WS-01 | Prior implementation / residual | Governance disclosures source-confirmed; independent panel is a separate optional governance decision | Decision, not mandate |
+| F3-05 | WS-01 | Source/receipt verification pending | Stage 1: test state-transition application against FCIF before judging stickiness or proposing rules | Open candidate |
+| F3-06 | WS-01 | Source/receipt verification pending | Stage 1: verify FR-QE-0001 rescoping decision and its existing identity receipt | Verification needed |
 | F3-07 | WS-01 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Partially implemented |
 | F3-08 | WS-03 | Withdrawn/declined | None; preserve disposition | Decision, not mandate |
-| F3-09 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Open candidate |
-| F3-10 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Open candidate |
+| F3-09 | WS-01 | Source/receipt verification pending | Stage 1: verify selection protocol and internal considered-candidate ledger; public register optional | Open candidate |
+| F3-10 | WS-01 | Source/receipt verification pending | Stage 1: inspect EN-001 appraisal controls and evidence quality criteria; new rubric optional | Open candidate |
 | F3-11 | WS-02 | Source/receipt verification pending | Collect evidence under Stage 2 | Verification needed |
 | F3-12 | WS-03 | Source/receipt verification pending | Collect evidence under Stage 2 | Partially implemented |
-| F3-13 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Open candidate |
+| F3-13 | WS-01 | Source/receipt verification pending | Stage 1: sample per-instance sponsor/independence disclosures; structured field optional | Open candidate |
 | F3-14 | WS-03 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Implemented in source; verify acceptance |
 | F4-01 | WS-01 | Source/receipt verification pending | Collect evidence under Stage 1 | Implemented in source; verify acceptance |
 | F4-02 | WS-01 | Source-confirmed/partial repair | Investigate and scope at Stage 1 | Open candidate |
-| F4-03 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
+| F4-03 | WS-01 | Later-stage verification | Stage 4: check pilot route and sitemap/indexable markup; decide institutional scope separately | Decision, not mandate |
 | F4-04 | WS-03 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
 | F4-05 | WS-05 | Later-stage verification | Test in Stage 4 before defect ruling | Partially implemented |
 | F4-06 | WS-05 | Later-stage verification | Test in Stage 4 before defect ruling | Open candidate |
@@ -81,14 +85,14 @@
 | Q5 | WS-03 | Source-confirmed/partial repair | Investigate and scope at Stage 2 | Partially implemented |
 | Q6 | WS-03 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Implemented in source; verify acceptance |
 | Q7 | WS-05 | Later-stage verification | Test in Stage 4 before defect ruling | Unreconciled; inspect source and live |
-| Q8 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
+| Q8 | WS-01 | Later-stage verification | Stage 4: verify existing political pilot footprint and record explicit scope decision | Decision, not mandate |
 | Q9 | WS-05 | Later-stage verification | Test in Stage 4 before defect ruling | Partially implemented |
 | Q10 | WS-04 | Later-stage verification | Test in Stage 3 before defect ruling | Verification needed |
-| M1 | WS-03 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Partially implemented |
-| M2 | WS-03 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Partially implemented |
-| M3 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Partially implemented |
+| M1 | WS-03 | Prior implementation / residual | Stage 2: directory search already exists; test gaps before authorising optional global search/sort features | Partially implemented |
+| M2 | WS-03 | Later-stage verification | Stage 2/3: confirm reader and accessibility defects before authorising redesign | Partially implemented |
+| M3 | WS-01 | Prior implementation / residual | A05 internal audit accepted; assess reliability summary and transitions before optional second-assessor programme | Partially implemented |
 | M4 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
-| M5 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Open candidate |
+| M5 | WS-01 | Source/receipt verification pending | Stage 1: verify existing EN-001/FCIF appraisal; public rubric only after design decision | Open candidate |
 | M6 | WS-05 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Partially implemented |
 | M7 | WS-05 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
 | M8 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Decision, not mandate |
@@ -127,12 +131,12 @@
 | F6-02 | WS-05 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Verify/adapt as applicable |
 | F6-03 | WS-01 | Source/receipt verification pending | Collect evidence under Stage 1 | Verify/adapt as applicable |
 | F6-04 | WS-05 | Source/receipt verification pending | Collect evidence under Stage 4 | Verify/adapt as applicable |
-| F6-05 | WS-01 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Verify/adapt as applicable |
+| F6-05 | WS-01 | Source/receipt verification pending | Stage 1: independently verify reliability review scope before deciding whether external assessor is needed | Verify/adapt as applicable |
 | F6-06 | WS-05 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Strategic/deferred |
 | F6-07 | WS-05 | Source/receipt verification pending | Collect evidence under Stage 4 | Verify/adapt as applicable |
 | F6-08 | WS-05 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Strategic/deferred |
 | F6-09 | WS-05 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Strategic/deferred |
-| STEP-5 | WS-04 | Strategic/optional proposal | Explicit owner decision; not automatic obligation | Follow-up audit completed source-level review |
+| STEP-5 | WS-04 | Later-stage verification | Stages 3 and 4: technical audit source pass completed; live accessibility/performance/indexing/headers remain required verification | Follow-up audit completed source-level review |
 | STEP-8 | WS-01 | Positive/control reference | Preserve; use in later acceptance | Apply as interpretive constraints |
 
 ## Outstanding Stage 0 acceptance requirements
