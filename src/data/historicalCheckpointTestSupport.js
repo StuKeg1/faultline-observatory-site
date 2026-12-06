@@ -43,6 +43,41 @@ function withoutRogueV2Repair(record) {
 // D96 is a provenance-only PASS; rewind its governed marker for frozen historical receipts.
 // D97 is a provenance-only PASS; reconstruct D65 for frozen historical receipts.
 // D98 is a provenance-only PASS; rewind the D66 predecessor for frozen historical receipts.
+// Test-only rewind of proposed M-024 attribution-only update. Retain exact
+// pre-repair citation objects so frozen 24-Oct receipts remain unchanged.
+function withoutD99SourceAttribution(record) {
+  if (record.id !== "FR-AM-0005" || record.mutationLog[0]?.id !== "M-024") return record;
+  assert.equal(record.mutationLog[0].field, "source_attribution_correction");
+  const prior = {
+  "IN-002": { sourceReference: "Nature reporting and peer-reviewed LK-99 replication studies (2023)",
+sources: [
+        { citation: "Nature, ‘The search for room-temperature superconductors is heating up’ (2023)", locator: "Replication activity and absence of confirmed LK-99 superconductivity" },
+        { citation: "Guo et al., ‘Pressure-induced zero resistance in a three-dimensional topological material’ is not LK-99 evidence; LK-99 replication literature finds no superconducting transition", locator: "Candidate-specific negative replication evidence" },
+      ], },
+  "IN-004": { sourceReference: "Post-LK-99 methodological commentary and replication literature",
+sources: [
+        { citation: "Nature Physics, commentary on the LK-99 episode and standards of evidence for superconductivity claims (2023)", locator: "Methodological scrutiny; not a formal universal three-signature rule" },
+      ], },
+  "IN-005": { sourceReference: "Candidate-specific replication and retraction evidence represented in IN-001 and IN-002",
+sources: [
+        { citation: "Nature reporting and peer-reviewed replication literature on LK-99; Nature retraction notices for Dias-associated claims", locator: "No represented candidate independently reproduced by 2024" },
+      ], },
+  "IN-006": { qualifiedEvent: "2025–26 activity — nickelate stabilisation, a new high-pressure record claim, and a field-wide roadmap",
+sourceReference: "Stanford/SLAC nickelate Nature publication (Dec 2024); LaSc₂H₂₄ preprint submitted 29 Sep 2025",
+sources: [
+        { citation: "SLAC National Accelerator Laboratory, nickelate superconductivity announcement (4 Feb 2025)", locator: "Ambient-pressure nickelate stability; transition temperature far below room temperature" },
+        { citation: "LaSc₂H₂₄ high-temperature-superconductivity preprint (submitted 29 Sep 2025)", locator: "195–266 GPa; onset up to 298 K; resistance, field suppression and thirteen repeat runs; no independent replication" },
+      ], }
+  };
+  const restored = structuredClone(record);
+  for (const [id, oldFields] of Object.entries(prior)) {
+    const instance = restored.instances.find(item => item.id === id);
+    assert.ok(instance, id + ": original instance must exist");
+    Object.assign(instance, oldFields);
+  }
+  restored.mutationLog.shift();
+  return restored;
+}
 // D99 is a review-only marker; preserve D67's pending discrepancies in frozen snapshots.
 function withoutD99(record) {
   if (record.id !== "FR-AM-0005" || record.provenanceReviewId !== "LPR-001-D99") return record;
@@ -315,7 +350,7 @@ function withoutMutationOrderCleanup(record) {
 
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(record))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(record)))))))))))))))))))
   );
 }
 
