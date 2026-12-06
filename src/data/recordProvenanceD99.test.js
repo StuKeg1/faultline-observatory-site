@@ -15,9 +15,11 @@ test("D99 correction is attribution-only and leaves review explicitly pending", 
   assert.equal(record.provenanceReviewId, "LPR-001-D99");
   assert.equal(record.provenanceOutcome, "discrepancies_found");
   assert.equal(record.provenanceRepairStatus, "pending");
-  assert.equal(record.mutationLog[0].id, "M-024");
-  assert.equal(record.mutationLog[0].field, "source_attribution_correction");
-  assert.match(record.mutationLog[0].note, /No new evidence admitted/);
+  assert.equal(record.mutationLog[0].id, "M-025");
+  assert.equal(record.mutationLog[0].field, "vector_corrected");
+  assert.equal(record.mutationLog[1].id, "M-024");
+  assert.equal(record.mutationLog[1].field, "source_attribution_correction");
+  assert.match(record.mutationLog[1].note, /No new evidence admitted/);
 });
 
 test("IN-002 replaces unrelated Guo citation with sample-specific primary studies", () => {
@@ -59,4 +61,24 @@ test("IN-006 links Ko and Song primary records with corrected title", () => {
   assert.ok(urls("IN-006").some((url) => url.includes("slac.stanford.edu/news/2025-02-04")));
   assert.match(item.sources[1].citation, /In a first, researchers stabilize a promising new class of high-temperature superconductors at room pressure/);
   assert.match(item.sources.at(-1).locator, /single-team preprint/);
+});
+
+test("IN-001 vector reflects two retractions without alleging established manipulation of both datasets", () => {
+  const item = evidence("IN-001");
+  assert.deepEqual(item.vectors, ["contesting--both-claims-retracted-data-integrity-and-provenance-concerns"]);
+  assert.match(item.description, /Both Nature papers were later retracted/);
+  assert.match(item.description, /do not themselves establish that both datasets were falsified/);
+  assert.deepEqual(dois("IN-001"), [
+    "10.1038/s41586-022-05294-9",
+    "10.1038/s41586-023-06774-2",
+  ]);
+  assert.equal(record.mutationLog[0].from, "IN-001: contesting--data-manipulation-both-papers-retracted");
+  assert.equal(record.mutationLog[0].to, "IN-001: contesting--both-claims-retracted-data-integrity-and-provenance-concerns");
+  assert.match(record.mutationLog[0].note, /No evidence instance added/);
+  assert.equal(record.instances.length, 7);
+  assert.equal(record.assessments.at(-1).verificationStage, "VS-04");
+  assert.equal(record.assessments.at(-1).pressureState, "collapsed");
+  assert.equal(record.status, "closed");
+  assert.equal(record.provenanceOutcome, "discrepancies_found");
+  assert.equal(record.provenanceRepairStatus, "pending");
 });
