@@ -55,7 +55,7 @@ export const FR_AM_0005 = {
       sourceReference: "Guo, Li and Jia (2023), LK-99-like sample tests; Karn et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis",
       sources: [
         { citation: "Guo, Li and Jia, ‘Ferromagnetic half levitation of LK-99-like synthetic samples’, Science China Physics, Mechanics & Astronomy 66, 107411 (2023)", url: "https://link.springer.com/article/10.1007/s11433-023-2201-9", doi: "10.1007/s11433-023-2201-9", locator: "Primary LK-99-like sample measurements: soft ferromagnetism explains half levitation; neither Meissner effect nor zero resistance observed in the tested samples" },
-        { citation: "Karn et al., ‘Absence of Superconductivity in LK-99 at Ambient Conditions’, ACS Omega 8 (2023), 41737–41743", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633996/", doi: "10.1021/acsomega.3c06096", locator: "Independent experimental LK-99-like sample characterisation; no superconductivity in the authors’ tested material" },
+        { citation: "Kumar et al., ‘Absence of Superconductivity in LK-99 at Ambient Conditions’, ACS Omega 8 (2023), 41737–41743", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633996/", doi: "10.1021/acsomega.3c06096", locator: "Independent experimental LK-99-like sample characterisation; no superconductivity in the authors’ tested material" },
         { citation: "Nature, ‘LK-99 isn’t a superconductor — how science sleuths solved the mystery’ (2023)", url: "https://www.nature.com/articles/d41586-023-02585-7", locator: "Secondary account of independent replication and explanations for the reported anomalies; not a primary study" },
       ],
     },
@@ -94,7 +94,7 @@ export const FR_AM_0005 = {
         { citation: "Nature, ‘Retraction Note: Room-temperature superconductivity in a carbonaceous sulfur hydride’ (2022)", url: "https://www.nature.com/articles/s41586-022-05294-9", doi: "10.1038/s41586-022-05294-9", locator: "Underlying retraction notice already represented in IN-001; synthesis source, not a new independent result" },
         { citation: "Nature, ‘Retraction Note: Evidence of near-ambient superconductivity in a N-doped lutetium hydride’ (2023)", url: "https://www.nature.com/articles/s41586-023-06774-2", doi: "10.1038/s41586-023-06774-2", locator: "Underlying retraction notice already represented in IN-001; synthesis source" },
         { citation: "Guo, Li and Jia, ‘Ferromagnetic half levitation of LK-99-like synthetic samples’ (2023)", url: "https://link.springer.com/article/10.1007/s11433-023-2201-9", doi: "10.1007/s11433-023-2201-9", locator: "Sample-specific negative LK-99 evidence already represented in IN-002; not an additional replication" },
-        { citation: "Karn et al., ‘Absence of Superconductivity in LK-99 at Ambient Conditions’ (2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633996/", doi: "10.1021/acsomega.3c06096", locator: "Experimental LK-99 negative result already represented in IN-002; not a separate instance" },
+        { citation: "Kumar et al., ‘Absence of Superconductivity in LK-99 at Ambient Conditions’ (2023)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10633996/", doi: "10.1021/acsomega.3c06096", locator: "Experimental LK-99 negative result already represented in IN-002; not a separate instance" },
       ],
     },
     {
@@ -106,7 +106,7 @@ export const FR_AM_0005 = {
       sourceReference: "Ko et al., Nature (published online 19 Dec 2024), and SLAC announcement (4 Feb 2025); Song et al., arXiv:2510.01273v2 (submitted 29 Sep, revised 6 Oct 2025)",
       sources: [
         { citation: "Ko et al., ‘Signatures of ambient pressure superconductivity in thin film La₃Ni₂O₇’, Nature 638, 935–940 (2025; first online 19 Dec 2024)", url: "https://www.nature.com/articles/s41586-024-08525-3", doi: "10.1038/s41586-024-08525-3", locator: "Primary ambient-pressure thin-film nickelate study; transition onset about 26–42 K, not room temperature; author correction noted 31 Mar 2026" },
-        { citation: "SLAC National Accelerator Laboratory, ‘First, researchers stabilize promising new class of high-temperature superconductors’ (4 Feb 2025)", url: "https://www6.slac.stanford.edu/news/2025-02-04-first-researchers-stabilize-promising-new-class-high-temperature-superconductors", locator: "Institutional account of the same Ko et al. nickelate study; not a separate research result" },
+        { citation: "SLAC National Accelerator Laboratory, ‘In a first, researchers stabilize a promising new class of high-temperature superconductors at room pressure’ (4 Feb 2025)", url: "https://www6.slac.stanford.edu/news/2025-02-04-first-researchers-stabilize-promising-new-class-high-temperature-superconductors", locator: "Institutional account of the same Ko et al. nickelate study; not a separate research result" },
         { citation: "Song et al., ‘Room-Temperature Superconductivity at 298 K in Ternary La-Sc-H System at High-pressure Conditions’, arXiv:2510.01273v2 (revised 6 Oct 2025; submitted 29 Sep 2025)", url: "https://arxiv.org/abs/2510.01273v2", doi: "10.48550/arXiv.2510.01273", locator: "Primary single-team preprint: 195–266 GPa, onset up to 298 K and thirteen within-team runs; unreplicated claim, not independent confirmation" },
       ],
     },
