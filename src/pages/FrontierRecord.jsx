@@ -311,7 +311,7 @@ function RecordLineage({ record }) {
               {a.verificationStageProvenance && (
                 <div className="tl-assessor-note">
                   {record.id === "FR-AI-0008" && a.id === "AS-001"
-                    ? `Originally stored: ${a.verificationStageProvenance.storedStage}. A later review assigned ${a.verificationStageProvenance.effectiveStage} to this initial assessment. This retrospective annotation is not a stage transition on its uncertain original date; see the current State Warrant for the separate stage challenge`
+                    ? `Originally stored: ${a.verificationStageProvenance.storedStage}. A later review assigned ${a.verificationStageProvenance.effectiveStage} to this initial assessment. This retrospective annotation is not a stage transition on its uncertain original date. The later VS-05 stage challenge was resolved by AS-005 (2026-12-05), which assigns VS-04; see the current State Warrant.`
                     : a.verificationStageProvenance.disposition === "historically-unverified"
                     ? `${a.id} stage: ${a.verificationStageProvenance.storedStage} preserved — historically unverified`
                     : `${a.id} stage: ${a.verificationStageProvenance.effectiveStage} after ratified review (stored code ${a.verificationStageProvenance.storedStage} preserved)`}

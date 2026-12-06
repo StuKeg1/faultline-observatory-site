@@ -29,3 +29,9 @@ test("RENDER-PILOT-001 no longer uses a fixed record gate", () => {
   assert.match(frontierRecordSource, /getNarrativeAvailability/);
   assert.match(frontierRecordSource, /State Warrant above remains the authoritative current assessment/);
 });
+
+test("FR-AI-0008 historical stage annotation points to the resolved AS-005 decision", () => {
+  assert.match(frontierRecordSource, /The later VS-05 stage challenge was resolved by AS-005 \(2026-12-05\), which assigns VS-04/);
+  assert.doesNotMatch(frontierRecordSource, /see the current State Warrant for the separate stage challenge/);
+  assert.match(frontierRecordSource, /This retrospective annotation is not a stage transition on its uncertain original date/);
+});
