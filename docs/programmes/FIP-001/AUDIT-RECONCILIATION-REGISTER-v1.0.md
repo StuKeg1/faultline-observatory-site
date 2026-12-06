@@ -1,6 +1,6 @@
 # Faultline Observatory — Audit Reconciliation Register v1.0
 
-**Created:** 6 December 2026 · **State:** Draft for independent and operator acceptance; no implementation approval implied  
+**Created:** 6 December 2026 · **State:** **Stage 0 ACCEPTED by explicit operator ratification on 6 Dec; documentation PR #326 still draft/unmerged; Stage 1 N1 not authorised.** No implementation approval implied  
 **Baseline repository `main`:** [`76e0e49f`](https://github.com/StuKeg1/faultline-observatory-site/commit/76e0e49f84cbc08b76deedcf51420ba958f95c69) (6 Dec 14:14 GMT)  
 **Source A:** [Original 15 November audit and its red-team corrections](https://docs.google.com/document/d/1AHmt-Snc4RSHaDzbT41feH6Kdp7FnAdUrYf9nuk40lU/edit)  
 **Source B:** Operator-provided “Delta audit: Faultline Observatory, 6 Dec 2026” and “STEP 5 of 8” (conversation attachment `Pasted markdown(1).md`).  
@@ -200,17 +200,23 @@ A fresh adversarial review found and corrected **14 provisional classification e
 
 ## Stage 0 independent review correction checkpoint
 
-Claude's separate-session review of PR #326 (`10d440f`) issued **REJECT / REWORK — bounded** with four acceptance blockers C1–C4 and additional C5–C11. This amendment resolves the documentation text of C1/C3 and records the additional requirements; the separate reviewer has **not yet rechecked the corrected branch**. The live-/audit-source limitations remain explicit. **Current controlling status: Stage 0 rework completed in branch, awaiting independent narrow recheck; not accepted and not merged.**
+Claude's separate-session review of PR #326 (`10d440f`) issued **REJECT / REWORK — bounded** with four acceptance blockers C1–C4 and additional C5–C11. This amendment resolves the documentation text of C1/C3 and records the additional requirements; the separate reviewer has **not yet rechecked the corrected branch**. The live-/audit-source limitations remain explicit. **Current controlling status: Stage 0 ACCEPTED as controlled baseline after Claude's ACCEPT WITH EXPLICIT NON-BLOCKING RESIDUALS re-check at efeaf488 and explicit operator ratification. PR #326 not merged; Stage 1 N1 not authorised.**
 
 C9–C11 are named non-blocking residuals: N2 must preserve A02-E01/E02 and A03 ISC public clarifications; the political pilot and D01 diagnostic references must be cross-linked across workstreams; the previous review receipt title 'Independent' is historical but is qualified as same-assistant QA. These are not hidden closures.
+
+## Stage 0 formal ratification
+
+The founder/operator explicitly ratified Stage 0 on 6 December 2026, **including C9–C11, R1–R3 and all external review limitations**. See [ratification receipt](receipts/AUDIT-STAGE0-2026-12-06-OPERATOR-RATIFICATION.md). This is acceptance of the *programme baseline*, not approval to merge PR #326, begin N1, or declare any outstanding findings repaired. Subsequent merge and Stage 1 evidence-only authority remain separate decisions.
 
 ## Session continuation contract
 
 At every meaningful checkpoint report: current stage / WS; latest independently accepted receipt; completed vs outstanding findings; material deviations or detours; current blockers; next *one* bounded action. When a side investigation ends, reconcile its findings back here. No auto-merges, scientific record changes or unapproved programme scope expansion.
 
-**Current programme status (v1.0):** Stage 0 classified, awaiting independent acceptance; **0/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
+**Current programme status (v1.0):** Stage 0 **formally ratified** by operator, PR still unmerged; **1/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
 
 ## Version history
+
+- **v1.0 operator ratification — 6 December 2026:** Stage 0 formally accepted with reviewer caveats and C9–C11/R1–R3; merge and N1 work remain separately gated.
 
 - **v1.0 C1–C8 remediation — 6 December 2026:** corrected 25/9/16 AS-001 baseline and separate opening-date cohort, bounded A01 acceptance, 111 explicit stages and 23-item operator decision gate, C4 F3-08 status; C5–C8 evidence and readiness corrections. Awaiting external narrow recheck.
 
