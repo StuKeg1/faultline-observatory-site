@@ -90,9 +90,9 @@ test("D99 residual R1 lead-author correction is exact, append-only and preserves
   const item = evidence("IN-002");
   assert.equal(item.sourceReference,
     "Guo, Li and Jia (2023), LK-99-like sample tests; Kumar et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis");
-  assert.match(item.sources[1].citation, /^Kumar et al\\./);
-  assert.match(record.mutationLog[0].from, /Karn et al\\. \\(2023\\)/);
-  assert.match(record.mutationLog[0].to, /Kumar et al\\. \\(2023\\)/);
+  assert.match(item.sources[1].citation, /^Kumar et al\./);
+  assert.match(record.mutationLog[0].from, /Karn et al\. \(2023\)/);
+  assert.match(record.mutationLog[0].to, /Kumar et al\. \(2023\)/);
   assert.deepEqual(record.mutationLog.slice(0, 3).map(item => item.id), ["M-026", "M-025", "M-024"]);
   assert.equal(record.assessments.at(-1).id, "AS-005");
   assert.equal(record.provenanceOutcome, "discrepancies_found");
