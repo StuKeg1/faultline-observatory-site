@@ -14,13 +14,6 @@ const EVIDENCE_BRIEF_LEADS = {
     finding: "OpenAI reported a score of 35 out of 42 on the 2025 International Mathematical Olympiad, matching the official gold-medal threshold.",
     consequence: "The threshold is independently documented. The model score remains company-reported, and uncertainty about training exposure, test conditions and grading leaves generalisation beyond memorised examples open.",
   },
-  "FR-AI-0008": {
-    assessmentId: "AS-004",
-    evidenceId: "IN-006",
-    evidenceLabel: "MASAI evidence entry",
-    finding: "In the Swedish MASAI screening trial, AI-supported mammography reading had non-inferior interval-cancer performance, higher sensitivity and unchanged specificity compared with standard double reading.",
-    consequence: "The assessment now recognises that the existing evidence tested AI in an operating screening programme. Dependable transfer across imaging tasks, populations and implementations remains open.",
-  },
   "FR-AI-0009": {
     assessmentId: "AS-002",
     evidenceId: "IN-009",
@@ -34,13 +27,6 @@ const EVIDENCE_BRIEF_LEADS = {
     evidenceLabel: "Helion analyses",
     finding: "Two theoretical studies examined assumptions behind Helion’s pulsed fusion concept, identifying demanding conditions for maintaining different ion and electron temperatures, confining the plasma and balancing energy flows.",
     consequence: "The conclusions depend on modelling assumptions for that design. A plant demonstrating net electricity at grid scale and commercial viability remains the test of the broader claim.",
-  },
-  "FR-AM-0005": {
-    assessmentId: "AS-005",
-    evidenceId: "IN-007",
-    evidenceLabel: "Semenok evidence entry",
-    finding: "Semenok and colleagues reported no near-room-temperature superconductivity across seven La–Sc alloy-precursor synthesis attempts.",
-    consequence: "Their precursor differed from the original preparation, leaving reproducibility under that exact method open. The assessment now reflects how far independent replication attempts tested the claim.",
   },
   "FR-AM-0006": {
     assessmentId: "AS-005",
@@ -114,6 +100,20 @@ const EVIDENCE_BRIEF_LEADS = {
   },
 };
 
+// Assessment-only corrections use the assessment date, not an earlier evidence date.
+const ASSESSMENT_CHANGE_LEADS = {
+  "FR-AI-0008": {
+    assessmentId: "AS-005",
+    finding: "The 5 December assessment corrected the Verification Stage from VS-05 (Operation) to VS-04 (Replication), while retaining the Fragmenting Pressure State.",
+    consequence: "Independent research reproduced and challenged aspects of the earlier chest-X-ray model/task, not its original four-radiologist comparison. MASAI still demonstrates meaningful screening in a clinical trial; whether that constitutes Operation remains a defensible alternative interpretation. No new evidence was admitted.",
+  },
+  "FR-AM-0005": {
+    assessmentId: "AS-005",
+    finding: "The 15 November assessment corrected the Verification Stage from VS-05 (Operation) to VS-04 (Replication), while retaining the Collapsed Pressure State and Closed status.",
+    consequence: "Independent tests scrutinised the proposed materials without demonstrating operation of a reproducible room-temperature superconductor. No new evidence was admitted, and the correction does not rule out every future candidate.",
+  },
+};
+
 // Editorial orientation only. These are bounded readings of the identified
 // current assessment, not additional evidence, assessments or claim revisions.
 const NEWCOMER_FINDINGS = {
@@ -129,11 +129,18 @@ const NEWCOMER_FINDINGS = {
     uncertain: "The test misses many cancers; whether detecting them earlier than usual care improves late-stage outcomes, survival or overall benefit has not been established.",
     why: "Fragmenting: detecting some cancers is supported, but 'reliably' is constrained by limited sensitivity; clinical benefit is a separate, broader question, not an added condition of the stated detection claim.",
   },
+  "FR-AI-0008": {
+    assessmentId: "AS-005",
+    supported: "Specialist-level performance has been demonstrated on defined imaging research tasks, and MASAI demonstrates meaningful AI-supported screening in one prospective clinical programme.",
+    uncertain: "Dependable performance has not been established across every imaging task, population, acquisition setting or clinical implementation.",
+    why: "Fragmenting: strong bounded-task results and clinical successes coexist with important limits on how reliably results transfer.",
+  },
   "FR-AM-0005": {
     assessmentId: "AS-005",
     supported: "Prominent reported candidates have not met the independent reproducibility standard for the claimed room-temperature capability.",
     uncertain: "Negative tests of particular candidates and preparation methods do not prove room-temperature superconductivity physically impossible or rule out every untested method.",
     why: "Collapsed means the specific reported reproducibility claims failed independent checks; it does not mean room-temperature superconductivity is impossible. An earlier verification-stage label was corrected from operation to replication, because testing a candidate does not establish that the capability operated.",
+    statusNote: "Closed is the administrative status of this record, not a statement that room-temperature superconductivity is physically impossible. Governed reopening can be considered if a future candidate is independently reproduced with coherent, inspectable evidence.",
   },
 };
 
@@ -146,9 +153,14 @@ export function getEvidenceBrief(record) {
   const update = lead && current.id === lead.assessmentId
     ? record.instances?.find((entry) => entry.id === lead.evidenceId)
     : undefined;
+  const candidateChange = ASSESSMENT_CHANGE_LEADS[record.id];
+  const assessmentChange = candidateChange?.assessmentId === current.id
+    ? { ...candidateChange, date: current.date }
+    : undefined;
   return {
     current: { pressureState: current.pressureState, date: current.date },
     ...(update && { whatChanged: { ...lead, date: update.date } }),
+    ...(assessmentChange && { assessmentChange }),
     ...(NEWCOMER_FINDINGS[record.id]?.assessmentId === current.id && { newcomerFinding: NEWCOMER_FINDINGS[record.id] }),
     evidenceCount: record.instances?.length ?? 0,
     attractorCount: attractors.length,
