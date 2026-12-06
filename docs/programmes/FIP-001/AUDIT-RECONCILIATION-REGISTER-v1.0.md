@@ -171,7 +171,7 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 - [ ] Retrieve deployed Pages `/deployment.json` and MCP `deploymentCommit` where direct protocol access permits. This remains a **verification limitation**, not grounds to declare an unrelated source finding defective or to block Stage 0 planning classification.
 - [ ] Inspect FIP and relevant earlier PR receipts without conflating records, documentation, infrastructure or production acceptance.
 - [ ] Agree explicit defer/reject rationale for growth and advisory proposals; preserve source recommendations but avoid mandate inflation.
-- [ ] Independent reviewer checks [50 priority source inspections](AUDIT-STAGE0-PRIORITY-SOURCE-VERIFICATION-2026-12-06.md), [111-row disposition matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md) and source/receipt exceptions; operator then explicitly accepts baseline. No Stage 1 implementation before that gate.
+- [ ] A **separate independent reviewer** checks [50 priority source inspections](AUDIT-STAGE0-PRIORITY-SOURCE-VERIFICATION-2026-12-06.md), [111-row disposition matrix](AUDIT-STAGE0-DISPOSITION-MATRIX-2026-12-06.md) and source/receipt exceptions; operator then explicitly accepts baseline. No Stage 1 implementation before that gate.
 
 ## Stage 0 execution supplements
 
@@ -182,6 +182,10 @@ Reconcile *every* original finding and recommendation with the corrected follow-
 
 **Stage 0 status:** inventory and planning classifications complete; independent review + operator ratification pending. Production identity and future live technical tests expressly remain unverified. Stage 0 accepts a *controlled work programme*, not 111 already-fixed defects.
 
+## Fresh internal review and acceptance boundary
+
+A fresh adversarial review found and corrected **14 provisional classification errors** and repaired the N1 evidence link. The written [Stage 0 adversarial review](reviews/AUDIT-STAGE0-ADVERSARIAL-CLASSIFICATION-2026-12-06.md) recommends accepting the *controlled plan* conditionally, not treating every original finding as technically established. Because the same assistant conducted the review, it does **not** satisfy the separate independent-review gate. Operator ratification or an explicit gate change is still required; later live tests remain allocated to their stages.
+
 ## Session continuation contract
 
 At every meaningful checkpoint report: current stage / WS; latest independently accepted receipt; completed vs outstanding findings; material deviations or detours; current blockers; next *one* bounded action. When a side investigation ends, reconcile its findings back here. No auto-merges, scientific record changes or unapproved programme scope expansion.
@@ -190,6 +194,7 @@ At every meaningful checkpoint report: current stage / WS; latest independently 
 
 ## Version history
 
+- **v1.0 Stage 0 adversarial QA — 6 December 2026:** fourteen classifications corrected; N1 evidence link fixed; explicit external-review and operator-acceptance boundary retained.
 - **v1.0 Stage 0 evidence/classification supplement — 6 December 2026:** 50 priority source inspections including 25/32 exact date cohort; all 111 references classified, staged and linked to a separate decision matrix. Awaiting independent review and operator acceptance.
 - **v1.0 Stage 0 correction — 6 December 2026:** added missing F6-01–F6-09 and STEP-5/STEP-8 control references; initial inventory count amended to 111.
 - **v1.0 — 6 December 2026:** consolidated 60 original F1–F4/F6 findings, 25 Q/M/S roadmap actions, 10 December new findings, 14 December Step 5 findings, and original STEP-5/STEP-8 controls. Corrected auditor concessions and programme controls included. Draft on isolated branch; production/main unchanged.
