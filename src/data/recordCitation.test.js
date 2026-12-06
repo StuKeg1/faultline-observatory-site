@@ -93,3 +93,37 @@ test("citation explains M-ID limitations and still retains version in citation t
   assert.match(ui, /M-ID identifies a logged change/);
   assert.match(currentAssessmentCitation(FR_QE_0001), /Record as of M-013 \(2026-12-02\)/);
 });
+
+test("citation access is beside record ID and full disclosure follows the evidence trail", () => {
+  const page = readFileSync(new URL("../pages/FrontierRecord.jsx", import.meta.url), "utf8");
+  const top = page.indexOf('className="rp-record-identity"');
+  const link = page.indexOf('href="#cite-this-record"');
+  const recordId = page.indexOf('className="rp-record-id"', top);
+  const evidence = page.indexOf('id="s-evidence"');
+  const related = page.indexOf('id="s-related"');
+  const zone = page.indexOf('id="cite-this-record"');
+  const disclosure = page.indexOf('<RecordCitation key={record.id} record={record} />');
+  const footer = page.indexOf('<SiteFooter />');
+  assert.ok(top >= 0 && recordId > top && link > recordId && link < evidence);
+  assert.equal(page.match(/href="#cite-this-record"/g)?.length, 1);
+  assert.equal(page.match(/<RecordCitation key=\{record.id\} record=\{record\} \/>/g)?.length, 1);
+  assert.ok(evidence > 0 && related > evidence && zone > related && disclosure > zone && footer > disclosure);
+  assert.match(page.slice(zone - 120, disclosure), /aria-label="Citation tools"/);
+});
+
+test("citation section remains a closed native disclosure with keyboard focus and small-screen access", () => {
+  const ui = readFileSync(new URL("../components/RecordCitation.jsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../pages/FrontierRecord.css", import.meta.url), "utf8");
+  const citationCss = readFileSync(new URL("../components/RecordCitation.css", import.meta.url), "utf8");
+  assert.match(ui, /<details className="record-citation">/);
+  assert.doesNotMatch(ui, /<details[^>]*\bopen(?:=|\s|>)/);
+  assert.match(ui, /<summary>Cite this record<\/summary>/);
+  assert.match(ui, /Current assessment/);
+  assert.match(ui, /Evidence instance/);
+  assert.match(ui, /Copy citation/);
+  assert.match(css, /\.rp-record-identity\s*\{[^}]*flex-wrap:\s*wrap/);
+  assert.match(css, /\.rp-cite-link:focus-visible/);
+  assert.match(css, /\.record-citation-zone\s*\{[^}]*scroll-margin-top/);
+  assert.match(css, /\.record-citation-zone:target \.record-citation > summary/);
+  assert.match(citationCss, /\.record-citation > summary:focus-visible/);
+});

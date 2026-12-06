@@ -759,7 +759,10 @@ export default function FrontierRecord() {
                 >
                   {record.programme}
                 </Link>
-                <div className="rp-record-id">{record.id}</div>
+                <div className="rp-record-identity">
+                  <div className="rp-record-id">{record.id}</div>
+                  <a className="rp-cite-link" href="#cite-this-record">Cite</a>
+                </div>
               </div>
               <h1 className="rp-title">{record.claim.shortLabel}</h1>
               <p className="rp-definition">{record.claim.statement}</p>
@@ -784,7 +787,6 @@ export default function FrontierRecord() {
               </p>
               <WhereRecordStands legibility={legibility} />
               {assessmentTrajectory && <RecordAssessmentHistory trajectory={assessmentTrajectory} />}
-              <RecordCitation key={record.id} record={record} />
             </div>
             <aside className="rp-meta-panel" aria-label="Record metadata">
               {record.claim.subject && (
@@ -912,6 +914,10 @@ export default function FrontierRecord() {
               <RelatedRecords lineage={record.lineage} />
             </section>
           )}
+
+          <section className="record-section-inner record-citation-zone" id="cite-this-record" aria-label="Citation tools">
+            <RecordCitation key={record.id} record={record} />
+          </section>
 
         </div>
         </MutationHighlightWrapper>
