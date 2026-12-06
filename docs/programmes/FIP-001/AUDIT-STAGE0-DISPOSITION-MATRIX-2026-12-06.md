@@ -14,10 +14,14 @@
 | Source-confirmed/partial repair | 13 |
 | Later-stage verification | 21 |
 | Prior implementation / residual | 6 |
-| Withdrawn/declined | 2 |
-| Strategic/optional proposal | 22 |
+| Withdrawn/declined | 1 |
+| Strategic/optional proposal | 23 |
 | Positive/control reference | 3 |
 | **Total** | **111** |
+
+## Independent-review preparation correction
+
+The original `F3-08` was marked `DECLINE` in the 15-Nov initial `FINDINGS.csv`, but the original `DECISIONS.md` explicitly states that initial triage is **provisional** and not an operator approval or rejection. It cannot count as a formally declined item. Retain it as a strategic/optional proposal pending an actual operator decision.
 
 ## Review corrections — obligation versus optional enhancement
 
@@ -61,7 +65,7 @@ The initial triage put some fact-verification obligations inside the strategic c
 | F3-05 | WS-01 | Source/receipt verification pending | Stage 1: test state-transition application against FCIF before judging stickiness or proposing rules | Open candidate |
 | F3-06 | WS-01 | Source/receipt verification pending | Stage 1: verify FR-QE-0001 rescoping decision and its existing identity receipt | Verification needed |
 | F3-07 | WS-01 | Bounded prior acceptance | Preserve receipt; resolve only distinct residual scope | Partially implemented |
-| F3-08 | WS-03 | Withdrawn/declined | None; preserve disposition | Decision, not mandate |
+| F3-08 | WS-03 | Strategic/optional proposal | Original FIP FINDINGS.csv records initial DECLINE of adding a positive terminal state; DECISIONS.md makes triage provisional. Require an explicit operator disposition before marking formally declined. | Decision, not mandate |
 | F3-09 | WS-01 | Source/receipt verification pending | Stage 1: verify selection protocol and internal considered-candidate ledger; public register optional | Open candidate |
 | F3-10 | WS-01 | Source/receipt verification pending | Stage 1: inspect EN-001 appraisal controls and evidence quality criteria; new rubric optional | Open candidate |
 | F3-11 | WS-02 | Source/receipt verification pending | Collect evidence under Stage 2 | Verification needed |
