@@ -19,6 +19,7 @@ test("Evidence Brief fields are projections of canonical record fields", () => {
 
 test("Newcomer explanations are bounded to the three selected current assessments", () => {
   const selected = new Map([
+    ["FR-AI-0008", "AS-005"],
     ["FR-QE-0007", "AS-003"],
     ["FR-BT-0004", "AS-005"],
     ["FR-AM-0005", "AS-005"],
@@ -69,4 +70,34 @@ test("The PATHFINDER 2 lead points to the evidence assessed in the current warra
   } else {
     assert.equal(lead, undefined);
   }
+});
+
+test("AI-0008 and AM-0005 display current stage corrections, not old evidence as the latest change", () => {
+  for (const [id, assessmentId, date] of [
+    ["FR-AI-0008", "AS-005", "2026-12-05"],
+    ["FR-AM-0005", "AS-005", "2026-11-15"],
+  ]) {
+    const record = ALL_RECORDS.find((r) => r.id === id);
+    const current = getCurrentAssessment(record);
+    assert.equal(current.id, assessmentId);
+    const brief = getEvidenceBrief(record);
+    assert.equal(brief.whatChanged, undefined, `${id}: no historic evidence event portrayed as new`);
+    assert.equal(brief.assessmentChange.assessmentId, assessmentId);
+    assert.equal(brief.assessmentChange.date, date);
+    assert.match(brief.assessmentChange.finding, /VS-05.*VS-04/);
+    assert.match(brief.assessmentChange.consequence, /No new evidence was admitted/);
+    assert.equal(brief.newcomerFinding.assessmentId, assessmentId);
+    const future = { ...record, assessments: [...record.assessments, { ...current, id: "AS-TEST", date: "2026-12-31" }] };
+    const later = getEvidenceBrief(future);
+    assert.equal(later.assessmentChange, undefined, `${id}: stale correction suppressed after reassessment`);
+    assert.equal(later.newcomerFinding, undefined);
+  }
+});
+
+test("Closed is a status explanation only on the material record, not a pressure-state definition", () => {
+  const am = getEvidenceBrief(ALL_RECORDS.find((r) => r.id === "FR-AM-0005"));
+  const ai = getEvidenceBrief(ALL_RECORDS.find((r) => r.id === "FR-AI-0008"));
+  assert.match(am.newcomerFinding.statusNote, /administrative status/);
+  assert.match(am.newcomerFinding.statusNote, /governed reopening/i);
+  assert.equal(ai.newcomerFinding.statusNote, undefined);
 });
