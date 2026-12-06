@@ -43,6 +43,20 @@ function withoutRogueV2Repair(record) {
 // D96 is a provenance-only PASS; rewind its governed marker for frozen historical receipts.
 // D97 is a provenance-only PASS; reconstruct D65 for frozen historical receipts.
 // D98 is a provenance-only PASS; rewind the D66 predecessor for frozen historical receipts.
+// Test-only rewind of M-026 sourceReference author spelling, before M-025
+// and M-024 rewinds. Preserve the prior checkpoint, never mutate snapshots.
+function withoutD99ResidualAuthorCorrection(record) {
+  if (record.id !== "FR-AM-0005" || record.mutationLog[0]?.id !== "M-026") return record;
+  assert.equal(record.mutationLog[0].field, "editorial_correction");
+  const in002 = record.instances.find(item => item.id === "IN-002");
+  assert.ok(in002);
+  assert.equal(in002.sourceReference, "Guo, Li and Jia (2023), LK-99-like sample tests; Kumar et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis");
+  const restored = structuredClone(record);
+  restored.instances.find(item => item.id === "IN-002").sourceReference =
+    "Guo, Li and Jia (2023), LK-99-like sample tests; Karn et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis";
+  restored.mutationLog.shift();
+  return restored;
+}
 // Test-only rewind of the post-receipt IN-001 vector metadata correction.
 // Restore the exact old vector before D99 source and provenance rewinds;
 // frozen historical receipts must never be rewritten to reflect a later label.
@@ -365,7 +379,7 @@ function withoutMutationOrderCleanup(record) {
 
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(record))))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(record)))))))))))))))))))))
   );
 }
 
