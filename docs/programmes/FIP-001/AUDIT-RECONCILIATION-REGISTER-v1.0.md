@@ -212,7 +212,7 @@ The founder/operator explicitly ratified Stage 0 on 6 December 2026, **including
 
 At every meaningful checkpoint report: current stage / WS; latest independently accepted receipt; completed vs outstanding findings; material deviations or detours; current blockers; next *one* bounded action. When a side investigation ends, reconcile its findings back here. No auto-merges, scientific record changes or unapproved programme scope expansion.
 
-**Current programme status (v1.0):** Stage 0 **formally ratified** by operator, PR still unmerged; **1/6 stages accepted**. Inventory **111/111 references captured**, but **0/111 individually closure-accepted** in this register. Next: inspect this register and fill evidence locators; then operator/independent acceptance. 
+**Current programme status (v1.0):** Stage 0 **formally ratified** by operator, PR still unmerged; **1/6 stages accepted**. Inventory **111/111 references captured**; **0/111 newly closure-accepted by this programme baseline** (earlier bounded acceptance receipts remain in force). Next: final documentation PR diff/CI checks and separate operator merge authorisation; only thereafter seek separate N1 evidence-only authority. 
 
 ## Version history
 
