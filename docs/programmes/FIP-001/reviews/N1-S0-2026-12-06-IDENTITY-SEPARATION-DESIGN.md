@@ -1,3 +1,7 @@
+> **OPERATOR DECISION — 6 DECEMBER 2026 — SUPERSEDES ALL IDENTITY-SEPARATION PROPOSALS BELOW.** The operator investigated and **explicitly ruled out** using a separate limited assistant identity to prepare pull requests. **This is NOT the architecture we will use.** Do not propose, create, install, test or migrate to an assistant fork-only identity, bot account, or GitHub App as a workaround under N1-S0. This is a declined option, not a deferred implementation step. The old design below remains for historical technical context only; its phases, recommendations, next actions and acceptance tests are **not active work**, and must not be used as implementation authority.
+>
+> **Retained controls:** different levels of approval for scientific/governance changes versus routine styling/docs; existing bounded standing authorisation and CI where applicable; one dated decision entry per material approval **before** merge. Leave analytics automation unchanged. Shared GitHub identity remains an acknowledged risk; manage it through explicit operator instructions and an auditable decision trail, without claiming GitHub enforces actor separation. Any different mechanism requires a fresh operator decision, not a relabelled identity proposal.
+
 # FIP-001 · WS-01 / N1-S0 — Identity and Merge-Authority Separation Design
 
 **Date:** 6 December 2026  
