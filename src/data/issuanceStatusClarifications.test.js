@@ -95,3 +95,30 @@ test("FIP-A03 site annotations appear adjacent to original notes in all three in
   assert.match(source, /<p>{m.note}<\/p><IssuanceStatusNote/);
   assert.match(source, /<OriginalAssessmentWording assessment={a} reading={reading} \/>/);
 });
+
+test("FIP-A03 issuance annotations survive newer append-only LPR markers without losing fail-closed checks", () => {
+  for (const item of cases) {
+    const original = getRecord(item.id);
+    const appended = structuredClone(original);
+    const marker = {
+      id: "M-TEST-LPR-APPEND",
+      date: "2099-01-01",
+      field: "provenance_review",
+      from: "previous provenance review",
+      to: "synthetic test-only review",
+      note: "Synthetic append-only provenance marker for regression testing; not canonical evidence",
+    };
+    appended.mutationLog.unshift(marker);
+    assert.deepEqual(getIssuanceStatusClarifications(appended), getIssuanceStatusClarifications(original));
+    assert.doesNotThrow(() => assertIssuanceStatusClarifications(
+      ALL_RECORDS.map(record => record.id === item.id ? appended : record)
+    ));
+    const altered = structuredClone(appended);
+    altered.mutationLog.find(mutation => mutation.id === item.mutationId).note += " altered";
+    assert.deepEqual(getIssuanceStatusClarifications(altered), []);
+    assert.throws(() => assertIssuanceStatusClarifications(
+      ALL_RECORDS.map(record => record.id === item.id ? altered : record)
+    ), /source mismatch/);
+    assert.deepEqual(getRecord(item.id), original, "synthetic marker must not mutate canonical records");
+  }
+});
