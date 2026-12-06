@@ -6,7 +6,25 @@
 **Related work:** [N1 evidence review, draft PR #327](https://github.com/StuKeg1/faultline-observatory-site/pull/327); [PR #328](https://github.com/StuKeg1/faultline-observatory-site/pull/328) (governance correction); [N1-S1 candidate PR #324](https://github.com/StuKeg1/faultline-observatory-site/pull/324).  
 **Boundaries:** no GitHub App installed, connection replaced, account created, ruleset changed, code or deployment workflow changed; no merge to canonical `main`. The single evidence document is a draft PR only.
 
-## 1. Problem and direct observations
+## Controlling simplified N1-S0 scope — operator direction (6 December 2026)
+
+**This section supersedes the detailed rollout as an operating proposal.** Sections 1–7 below are retained **only as a technical reference and test library**, not as a six-phase mandatory programme. The reason to simplify is the **different consequence of a scientific record change versus website styling or ordinary maintenance**, not commentary on X or Reddit.
+
+**Three operating rules:**
+
+1. **Material scientific/governance changes need explicit operator approval before merge.** This includes canonical Frontier Records (`src/data/**`), FCIF, evidence-admission and verification-stage rules, governance/authorisation controls, and deployment/security settings. A green CI result or another agent's review never authorises a scientific merge.
+2. **Routine maintenance may use bounded standing authorisation plus CI.** Styling, documentation and similarly low-risk changes need a scoped permission category, clear exclusion of scientific/governance edits, and a single dated `DECISIONS.md` line for each *material* decision, **written before the relevant merge**. Existing standing authorisations remain only as previously granted; this document does **not** create a new blanket authorisation.
+3. **Separate proposal permissions from operator approval authority.** The eventual target is a distinct assistant/bot proposer identity without the ability to merge or push to protected canonical `main`. The operator remains the accountable approver for material merges. This is the single technical architecture change to investigate; written receipts and Git author-name changes alone are not permission separation.
+
+**Analytics explicitly held:** Leave `.github/workflows/update-analytics.yml` and `.github/workflows/probe-cloudflare-traffic-analytics.yml` **unchanged until the ruleset cutover is authorised**. They currently push directly to main. At ruleset activation, their continued operation must be verified and any necessary PR-based migration or tightly scoped exception arranged **as part of the same cutover** so scheduled Institutional Health data is not unintentionally interrupted. Do **not** pre-emptively modify bots or add analytics-specific approval bureaucracy.
+
+**Closure of today's decision-log gap:** The canonical `DECISIONS.md` already contains the two dated append-only entries from PR #328: (a) PR #326's exact `yes authorised. merge`, granted before the 20:49:30 UTC merge but entered afterwards; and (b) the N1 evidence review done following `execute`, whose distinct explicit Stage 1 authority was **not verified**. Preserve both truthfully; do not create another corrective document or recast `execute` as express prior approval. The earlier error demonstrates that material merge decisions must be entered before merge. The original ratification receipt is retained as a historical snapshot.
+
+**Actual next design action:** one bounded **access/credential capability check** to learn whether a separate limited proposer is possible with the connected GitHub integration. No new account, fork, GitHub App installation, ruleset, token, permission, workflow or upstream source changes are authorised by this simplification. PR #327 remains draft/unmerged; PR #329 remains a draft technical reference. N1-S1 historical scientific-merge provenance, including PR #324, remains separate.
+
+---
+
+## 1. Problem and direct observations (technical reference only)
 
 The canonical public repository is **personal-account owned** by `StuKeg1`. GitHub repository metadata currently reports `visibility=public`, `owner.type=User`, and that **the connected integration currently has `admin=true`, `push=true`** on this repository. `main` reports `protected=false`, repository rulesets endpoint returns `[]`, and the detailed protection endpoint returns `403 Resource not accessible by integration`. We cannot infer effective enterprise/org overrides or hidden token grants from this limited response, but the current connection clearly has too much effective capability for a demonstrably *proposal-only* assistant role.
 
