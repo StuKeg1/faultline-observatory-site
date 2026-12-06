@@ -43,6 +43,21 @@ function withoutRogueV2Repair(record) {
 // D96 is a provenance-only PASS; rewind its governed marker for frozen historical receipts.
 // D97 is a provenance-only PASS; reconstruct D65 for frozen historical receipts.
 // D98 is a provenance-only PASS; rewind the D66 predecessor for frozen historical receipts.
+// Test-only rewind of the post-receipt IN-001 vector metadata correction.
+// Restore the exact old vector before D99 source and provenance rewinds;
+// frozen historical receipts must never be rewritten to reflect a later label.
+function withoutIn001VectorCorrection(record) {
+  if (record.id !== "FR-AM-0005" || record.mutationLog[0]?.id !== "M-025") return record;
+  assert.equal(record.mutationLog[0].field, "vector_corrected");
+  assert.equal(record.instances[0]?.id, "IN-001");
+  assert.deepEqual(record.instances[0].vectors, [
+    "contesting--both-claims-retracted-data-integrity-and-provenance-concerns",
+  ]);
+  const restored = structuredClone(record);
+  restored.instances[0].vectors = ["contesting--data-manipulation-both-papers-retracted"];
+  restored.mutationLog.shift();
+  return restored;
+}
 // Test-only rewind of proposed M-024 attribution-only update. Retain exact
 // pre-repair citation objects so frozen 24-Oct receipts remain unchanged.
 function withoutD99SourceAttribution(record) {
@@ -350,7 +365,7 @@ function withoutMutationOrderCleanup(record) {
 
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(record)))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(record))))))))))))))))))))
   );
 }
 
