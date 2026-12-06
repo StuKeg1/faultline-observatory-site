@@ -56,6 +56,32 @@
   font-weight: 500;
   margin-bottom: 0.5rem;
 }
+.rp-record-identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.rp-record-identity .rp-record-id { margin-bottom: 0; }
+.rp-cite-link {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rp-cite-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.record-citation-zone {
+  scroll-margin-top: calc(var(--nav-height) + 4rem);
+}
+.record-citation-zone:target .record-citation > summary {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .rp-title {
   font-family: var(--serif);
   font-weight: 400;
