@@ -403,7 +403,7 @@ function withoutD100(record) {
   assert.equal(record.provenanceOutcome, "verified");
   assert.equal(record.provenanceRepairStatus, "not_required");
   const restored = structuredClone(record);
-  restored.lastProvenanceReview = "2026-11-09";
+  restored.lastProvenanceReview = "2026-11-01";
   restored.provenanceReviewId = "LPR-001-D68";
   restored.provenanceOutcome = "discrepancies_corrected";
   restored.provenanceRepairStatus = "completed";
