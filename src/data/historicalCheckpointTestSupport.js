@@ -45,7 +45,7 @@ function withoutRogueV2Repair(record) {
 // D98 is a provenance-only PASS; rewind the D66 predecessor for frozen historical receipts.
 // Rewind the prospective D99 closure before restoring earlier historical receipts.
 // Frozen snapshots must continue to show the original unresolved D99 outcome.
-function withoutD99Closure(record) {
+function withoutD99Closure(withoutD100(record)) {
   if (record.id !== "FR-AM-0005" || record.mutationLog[0]?.id !== "M-027") return record;
   assert.equal(record.mutationLog[0].field, "provenance_review_completed");
   assert.equal(record.provenanceReviewId, "LPR-001-D99");
@@ -392,6 +392,24 @@ function withoutMutationOrderCleanup(record) {
   };
 }
 
+// D100 is an append-only provenance PASS; reconstruct D68 for frozen receipts.
+// This test-only rewind must not change the canonical record.
+function withoutD100(record) {
+  if (record.id !== "FR-BT-0004" || record.provenanceReviewId !== "LPR-001-D100") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-021");
+  assert.equal(record.mutationLog[0]?.field, "provenance_review");
+  assert.equal(record.mutationLog[0]?.from, "LPR-001-D68 discrepancies_corrected / completed");
+  assert.equal(record.mutationLog[0]?.to, "LPR-001-D100 verified / not_required");
+  assert.equal(record.provenanceOutcome, "verified");
+  assert.equal(record.provenanceRepairStatus, "not_required");
+  const restored = structuredClone(record);
+  restored.lastProvenanceReview = "2026-11-09";
+  restored.provenanceReviewId = "LPR-001-D68";
+  restored.provenanceOutcome = "discrepancies_corrected";
+  restored.provenanceRepairStatus = "completed";
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
     withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(record))))))))))))))))))))))
