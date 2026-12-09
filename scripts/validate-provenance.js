@@ -55,8 +55,8 @@ export function validateRecordProvenance(record) {
     if (!DATE_RE.test(record.lastProvenanceReview) || Number.isNaN(Date.parse(record.lastProvenanceReview))) {
       errors.push(`${record.id}.lastProvenanceReview must be a valid YYYY-MM-DD date`);
     }
-    if (!/^LPR-\d{3}-D\d{2}$/.test(record.provenanceReviewId)) {
-      errors.push(`${record.id}.provenanceReviewId must match LPR-NNN-DNN`);
+    if (!/^LPR-\d{3}-D\d{2,}$/.test(record.provenanceReviewId)) {
+      errors.push(`${record.id}.provenanceReviewId must match LPR-NNN-DNN (day sequence may exceed 99)`);
     }
     if (!REVIEW_OUTCOMES.has(record.provenanceOutcome)) {
       errors.push(`${record.id}.provenanceOutcome is not a governed value`);

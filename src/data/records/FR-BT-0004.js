@@ -16,10 +16,10 @@
 export const FR_BT_0004 = {
   id: "FR-BT-0004",
   programme: "PROG-BT",
-  lastProvenanceReview: "2026-11-01",
-  provenanceReviewId: "LPR-001-D68",
-  provenanceOutcome: "discrepancies_corrected",
-  provenanceRepairStatus: "completed",
+  lastProvenanceReview: "2026-12-07",
+  provenanceReviewId: "LPR-001-D100",
+  provenanceOutcome: "verified",
+  provenanceRepairStatus: "not_required",
 
   claim: {
     statement: "A blood-based liquid biopsy can reliably detect cancer before conventional clinical diagnosis.",
@@ -297,6 +297,7 @@ export const FR_BT_0004 = {
   ],
 
   mutationLog: [
+    { id: "M-021", date: "2026-12-07", field: "provenance_review", from: "LPR-001-D68 discrepancies_corrected / completed", to: "LPR-001-D100 verified / not_required", note: "LPR-001-D100 bounded re-review of all nine existing evidence instances (IN-001–IN-009). Existing structured citations and study/trial relationships retained; source checks reaffirmed the Diehl foundation, 2024 Illumina/GRAIL withdrawal chronology, ASCO LBA100 screen-detected versus total diagnoses, peer-reviewed NHS-Galleri primary and performance reports, and PATHFINDER 2 separate single-arm study. No newly established attribution requiring enrichment, material source/representation discrepancy, or new scientific evidence identified. No instance, assessment, stage, state or scientific text changed." },
     { id: "M-020", date: "2026-11-01", field: "evidence_admitted", from: "8 instances / 4 assessments; PATHFINDER 2 queued for Normal Record Review", to: "9 instances / 5 assessments; IN-009 and AS-005; FRAGMENTING / VS-04 retained", note: "Operator-approved source-verified PATHFINDER 2 admission. Distinct prospective single-arm cohort, not NHS-Galleri randomized efficacy replication. Source DOI 10.1038/s41591-026-04618-w; 32,007 performance set, 35,335 safety set; descriptive results and sponsor involvement noted; mortality/clinical utility unresolved." },
     { id: "M-019", date: "2026-11-01", field: "bounded_correction", from: "D68 three material representation discrepancies pending", to: "IN-001, IN-005, IN-006 corrected and AS-004 appended", note: "Operator-approved bounded repair: remove unsupported FDA-designation generalisation; add September 2024 EU withdrawal and primary source; distinguish screen-detected from total cancer diagnoses; append corrective assessment without rewriting AS-002. PATHFINDER 2 not admitted." },
     { id: "M-018", date: "2026-11-01", field: "provenance_review", from: "LPR-001-D28 discrepancies_corrected / completed", to: "LPR-001-D68 discrepancies_found / pending", note: "Second-cycle LPR-001 review of all eight existing instances, selected after verifying D67 persisted on canonical main. Five instances source-verified; three bounded material representation/attribution issues held for operator approval: IN-001 unsupported 2019 breakthrough-designation generalisation; IN-005 omitted 2024 EU withdrawal of Illumina/GRAIL divestment decision; IN-006 fourfold screen-detected versus overall cancer-detection conflation, also inherited by AS-002. No scientific text, vectors, sources, assessments, State or Stage altered. Distinct PATHFINDER 2 publication flagged for Normal Record Review, not admitted. Receipt docs/reviews/LPR-001-D68-FR-BT-0004-2026-11-01.json." },
