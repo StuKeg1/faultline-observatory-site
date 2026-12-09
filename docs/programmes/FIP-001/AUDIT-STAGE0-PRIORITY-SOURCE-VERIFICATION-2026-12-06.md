@@ -139,3 +139,35 @@ Read all 32 `src/data/records/FR-*.js` on the pinned commit. The field checks ar
 - **No changes to science, site, infrastructure or main.**
 
 **Recommended finite successor:** resolve production and MCP SHA retrieval, complete remaining not-checked source/PR cells (especially High/Medium), then issue a bounded independent Stage 0 acceptance assessment. Do not block an inventory baseline simply because later Stage 3 device and performance tests are not yet performed; log those as Stage 3 verification requirements.
+
+## F3-05 — Stage 1 bounded Pressure State audit (9 December 2026)
+
+**Scope:** test the 15 November finding that Pressure States rarely change; assess whether that alone proves defective state governance. **Source pin:** `main@57abaa340fc8a2339a2a4431049f862228bba681`. This is an evidence check, **not** permission to amend scientific assessments, states or FCIF.
+
+**Complete source census:** read all 32 canonical `src/data/records/FR-*.js` files; count `assessments[].pressureState` values in append-only chronological assessment order (not mutation logs or Verification Stage changes).
+
+| Measure | Result |
+|---|---:|
+| Canonical Frontier Records | 32 |
+| Records with exactly one assessment | 4 (FR-AM-0007, FR-AM-0008, FR-BT-0006, FR-BT-0007) |
+| Records with two or more assessments | 28 |
+| Multi-assessment records with no pressure-state transition | **26** |
+| Multi-assessment records with at least one transition | **2** |
+
+The two transition records are **FR-QE-0001** (`fragmenting → stabilising`) and **FR-AM-0001** (`emerging → fragmenting → collapsed`, then repeated `collapsed`). The 15 November auditor's **26/28** descriptive count is therefore reproducible as of the 9 December source pin. This census does **not** establish that any of the 26 unchanged judgments is wrong.
+
+**Governing semantic check:** `src/data/pressureStates.js` defines `fragmenting` as divergent or competing evidential interpretations and `stabilising` as an evidentiary picture where new evidence reinforces the existing assessment. `src/pages/Methodology.jsx` explicitly says states are **descriptive, not procedural or a mandatory sequence**: a record may remain in one state for years, revert, or move directly with evidence. Assessments may retain the state if reasoned; the Transition Feed is derived only from actual changes. **Reaffirmation is not intrinsically a defect** under the governing methodology.
+
+**Source-tested samples, selected for material evidence correction rather than randomly:**
+
+| Record and last assessment | Pressure State | Evidence-reasoning test |
+|---|---|---|
+| **FR-AI-0003 / AS-004** | Fragmenting throughout AS-001..004 | D34 reinterprets ROGUE/OTR evidence more cautiously and says generalisation relevance is indirect; retains heterogeneous failure modes rather than pretending prior causal support survives. |
+| **FR-AI-0005 / AS-003** | Fragmenting throughout AS-001..003 | Withdraws unsupported 2024–25 target-migration inference from IN-006, but still identifies non-convergence between capability gains and contested scaling/path sufficiency. |
+| **FR-AI-0006 / AS-005** | Fragmenting throughout AS-001..005 | Source corrections narrow earlier cross-scale mechanistic assertions; later IN-007 and IN-008 exert pressure in different directions while the definition of “same mechanism” remains contested. |
+| **FR-AI-0007 / AS-005** | Fragmenting throughout AS-001..005 | Correctness/novelty observations remain bounded; the latest assessment explicitly preserves the gap between benchmarked scientific judgment and fully autonomous problem selection. |
+| **FR-AI-0008 / AS-005** | Fragmenting throughout AS-001..005 | MASAI trial and later review materially changed **Verification Stage** (VS-03 → VS-05 → VS-04), yet the current warrant still distinguishes bounded specialist imaging performance from general deployment. Stage changes do not imply a Pressure State transition. |
+
+**Disposition:** **COUNT VERIFIED; GENERAL “STATE STICKINESS = DEFECT” INFERENCE NOT ESTABLISHED.** The five targeted examples contain explicit current assessment rationales sufficient to reject a mechanical “unchanged means wrong” rule. This is **not** an independent scientific merits re-adjudication of all 26 retained states; that would require individually scoped evidence review under the usual approval gates. No state changes, new assessments, scientific verdicts, FCIF alterations, workflow changes or production writes are authorised.
+
+**Finite next step, only if substantively warranted:** identify a specific record whose *current* state rationale contradicts admitted evidence or the FCIF definition; submit that record as a normal bounded scientific review candidate. Do not create a blanket state-transition target, “change rate” KPI or automatic stage movement requirement.
