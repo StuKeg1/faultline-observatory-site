@@ -26,7 +26,7 @@ test("same-date assessment identities remain distinct in canonical history", () 
   assert.equal(history.at(-2).id, "AS-004");
   assert.equal(history.at(-1).id, "AS-005");
   assert.match(currentAssessmentCitation(FR_BT_0004), /assessment AS-005 \(assessed 2026-11-01\)/);
-  assert.match(currentAssessmentCitation(FR_BT_0004), /Record as of M-020 \(2026-11-01\)/);
+  assert.match(currentAssessmentCitation(FR_BT_0004), /Record as of M-021 \(2026-12-07\)/);
 });
 test("legacy date never becomes a false issued date", () => {
   const historical = getAssessmentHistory(FR_QE_0003).find((assessment) => assessment.id === "AS-001");
