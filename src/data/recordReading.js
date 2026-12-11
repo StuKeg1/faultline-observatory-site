@@ -172,6 +172,57 @@ export function assessmentReadingView(record, assessment) {
   return { summary, assessorNote, changed: summary !== assessment.summary || assessorNote !== (assessment.assessorNote ?? "") };
 }
 
+/**
+ * F3-11 prospective reading notes for three preserved historical statements.
+ * Display-only. Fail closed unless the specific historical claim, corrected
+ * instance and documented mutation are present in the same canonical record.
+ * No current assessment, instance, or mutation is changed.
+ */
+export function historicalRepresentationNote(record, assessment) {
+  if (assessment.id !== "AS-001") return null;
+  const cases = {
+    "FR-AI-0001": {
+      original: "o3's 87.5% score on ARC-AGI",
+      instanceId: "IN-005",
+      corrected: "87.5% in a low-efficiency configuration using 1,024 samples and roughly 172 times the compute",
+      mutationId: "M-020",
+      mutationDate: "2026-11-30",
+      mutationField: "provenance_review",
+      text: "Historical figure qualification: this assessment quotes 87.5% without its test-time compute condition. The currently recorded ARC Prize evidence distinguishes 75.7% under the public leaderboard compute limit from 87.5% using 1,024 samples at roughly 172 times the compute. The historical assessment wording is preserved, not reaffirmed by this note.",
+      sourceLabel: "IN-005",
+    },
+    "FR-QE-0001": {
+      original: "exceeding the original quantum benchmark in both speed and fidelity",
+      instanceId: "IN-004",
+      corrected: "Higher XEB is the reported benchmark metric, not by itself proof of more faithful sampling",
+      mutationId: "M-010",
+      mutationDate: "2026-10-08",
+      mutationField: "reference_corrected",
+      text: "Historical metric qualification: “both speed and fidelity” is the originally recorded assessment wording. The later source-fidelity correction distinguishes the reported cross-entropy benchmark (XEB) from proof of more faithful sampling of the ideal distribution. See the corrected evidence instance and M-010; the original assessment is retained.",
+      sourceLabel: "IN-004",
+    },
+    "FR-AM-0002": {
+      original: "Berliner et al. (2019)",
+      instanceId: "IN-004",
+      corrected: "The legacy attribution to 'Berliner et al.' and the claim that the study acknowledged unexplained anomalous heat are withdrawn",
+      mutationId: "M-009",
+      mutationDate: "2026-09-09",
+      mutationField: "provenance_correction",
+      text: "Historical attribution correction: “Berliner” is the preserved legacy wording, not a current source citation. The authors are Berlinguette et al. (2019). The corrected record also withdraws the claim that their programme acknowledged unexplained anomalous calorimetric heat; it reported no cold-fusion effect. See IN-004 and M-009.",
+      sourceLabel: "IN-004",
+    },
+  };
+  const candidate = cases[record.id];
+  if (!candidate || !assessment.summary?.includes(candidate.original)) return null;
+  const instance = record.instances?.find(item => item.id === candidate.instanceId);
+  const mutation = record.mutationLog?.find(item => item.id === candidate.mutationId);
+  if (!instance?.description?.includes(candidate.corrected) ||
+      mutation?.date !== candidate.mutationDate ||
+      mutation?.field !== candidate.mutationField ||
+      !mutation.note) return null;
+  return { text: candidate.text, instanceId: candidate.sourceLabel, mutationId: candidate.mutationId };
+}
+
 /** A retrospective annotation must not masquerade as an original stage event. */
 export function chronologicalReadingAssessment(record, assessment) {
   if (record.id === "FR-AI-0008" && assessment.id === "AS-001" && assessment.verificationStageProvenance?.storedStage) {

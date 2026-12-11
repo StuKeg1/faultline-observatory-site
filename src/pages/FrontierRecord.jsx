@@ -17,7 +17,7 @@ import {
 } from "../data/derive.js";
 import { getEvidenceBrief } from "../data/evidenceBrief.js";
 import { getRecordLegibility } from "../data/recordLegibility.js";
-import { assessmentChangeLabel, questionDateText, evidencePolarity, evidenceRelationships, mutationFieldLabel, recordCodeExplanations, assessmentReadingView, chronologicalReadingAssessment, evidenceReadingStatus, mutationReceiptLinks } from "../data/recordReading.js";
+import { assessmentChangeLabel, questionDateText, evidencePolarity, evidenceRelationships, mutationFieldLabel, recordCodeExplanations, assessmentReadingView, chronologicalReadingAssessment, evidenceReadingStatus, mutationReceiptLinks, historicalRepresentationNote } from "../data/recordReading.js";
 import { getRecordReference } from "../data/recordReference.js";
 import { getPressureStateExplanation } from "../data/pressureStates.js";
 import { getAssessmentMutationReferenceReview } from "../data/assessmentMutationReferences.js";
@@ -42,6 +42,16 @@ function OriginalAssessmentWording({ assessment, reading }) {
     <p className="reading-note">Editorial rendering for clarity; the assessment is unchanged.</p>
     <details><summary>Original recorded wording</summary><p>{assessment.summary}</p>{assessment.assessorNote && <p>{assessment.assessorNote}</p>}</details>
   </div>;
+}
+
+function HistoricalRepresentationNote({ record, assessment }) {
+  const note = historicalRepresentationNote(record, assessment);
+  if (!note) return null;
+  return <p className="reading-note" role="note">
+    <strong>Later source clarification:</strong> {note.text}{" "}
+    <a href={`#evidence-${note.instanceId}`}>Corrected evidence {note.instanceId}</a>.{" "}
+    <a href="#s-mutations">Mutation log ({note.mutationId})</a>.
+  </p>;
 }
 
 function StageProvenanceMarker() {
@@ -303,6 +313,7 @@ function RecordLineage({ record }) {
                 <StateBadge pressureState={a.pressureState} />
               </div>
               <div className="tl-detail">{reading.summary}</div>
+               <HistoricalRepresentationNote record={record} assessment={a} />
               {a.assessorNote && (
                 <div className="tl-assessor-note">{reading.assessorNote}</div>
               )}
