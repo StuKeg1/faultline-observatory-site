@@ -411,7 +411,7 @@ function withoutD100(record) {
   return restored;
 }
 // D101 is a provenance-only PASS; rewind to the governed D69 state for frozen receipts.
-function withoutD101(withoutD102SourcePin(record)) {
+function withoutD101(record) {
   if (record.id !== "FR-AI-0004" || record.provenanceReviewId !== "LPR-001-D101") return record;
   assert.equal(record.mutationLog[0]?.id, "M-019");
   assert.equal(record.mutationLog[0]?.field, "provenance_review");
