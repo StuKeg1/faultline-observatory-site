@@ -411,7 +411,7 @@ function withoutD100(record) {
   return restored;
 }
 // D101 is a provenance-only PASS; rewind to the governed D69 state for frozen receipts.
-function withoutD101(record) {
+function withoutD101(withoutD102SourcePin(record)) {
   if (record.id !== "FR-AI-0004" || record.provenanceReviewId !== "LPR-001-D101") return record;
   assert.equal(record.mutationLog[0]?.id, "M-019");
   assert.equal(record.mutationLog[0]?.field, "provenance_review");
@@ -423,6 +423,15 @@ function withoutD101(record) {
   restored.provenanceOutcome = "verified";
   restored.provenanceRepairStatus = "not_required";
   restored.mutationLog.shift();
+  return restored;
+}
+// Rewind the authorised IN-007 URL pin only for frozen historical receipts.
+function withoutD102SourcePin(record) {
+  if (record.id !== "FR-AI-0006") return record;
+  const instance = record.instances.find(item => item.id === "IN-007");
+  if (instance?.sources?.[0]?.url !== "https://arxiv.org/abs/2605.17084v1") return record;
+  const restored = structuredClone(record);
+  restored.instances.find(item => item.id === "IN-007").sources[0].url = "https://arxiv.org/abs/2605.17084";
   return restored;
 }
 function atReceipt(record) {
