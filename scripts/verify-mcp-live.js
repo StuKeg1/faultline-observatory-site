@@ -27,21 +27,15 @@ export function assertProgrammeParity(programmes) {
     recordCount: ALL_RECORDS.filter(r => r.programme === p.id).length })), "MCP programme metadata differs");
 }
 
-export async function verifyMcpLive({ endpoint = "https://mcp.faultlinewatch.com/mcp", commit,
-  attempts = 30, intervalMs = 2000 } = {}) {
+async function verifyMcpOnce({ endpoint, commit }) {
+  // A matching fingerprint is necessary but insufficient: a subsequent MCP
+  // handshake may still reach an older Worker version during rollout.
   const fingerprint = new URL("/deployment.json", endpoint);
-  let lastError;
-  for (let attempt = 0; attempt < attempts; attempt++) {
-    try {
-      const response = await fetch(fingerprint, { signal: AbortSignal.timeout(10000), cache: "no-store" });
-      assert.equal(response.status, 200);
-      assertDeployment(await response.json(), commit);
-      lastError = null;
-      break;
-    } catch (error) { lastError = error; }
-    if (attempt + 1 < attempts) await new Promise(resolve => setTimeout(resolve, intervalMs));
-  }
-  if (lastError) throw lastError;
+  const response = await fetch(fingerprint, {
+    signal: AbortSignal.timeout(10000), cache: "no-store",
+  });
+  assert.equal(response.status, 200, "MCP deployment fingerprint must return 200");
+  assertDeployment(await response.json(), commit);
   const client = new Client({ name: "faultline-live-verifier", version: "1.0.0" });
   const call = async (name, args = {}) => {
     const result = await client.callTool({ name, arguments: args });
@@ -75,6 +69,81 @@ export async function verifyMcpLive({ endpoint = "https://mcp.faultlinewatch.com
       reference.field === "assessments.AS-001.summary" && reference.assessmentStatus === "historical"));
     console.log(`MCP live parity passed: ${commit}, ${ALL_RECORDS.length} complete records, ${PROGRAMMES.length} programmes, five tools.`);
   } finally { await client.close(); }
+}
+
+/**
+ * Retry the entire fingerprint + MCP protocol + canonical parity sequence.
+ * The old gate retried only /deployment.json; it could pass that step while
+ * faultline_about still returned an older deployment. Never weaken equality.
+ */
+export async function retryCompleteMcpCheck({
+  check, attempts = 30, intervalMs = 2000,
+  sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
+  onRetry = () => {},
+} = {}) {
+  if (typeof check !== "function") throw new TypeError("check must be a function");
+  if (!Number.isInteger(attempts) || attempts < 1) throw new RangeError("attempts must be positive");
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      return await check(attempt);
+    } catch (error) {
+      lastError = error;
+      if (attempt === attempts) break;
+      onRetry(error, attempt, attempts);
+      await sleep(intervalMs);
+    }
+  }
+  throw lastError;
+}
+
+/** Diagnostic only: never substitutes for full canonical equality verification. */
+export async function probeMcpEndpoint(endpoint) {
+  const result = { endpoint, fingerprint: null, about: null, error: null };
+  try {
+    const response = await fetch(new URL("/deployment.json", endpoint), {
+      cache: "no-store", signal: AbortSignal.timeout(10000),
+    });
+    result.fingerprint = response.ok ? (await response.json()).commit ?? null : `HTTP ${response.status}`;
+  } catch (error) {
+    result.error = `fingerprint: ${error.message}`;
+  }
+  const client = new Client({ name: "faultline-deployment-probe", version: "1.0.0" });
+  try {
+    await client.connect(new StreamableHTTPClientTransport(new URL(endpoint), {
+      requestInit: { signal: AbortSignal.timeout(20000) },
+    }));
+    const response = await client.callTool({ name: "faultline_about", arguments: {} });
+    assert.ok(!response.isError, "faultline_about returned an error");
+    result.about = JSON.parse(response.content.find(item => item.type === "text").text).deploymentCommit ?? null;
+  } catch (error) {
+    result.error = [result.error, `faultline_about: ${error.message}`].filter(Boolean).join("; ");
+  } finally {
+    try { await client.close(); } catch { /* Probe cleanup only. */ }
+  }
+  return result;
+}
+
+export async function verifyMcpLive({ endpoint = "https://mcp.faultlinewatch.com/mcp", commit,
+  attempts = 30, intervalMs = 2000, diagnose = true } = {}) {
+  try {
+    await retryCompleteMcpCheck({
+      attempts, intervalMs,
+      check: () => verifyMcpOnce({ endpoint, commit }),
+      onRetry: (error, attempt, total) => {
+        console.warn(`MCP parity attempt ${attempt}/${total} did not pass: ${error.message}`);
+      },
+    });
+  } catch (error) {
+    if (diagnose) {
+      // Include both the custom domain and direct Worker address so routing
+      // mismatches are visible in a failed CI job without Cloudflare access.
+      const urls = [...new Set([endpoint, "https://faultline-mcp.sjoerdkeg.workers.dev/mcp"])];
+      const results = await Promise.all(urls.map(probeMcpEndpoint));
+      console.error("MCP endpoint diagnostics (not acceptance):", JSON.stringify(results));
+    }
+    throw error;
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

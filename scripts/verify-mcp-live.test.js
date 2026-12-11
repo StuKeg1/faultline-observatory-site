@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS, PROGRAMMES } from "../src/data/corpus.js";
-import { assertDeployment, assertRecordParity, assertProgrammeParity, expectedFullRecord } from "./verify-mcp-live.js";
+import { assertDeployment, assertRecordParity, assertProgrammeParity, expectedFullRecord, retryCompleteMcpCheck } from "./verify-mcp-live.js";
 
 test("live MCP gate rejects a stale fingerprint even when the corpus count matches", () => {
   const commit = "a".repeat(40);
@@ -29,4 +29,46 @@ test("live MCP gate checks programme boundaries and metadata", () => {
   assertProgrammeParity(programmes);
   programmes[0].recordCount++;
   assert.throws(() => assertProgrammeParity(programmes));
+});
+
+test("full MCP parity is retried even when the fingerprint already matches", async () => {
+  const expected = "a".repeat(40);
+  const previous = "b".repeat(40);
+  const observations = [];
+  const sleeps = [];
+  const result = await retryCompleteMcpCheck({
+    attempts: 3, intervalMs: 5,
+    sleep: async ms => { sleeps.push(ms); },
+    onRetry: (error, attempt) => observations.push({ message: error.message, attempt }),
+    check: async attempt => {
+      // Simulate the observed failure: HTTP fingerprint is current each time,
+      // but the first MCP faultline_about response still reports the old version.
+      assertDeployment({ commit: expected, canonical: true }, expected);
+      assert.equal(attempt === 1 ? previous : expected, expected, "MCP about reports stale version");
+      return "full parity passed";
+    },
+  });
+  assert.equal(result, "full parity passed");
+  assert.deepEqual(sleeps, [5]);
+  assert.equal(observations.length, 1);
+  assert.match(observations[0].message, /stale version/);
+});
+
+test("retry gate fails closed after bounded stale MCP protocol responses", async () => {
+  let checks = 0;
+  await assert.rejects(() => retryCompleteMcpCheck({
+    attempts: 3,
+    intervalMs: 0,
+    sleep: async () => {},
+    check: async () => {
+      checks++;
+      assert.equal("old", "new", "MCP about mismatch");
+    },
+  }), /MCP about mismatch/);
+  assert.equal(checks, 3);
+});
+
+test("retry gate rejects invalid configuration and propagates parity errors", async () => {
+  await assert.rejects(() => retryCompleteMcpCheck({ attempts: 0, check: async () => {} }), /attempts/);
+  await assert.rejects(() => retryCompleteMcpCheck({ attempts: 1, check: async () => { throw Error("record field mismatch"); } }), /record field mismatch/);
 });
