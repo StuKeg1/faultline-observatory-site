@@ -2,9 +2,35 @@ import { historicalRecord } from "./historicalCheckpointTestSupport.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
-import { getRecordUpdateSummary, assessmentChangeLabel, evidencePolarity, evidenceRelationships, questionDateText, mutationFieldLabel, recordCodeExplanations, assessmentReadingView, chronologicalReadingAssessment, evidenceReadingStatus, mutationReceiptLinks } from "./recordReading.js";
+import { getRecordUpdateSummary, assessmentChangeLabel, evidencePolarity, evidenceRelationships, questionDateText, mutationFieldLabel, recordCodeExplanations, assessmentReadingView, chronologicalReadingAssessment, evidenceReadingStatus, mutationReceiptLinks, historicalRepresentationNote } from "./recordReading.js";
 import { getAssessmentHistory } from "./derive.js";
 import { CURRENT_PRESSURE_STATES, getPressureStateExplanation } from "./pressureStates.js";
+
+
+test("F3-11 historical clarification is narrow, source-guarded and non-mutating", () => {
+  const before = JSON.stringify(ALL_RECORDS);
+  const cases = [
+    ["FR-AI-0001", "AS-001", "172 times the compute", "IN-005", "M-020"],
+    ["FR-QE-0001", "AS-001", "XEB", "IN-004", "M-010"],
+    ["FR-AM-0002", "AS-001", "Berlinguette", "IN-004", "M-009"],
+  ];
+  for (const [recordId, assessmentId, qualifier, instanceId, mutationId] of cases) {
+    const record = ALL_RECORDS.find(item => item.id === recordId);
+    const assessment = record.assessments.find(item => item.id === assessmentId);
+    const note = historicalRepresentationNote(record, assessment);
+    assert.ok(note, `${recordId} must have a verified correction context`);
+    assert.match(note.text, new RegExp(qualifier));
+    assert.equal(note.instanceId, instanceId);
+    assert.equal(note.mutationId, mutationId);
+    assert.equal(historicalRepresentationNote(record, { ...assessment, id: "AS-999" }), null);
+    assert.equal(historicalRepresentationNote({ ...record, instances: record.instances.filter(i => i.id !== instanceId) }, assessment), null);
+    assert.equal(historicalRepresentationNote({ ...record, mutationLog: record.mutationLog.filter(m => m.id !== mutationId) }, assessment), null);
+    assert.equal(historicalRepresentationNote(record, { ...assessment, summary: "Unrelated statement" }), null);
+  }
+  const unrelated = ALL_RECORDS.find(item => item.id === "FR-AM-0001");
+  assert.equal(historicalRepresentationNote(unrelated, unrelated.assessments[0]), null);
+  assert.equal(JSON.stringify(ALL_RECORDS), before, "all preserved science data must remain unchanged");
+});
 
 test("AGI context acknowledges the completed repair only with its recorded completion", () => {
   const record = ALL_RECORDS.find(r => r.id === "FR-AI-0005");
