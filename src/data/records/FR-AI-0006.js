@@ -126,7 +126,7 @@ export const FR_AI_0006 = {
       sources: [
         {
           citation: "Xu, W. (2026), Scale Determines Whether Language Models Organize Representation Geometry for Prediction, arXiv:2605.17084v1.",
-          url: "https://arxiv.org/abs/2605.17084",
+          url: "https://arxiv.org/abs/2605.17084v1",
           locator: "Abstract; §§4–5; seven-model Pythia scale sweep; cross-architecture validation; limitations",
         },
       ],
