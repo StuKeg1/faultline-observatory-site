@@ -114,7 +114,7 @@ export async function probeMcpEndpoint(endpoint) {
       requestInit: { signal: AbortSignal.timeout(20000) },
     }));
     const response = await client.callTool({ name: "faultline_about", arguments: {} });
-    assert.equal(response.isError, false);
+    assert.ok(!response.isError, "faultline_about returned an error");
     result.about = JSON.parse(response.content.find(item => item.type === "text").text).deploymentCommit ?? null;
   } catch (error) {
     result.error = [result.error, `faultline_about: ${error.message}`].filter(Boolean).join("; ");
