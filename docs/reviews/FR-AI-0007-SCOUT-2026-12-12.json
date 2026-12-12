@@ -8,8 +8,8 @@
   "scoutPinnedCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
   "baseCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
   "originalRecordBlob": "595df134e4a750b1aff60657ec4013f3f0a21b80",
-  "implementationRecordCommit": "7748c9101b08dc7ec911713c43b678e0eee83e88",
-  "implementationRecordBlob": "ed00d50fe0454e8d8ea943bf7ce1418800e9f528",
+  "implementationRecordCommit": "a8e976a7a354ea216fc12c635073703c3ea16099",
+  "implementationRecordBlob": "pending current GitHub blob readback",
   "review": [
     {
       "flag": "2026-12-12-01",
@@ -36,6 +36,38 @@
   ],
   "changes": [
     {
+      "fieldPath": "instances.19",
+      "previous": null,
+      "current": "IN-020"
+    },
+    {
+      "fieldPath": "instances.20",
+      "previous": null,
+      "current": "IN-021"
+    }
+  ],
+  "protected": {
+    "canonicalClaimUnchanged": true,
+    "existingInstancesUnchanged": true,
+    "assessmentsUnchanged": true,
+    "pressureState": "fragmenting",
+    "verificationStage": "VS-03",
+    "openQuestionsUnchanged": true,
+    "mechanismsUnchanged": true
+  },
+  "implementationStatus": "Proposed on PR branch, corrected after independent review; not merged",
+  "websiteDeployment": "Not started",
+  "sourcePostDiscovery": "Not triggered until merged and verified live",
+  "publication": "Not authorised",
+  "reviewStatus": "Independent review identified C1-C3 and N1-N2; corrected PR head awaiting targeted independent recheck; do not merge yet",
+  "originalRecordHash": "6936073a73d4ad6506f0e9a00d9e014fe99571a950b4a608811e162d182f9eb3",
+  "currentRecordHash": "42b047d1a1fd9e57e342487d55b1027faf83647468c4710cc7d96bbe3bd863a5",
+  "mutationIds": [
+    "M-034",
+    "M-035"
+  ],
+  "implementationFiles": [
+    {
       "path": "src/data/records/FR-AI-0007.js",
       "kind": "instance append",
       "instances": [
@@ -52,18 +84,17 @@
       "kind": "implementation receipt"
     }
   ],
-  "protected": {
-    "canonicalClaimUnchanged": true,
-    "existingInstancesUnchanged": true,
-    "assessmentsUnchanged": true,
-    "pressureState": "fragmenting",
-    "verificationStage": "VS-03",
-    "openQuestionsUnchanged": true,
-    "mechanismsUnchanged": true
-  },
-  "implementationStatus": "Proposed on PR branch; not yet merged",
-  "websiteDeployment": "Not started",
-  "sourcePostDiscovery": "Not triggered until merged and verified live",
-  "publication": "Not authorised",
-  "reviewStatus": "Awaiting independent PR review and required merge authorization"
+  "correctiveReview": {
+    "date": "2026-12-12",
+    "verdict": "MATERIAL CORRECTION REQUIRED",
+    "independentHeadReviewed": "0a13e41ea08e3958992aee923f24c940640aca3b",
+    "corrections": [
+      "C1 correct instances array",
+      "C2 later-record receipt and hashes",
+      "C3 record-reading test date",
+      "N1 mutation from IN-019",
+      "N2 distinguish two randomised experiments"
+    ],
+    "optionalNotApplied": "N3 second benchmark-positive case omitted; optional, avoiding extra unreviewed evidence expansion"
+  }
 }
