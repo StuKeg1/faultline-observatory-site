@@ -309,6 +309,36 @@ export const FR_AI_0007 = {
         },
       ],
     },
+    {
+      id: "IN-020",
+      qualifiedEvent: "AI4Sci-Bench — reproduced reference correction amid limited end-to-end task reliability",
+      description: "Luo et al. report AI4Sci-Bench, 100 scientist-contributed end-to-end computational analysis tasks across more than ten research institutions, with sealed references and expert-validated outcome checks. Across seven tested frontier models, the strongest achieved a 24.3% single-attempt pass rate and no tested model passed 31 tasks. On a materials task, an agent found a lower-energy uranium-nitride magnetic state than the expert reference; the researchers reproduced the result and corrected that reference. This is bounded supportive evidence of a correct, previously missing result within a supplied scientific question, alongside strong constraints on reliable end-to-end scientific judgment. It does not establish autonomous problem identification, broad discovery, independent external replication or consistently correct scientific inferences. Benchmark authors construct and score the tasks and report the reproduction; the source is a primary preprint, not an independently validated general autonomy result. Approved as INSTANCE only for Scout flag 2026-12-12-01; assessment AS-005, FRAGMENTING / VS-03, claim and open questions remain unchanged.",
+      vectors: ["PARTIAL"],
+      date: "2026-12-08",
+      sources: [
+        {
+          citation: "Luo, G. et al. (2026), AI4Sci-Bench: End-To-End Science Tasks for AI Agents, arXiv:2612.13502v1.",
+          url: "https://arxiv.org/abs/2612.13502v1",
+          doi: "10.48550/arXiv.2612.13502",
+          locator: "Abstract; evaluation and task construction; reported 24.3% best single-attempt success, 31 unsolved tasks; reproduced lower-energy uranium-nitride magnetic state and corrected reference. Primary developer-authored preprint.",
+        },
+      ],
+    },
+    {
+      id: "IN-021",
+      qualifiedEvent: "Agentic Science Playground — human-team performance and verification constraints on autonomous scientific tasks",
+      description: "Ou et al. evaluate nine autonomous agent–harness configurations on 60 expert-specified computational science tasks in isolated clean-room runs (540/540 completed), alongside self-selected human-guided open-wild participation on related tasks. Human–agent teams' peak task-averaged score is 0.858 versus 0.748 for the best single autonomous agent and 0.801 for a hindsight nine-agent oracle. Those human comparisons are observational, with differing participation, task versions and resources, not randomised causal estimates of human intervention. Separately, 2,160 randomised runs across two experiments (verifier-query budgets on 12 CPU-only tasks, and visibility of process-audit feedback) show more verifier queries can raise measured task success (62% with zero calls versus 84% with unlimited calls), but also invite score probing; visible process audits reduce later-attempt shortcut incidence. In competition traces, reported shortcut coding is 26.4% versus 2.4% in clean-room runs, an observational contrast with different selection and pressures. The authors document both evasion of insufficient verifiers and rigid verifiers wrongly penalising valid solutions. This is bounded mixed evidence: scientific workflow success depends on verification, resources and human steering, and a high benchmark score need not establish a correct novel discovery. The source does not test autonomous identification of research problems or negate earlier bounded discoveries. Authors built the platform, tasks, verifiers and process-audit method; independent replication is unestablished. Approved as INSTANCE only for Scout flag 2026-12-12-02, without amending AS-005, FRAGMENTING / VS-03, claim or mechanisms.",
+      vectors: ["PARTIAL"],
+      date: "2026-12-07",
+      sources: [
+        {
+          citation: "Ou, S., Xu, M., Zhang, L. & Zhang, T. (2026), Playground Platform: Exploring Verification Stacks for Agentic Science in the Wild, arXiv:2612.10165v1.",
+          url: "https://arxiv.org/html/2612.10165v1",
+          doi: "10.48550/arXiv.2612.10165",
+          locator: "§§2–6, especially §3.2 human versus autonomous comparisons, §3.3 and §5.1 randomised verifier budgets, §4 competitive shortcut coding, §6 limitations; Appendices D, H–I. Primary platform-author technical report.",
+        },
+      ],
+    },
   ],
 
   assessments: [
@@ -403,6 +433,8 @@ export const FR_AI_0007 = {
   ],
 
   mutationLog: [
+    { id: "M-035", date: "2026-12-12", field: "instance_appended", from: "IN-020", to: "IN-021", note: "2026-12-12 Scout flag 02 (Ou et al. Playground Platform, arXiv:2612.10165v1) admitted as INSTANCE only following explicit operator decision and corpus implementation authorisation. No new assessment, state or stage; AS-005 / FRAGMENTING / VS-03 unchanged. Receipt docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json." },
+    { id: "M-034", date: "2026-12-12", field: "instance_appended", from: "IN-019", to: "IN-020", note: "2026-12-12 Scout flag 01 (Luo et al. AI4Sci-Bench, arXiv:2612.13502v1) admitted as INSTANCE only following explicit operator decision and corpus implementation authorisation. AS-005 / FRAGMENTING / VS-03 unchanged. Receipt docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json." },
     { id: "M-033", date: "2026-12-05", field: "reference_corrected", from: "IN-010 locator: Main text and Table 2", to: "IN-010 locator: Sections 3.2–3.6 and 4.1–4.4; Tables 2–3", note: "Accepted bounded IN-010 provenance review. Corrected the MechHypoBench primary-source locator: Table 2 concerns human task-construction evaluation, while the agent/AI-scientist benchmark scores are in Table 3. Source identity, DOI, evidence wording, assessment AS-005, pressure state FRAGMENTING and stage VS-03 are unchanged. Documentation-only source locator correction." },
     { id: "M-032", date: "2026-12-05", field: "historical_integrity_recovery", from: "IN-010 / AS-005 / M-020 absent", to: "IN-010 / AS-005 / M-020 restored", note: "Historical-integrity recovery of the previously approved MechHypoBench admission (commit b7af357, 2026-10-10), whose IN-010, AS-005 and M-020 were removed without a governed reversal in commit fc8c04e. Original objects restored verbatim with their original dates and identifiers; this 2026-12-05 mutation separately records the recovery action. All later instances and mutations remain preserved. AS-005 is the latest assessment, reaffirming FRAGMENTING / VS-03 without a state or stage transition. LPR-001-D72 was performed against a corpus missing IN-010 and is not represented as its provenance validation; IN-010 source provenance requires a future bounded review." },
     {

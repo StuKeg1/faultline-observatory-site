@@ -1,0 +1,101 @@
+{
+  "id": "FR-AI-0007-SCOUT-2026-12-12",
+  "date": "2026-12-12",
+  "recordId": "FR-AI-0007",
+  "scout": "https://docs.google.com/document/d/1sQNxMbeyGqhp5uCc6X487L-TIDBcAdJItEsvp46azIY/edit",
+  "completionRecord": "https://docs.google.com/document/d/1DPpW9MZVjxPWo_I2wcRwe4IibOKmndEt0QFFOwmS__g/edit",
+  "method": "Post-Scout Human Record Review v1.6",
+  "scoutPinnedCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
+  "baseCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
+  "originalRecordBlob": "595df134e4a750b1aff60657ec4013f3f0a21b80",
+  "implementationRecordCommit": "a8e976a7a354ea216fc12c635073703c3ea16099",
+  "implementationRecordBlob": "beb431c9bfb35ed1241f2a4c4d4ebd3fba6deb6b",
+  "review": [
+    {
+      "flag": "2026-12-12-01",
+      "source": "https://arxiv.org/abs/2612.13502v1",
+      "survivingRecord": "FR-AI-0007",
+      "operatorDecision": "INSTANCE",
+      "operatorQualification": "Do not implement until separately authorised",
+      "corpusImplementationAuthorisation": "AUTHORISE CORPUS IMPLEMENTATION FOR ALL APPROVED 2026-12-12 FLAGS.",
+      "instance": "IN-020",
+      "mutation": "M-034",
+      "newAssessment": false
+    },
+    {
+      "flag": "2026-12-12-02",
+      "source": "https://arxiv.org/html/2612.10165v1",
+      "survivingRecord": "FR-AI-0007",
+      "operatorDecision": "INSTANCE",
+      "operatorQualification": "Do not implement until separately authorised",
+      "corpusImplementationAuthorisation": "AUTHORISE CORPUS IMPLEMENTATION FOR ALL APPROVED 2026-12-12 FLAGS.",
+      "instance": "IN-021",
+      "mutation": "M-035",
+      "newAssessment": false
+    }
+  ],
+  "changes": [
+    {
+      "fieldPath": "instances.19",
+      "previous": null,
+      "current": "IN-020"
+    },
+    {
+      "fieldPath": "instances.20",
+      "previous": null,
+      "current": "IN-021"
+    }
+  ],
+  "protected": {
+    "canonicalClaimUnchanged": true,
+    "existingInstancesUnchanged": true,
+    "assessmentsUnchanged": true,
+    "pressureState": "fragmenting",
+    "verificationStage": "VS-03",
+    "openQuestionsUnchanged": true,
+    "mechanismsUnchanged": true
+  },
+  "implementationStatus": "Proposed on PR branch, corrected after independent review; not merged",
+  "websiteDeployment": "Not started",
+  "sourcePostDiscovery": "Not triggered until merged and verified live",
+  "publication": "Not authorised",
+  "reviewStatus": "Independent targeted recheck ACCEPT WITH IMMATERIAL CORRECTIONS at 438b18e; I1 receipt placeholder corrected before merge. All material corrections accepted. Operator previously authorised implementation and merge.",
+  "originalRecordHash": "6936073a73d4ad6506f0e9a00d9e014fe99571a950b4a608811e162d182f9eb3",
+  "currentRecordHash": "42b047d1a1fd9e57e342487d55b1027faf83647468c4710cc7d96bbe3bd863a5",
+  "mutationIds": [
+    "M-034",
+    "M-035"
+  ],
+  "implementationFiles": [
+    {
+      "path": "src/data/records/FR-AI-0007.js",
+      "kind": "instance append",
+      "instances": [
+        "IN-020",
+        "IN-021"
+      ],
+      "mutationIds": [
+        "M-034",
+        "M-035"
+      ]
+    },
+    {
+      "path": "docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json",
+      "kind": "implementation receipt"
+    }
+  ],
+  "correctiveReview": {
+    "date": "2026-12-12",
+    "verdict": "MATERIAL CORRECTION REQUIRED",
+    "independentHeadReviewed": "0a13e41ea08e3958992aee923f24c940640aca3b",
+    "corrections": [
+      "C1 correct instances array",
+      "C2 later-record receipt and hashes",
+      "C3 record-reading test date",
+      "N1 mutation from IN-019",
+      "N2 distinguish two randomised experiments"
+    ],
+    "optionalNotApplied": "N3 second benchmark-positive case omitted; optional, avoiding extra unreviewed evidence expansion",
+    "immaterialFollowUp": "I1 fixed: implementationRecordBlob set to verified record blob beb431c9bfb35ed1241f2a4c4d4ebd3fba6deb6b"
+  }
+}
