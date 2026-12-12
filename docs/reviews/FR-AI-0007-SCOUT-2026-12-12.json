@@ -1,0 +1,69 @@
+{
+  "id": "FR-AI-0007-SCOUT-2026-12-12",
+  "date": "2026-12-12",
+  "recordId": "FR-AI-0007",
+  "scout": "https://docs.google.com/document/d/1sQNxMbeyGqhp5uCc6X487L-TIDBcAdJItEsvp46azIY/edit",
+  "completionRecord": "https://docs.google.com/document/d/1DPpW9MZVjxPWo_I2wcRwe4IibOKmndEt0QFFOwmS__g/edit",
+  "method": "Post-Scout Human Record Review v1.6",
+  "scoutPinnedCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
+  "baseCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
+  "originalRecordBlob": "595df134e4a750b1aff60657ec4013f3f0a21b80",
+  "implementationRecordCommit": "7748c9101b08dc7ec911713c43b678e0eee83e88",
+  "implementationRecordBlob": "ed00d50fe0454e8d8ea943bf7ce1418800e9f528",
+  "review": [
+    {
+      "flag": "2026-12-12-01",
+      "source": "https://arxiv.org/abs/2612.13502v1",
+      "survivingRecord": "FR-AI-0007",
+      "operatorDecision": "INSTANCE",
+      "operatorQualification": "Do not implement until separately authorised",
+      "corpusImplementationAuthorisation": "AUTHORISE CORPUS IMPLEMENTATION FOR ALL APPROVED 2026-12-12 FLAGS.",
+      "instance": "IN-020",
+      "mutation": "M-034",
+      "newAssessment": false
+    },
+    {
+      "flag": "2026-12-12-02",
+      "source": "https://arxiv.org/html/2612.10165v1",
+      "survivingRecord": "FR-AI-0007",
+      "operatorDecision": "INSTANCE",
+      "operatorQualification": "Do not implement until separately authorised",
+      "corpusImplementationAuthorisation": "AUTHORISE CORPUS IMPLEMENTATION FOR ALL APPROVED 2026-12-12 FLAGS.",
+      "instance": "IN-021",
+      "mutation": "M-035",
+      "newAssessment": false
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/data/records/FR-AI-0007.js",
+      "kind": "instance append",
+      "instances": [
+        "IN-020",
+        "IN-021"
+      ],
+      "mutationIds": [
+        "M-034",
+        "M-035"
+      ]
+    },
+    {
+      "path": "docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json",
+      "kind": "implementation receipt"
+    }
+  ],
+  "protected": {
+    "canonicalClaimUnchanged": true,
+    "existingInstancesUnchanged": true,
+    "assessmentsUnchanged": true,
+    "pressureState": "fragmenting",
+    "verificationStage": "VS-03",
+    "openQuestionsUnchanged": true,
+    "mechanismsUnchanged": true
+  },
+  "implementationStatus": "Proposed on PR branch; not yet merged",
+  "websiteDeployment": "Not started",
+  "sourcePostDiscovery": "Not triggered until merged and verified live",
+  "publication": "Not authorised",
+  "reviewStatus": "Awaiting independent PR review and required merge authorization"
+}
