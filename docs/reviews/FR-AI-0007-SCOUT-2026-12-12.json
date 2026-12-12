@@ -9,7 +9,7 @@
   "baseCommit": "dfe7d63c224a932341459356f640eaf670a2455a",
   "originalRecordBlob": "595df134e4a750b1aff60657ec4013f3f0a21b80",
   "implementationRecordCommit": "a8e976a7a354ea216fc12c635073703c3ea16099",
-  "implementationRecordBlob": "pending current GitHub blob readback",
+  "implementationRecordBlob": "beb431c9bfb35ed1241f2a4c4d4ebd3fba6deb6b",
   "review": [
     {
       "flag": "2026-12-12-01",
@@ -59,7 +59,7 @@
   "websiteDeployment": "Not started",
   "sourcePostDiscovery": "Not triggered until merged and verified live",
   "publication": "Not authorised",
-  "reviewStatus": "Independent review identified C1-C3 and N1-N2; corrected PR head awaiting targeted independent recheck; do not merge yet",
+  "reviewStatus": "Independent targeted recheck ACCEPT WITH IMMATERIAL CORRECTIONS at 438b18e; I1 receipt placeholder corrected before merge. All material corrections accepted. Operator previously authorised implementation and merge.",
   "originalRecordHash": "6936073a73d4ad6506f0e9a00d9e014fe99571a950b4a608811e162d182f9eb3",
   "currentRecordHash": "42b047d1a1fd9e57e342487d55b1027faf83647468c4710cc7d96bbe3bd863a5",
   "mutationIds": [
@@ -95,6 +95,7 @@
       "N1 mutation from IN-019",
       "N2 distinguish two randomised experiments"
     ],
-    "optionalNotApplied": "N3 second benchmark-positive case omitted; optional, avoiding extra unreviewed evidence expansion"
+    "optionalNotApplied": "N3 second benchmark-positive case omitted; optional, avoiding extra unreviewed evidence expansion",
+    "immaterialFollowUp": "I1 fixed: implementationRecordBlob set to verified record blob beb431c9bfb35ed1241f2a4c4d4ebd3fba6deb6b"
   }
 }
