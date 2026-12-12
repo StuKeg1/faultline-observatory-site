@@ -425,9 +425,18 @@ function withoutD101(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// Rewind the authorised IN-007 URL pin only for frozen historical receipts.
+function withoutD102SourcePin(record) {
+  if (record.id !== "FR-AI-0006") return record;
+  const instance = record.instances.find(item => item.id === "IN-007");
+  if (instance?.sources?.[0]?.url !== "https://arxiv.org/abs/2605.17084v1") return record;
+  const restored = structuredClone(record);
+  restored.instances.find(item => item.id === "IN-007").sources[0].url = "https://arxiv.org/abs/2605.17084";
+  return restored;
+}
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(record))))))))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(record)))))))))))))))))))))))))
   );
 }
 
