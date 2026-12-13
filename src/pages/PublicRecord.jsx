@@ -117,6 +117,11 @@ function TrajectoryPreview({ selection }) {
       ? `${historicalInterval.calendarMonths} calendar-month boundaries between recorded dates.`
       : `Duration not verified: uncertain date provenance for ${historicalInterval.uncertainEndpoints.join(", ")}.`}`
     : null;
+  const intervalSummary = historicalInterval
+    ? historicalInterval.verifiedDuration
+      ? `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · ${historicalInterval.calendarMonths} calendar-month boundaries.`
+      : `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · date uncertain (legacy); duration unverified.`
+    : null;
 
   return (
     <div className="pr-preview pr-trajectory-preview">
@@ -158,14 +163,15 @@ function TrajectoryPreview({ selection }) {
         <time dateTime={first.date}>{first.date}</time>
         <time dateTime={last.date}>{last.date}</time>
       </div>
-      {intervalExplanation && (
-        <p className="pr-trajectory-interval">
-          {intervalExplanation} Historical interval; not time since the latest assessment or a measure of unreviewed evidence.
+      {intervalSummary && (
+        <p className="pr-trajectory-interval" title={intervalExplanation}>
+          {intervalSummary}
+          <span className="pr-trajectory-interval-note">Not time since the latest assessment.</span>
         </p>
       )}
       <p className="pr-trajectory-text">
-        <span>Chronological stages</span>
-        {sequence.join(" → ")}
+        <span>Recorded assessment history</span>
+        {events.length} assessments · latest {last.date} ({last.verificationStage})
       </p>
     </div>
   );

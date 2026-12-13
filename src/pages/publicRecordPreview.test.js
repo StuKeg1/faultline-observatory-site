@@ -135,7 +135,13 @@ test("F1-03: no interval for sparse, malformed, reversed or same-month dates", (
 test("F1-03: source rendering labels a historical interval and retains accessible explanation", () => {
   const source = readFileSync(new URL("./PublicRecord.jsx", import.meta.url), "utf8");
   assert.match(source, /getHistoricalAssessmentInterval\(record\.id, events\)/);
-  assert.match(source, /Historical interval; not time since the latest assessment or a measure of unreviewed evidence/);
+  assert.match(source, /Not time since the latest assessment/);
+  assert.match(source, /Historical interval: /);
+  assert.match(source, /aria-label=\{`\$\{record\.id\} trajectory:/);
+  assert.match(source, /title=\{intervalExplanation\}/);
+  assert.match(source, /Recorded assessment history/);
+  assert.doesNotMatch(source, /\{sequence\.join\(" → "\)\}/);
+  assert.doesNotMatch(source, /\{intervalExplanation\} Historical interval/);
   assert.match(source, /date uncertain \(legacy\)/);
   assert.doesNotMatch(source, /-month assessment gap/);
 });
@@ -157,4 +163,15 @@ test("F1-03: a different featured record uses its own historical interval", () =
   const interval = getHistoricalAssessmentInterval(selected.record.id, selected.events);
   assert.equal(interval.calendarMonths, 7);
   assert.equal(interval.verifiedDuration, true);
+});
+
+test("F1-03 layout: compact copy stays bounded while detailed semantics remain accessible", () => {
+  const jsx = readFileSync(new URL("./PublicRecord.jsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("./PublicRecord.css", import.meta.url), "utf8");
+  assert.match(jsx, /className="pr-trajectory-interval"/);
+  assert.match(jsx, /className="pr-trajectory-interval-note"/);
+  assert.match(jsx, /intervalExplanation \? `\. \$\{intervalExplanation\}` : ""/);
+  assert.match(jsx, /date uncertain \(legacy\); duration unverified/);
+  assert.match(css, /\.pr-trajectory-interval \{[^}]*max-width: 100%;/);
+  assert.match(css, /\.pr-trajectory-interval-note \{[^}]*display: block;/);
 });
