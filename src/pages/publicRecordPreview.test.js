@@ -137,7 +137,7 @@ test("F1-03: source rendering labels a historical interval and retains accessibl
   assert.match(source, /getHistoricalAssessmentInterval\(record\.id, events\)/);
   assert.match(source, /Not time since the latest assessment/);
   assert.match(source, /Historical interval: /);
-  assert.match(source, /aria-label=\{\`\$\{record\.id\} trajectory:/);
+  assert.match(source, /aria-label=\{`\$\{record\.id\} trajectory:/);
   assert.match(source, /title=\{intervalExplanation\}/);
   assert.match(source, /Recorded assessment history/);
   assert.doesNotMatch(source, /\{sequence\.join\(" → "\)\}/);
@@ -170,7 +170,7 @@ test("F1-03 layout: compact copy stays bounded while detailed semantics remain a
   const css = readFileSync(new URL("./PublicRecord.css", import.meta.url), "utf8");
   assert.match(jsx, /className="pr-trajectory-interval"/);
   assert.match(jsx, /className="pr-trajectory-interval-note"/);
-  assert.match(jsx, /intervalExplanation \? \`\. \$\{intervalExplanation\}\` : ""/);
+  assert.match(jsx, /intervalExplanation \? `\. \$\{intervalExplanation\}` : ""/);
   assert.match(jsx, /date uncertain \(legacy\); duration unverified/);
   assert.match(css, /\.pr-trajectory-interval \{[^}]*max-width: 100%;/);
   assert.match(css, /\.pr-trajectory-interval-note \{[^}]*display: block;/);
