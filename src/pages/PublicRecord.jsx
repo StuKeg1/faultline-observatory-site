@@ -106,10 +106,16 @@ function TrajectoryPreview({ selection }) {
   const intervalCoordinates = historicalInterval && intervalStart && intervalEnd
     ? { x1: point(intervalStart).x, x2: point(intervalEnd).x }
     : null;
+  const fromDateLabel = historicalInterval && historicalInterval.uncertainEndpoints.includes(historicalInterval.fromAssessmentId)
+    ? `stored ${historicalInterval.fromDate}, date uncertain (legacy)`
+    : historicalInterval?.fromDate;
+  const toDateLabel = historicalInterval && historicalInterval.uncertainEndpoints.includes(historicalInterval.toAssessmentId)
+    ? `stored ${historicalInterval.toDate}, date uncertain (legacy)`
+    : historicalInterval?.toDate;
   const intervalExplanation = historicalInterval
-    ? historicalInterval.verifiedDuration
-      ? `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (${historicalInterval.fromDate}) to ${historicalInterval.toAssessmentId} (${historicalInterval.toDate}), ${historicalInterval.calendarMonths} calendar-month boundaries.`
-      : `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (stored ${historicalInterval.fromDate}, date uncertain (legacy)) to ${historicalInterval.toAssessmentId} (${historicalInterval.toDate}). Duration not verified because ${historicalInterval.uncertainEndpoints.join(", ")} has uncertain date provenance.`
+    ? `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (${fromDateLabel}) to ${historicalInterval.toAssessmentId} (${toDateLabel}). ${historicalInterval.verifiedDuration
+      ? `${historicalInterval.calendarMonths} calendar-month boundaries between recorded dates.`
+      : `Duration not verified: uncertain date provenance for ${historicalInterval.uncertainEndpoints.join(", ")}.`}`
     : null;
 
   return (
@@ -145,9 +151,6 @@ function TrajectoryPreview({ selection }) {
             <line x1={intervalCoordinates.x1} x2={intervalCoordinates.x2} y1={TRAJECTORY_GAP_LABEL_Y} y2={TRAJECTORY_GAP_LABEL_Y} />
             <line x1={intervalCoordinates.x1} x2={intervalCoordinates.x1} y1={TRAJECTORY_GAP_LABEL_Y - 3} y2={TRAJECTORY_GAP_LABEL_Y + 3} />
             <line x1={intervalCoordinates.x2} x2={intervalCoordinates.x2} y1={TRAJECTORY_GAP_LABEL_Y - 3} y2={TRAJECTORY_GAP_LABEL_Y + 3} />
-            <text x={(intervalCoordinates.x1 + intervalCoordinates.x2) / 2} y={TRAJECTORY_GAP_LABEL_Y - 2} textAnchor="middle">
-              Historical interval
-            </text>
           </g>
         )}
       </svg>
