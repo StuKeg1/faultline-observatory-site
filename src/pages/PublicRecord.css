@@ -55,10 +55,14 @@
 .pr-trajectory-text { margin-top: 0.4rem; font-family: var(--mono); font-size: 9px; line-height: 1.55; color: var(--ink-mid); overflow-wrap: anywhere; }
 .pr-trajectory-text span { display: block; margin-bottom: 0.15rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); }
 .pr-preview-empty { padding: 1rem 0; font-family: var(--serif); font-size: 0.8rem; color: var(--ink-mid); }
-.pr-record-entry { display: grid; grid-template-rows: auto minmax(2.25rem, auto) auto; gap: 0.45rem; padding: 0.85rem 0; border-bottom: 1px solid var(--rule-light); color: var(--ink); text-decoration: none; }
-.pr-record-entry strong { display: -webkit-box; min-width: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.pr-record-entry-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
-.pr-record-entry-meta time { font-family: var(--mono); font-size: 9px; color: var(--ink-light); white-space: nowrap; }
+/* Keep directory preview titles and metadata inside the actual lens width.
+   A full-width state badge plus an unbroken update timestamp previously
+   expanded the intrinsic grid width beyond the third column on desktop. */
+.pr-record-entry { display: grid; width: 100%; min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(2.25rem, auto) auto; gap: 0.45rem; padding: 0.85rem 0; border-bottom: 1px solid var(--rule-light); color: var(--ink); text-decoration: none; }
+.pr-record-entry strong { display: -webkit-box; min-width: 0; max-width: 100%; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.pr-record-entry-meta { display: grid; min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0.3rem; }
+.pr-record-entry-meta .state-badge { min-width: 0; max-width: 100%; }
+.pr-record-entry-meta time { display: block; min-width: 0; font-family: var(--mono); font-size: 9px; color: var(--ink-light); white-space: normal; overflow-wrap: anywhere; }
 .pr-record-entry .assessment-history-strip { margin-top: -0.1rem; }
 /* Matches Home.css's .home-snapshot treatment (confirmation, not
    introduction): a compact inline mono row, not a wide serif-numeral
