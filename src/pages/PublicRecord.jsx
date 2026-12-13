@@ -22,6 +22,7 @@ import {
   selectRecordsPreview,
   selectTrajectoryPreview,
 } from "./publicRecordPreview.js";
+import { publicAssessmentDate } from "../data/historicalDatePresentation.js";
 import "./PublicRecord.css";
 
 const LENSES = [
@@ -107,10 +108,10 @@ function TrajectoryPreview({ selection }) {
     ? { x1: point(intervalStart).x, x2: point(intervalEnd).x }
     : null;
   const fromDateLabel = historicalInterval && historicalInterval.uncertainEndpoints.includes(historicalInterval.fromAssessmentId)
-    ? `stored ${historicalInterval.fromDate}, date uncertain (legacy)`
+    ? publicAssessmentDate({ date: "date uncertain (legacy)", recordedDate: historicalInterval.fromDate, historicalEffectiveDate: { precision: "unknown" } })
     : historicalInterval?.fromDate;
   const toDateLabel = historicalInterval && historicalInterval.uncertainEndpoints.includes(historicalInterval.toAssessmentId)
-    ? `stored ${historicalInterval.toDate}, date uncertain (legacy)`
+    ? publicAssessmentDate({ date: "date uncertain (legacy)", recordedDate: historicalInterval.toDate, historicalEffectiveDate: { precision: "unknown" } })
     : historicalInterval?.toDate;
   const intervalExplanation = historicalInterval
     ? `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (${fromDateLabel}) to ${historicalInterval.toAssessmentId} (${toDateLabel}). ${historicalInterval.verifiedDuration
@@ -120,7 +121,7 @@ function TrajectoryPreview({ selection }) {
   const intervalSummary = historicalInterval
     ? historicalInterval.verifiedDuration
       ? `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · ${historicalInterval.calendarMonths} calendar-month boundaries.`
-      : `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · date uncertain (legacy); duration unverified.`
+      : `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · date unconfirmed; duration unverified.`
     : null;
 
   return (
