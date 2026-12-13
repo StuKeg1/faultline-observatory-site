@@ -139,3 +139,22 @@ test("F1-03: source rendering labels a historical interval and retains accessibl
   assert.match(source, /date uncertain \(legacy\)/);
   assert.doesNotMatch(source, /-month assessment gap/);
 });
+
+test("F1-03: uncertainty at the ending endpoint also blocks a verified duration", () => {
+  const events = intervalEvents(["2025-01-15", "2026-08-01"]);
+  events[1].historicalEffectiveDate = { precision: "unknown" };
+  const interval = getHistoricalAssessmentInterval("FR-QE-0001", events);
+  assert.equal(interval.verifiedDuration, false);
+  assert.deepEqual(interval.uncertainEndpoints, ["AS-002"]);
+});
+
+test("F1-03: a different featured record uses its own historical interval", () => {
+  const selected = selectTrajectoryPreview([
+    record("FR-AI-0007", "2026-10-10", { assessments: intervalEvents(["2024-01-15", "2026-10-10"]) }),
+    record("FR-QE-0001", "2026-12-12", { assessments: intervalEvents(["2026-05-01", "2026-12-12"]) }),
+  ]);
+  assert.equal(selected.record.id, "FR-QE-0001");
+  const interval = getHistoricalAssessmentInterval(selected.record.id, selected.events);
+  assert.equal(interval.calendarMonths, 7);
+  assert.equal(interval.verifiedDuration, true);
+});
