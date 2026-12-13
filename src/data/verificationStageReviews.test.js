@@ -111,10 +111,10 @@ test("LAD-001 preserves recorded dates while deriving historical chronology for 
 });
 
 test("LAD-001 historical dates carry bounded precision and evidence-instance provenance", () => {
-  assert.equal(HISTORICAL_EFFECTIVE_DATES.length, 11);
+  assert.equal(HISTORICAL_EFFECTIVE_DATES.length, 15);
   assert.deepEqual(
     HISTORICAL_EFFECTIVE_DATES.map(({ recordId, assessmentId }) => `${recordId}:${assessmentId}`),
-    ["FR-QE-0002:AS-001", "FR-AM-0003:AS-001", "FR-BT-0004:AS-001", "FR-QE-0003:AS-001", "FR-QE-0008:AS-001", "FR-AI-0001:AS-001", "FR-QE-0005:AS-001", "FR-AI-0008:AS-001", "FR-AM-0001:AS-001", "FR-AM-0001:AS-002", "FR-AM-0001:AS-003"],
+    ["FR-QE-0002:AS-001", "FR-AM-0003:AS-001", "FR-BT-0004:AS-001", "FR-QE-0003:AS-001", "FR-QE-0008:AS-001", "FR-AI-0001:AS-001", "FR-QE-0005:AS-001", "FR-AI-0002:AS-001", "FR-AM-0002:AS-001", "FR-BT-0001:AS-001", "FR-QE-0004:AS-001", "FR-AI-0008:AS-001", "FR-AM-0001:AS-001", "FR-AM-0001:AS-002", "FR-AM-0001:AS-003"],
   );
 
   for (const entry of HISTORICAL_EFFECTIVE_DATES) {
@@ -166,7 +166,7 @@ test("three-record date pilot qualifies history while preserving every canonical
     assert.deepEqual(getTransitionFeed(record), []);
   }
   const otherRecords = HISTORICAL_EFFECTIVE_DATES.filter(entry => !receipt.records.some(record => record.recordId === entry.recordId));
-  assert.deepEqual([...new Set(otherRecords.map(entry => entry.recordId))].sort(), ["FR-AI-0001", "FR-AI-0008", "FR-AM-0001", "FR-QE-0003", "FR-QE-0005", "FR-QE-0008"].sort());
+  assert.deepEqual([...new Set(otherRecords.map(entry => entry.recordId))].sort(), ["FR-AI-0001", "FR-AI-0002", "FR-AI-0008", "FR-AM-0001", "FR-AM-0002", "FR-BT-0001", "FR-QE-0003", "FR-QE-0004", "FR-QE-0005", "FR-QE-0008"].sort());
 });
 
 
@@ -192,6 +192,56 @@ test("FIP-A02 date-only qualification preserves canonical history and interpreta
     assert.equal(getCurrentAssessment(record).date, record.assessments.at(-1).date);
     assert.deepEqual(getTransitionFeed(record), before);
     assert.equal(JSON.stringify(record), original);
+  }
+});
+
+
+test("F1-04 four approved AS-001 display dates preserve immutable canonical and current assessments", () => {
+  const targetBasis = [
+    ["FR-AI-0002", "IN-005"],
+    ["FR-AM-0002", "IN-004"],
+    ["FR-BT-0001", "IN-003"],
+    ["FR-QE-0004", "IN-004"],
+  ];
+  const keys = HISTORICAL_EFFECTIVE_DATES.map(x => `${x.recordId}:${x.assessmentId}`);
+  assert.equal(new Set(keys).size, keys.length);
+
+  for (const [id, expectedBasis] of targetBasis) {
+    const record = ALL_RECORDS.find(r => r.id === id);
+    assert.ok(record, id);
+    const storedBefore = JSON.stringify(record);
+    const transitions = getTransitionFeed(record);
+    const original = record.assessments[0];
+    const overlay = getHistoricalEffectiveDate(id, "AS-001");
+    const history = getAssessmentHistory(record);
+    const first = history[0];
+    const current = getCurrentAssessment(record);
+    const card = getCardAssessmentHistory(record);
+
+    assert.deepEqual(overlay.basis, [expectedBasis]);
+    assert.equal(overlay.precision, "unknown");
+    assert.equal(overlay.value, "date uncertain (legacy)");
+    assert.ok(record.instances.some(instance => instance.id === expectedBasis));
+    assert.equal(first.id, "AS-001");
+    assert.equal(first.date, "date uncertain (legacy)");
+    assert.equal(first.recordedDate, "2024-01-15");
+    assert.equal(first.historicalEffectiveDate.precision, "unknown");
+    assert.equal(original.date, "2024-01-15");
+    assert.equal(record.claim.openedDate, "2024-01-15");
+    assert.equal(first.pressureState, original.pressureState);
+    assert.equal(first.verificationStage,
+      getVerificationStageReview(id, "AS-001")?.reconstructedStage ?? original.verificationStage);
+    assert.deepEqual(history.slice(1).map(a => a.date), record.assessments.slice(1).map(a => a.date));
+    assert.equal(current.id, record.assessments.at(-1).id);
+    assert.equal(current.date, record.assessments.at(-1).date);
+    assert.equal(card.assessmentCount, record.assessments.length);
+    assert.equal(card.currentDate, current.date);
+    assert.equal(card.states[0].date, "date uncertain (legacy)");
+    assert.deepEqual(getTransitionFeed(record), transitions);
+    assert.equal(JSON.stringify(record), storedBefore);
+    assert.doesNotMatch(getRegisterRow(record).reason, /2024-01-15/);
+    assert.ok(getCompactAssessmentTrajectory(record));
+    assert.ok(getVerificationStages(record).length > 0);
   }
 });
 
