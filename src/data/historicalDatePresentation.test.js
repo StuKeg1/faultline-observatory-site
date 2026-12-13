@@ -30,7 +30,7 @@ test("F1-04: recorded ISO date is displayed as an archival label without claimin
 test("F1-04: all unknown AS-001 labels use one public rule without mutating any source record", () => {
   const immutable = JSON.stringify(ALL_RECORDS);
   const unknown = HISTORICAL_EFFECTIVE_DATES.filter(x => x.precision === "unknown");
-  assert.equal(unknown.length, 8, "only eight of the fifteen overlays concern unknown assessment dates");
+  assert.equal(unknown.length, 12, "twelve of the fifteen overlays concern unknown assessment dates");
   for (const entry of unknown) {
     const record = ALL_RECORDS.find(r => r.id === entry.recordId);
     const history = getAssessmentHistory(record);
