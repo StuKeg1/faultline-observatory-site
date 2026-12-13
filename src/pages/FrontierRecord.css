@@ -441,9 +441,41 @@
   padding-left: 0.75rem; border-left: 2px solid var(--rule);
 }
 
-/* Mutation log */
-.mutation-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.mutation-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+/* Mutation log — structured data needs more width than prose. */
+#s-mutations {
+  max-width: min(100%, 1160px);
+}
+.mutation-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mutation-table {
+  width: 100%;
+  min-width: 920px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.mutation-table th:nth-child(1) { width: 8%; }
+.mutation-table th:nth-child(2) { width: 12%; }
+.mutation-table th:nth-child(3) { width: 24%; }
+.mutation-table th:nth-child(4) { width: 28%; }
+.mutation-table th:nth-child(5) { width: 28%; }
+.mutation-table th,
+.mutation-table td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+.mutation-table .mut-id { white-space: nowrap; }
+.mutation-table td.mut-from,
+.mutation-table td.mut-to,
+.mutation-table td.mut-field { min-width: 0; }
+.mutation-table .mutation-explanation { max-width: 100%; }
+.mutation-table .mutation-explanation p,
+.mutation-table .reading-note { overflow-wrap: anywhere; }
 .mutation-table tbody tr:nth-child(even) { background: var(--paper-warm); }
 .mutation-table tbody tr:hover { background: var(--accent-dim); }
 /* Cross-highlighted from EvidenceTrajectory's chart ticks (FR-QE-0001
@@ -695,8 +727,8 @@
   .wp-row { grid-template-columns: 1fr; gap: 0.35rem; }
   .wp-label { padding-top: 0; }
 
-  /* Mutation table: allow horizontal scroll instead of squeezing columns */
-  .mutation-table { min-width: 560px; }
+  /* Preserve legibility: all five columns remain scrollable on narrow screens. */
+  .mutation-table { min-width: 920px; }
 
   /* Evidence rows: stack the citation under the code/weight line so long
      instance titles have full width instead of fighting a fixed 60px gutter */
