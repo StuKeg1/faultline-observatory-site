@@ -222,6 +222,8 @@
   background: var(--paper);
   z-index: 50;
   overflow-x: auto;
+  /* Horizontal section navigation only: avoid native vertical scrollbar arrows. */
+  overflow-y: hidden;
 }
 .record-tab {
   font-family: var(--mono);
