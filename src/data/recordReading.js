@@ -70,7 +70,7 @@ export function assessmentChangeLabel(previous, current) {
 
 export function questionDateText(question) {
   const original = question.raisedDateKind === "legacy"
-    ? "Original date uncertain (legacy)"
+    ? "Original question date unconfirmed"
     : `Question recorded ${question.raisedDate}`;
   return `${original}${question.revisedDate ? ` · wording revised ${question.revisedDate}` : ""}`;
 }
