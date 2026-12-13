@@ -151,7 +151,10 @@ test("record-reading repair preserves assessment authority and discloses evidenc
     if (id !== "fr-qe-0001") assert.ok(rendered.includes('<details class="evidence-description">'), id);
   }
   const imaging = body(read("/the-record/fr-ai-0008/"));
-  assert.ok(imaging.includes("date uncertain (legacy)"));
+  assert.ok(imaging.includes("Recorded as 15 Jan 2024"));
+  assert.ok(imaging.includes("Original question date unconfirmed"));
+  assert.ok(imaging.includes('id="historical-date-note"'));
+  assert.ok(!imaging.includes("date uncertain (legacy)"), "public page should not expose the governed internal label");
   assert.ok(imaging.includes("wording revised 2026-09-06"));
   assert.ok(imaging.includes("verification-stage correction"));
   assert.ok(!imaging.includes("On record for"));
