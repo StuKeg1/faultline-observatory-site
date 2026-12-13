@@ -110,3 +110,32 @@ test("FIP-A02 four qualified historical assessment dates carry recordedDate in M
     assert.equal(summary.verificationStage, getCurrentAssessment(record).verificationStage);
   }
 });
+
+test("F1-04 exact-date qualifications propagate to MCP full records and historical search references", () => {
+  const search = searchRecords({ query: "2024-01-15", limit: 50, detail: "full" });
+  for (const id of ["FR-AI-0002", "FR-AM-0002", "FR-BT-0001", "FR-QE-0004"]) {
+    const record = ALL_RECORDS.find(r => r.id === id);
+    const snapshot = JSON.stringify(record);
+    const full = canonicalRecordView(record);
+    const summary = recordSummary(record);
+    const result = search.matches.find(m => m.recordId === id);
+    const match = result?.references.find(reference => reference.field === "assessments.AS-001.date");
+    assert.ok(match, `Missing historical date match for ${id}`);
+    assert.equal(match.date, "date uncertain (legacy)");
+    assert.equal(match.recordedDate, "2024-01-15");
+    assert.equal(match.assessmentStatus, "historical");
+    assert.equal(full.assessments[0].date, "date uncertain (legacy)");
+    assert.equal(full.assessments[0].recordedDate, "2024-01-15");
+    assert.equal(full.assessments[0].historicalEffectiveDate.precision, "unknown");
+    assert.equal(full.assessments.length, record.assessments.length);
+    assert.equal(full.currentAssessment.id, record.assessments.at(-1).id);
+    assert.equal(full.currentAssessment.date, record.assessments.at(-1).date);
+    assert.equal(summary.assessmentDate, record.assessments.at(-1).date);
+    assert.equal(summary.openedDate, "2024-01-15");
+    assert.equal(summary.assessments, record.assessments.length);
+    assert.equal(summary.pressureState, getCurrentAssessment(record).pressureState);
+    assert.equal(summary.verificationStage, getCurrentAssessment(record).verificationStage);
+    assert.equal(record.assessments[0].date, "2024-01-15");
+    assert.equal(JSON.stringify(record), snapshot);
+  }
+});
