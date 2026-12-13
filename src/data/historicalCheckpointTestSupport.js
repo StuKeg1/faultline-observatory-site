@@ -444,9 +444,19 @@ function withoutD102SourcePin(record) {
   restored.instances.find(item => item.id === "IN-007").sources[0].url = "https://arxiv.org/abs/2605.17084";
   return restored;
 }
+// Reconstruct the pre-D103 state for frozen historical checkpoint receipts only.
+function withoutD103Completion(record) {
+  if (record.id !== "FR-AI-0005" || record.provenanceReviewId !== "LPR-001-D103") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-020");
+  const restored = structuredClone(record);
+  restored.lastProvenanceReview = "2026-11-04";
+  restored.provenanceReviewId = "LPR-001-D71";
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(record))))))))))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(record)))))))))))))))))))))))))))
   );
 }
 

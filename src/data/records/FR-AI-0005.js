@@ -12,8 +12,8 @@
 export const FR_AI_0005 = {
   id: "FR-AI-0005",
   programme: "PROG-AI",
-  lastProvenanceReview: "2026-11-04",
-  provenanceReviewId: "LPR-001-D71",
+  lastProvenanceReview: "2026-12-13",
+  provenanceReviewId: "LPR-001-D103",
   provenanceOutcome: "verified",
   provenanceRepairStatus: "not_required",
 
@@ -221,6 +221,7 @@ export const FR_AI_0005 = {
   ],
 
   mutationLog: [
+    { id: "M-020", date: "2026-12-13", field: "provenance_review", from: "LPR-001-D71 verified / not_required", to: "LPR-001-D103 verified / not_required", note: "Bounded provenance review of all seven existing evidence instances against their cited sources: Brown et al. GPT-3, GPT-4 Technical Report, Reuters on Sutskever, OpenAI o1, Villalobos et al., OpenAI Charter and Snell et al. Verified: 7; enriched: 0; unverifiable: 0; discrepancies: 0; normal Record Review candidates: 0. Existing source attribution and bounded claim representations retained. No scientific evidence, assessment, pressure state or verification stage changed." },
     { id: "M-019", date: "2026-11-04", field: "provenance_review", from: "LPR-001-D38 verified / not_required", to: "LPR-001-D71 verified / not_required", note: "Second-cycle bounded provenance review of seven existing instances. Source attribution already structured: Brown 2020, GPT-4 Technical Report 2023, Reuters Sutskever 2024, OpenAI o1 2024, Villalobos et al. 2022, OpenAI Charter, Snell et al. 2024. No additional source links or scientific changes; distinction between scaling capability and AGI-path prediction retained. No new evidence admitted." },
     {"id": "M-018", "date": "2026-10-19", "field": "reference_corrected", "from": "AS-003 administrative context still requests downstream repair", "to": "Editorial reading acknowledges M-017 completion on 2026-10-08", "note": "Operator-authorised corpus audit Batch 4A / R07. Use the existing editorial reading view to acknowledge the repair already completed by M-017. Preserve the canonical AS-003 note and expose it through the existing Original recorded wording disclosure. No assessment, evidence, source, stage, Pressure State or scientific explanation changed. Receipt: docs/reviews/BATCH-4A-AI-0005-CONTEXT-2026-10-19.md."},
     {
