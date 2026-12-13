@@ -146,9 +146,11 @@ const EVIDENCE_REVIEW_STEPS = [
 
 export default function Methodology() {
   useEffect(() => {
-    if (window.location.hash !== "#pressure-states") return;
+    const targetId = window.location.hash === "#pressure-states" ? "pressure-states" :
+      window.location.hash === "#historical-dates" ? "historical-dates" : null;
+    if (!targetId) return;
     const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById("pressure-states");
+      const target = document.getElementById(targetId);
       target?.scrollIntoView({ block: "start" });
       target?.focus({ preventScroll: true });
     });
@@ -327,6 +329,11 @@ export default function Methodology() {
               </div>
             ))}
           </div>
+          <section id="historical-dates" className="inst-methodology-prose" aria-labelledby="historical-dates-title">
+            <h3 id="historical-dates-title">Historical dates</h3>
+            <p>Some early assessments retain a recorded date whose original issue date cannot be independently confirmed. These are labelled “Recorded as” with a † marker. The date is the preserved archival entry, not a verified day of assessment or state transition.</p>
+            <p>The Observatory keeps the recorded value and the original assessment unchanged. The marker explains a limitation of dating provenance, not the scientific judgement. It must not be used to calculate an assured duration or infer a replacement issue date.</p>
+          </section>
         </div>
       </div>
 

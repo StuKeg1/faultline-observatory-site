@@ -21,7 +21,10 @@ import {
   selectProgrammePreview,
   selectRecordsPreview,
   selectTrajectoryPreview,
+  TRAJECTORY_DATE_QUALIFICATIONS,
 } from "./publicRecordPreview.js";
+import { publicAssessmentDate } from "../data/historicalDatePresentation.js";
+import { getHistoricalEffectiveDate } from "../data/verificationStageReviews.js";
 import "./PublicRecord.css";
 
 const LENSES = [
@@ -92,8 +95,13 @@ function TrajectoryPreview({ selection }) {
     y: 16 + (VS_STAGES.length - 1 - VS_STAGES.indexOf(event.verificationStage)) * 25,
   });
   const points = events.map(point);
-  const sequence = events.map(({ date, verificationStage }) =>
-    `${date}: ${verificationStage} ${getVerificationStageLabel(verificationStage)}`
+  const isUnconfirmedEvent = event => getHistoricalEffectiveDate(record.id, event.id)?.precision === "unknown" ||
+    TRAJECTORY_DATE_QUALIFICATIONS[`${record.id}:${event.id}`] === "unknown";
+  const eventLabel = event => isUnconfirmedEvent(event)
+    ? publicAssessmentDate({ date: "date uncertain (legacy)", recordedDate: event.date, historicalEffectiveDate: { precision: "unknown" } })
+    : event.date;
+  const sequence = events.map(event =>
+    `${eventLabel(event)}${isUnconfirmedEvent(event) ? " (issue date unconfirmed)" : ""}: ${event.verificationStage} ${getVerificationStageLabel(event.verificationStage)}`
   );
 
   const historicalInterval = getHistoricalAssessmentInterval(record.id, events);
@@ -107,10 +115,10 @@ function TrajectoryPreview({ selection }) {
     ? { x1: point(intervalStart).x, x2: point(intervalEnd).x }
     : null;
   const fromDateLabel = historicalInterval && historicalInterval.uncertainEndpoints.includes(historicalInterval.fromAssessmentId)
-    ? `stored ${historicalInterval.fromDate}, date uncertain (legacy)`
+    ? publicAssessmentDate({ date: "date uncertain (legacy)", recordedDate: historicalInterval.fromDate, historicalEffectiveDate: { precision: "unknown" } })
     : historicalInterval?.fromDate;
   const toDateLabel = historicalInterval && historicalInterval.uncertainEndpoints.includes(historicalInterval.toAssessmentId)
-    ? `stored ${historicalInterval.toDate}, date uncertain (legacy)`
+    ? publicAssessmentDate({ date: "date uncertain (legacy)", recordedDate: historicalInterval.toDate, historicalEffectiveDate: { precision: "unknown" } })
     : historicalInterval?.toDate;
   const intervalExplanation = historicalInterval
     ? `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (${fromDateLabel}) to ${historicalInterval.toAssessmentId} (${toDateLabel}). ${historicalInterval.verifiedDuration
@@ -120,7 +128,7 @@ function TrajectoryPreview({ selection }) {
   const intervalSummary = historicalInterval
     ? historicalInterval.verifiedDuration
       ? `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · ${historicalInterval.calendarMonths} calendar-month boundaries.`
-      : `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · date uncertain (legacy); duration unverified.`
+      : `Historical interval: ${historicalInterval.fromAssessmentId} → ${historicalInterval.toAssessmentId} · date unconfirmed; duration unverified.`
     : null;
 
   return (
@@ -160,8 +168,8 @@ function TrajectoryPreview({ selection }) {
         )}
       </svg>
       <div className="pr-trajectory-dates" aria-hidden="true">
-        <time dateTime={first.date}>{first.date}</time>
-        <time dateTime={last.date}>{last.date}</time>
+        {isUnconfirmedEvent(first) ? <span>{eventLabel(first)} †</span> : <time dateTime={first.date}>{first.date}</time>}
+        {isUnconfirmedEvent(last) ? <span>{eventLabel(last)} †</span> : <time dateTime={last.date}>{last.date}</time>}
       </div>
       {intervalSummary && (
         <p className="pr-trajectory-interval" title={intervalExplanation}>

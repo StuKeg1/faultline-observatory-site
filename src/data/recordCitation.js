@@ -3,6 +3,7 @@
  * Record URLs remain living pages, not immutable historical snapshots.
  */
 import { getCurrentAssessment } from "./derive.js";
+import { citationAssessmentDate } from "./historicalDatePresentation.js";
 import { getRecordReference, getRecordVersionLabel } from "./recordReference.js";
 
 const label = (record) => `Faultline Observatory. ${record.claim.shortLabel}. `;
@@ -10,7 +11,7 @@ const version = (record) => getRecordVersionLabel(getRecordReference(record));
 
 export function getCitationDate(assessment) {
   if (assessment.historicalEffectiveDate?.precision === "unknown") {
-    return `date uncertain (legacy; stored ${assessment.recordedDate}, not verified as issued)`;
+    return citationAssessmentDate(assessment);
   }
   if (assessment.historicalEffectiveDate) {
     return `${assessment.date} (historical chronology; original issuance date not independently established)`;

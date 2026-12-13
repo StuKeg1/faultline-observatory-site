@@ -30,8 +30,8 @@ test("same-date assessment identities remain distinct in canonical history", () 
 });
 test("legacy date never becomes a false issued date", () => {
   const historical = getAssessmentHistory(FR_QE_0003).find((assessment) => assessment.id === "AS-001");
-  assert.match(getCitationDate(historical), /date uncertain \(legacy/);
-  assert.match(getCitationDate(historical), /stored 2024-01-15, not verified as issued/);
+  assert.equal(getCitationDate(historical), "date unconfirmed");
+  assert.equal(historical.recordedDate, "2024-01-15");
   assert.doesNotMatch(getCitationDate(historical), /^2024-01-15$/);
 });
 test("evidence citation identifies IN-ID and existing anchor without inventing DOI", () => {

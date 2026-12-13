@@ -171,7 +171,7 @@ test("F1-03 layout: compact copy stays bounded while detailed semantics remain a
   assert.match(jsx, /className="pr-trajectory-interval"/);
   assert.match(jsx, /className="pr-trajectory-interval-note"/);
   assert.match(jsx, /intervalExplanation \? `\. \$\{intervalExplanation\}` : ""/);
-  assert.match(jsx, /date uncertain \(legacy\); duration unverified/);
+  assert.match(jsx, /date unconfirmed; duration unverified/);
   assert.match(css, /\.pr-trajectory-interval \{[^}]*max-width: 100%;/);
   assert.match(css, /\.pr-trajectory-interval-note \{[^}]*display: block;/);
 });
