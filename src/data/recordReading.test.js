@@ -377,7 +377,7 @@ test("partial remains an evidential relation, not a quality verdict or reassignm
 test("known wording revision does not inherit the elapsed age of a legacy question", () => {
   const q = ALL_RECORDS.find(r => r.id === "FR-AI-0008").openQuestions.find(q => q.id === "OQ-003");
   assert.equal(q.raisedDate, "2024-01-15");
-  assert.equal(questionDateText(q), "Original date uncertain (legacy) · wording revised 2026-09-06");
+  assert.equal(questionDateText(q), "Original question date unconfirmed · wording revised 2026-09-06");
   assert.equal(questionDateText({ raisedDate: "2026-09-28" }), "Question recorded 2026-09-28");
 });
 
