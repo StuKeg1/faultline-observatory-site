@@ -22,6 +22,7 @@ import { getRecordReference } from "../data/recordReference.js";
 import { getPressureStateExplanation } from "../data/pressureStates.js";
 import { getAssessmentMutationReferenceReview } from "../data/assessmentMutationReferences.js";
 import { getIssuanceStatusClarifications } from "../data/issuanceStatusClarifications.js";
+import { HistoricalDateLabel, HistoricalDateNote, publicDateFromHistory } from "../components/HistoricalDateLabel.jsx";
 import "./FrontierRecord.css";
 
 const VS_STAGES = ["VS-01", "VS-02", "VS-03", "VS-04", "VS-05"];
@@ -113,7 +114,7 @@ function WarrantPanel({ current, record }) {
       <RecordCodeKey text={JSON.stringify(record)} />
         <div className="wp-row">
           <span className="wp-label">State entered</span>
-          <span className="wp-value">{enteredDate}</span>
+          <span className="wp-value"><HistoricalDateLabel date={enteredDate} history={getAssessmentHistory(record)} /></span>
         </div>
       <div className="wp-row">
         <span className="wp-label">Latest assessment</span>
@@ -146,7 +147,7 @@ function WarrantPanel({ current, record }) {
   );
 }
 
-function RecordAssessmentHistory({ trajectory }) {
+function RecordAssessmentHistory({ trajectory, record }) {
 
   const hasMovement = trajectory.steps.length > 1;
   const isReaffirmed = trajectory.currentStateEnteredDate !== trajectory.currentAssessmentDate;
@@ -170,7 +171,7 @@ function RecordAssessmentHistory({ trajectory }) {
             <span className="assessment-trajectory-step">
               <StateBadge pressureState={step.pressureState} />
               <span className="assessment-trajectory-date">
-                {index === trajectory.steps.length - 1 && isReaffirmed ? `entered ${step.enteredDate}` : step.enteredDate}
+                {index === trajectory.steps.length - 1 && isReaffirmed ? "entered " : ""}<HistoricalDateLabel date={step.enteredDate} history={getAssessmentHistory(record)} />
               </span>
             </span>
           </Fragment>
@@ -263,14 +264,14 @@ function VerificationMatrix({ record }) {
           const stageLabel = displayStageLabel(vsCode, label);
           return (
             <div key={vsCode} className={`vm-stage ${stageClass}`} role="listitem"
-              aria-label={`${vsCode} ${stageLabel}: ${status}${date ? `, ${status === "current" ? "current from" : "first recorded"} ${date}` : ""}`}
+              aria-label={`${vsCode} ${stageLabel}: ${status}${date ? `, ${status === "current" ? "current from" : "first recorded"} ${publicDateFromHistory(date, getAssessmentHistory(record))}${date === "date uncertain (legacy)" ? ", date unconfirmed" : ""}` : ""}`}
               aria-current={status === "current" ? "true" : undefined}>
               <div className="vm-indicator" aria-hidden="true" />
               <div className="vm-stage-code" title={`Verification Stage ${vsCode.slice(3)}`}>{vsCode}</div>
               <div className="vm-stage-name">{stageLabel}</div>
               <div className="vm-stage-date">
-                {status === "current" ? <><span>Current from</span> {date} — present</> :
-                  status === "reached" ? <><span>First recorded</span> {date}</> : "—"}
+                {status === "current" ? <><span>Current from</span> <HistoricalDateLabel date={date} history={getAssessmentHistory(record)} /> — present</> :
+                  status === "reached" ? <><span>First recorded</span> <HistoricalDateLabel date={date} history={getAssessmentHistory(record)} /></> : "—"}
               </div>
             </div>
           );
@@ -304,7 +305,7 @@ function RecordLineage({ record }) {
         const eventLabel = `${assessmentChangeLabel(previous, a)} — `;
         return (
           <div key={a.id} id={`assessment-${a.id}`} tabIndex={-1} className="timeline-entry" role="listitem">
-            <div className="tl-date">{a.date}</div>
+            <div className="tl-date"><HistoricalDateLabel assessment={a} /></div>
             <div className={`tl-dot ${dotClass}`} aria-hidden="true" />
             <div className="tl-content">
               <div className={`tl-event${!isFirst && !hasChange ? " tl-event-reaffirmed" : ""}`}>
@@ -805,7 +806,7 @@ export default function FrontierRecord() {
                 <a href="/methodology/#pressure-states">State definitions</a>
               </p>
               <WhereRecordStands legibility={legibility} />
-              {assessmentTrajectory && <RecordAssessmentHistory trajectory={assessmentTrajectory} />}
+              {assessmentTrajectory && <RecordAssessmentHistory trajectory={assessmentTrajectory} record={record} />}
             </div>
             <aside className="rp-meta-panel" aria-label="Record metadata">
               {record.claim.subject && (
@@ -899,6 +900,7 @@ export default function FrontierRecord() {
             {record.id === "FR-AI-0008" && <p className="narrative-context">History labels compare stages originally stored at each assessment. Retrospective reviews are shown separately.</p>}
             {record.assessments.some((a, i) => i > 0 && a.date === record.assessments[i - 1].date) && <p className="narrative-context">Assessments on the same date follow their assessment ID order. An evidence-basis correction and a review of new evidence can be separate events.</p>}
             <RecordLineage record={record} />
+            <HistoricalDateNote history={getAssessmentHistory(record)} />
           </section>
 
           {hasClaimLineage && (
