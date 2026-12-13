@@ -175,3 +175,19 @@ test("F1-03 layout: compact copy stays bounded while detailed semantics remain a
   assert.match(css, /\.pr-trajectory-interval \{[^}]*max-width: 100%;/);
   assert.match(css, /\.pr-trajectory-interval-note \{[^}]*display: block;/);
 });
+
+test("F1-03 live layout residual: records preview cannot widen its enclosing lens", () => {
+  const css = readFileSync(new URL("./PublicRecord.css", import.meta.url), "utf8");
+  const entry = css.match(/\.pr-record-entry \{[^}]+\}/)?.[0] ?? "";
+  const title = css.match(/\.pr-record-entry strong \{[^}]+\}/)?.[0] ?? "";
+  const metadata = css.match(/\.pr-record-entry-meta \{[^}]+\}/)?.[0] ?? "";
+  const timestamp = css.match(/\.pr-record-entry-meta time \{[^}]+\}/)?.[0] ?? "";
+  assert.match(entry, /grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(entry, /min-width: 0/);
+  assert.match(title, /max-width: 100%/);
+  assert.match(title, /overflow-wrap: anywhere/);
+  assert.match(metadata, /grid-template-columns: minmax\(0, 1fr\)/);
+  assert.doesNotMatch(metadata, /minmax\(0, 1fr\) auto/);
+  assert.match(timestamp, /white-space: normal/);
+  assert.match(css, /\.pr-record-entry-meta \.state-badge \{[^}]*max-width: 100%/);
+});
