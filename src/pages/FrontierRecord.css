@@ -795,3 +795,26 @@
   margin-top: 0.15rem;
   opacity: 0.82;
 }
+
+
+/* F1-04: quiet public disclosure for an unconfirmed historical issue date. */
+.historical-date-unconfirmed {
+  color: var(--ink-3, #777);
+  font-style: italic;
+}
+.historical-date-marker {
+  margin-left: 0.12em;
+  color: inherit;
+  font-style: normal;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+}
+.historical-date-marker:hover,
+.historical-date-marker:focus-visible {
+  text-decoration-style: solid;
+}
+.historical-date-note {
+  margin-top: 0.85rem;
+  color: var(--ink-3, #777);
+  font-size: 0.9em;
+}
