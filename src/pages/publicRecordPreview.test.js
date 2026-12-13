@@ -191,3 +191,16 @@ test("F1-03 live layout residual: records preview cannot widen its enclosing len
   assert.match(timestamp, /white-space: normal/);
   assert.match(css, /\.pr-record-entry-meta \.state-badge \{[^}]*max-width: 100%/);
 });
+
+test("Public Record directory: compact assessment summary wraps without changing shared strip behaviour", () => {
+  const localCss = readFileSync(new URL("./PublicRecord.css", import.meta.url), "utf8");
+  const globalCss = readFileSync(new URL("../components/AssessmentHistoryStrip.css", import.meta.url), "utf8");
+  const strip = localCss.match(/\.pr-record-entry \.assessment-history-strip \{[^}]+\}/)?.[0] ?? "";
+  const scopedSummary = localCss.match(/\.pr-record-entry \.assessment-history-strip \.ahs-summary,[\s\S]*?\{[^}]+\}/)?.[0] ?? "";
+  assert.match(globalCss, /\.ahs-summary, \.ahs-count, \.ahs-date \{ white-space: nowrap; \}/);
+  assert.match(strip, /max-width: 100%/);
+  assert.match(strip, /min-width: 0/);
+  assert.match(scopedSummary, /\.pr-record-entry \.assessment-history-strip \.ahs-date/);
+  assert.match(scopedSummary, /white-space: normal/);
+  assert.match(scopedSummary, /overflow-wrap: anywhere/);
+});
