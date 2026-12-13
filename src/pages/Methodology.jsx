@@ -146,9 +146,11 @@ const EVIDENCE_REVIEW_STEPS = [
 
 export default function Methodology() {
   useEffect(() => {
-    if (window.location.hash !== "#pressure-states") return;
+    const targetId = window.location.hash === "#pressure-states" ? "pressure-states" :
+      window.location.hash === "#historical-dates" ? "historical-dates" : null;
+    if (!targetId) return;
     const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById("pressure-states");
+      const target = document.getElementById(targetId);
       target?.scrollIntoView({ block: "start" });
       target?.focus({ preventScroll: true });
     });
