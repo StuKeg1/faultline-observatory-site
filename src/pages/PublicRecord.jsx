@@ -16,6 +16,7 @@ import {
 import { getRecordUpdatedDate } from "../data/recordDirectory.js";
 import { VS_STAGES } from "../data/trajectoryVisuals.js";
 import {
+  getHistoricalAssessmentInterval,
   getProgrammeUrl,
   selectProgrammePreview,
   selectRecordsPreview,
@@ -72,14 +73,6 @@ const TRAJECTORY_PLOT_LEFT = 92;
 const TRAJECTORY_PLOT_WIDTH = 250;
 const TRAJECTORY_GAP_LABEL_Y = 8;
 
-// Whole-calendar-month difference between two ISO date strings — used for
-// the "NN-month assessment gap" label, not a precise day-based duration.
-function monthsBetween(earlierDate, laterDate) {
-  const earlier = new Date(earlierDate);
-  const later = new Date(laterDate);
-  return (later.getFullYear() - earlier.getFullYear()) * 12 + (later.getMonth() - earlier.getMonth());
-}
-
 function TrajectoryPreview({ selection }) {
   if (!selection) {
     return <p className="pr-preview-empty">No eligible trajectory is currently available.</p>;
@@ -103,13 +96,21 @@ function TrajectoryPreview({ selection }) {
     `${date}: ${verificationStage} ${getVerificationStageLabel(verificationStage)}`
   );
 
-  let widestGap = null;
-  for (let i = 1; i < events.length; i++) {
-    const months = monthsBetween(events[i - 1].date, events[i].date);
-    if (months > 0 && (!widestGap || months > widestGap.months)) {
-      widestGap = { months, x1: points[i - 1].x, x2: points[i].x };
-    }
-  }
+  const historicalInterval = getHistoricalAssessmentInterval(record.id, events);
+  const intervalStart = historicalInterval && events.find(
+    (event) => event.id === historicalInterval.fromAssessmentId
+  );
+  const intervalEnd = historicalInterval && events.find(
+    (event) => event.id === historicalInterval.toAssessmentId
+  );
+  const intervalCoordinates = historicalInterval && intervalStart && intervalEnd
+    ? { x1: point(intervalStart).x, x2: point(intervalEnd).x }
+    : null;
+  const intervalExplanation = historicalInterval
+    ? historicalInterval.verifiedDuration
+      ? `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (${historicalInterval.fromDate}) to ${historicalInterval.toAssessmentId} (${historicalInterval.toDate}), ${historicalInterval.calendarMonths} calendar-month boundaries.`
+      : `Longest interval between recorded assessments: ${historicalInterval.fromAssessmentId} (stored ${historicalInterval.fromDate}, date uncertain (legacy)) to ${historicalInterval.toAssessmentId} (${historicalInterval.toDate}). Duration not verified because ${historicalInterval.uncertainEndpoints.join(", ")} has uncertain date provenance.`
+    : null;
 
   return (
     <div className="pr-preview pr-trajectory-preview">
@@ -121,7 +122,7 @@ function TrajectoryPreview({ selection }) {
         className="pr-trajectory-graphic"
         viewBox="0 0 360 124"
         role="img"
-        aria-label={`${record.id} trajectory: ${sequence.join(" to ")}`}
+        aria-label={`${record.id} trajectory: ${sequence.join(" to ")}${intervalExplanation ? `. ${intervalExplanation}` : ""}`}
       >
         {[...VS_STAGES].reverse().map((stage, index) => {
           const y = 16 + index * 25;
@@ -139,13 +140,13 @@ function TrajectoryPreview({ selection }) {
         {points.map(({ x, y }, index) => (
           <circle key={events[index].date} cx={x} cy={y} r="4" aria-hidden="true" />
         ))}
-        {widestGap && (
+        {intervalCoordinates && (
           <g className="pr-trajectory-gap" aria-hidden="true">
-            <line x1={widestGap.x1} x2={widestGap.x2} y1={TRAJECTORY_GAP_LABEL_Y} y2={TRAJECTORY_GAP_LABEL_Y} />
-            <line x1={widestGap.x1} x2={widestGap.x1} y1={TRAJECTORY_GAP_LABEL_Y - 3} y2={TRAJECTORY_GAP_LABEL_Y + 3} />
-            <line x1={widestGap.x2} x2={widestGap.x2} y1={TRAJECTORY_GAP_LABEL_Y - 3} y2={TRAJECTORY_GAP_LABEL_Y + 3} />
-            <text x={(widestGap.x1 + widestGap.x2) / 2} y={TRAJECTORY_GAP_LABEL_Y - 2} textAnchor="middle">
-              {widestGap.months}-month assessment gap
+            <line x1={intervalCoordinates.x1} x2={intervalCoordinates.x2} y1={TRAJECTORY_GAP_LABEL_Y} y2={TRAJECTORY_GAP_LABEL_Y} />
+            <line x1={intervalCoordinates.x1} x2={intervalCoordinates.x1} y1={TRAJECTORY_GAP_LABEL_Y - 3} y2={TRAJECTORY_GAP_LABEL_Y + 3} />
+            <line x1={intervalCoordinates.x2} x2={intervalCoordinates.x2} y1={TRAJECTORY_GAP_LABEL_Y - 3} y2={TRAJECTORY_GAP_LABEL_Y + 3} />
+            <text x={(intervalCoordinates.x1 + intervalCoordinates.x2) / 2} y={TRAJECTORY_GAP_LABEL_Y - 2} textAnchor="middle">
+              Historical interval
             </text>
           </g>
         )}
@@ -154,6 +155,11 @@ function TrajectoryPreview({ selection }) {
         <time dateTime={first.date}>{first.date}</time>
         <time dateTime={last.date}>{last.date}</time>
       </div>
+      {intervalExplanation && (
+        <p className="pr-trajectory-interval">
+          {intervalExplanation} Historical interval; not time since the latest assessment or a measure of unreviewed evidence.
+        </p>
+      )}
       <p className="pr-trajectory-text">
         <span>Chronological stages</span>
         {sequence.join(" → ")}
