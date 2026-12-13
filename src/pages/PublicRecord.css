@@ -63,7 +63,15 @@
 .pr-record-entry-meta { display: grid; min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0.3rem; }
 .pr-record-entry-meta .state-badge { min-width: 0; max-width: 100%; }
 .pr-record-entry-meta time { display: block; min-width: 0; font-family: var(--mono); font-size: 9px; color: var(--ink-light); white-space: normal; overflow-wrap: anywhere; }
-.pr-record-entry .assessment-history-strip { margin-top: -0.1rem; }
+/* The shared assessment strip deliberately uses nowrap in wide contexts.
+   Override that only inside the narrow Public Record directory preview:
+   long reaffirmation summaries must wrap inside the card, not spill
+   through the third-column border. */
+.pr-record-entry .assessment-history-strip { width: 100%; min-width: 0; max-width: 100%; margin-top: -0.1rem; }
+.pr-record-entry .assessment-history-strip .ahs-summary,
+.pr-record-entry .assessment-history-strip .ahs-count,
+.pr-record-entry .assessment-history-strip .ahs-date,
+.pr-record-entry .assessment-history-strip .ahs-states { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 /* Matches Home.css's .home-snapshot treatment (confirmation, not
    introduction): a compact inline mono row, not a wide serif-numeral
    grid — the two pages' snapshot bands should read as the same element. */
