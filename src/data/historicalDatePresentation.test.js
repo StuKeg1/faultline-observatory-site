@@ -51,12 +51,17 @@ test("F1-04: public records expose one note per affected record and no internal 
   const page = readFileSync(new URL("../pages/FrontierRecord.jsx", import.meta.url), "utf8");
   const methodology = readFileSync(new URL("../pages/Methodology.jsx", import.meta.url), "utf8");
   assert.match(component, /id="historical-date-note"/);
-  assert.match(component, /href="#historical-date-note"/);
+  assert.match(component, /href=\{`#\$\{noteId\}`\}/);
+  assert.match(component, /noteId = "historical-date-note"/);
   assert.match(component, /to="\/methodology\/#historical-dates"/);
   assert.match(page, /<HistoricalDateNote history=\{getAssessmentHistory\(record\)\}/);
   assert.match(page, /<HistoricalDateLabel assessment=\{a\}/);
   assert.match(methodology, /id="historical-dates"/);
   assert.doesNotMatch(component, /date uncertain \(legacy\)/);
+  const trajectories = readFileSync(new URL("../pages/EvidenceTrajectories.jsx", import.meta.url), "utf8");
+  assert.match(trajectories, /noteId="et-historical-date-note"/);
+  assert.match(trajectories, /id="et-historical-date-note"/);
+  assert.match(trajectories, /publicAssessmentDate\(point.assessment\)/);
   assert.match(page, /<VerificationMatrix record=\{record\}/);
   assert.match(page, /<WarrantPanel current=\{current\} record=\{record\}/);
 });
