@@ -21,8 +21,10 @@ import {
   selectProgrammePreview,
   selectRecordsPreview,
   selectTrajectoryPreview,
+  TRAJECTORY_DATE_QUALIFICATIONS,
 } from "./publicRecordPreview.js";
 import { publicAssessmentDate } from "../data/historicalDatePresentation.js";
+import { getHistoricalEffectiveDate } from "../data/verificationStageReviews.js";
 import "./PublicRecord.css";
 
 const LENSES = [
@@ -93,8 +95,13 @@ function TrajectoryPreview({ selection }) {
     y: 16 + (VS_STAGES.length - 1 - VS_STAGES.indexOf(event.verificationStage)) * 25,
   });
   const points = events.map(point);
-  const sequence = events.map(({ date, verificationStage }) =>
-    `${date}: ${verificationStage} ${getVerificationStageLabel(verificationStage)}`
+  const isUnconfirmedEvent = event => getHistoricalEffectiveDate(record.id, event.id)?.precision === "unknown" ||
+    TRAJECTORY_DATE_QUALIFICATIONS[`${record.id}:${event.id}`] === "unknown";
+  const eventLabel = event => isUnconfirmedEvent(event)
+    ? publicAssessmentDate({ date: "date uncertain (legacy)", recordedDate: event.date, historicalEffectiveDate: { precision: "unknown" } })
+    : event.date;
+  const sequence = events.map(event =>
+    `${eventLabel(event)}${isUnconfirmedEvent(event) ? " (issue date unconfirmed)" : ""}: ${event.verificationStage} ${getVerificationStageLabel(event.verificationStage)}`
   );
 
   const historicalInterval = getHistoricalAssessmentInterval(record.id, events);
@@ -161,8 +168,8 @@ function TrajectoryPreview({ selection }) {
         )}
       </svg>
       <div className="pr-trajectory-dates" aria-hidden="true">
-        <time dateTime={first.date}>{first.date}</time>
-        <time dateTime={last.date}>{last.date}</time>
+        {isUnconfirmedEvent(first) ? <span>{eventLabel(first)} †</span> : <time dateTime={first.date}>{first.date}</time>}
+        {isUnconfirmedEvent(last) ? <span>{eventLabel(last)} †</span> : <time dateTime={last.date}>{last.date}</time>}
       </div>
       {intervalSummary && (
         <p className="pr-trajectory-interval" title={intervalExplanation}>
