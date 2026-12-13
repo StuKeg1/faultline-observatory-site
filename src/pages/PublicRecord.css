@@ -50,6 +50,7 @@
 .pr-trajectory-gap line { stroke: var(--ink-light); stroke-width: 1; }
 .pr-trajectory-gap text { fill: var(--ink-light); }
 .pr-trajectory-dates { display: flex; justify-content: space-between; padding-left: 4.25rem; font-family: var(--mono); font-size: 10px; color: var(--ink-light); }
+.pr-trajectory-interval { margin: 0.55rem 0 0; font-family: var(--serif); font-size: 0.78rem; line-height: 1.5; color: var(--ink-mid); overflow-wrap: anywhere; }
 .pr-trajectory-text { margin-top: 0.65rem; font-family: var(--mono); font-size: 9px; line-height: 1.55; color: var(--ink-mid); overflow-wrap: anywhere; }
 .pr-trajectory-text span { display: block; margin-bottom: 0.15rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); }
 .pr-preview-empty { padding: 1rem 0; font-family: var(--serif); font-size: 0.8rem; color: var(--ink-mid); }
