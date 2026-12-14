@@ -134,7 +134,7 @@ export const FR_AI_0007 = {
       sources: [
         {
           citation: "Kirgis, P. et al. (2026), Can AI agents conduct open-ended AI research? Early evidence from two case studies, arXiv:2607.27191v1.",
-          url: "https://arxiv.org/abs/2607.27191",
+          url: "https://arxiv.org/abs/2607.27191v1",
           locator: "Abstract; shadow-evaluation design; two unpublished NeurIPS 2026 research questions; robustness check",
         },
       ],
@@ -148,7 +148,7 @@ export const FR_AI_0007 = {
       sources: [
         {
           citation: "Chung, S., Du, W. & Wesley, W. J. (2026), Autonomous Mathematical Discovery in an Open-World Multi-Agent Environment, arXiv:2608.23691v1.",
-          url: "https://arxiv.org/abs/2608.23691",
+          url: "https://arxiv.org/abs/2608.23691v1",
           locator: "Abstract; open-world multi-agent environment; reported novel results; released dialogues, proofs and verification code",
         },
       ],
@@ -303,7 +303,7 @@ export const FR_AI_0007 = {
       sources: [
         {
           citation: "Xie, X. et al. From Scientific Observations to Mechanisms: Benchmarking Hypothesis Generation by AI Scientists. arXiv:2610.05197v1 (2026).",
-          url: "https://arxiv.org/abs/2610.05197",
+          url: "https://arxiv.org/abs/2610.05197v1",
           doi: "10.48550/arXiv.2610.05197",
           locator: "Sections 3.2–3.6 and 4.1–4.4; Tables 2–3: benchmark construction, human validation, 300-task evaluation and agent/AI-scientist results; submitted 4 October 2026",
         },

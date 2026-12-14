@@ -454,9 +454,21 @@ function withoutD103Completion(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// Test-only rewind of three approved D104 source URL pins for frozen receipts.
+function withoutD104SourcePins(record) {
+  if (record.id !== "FR-AI-0007") return record;
+  const restored = structuredClone(record);
+  for (const [id, arxiv] of [["IN-008", "2607.27191"], ["IN-009", "2608.23691"], ["IN-010", "2610.05197"]]) {
+    const instance = restored.instances.find(item => item.id === id);
+    assert.ok(instance, `Missing ${id} in historical rewind`);
+    assert.equal(instance.sources[0].url, `https://arxiv.org/abs/${arxiv}v1`);
+    instance.sources[0].url = `https://arxiv.org/abs/${arxiv}`;
+  }
+  return restored;
+}
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(record)))))))))))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(withoutD104SourcePins(record))))))))))))))))))))))))))))
   );
 }
 
