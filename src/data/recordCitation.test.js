@@ -94,19 +94,23 @@ test("citation explains M-ID limitations and still retains version in citation t
   assert.match(currentAssessmentCitation(FR_QE_0001), /Record as of M-013 \(2026-12-02\)/);
 });
 
-test("citation access is beside record ID and full disclosure follows the evidence trail", () => {
+test("citation shortcut lives exactly once under the sidebar trajectory link and the disclosure remains after evidence", () => {
   const page = readFileSync(new URL("../pages/FrontierRecord.jsx", import.meta.url), "utf8");
   const top = page.indexOf('className="rp-record-identity"');
-  const link = page.indexOf('href="#cite-this-record"');
   const recordId = page.indexOf('className="rp-record-id"', top);
+  const trajectory = page.indexOf('className="rp-trajectory-link"');
+  const sidebarCitation = page.indexOf('<a className="rp-cite-link" href="#cite-this-record">Cite this record</a>');
+  const sidebarEnd = page.indexOf("</aside>", trajectory);
   const evidence = page.indexOf('id="s-evidence"');
   const related = page.indexOf('id="s-related"');
   const zone = page.indexOf('id="cite-this-record"');
   const disclosure = page.indexOf('<RecordCitation key={record.id} record={record} />');
   const footer = page.indexOf('<SiteFooter />');
-  assert.ok(top >= 0 && recordId > top && link > recordId && link < evidence);
+  assert.ok(top >= 0 && recordId > top && trajectory > recordId);
+  assert.ok(sidebarCitation > trajectory && sidebarCitation < sidebarEnd && sidebarCitation < evidence);
+  assert.doesNotMatch(page.slice(top, page.indexOf("</div>", recordId)), /rp-cite-link/);
   assert.equal(page.match(/href="#cite-this-record"/g)?.length, 1);
-  assert.equal(page.match(/<RecordCitation key=\{record.id\} record=\{record\} \/>/g)?.length, 1);
+  assert.equal(page.match(/<RecordCitation key=\\{record.id\\} record=\\{record\\} \\/>/g)?.length, 1);
   assert.ok(evidence > 0 && related > evidence && zone > related && disclosure > zone && footer > disclosure);
   assert.match(page.slice(zone - 120, disclosure), /aria-label="Citation tools"/);
 });
@@ -123,6 +127,7 @@ test("citation section remains a closed native disclosure with keyboard focus an
   assert.match(ui, /Copy citation/);
   assert.match(css, /\.rp-record-identity\s*\{[^}]*flex-wrap:\s*wrap/);
   assert.match(css, /\.rp-cite-link:focus-visible/);
+  assert.match(css, /\.rp-meta-panel > \.rp-cite-link/);
   assert.match(css, /\.record-citation-zone\s*\{[^}]*scroll-margin-top/);
   assert.match(css, /\.record-citation-zone:target \.record-citation > summary/);
   assert.match(citationCss, /\.record-citation > summary:focus-visible/);
