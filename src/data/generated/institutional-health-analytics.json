@@ -1,10 +1,10 @@
 {
   "source": "cloudflare",
   "periodLabel": "Last 7 completed days",
-  "periodStart": "2026-11-29",
-  "periodEnd": "2026-12-06",
-  "visitors": 2494,
-  "pageViews": 3540,
-  "generatedAt": "2026-12-07T17:50:09.700Z",
+  "periodStart": "2026-12-06",
+  "periodEnd": "2026-12-13",
+  "visitors": 2684,
+  "pageViews": 4886,
+  "generatedAt": "2026-12-14T23:50:17.452Z",
   "status": "available"
 }
