@@ -224,6 +224,8 @@
   background: var(--paper);
   z-index: 50;
   overflow-x: auto;
+  /* Tabs move horizontally only; prevent native vertical scrollbar arrows. */
+  overflow-y: hidden;
 }
 .record-tab {
   font-family: var(--mono);
