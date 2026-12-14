@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+test("citation footer is visually secondary when collapsed but retains an accessible native disclosure", () => {
+  const css = readFileSync(new URL("./RecordCitation.css", import.meta.url), "utf8");
+  const jsx = readFileSync(new URL("./RecordCitation.jsx", import.meta.url), "utf8");
+  const rule = selector => css.match(new RegExp(selector + "\\s*\\{([^}]*)\\}"))?.[1] ?? "";
+  const container = rule("\\.record-citation");
+  const summary = rule("\\.record-citation > summary");
+  const expanded = rule("\\.record-citation-content");
+  assert.match(container, /border-top:\s*1px solid var\(--rule-light\)/);
+  assert.match(container, /background:\s*transparent/);
+  assert.doesNotMatch(container, /border:\s*1px/);
+  assert.match(summary, /font-weight:\s*400/);
+  assert.match(summary, /color:\s*var\(--ink-mid\)/);
+  assert.match(summary, /list-style:\s*none/);
+  assert.match(css, /\.record-citation > summary::-webkit-details-marker\s*\{[^}]*display:\s*none/);
+  assert.match(css, /\.record-citation > summary::before\s*\{[^}]*transform:\s*rotate\(-45deg\)/);
+  assert.match(css, /\.record-citation\[open\] > summary::before\s*\{[^}]*rotate\(45deg\)/);
+  assert.match(expanded, /border:\s*1px solid var\(--rule-light\)/);
+  assert.match(expanded, /background:\s*var\(--paper-card\)/);
+  assert.match(css, /\.record-citation > summary:focus-visible/);
+  assert.match(jsx, /<details className="record-citation">/);
+  assert.match(jsx, /<summary>Cite this record<\/summary>/);
+  assert.doesNotMatch(jsx, /<details[^>]*\bopen(?:=|\s|>)/);
+  assert.match(jsx, /onClick=\{copyCitation\}/);
+  assert.match(jsx, /<option value="assessment">Current assessment<\/option>/);
+  assert.match(jsx, /<option value="record">Frontier Record<\/option>/);
+});
