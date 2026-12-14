@@ -781,7 +781,6 @@ export default function FrontierRecord() {
                 </Link>
                 <div className="rp-record-identity">
                   <div className="rp-record-id">{record.id}</div>
-                  <a className="rp-cite-link" href="#cite-this-record">Cite</a>
                 </div>
               </div>
               <h1 className="rp-title">{record.claim.shortLabel}</h1>
@@ -847,6 +846,7 @@ export default function FrontierRecord() {
               >
                 View this record in Evidence Trajectories
               </Link>
+              <a className="rp-cite-link" href="#cite-this-record">Cite this record</a>
             </aside>
           </div>
 
