@@ -110,7 +110,7 @@ test("citation shortcut lives exactly once under the sidebar trajectory link and
   assert.ok(sidebarCitation > trajectory && sidebarCitation < sidebarEnd && sidebarCitation < evidence);
   assert.doesNotMatch(page.slice(top, page.indexOf("</div>", recordId)), /rp-cite-link/);
   assert.equal(page.match(/href="#cite-this-record"/g)?.length, 1);
-  assert.equal(page.match(/<RecordCitation key=\\{record.id\\} record=\\{record\\} \\/>/g)?.length, 1);
+  assert.equal(page.split("<RecordCitation key={record.id} record={record} />").length - 1, 1);
   assert.ok(evidence > 0 && related > evidence && zone > related && disclosure > zone && footer > disclosure);
   assert.match(page.slice(zone - 120, disclosure), /aria-label="Citation tools"/);
 });
