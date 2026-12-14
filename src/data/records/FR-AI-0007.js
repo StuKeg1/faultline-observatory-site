@@ -12,8 +12,8 @@
 export const FR_AI_0007 = {
   id: "FR-AI-0007",
   programme: "PROG-AI",
-  lastProvenanceReview: "2026-11-05",
-  provenanceReviewId: "LPR-001-D72",
+  lastProvenanceReview: "2026-12-14",
+  provenanceReviewId: "LPR-001-D104",
   provenanceOutcome: "verified",
   provenanceRepairStatus: "not_required",
 
@@ -433,6 +433,7 @@ export const FR_AI_0007 = {
   ],
 
   mutationLog: [
+    { id: "M-036", date: "2026-12-14", field: "provenance_review", from: "LPR-001-D72 verified / not_required", to: "LPR-001-D104 verified / not_required", note: "Operator accepted D104 with explicit non-blocking residuals on 2026-12-14. All 21 logged instances preserved: 20 admitted, IN-005 remains excluded for unresolved legacy provenance. IN-008–IN-010 original-version URL pins previously merged in PR #365. Retained evidence classifications and AS-005 / FRAGMENTING / VS-03 unchanged. Automated judging, selected human validation, benchmark generalisation and independent computational reproduction remain limitations; full appendix-level verification was not universal. No new evidence or scientific assessment admitted." },
     { id: "M-035", date: "2026-12-12", field: "instance_appended", from: "IN-020", to: "IN-021", note: "2026-12-12 Scout flag 02 (Ou et al. Playground Platform, arXiv:2612.10165v1) admitted as INSTANCE only following explicit operator decision and corpus implementation authorisation. No new assessment, state or stage; AS-005 / FRAGMENTING / VS-03 unchanged. Receipt docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json." },
     { id: "M-034", date: "2026-12-12", field: "instance_appended", from: "IN-019", to: "IN-020", note: "2026-12-12 Scout flag 01 (Luo et al. AI4Sci-Bench, arXiv:2612.13502v1) admitted as INSTANCE only following explicit operator decision and corpus implementation authorisation. AS-005 / FRAGMENTING / VS-03 unchanged. Receipt docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json." },
     { id: "M-033", date: "2026-12-05", field: "reference_corrected", from: "IN-010 locator: Main text and Table 2", to: "IN-010 locator: Sections 3.2–3.6 and 4.1–4.4; Tables 2–3", note: "Accepted bounded IN-010 provenance review. Corrected the MechHypoBench primary-source locator: Table 2 concerns human task-construction evaluation, while the agent/AI-scientist benchmark scores are in Table 3. Source identity, DOI, evidence wording, assessment AS-005, pressure state FRAGMENTING and stage VS-03 are unchanged. Documentation-only source locator correction." },
