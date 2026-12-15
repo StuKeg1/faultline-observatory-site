@@ -466,9 +466,19 @@ function withoutD104SourcePins(record) {
   }
   return restored;
 }
+// Test-only rewind of D104 close-out metadata for frozen receipts.
+function withoutD104Completion(record) {
+  if (record.id !== "FR-AI-0007" || record.provenanceReviewId !== "LPR-001-D104") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-036");
+  const restored = structuredClone(record);
+  restored.lastProvenanceReview = "2026-11-05";
+  restored.provenanceReviewId = "LPR-001-D72";
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
   return withoutMutationOrderCleanup(
-    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(withoutD104SourcePins(record))))))))))))))))))))))))))))
+    withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(withoutD104SourcePins(withoutD104Completion(record)))))))))))))))))))))))))))))
   );
 }
 
