@@ -476,7 +476,22 @@ function withoutD104Completion(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// Test-only rewind of D105; preserve the exact D73 historical predecessor.
+function withoutD105Completion(record) {
+  if (record.id !== "FR-QE-0002" || record.provenanceReviewId !== "LPR-001-D105") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-016");
+  assert.equal(record.mutationLog[0]?.field, "provenance_review");
+  assert.equal(record.lastProvenanceReview, "2026-12-16");
+  assert.equal(record.provenanceOutcome, "verified");
+  assert.equal(record.provenanceRepairStatus, "not_required");
+  const restored = structuredClone(record);
+  restored.lastProvenanceReview = "2026-11-06";
+  restored.provenanceReviewId = "LPR-001-D73";
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutD105Completion(record);
   return withoutMutationOrderCleanup(
     withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(withoutD104SourcePins(withoutD104Completion(record)))))))))))))))))))))))))))))
   );
