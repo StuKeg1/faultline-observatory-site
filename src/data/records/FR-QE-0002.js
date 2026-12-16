@@ -12,8 +12,8 @@
 export const FR_QE_0002 = {
   id: "FR-QE-0002",
   programme: "PROG-QE",
-  lastProvenanceReview: "2026-11-06",
-  provenanceReviewId: "LPR-001-D73",
+  lastProvenanceReview: "2026-12-16",
+  provenanceReviewId: "LPR-001-D105",
   provenanceOutcome: "verified",
   provenanceRepairStatus: "not_required",
 
@@ -218,6 +218,7 @@ export const FR_QE_0002 = {
   ],
 
   mutationLog: [
+    { id: "M-016", date: "2026-12-16", field: "provenance_review", from: "LPR-001-D73 verified / not_required", to: "LPR-001-D105 verified / not_required", note: "Operator accepted RETAIN for all six existing instances after bounded source-representation review. Alternative manuscripts used for Rønnow 2014 and King 2022/2023. No new discrepancies, enrichment, evidence admissions or assessment changes. Independent computational reproduction and exhaustive supplementary verification not claimed." },
     { id: "M-015", date: "2026-11-06", field: "provenance_review", from: "LPR-001-D39 discrepancies_corrected / completed", to: "LPR-001-D73 verified / not_required", note: "Second-cycle bounded audit of all six existing instances. Five existing primary/review source sets retained, one IN-003 enriched with D-Wave primary 29 September 2020 Advantage launch announcement, explicitly not independent advantage validation. No new material discrepancy, evidence instance, assessment or State/Stage change. Receipt: docs/reviews/LPR-001-D73-FR-QE-0002-2026-11-06.json." },
     {
       "id": "M-014",
