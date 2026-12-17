@@ -337,6 +337,14 @@
   padding: 0.875rem 1.25rem;
   border-bottom: 1px solid var(--rule-light);
 }
+/* Direct explanatory notes are siblings of labelled rows and need the same
+   inner inset; otherwise their prose sits flush against the panel border. */
+.warrant-panel > .reading-note,
+.warrant-panel > .assessment-editorial-rendering {
+  margin: 0;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--rule-light);
+}
 .wp-row:last-child { border-bottom: none; }
 .wp-row-rationale { align-items: start; }
 .wp-row-provenance {
