@@ -490,7 +490,23 @@ function withoutD105Completion(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// Test-only rewind of the governed D94 closure; retain the exact historical pending state.
+function withoutD94Closure(record) {
+  if (record.id !== "FR-AI-0003" || record.mutationLog[0]?.id !== "M-019") return record;
+  assert.equal(record.mutationLog[0].field, "provenance_review_completed");
+  assert.equal(record.provenanceReviewId, "LPR-001-D94");
+  assert.equal(record.lastProvenanceReview, "2026-12-01");
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
+  assert.equal(record.mutationLog[1]?.id, "M-018");
+  const restored = structuredClone(record);
+  restored.provenanceOutcome = "discrepancies_found";
+  restored.provenanceRepairStatus = "pending";
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutD94Closure(record);
   record = withoutD105Completion(record);
   return withoutMutationOrderCleanup(
     withoutFipA03StageCorrection(withoutD83(withoutBatteryEvidenceAdmissions(withoutD85(withoutD86(withoutD87(withoutD88(withoutD89(withoutD90(withoutD91(withoutD93(withoutD94(withoutRogueV2Repair(withoutD95(withoutD96(withoutD97(withoutD98(withoutD99(withoutD99SourceAttribution(withoutIn001VectorCorrection(withoutD99ResidualAuthorCorrection(withoutD99Closure(withoutD100(withoutD101(withoutD102SourcePin(withoutD102Completion(withoutD103Completion(withoutD104SourcePins(withoutD104Completion(record)))))))))))))))))))))))))))))
