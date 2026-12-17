@@ -60,7 +60,7 @@ function StageProvenanceMarker() {
     <sup className="stage-provenance-ref">
       <a
         href="#stage-provenance-documentation"
-        aria-label="Stage provenance documentation availability note"
+        aria-label="Note on unpublished review documents"
       >
         <span aria-hidden="true">*</span>
       </a>
@@ -901,6 +901,18 @@ export default function FrontierRecord() {
             {record.assessments.some((a, i) => i > 0 && a.date === record.assessments[i - 1].date) && <p className="narrative-context">Assessments on the same date follow their assessment ID order. An evidence-basis correction and a review of new evidence can be separate events.</p>}
             <RecordLineage record={record} />
             <HistoricalDateNote history={getAssessmentHistory(record)} />
+            {hasStageProvenance && (
+              <p
+                id="stage-provenance-documentation"
+                className="narrative-context stage-provenance-note"
+                role="note"
+                tabIndex={-1}
+              >
+                <span aria-hidden="true">* </span>
+                Verification Stage review and ratification documents are not published here. You may{" "}
+                <Link to="/documentation-requests/">request an inspection copy</Link>.
+              </p>
+            )}
           </section>
 
           {hasClaimLineage && (
@@ -942,18 +954,7 @@ export default function FrontierRecord() {
 
         </div>
         </MutationHighlightWrapper>
-        {hasStageProvenance && (
-          <aside
-            id="stage-provenance-documentation"
-            className="stage-provenance-disclosure"
-            role="note"
-            tabIndex="-1"
-          >
-            <span aria-hidden="true">* </span>
-            The underlying review and ratification documentation is not currently published on this website. It is available through the Observatory’s{" "}
-            <Link to="/documentation-requests/">documented request process</Link>.
-          </aside>
-        )}
+
       </div>
       <SiteFooter />
     </>
