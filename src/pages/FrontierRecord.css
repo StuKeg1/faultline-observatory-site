@@ -77,8 +77,15 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+/* Evidence Sources supplies the single boundary above citation tools.
+   Avoid a second rule and the full main-section vertical gap. */
 .record-citation-zone {
   scroll-margin-top: calc(var(--nav-height) + 4rem);
+  padding-top: 0.75rem;
+}
+.record-citation-zone .record-citation {
+  border-top: 0;
+  margin-top: 0;
 }
 .record-citation-zone:target .record-citation > summary {
   outline: 2px solid var(--accent);
