@@ -14,8 +14,8 @@ export const FR_BT_0001 = {
   programme: "PROG-BT",
   lastProvenanceReview: "2026-11-22",
   provenanceReviewId: "LPR-001-D85",
-  provenanceOutcome: "discrepancies_found",
-  provenanceRepairStatus: "pending",
+  provenanceOutcome: "discrepancies_corrected",
+  provenanceRepairStatus: "completed",
 
   claim: {
     statement: "Senolytic therapies can meaningfully extend healthy human lifespan.",
@@ -49,11 +49,11 @@ export const FR_BT_0001 = {
     {
       id: "IN-003",
       qualifiedEvent: "Unity Biotechnology Phase II failures and NaviFate trial results",
-      description: "Unity's UBX0101 Phase II knee-osteoarthritis programme reported no efficacy for a single intra-articular dose in 2020; the peer-reviewed Phase II report followed in 2021. This is an indication-specific randomised clinical setback, not a general test of whether senolytics extend human healthspan. UBX1325 is a separate BCL-xL inhibitor programme in diabetic macular edema: Unity reported positive Phase II BEHOLD results in 2022–23, but those company-reported local eye-disease results do not establish healthspan extension. The record does not use later UBX1325 results in this legacy correction.",
+      description: "Unity's UBX0101 Phase II knee-osteoarthritis programme reported no efficacy for a single intra-articular dose in 2020; the published Phase II conference abstract followed in 2021. This is an indication-specific randomised clinical setback, not a general test of whether senolytics extend human healthspan. UBX1325 is a separate BCL-xL inhibitor programme in diabetic macular edema: Unity reported positive Phase II BEHOLD results in 2022–23, but those company-reported local eye-disease results do not establish healthspan extension. The record does not use later UBX1325 results in this legacy correction.",
       vectors: ["contesting--phase-ii-failures-on-clinical-endpoints"],
       date: "2020–23",
       sources: [
-        { citation: "Lane et al., A phase 2, randomized, double-blind, placebo-controlled, multi-center study of UBX0101 in patients with painful knee osteoarthritis, Osteoarthritis and Cartilage 29, 1056–1065 (2021)", url: "https://www.oarsijournal.com/article/S1063-4584(21)00114-X/fulltext", locator: "Abstract — single intra-articular dose failed to demonstrate efficacy" },
+        { citation: "Lane et al., A phase 2, randomized, double-blind, placebo-controlled study of senolytic molecule UBX0101 in the treatment of painful knee osteoarthritis, Osteoarthritis and Cartilage 29, Supplement 1, S52–S53 (April 2021), conference abstract", url: "https://www.oarsijournal.com/article/S1063-4584(21)00114-X/fulltext", doi: "10.1016/j.joca.2021.02.077", locator: "Abstract — single intra-articular dose failed to demonstrate efficacy" },
         { citation: "UNITY Biotechnology, Phase 2 BEHOLD UBX1325 results (2022)", url: "https://www.sec.gov/Archives/edgar/data/1463361/000119312522219278/d379677dex991.htm", locator: "Company-reported Phase 2 diabetic-macular-edema data" },
       ],
     },
@@ -167,6 +167,7 @@ export const FR_BT_0001 = {
   ],
 
   mutationLog: [
+    {"id":"M-015","date":"2026-12-17","field":"provenance_repair","from":"LPR-001-D85 discrepancies_found / pending","to":"LPR-001-D85 discrepancies_corrected / completed","note":"Operator-approved bounded D85 repair and closure. IN-003 Lane et al. citation corrected to publisher title, volume 29 Supplement 1, pages S52–S53, DOI 10.1016/j.joca.2021.02.077 and conference-abstract status; description now identifies the 2021 publication as a published Phase II conference abstract rather than a peer-reviewed Phase II report. The reported null result, indication-specific boundary, all other evidence, vectors, dates, assessments, ESCALATING / VS-02 and original D85 audit date and ID are retained. No new evidence or reassessment."},
     { id: "M-014", date: "2026-11-22", field: "provenance_review", from: "LPR-001-D53", to: "LPR-001-D85 REVIEW REQUIRED", note: "Third-cycle bounded LPR of all six existing evidence instances. IN-001 Baker mouse causal evidence verified; IN-002 separate Justice and Hickson pilots and 2020 corrigendum verified; IN-003 UBX0101 null trial and distinct UBX1325 eye-disease programme verified substantively, but Lane et al. structured citation title differs from the publisher's canonical article title, requiring operator-approved attribution correction; IN-004 withdrawn MILES/AFFIRM-NASH bundle remains properly excluded; IN-005 NIA ITP broader-programme context retained; IN-006 Bian et al. 2026 mouse kidney findings verified. Publisher full-text access was uneven; no unsupported new source added. No change to instances, assessments, pressure state ESCALATING or VS-02. Candidate: correct IN-003 Lane citation title only after approval; no new scientific evidence admitted." },
     {"id":"M-013","date":"2026-10-24","field":"editorial_correction","from":"AT-001 separately framed regulatory and biomarker developments as resolving BN-001","to":"AT-001 retired; supported enabling-condition distinctions preserved in BN-001 and RM-001","note":"Operator-authorised bounded mechanism-overlap correction following FR-BT-0001 AT-001 Mechanism-Overlap Review. Retire current AT-001 and preserve only its corpus-supported structural distinction: a governed clinical endpoint could reduce the regulatory/operational bottleneck, and validated predictive biomarkers could reduce the surrogate/trial-duration barrier, without either development itself demonstrating senolytic healthspan efficacy or automatically resolving the meaning of 'meaningful'. No new evidence, external factual update, reassessment, claim change, Pressure State change, Verification Stage change or historical rewrite. Receipt: docs/reviews/FR-BT-0001-AT-001-RECLASSIFICATION-2026-10-24.json."},
     {"id": "M-012", "date": "2026-10-19", "field": "reference_corrected", "from": "Existing source-review limitation not fully exposed in evidence-list status", "to": "Explicit reviewed evidence status on IN-004", "note": "Operator-authorised corpus reading audit Batch 3 / R02. Render the existing entry-level review disposition from explicit status metadata linked to its retained review and mutation. A withdrawn attribution is not a retracted publication; missing sources and Partial polarity do not automatically determine status. Preserve all original titles, descriptions, citations, counts, assessments, review markers and prior mutations. No substitute source, new evidence or reassessment. Receipt: docs/reviews/EVIDENCE-STATUS-BATCH-3-2026-10-19.md."},
