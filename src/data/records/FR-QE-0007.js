@@ -111,6 +111,43 @@ export const FR_QE_0007 = {
         { citation: "Zhang et al. Molecular geometry from out-of-time-order correlators. arXiv:2510.19550 (2025).", url: "https://arxiv.org/abs/2510.19550", locator: "Molecular distance and angle estimation using OTOCs" },
         { citation: "Bermejo et al. Tensor-network analysis of Quantum Echoes circuits. arXiv:2604.15427 (2026).", url: "https://arxiv.org/abs/2604.15427", locator: "Classical-simulation analysis; affiliated corroboration boundary" },
       ],
+    },
+    {
+      "id": "IN-007",
+      "qualifiedEvent": "IBM verifiable hard-circuit sampling and subsequent classical challenges",
+      "description": "Martiel et al. (IBM and collaborators) report error-detected sampling with a device-dependent fidelity certificate. The 28 July 2026 preprint v1 used a 70-data-qubit, depth-70 line circuit with 468 T gates and 97 physical qubits (QAT #228; hardware fidelity lower bound 0.284 at 95% confidence). Manabe, Gu and Pan (v2, 29 October 2026, Section 5.2) computed ideal probabilities for the 2,051 already-published outputs in 37 min 16 s on 32 nodes of eight H100 GPUs each; the 10.6-minute fidelity-weighted workload is a projection, not a measured fresh-sampling run. The log-XEB proxy of 0.35034 (95% interval 0.29763–0.40305) is compatible with the hardware lower bound under the stated noise assumptions. Manabe, Gu and Pan are also coauthors of Martiel v3. The 2 September v3 reports a different 64-data-qubit, depth-73 ring circuit with 314 T gates and 76 physical qubits (QAT #245; fidelity lower bound 0.349 at 95% confidence). Qiu et al. (24 November 2026, Section VI, Table 1) actually generated fresh classical samples on eight H200 GPUs for two distinct circuits. For undoped RGS70 (#151), a timed batch of 1,726 samples took 1,265 s including scheduling, startup and scoring versus 1,950 s for the hardware; the algorithm is exact in exact arithmetic, but the implementation has no rigorous numerical error bound. For doped DCS64 (#245), 1,389 classical samples took 864 s versus 870 s for hardware, with reported classical fidelity lower bound 0.908 at 95% confidence versus 0.349 for hardware. The classical time excludes queueing, container startup and separate verification costs, so the authors regard the runtimes as equal within uncertainty, not a demonstrated six-second speed advantage. The revised 64-qubit, 277-T circuit #264 responds to this classical pressure with more early T gates and a higher rank width; Qiu et al. report that it lies beyond their demonstrated methods, not that classical simulation is impossible. These results strengthen verifiability and expose circuit-specific classical performance limits, but establish neither durable quantum advantage across the family nor practical relevance for the sampling task. The record's conjunctive claim remains unsatisfied.",
+      "vectors": [
+        "partial--verifiable-sampling-classical-comparison-contested-practical-relevance-absent"
+      ],
+      "date": "2026",
+      "sourceReference": "Martiel et al., arXiv:2607.25941v1 and v3; Manabe, Gu & Pan, arXiv:2608.13110v2, §5.2; Qiu et al., arXiv:2611.32757v1, §VI and §IX; Quantum Advantage Tracker #264.",
+      "sources": [
+        {
+          "citation": "Martiel et al. Sampling hard circuits with verifiably high fidelity. arXiv:2607.25941v1 (28 July 2026).",
+          "url": "https://arxiv.org/abs/2607.25941v1",
+          "locator": "Original 70-qubit, 468-T circuit and fidelity certificate (#228)."
+        },
+        {
+          "citation": "Martiel et al. Sampling hard circuits with verifiably high fidelity. arXiv:2607.25941v3 (2 September 2026).",
+          "url": "https://arxiv.org/abs/2607.25941v3",
+          "locator": "Revised 64-qubit, 314-T circuit and fidelity certificate (#245)."
+        },
+        {
+          "citation": "Manabe, Gu and Pan. Classical Simulation and Design Frontiers for IBM's Doped Clifford Sampling Experiment. arXiv:2608.13110v2 (29 October 2026).",
+          "url": "https://arxiv.org/html/2608.13110v2#S5",
+          "locator": "Section 5.2 and Table 1: existing-output probability evaluation, measured makespan, projected sampling workload and log-XEB."
+        },
+        {
+          "citation": "Qiu et al. Classical sampling of verifiable graph-state quantum advantage experiments. arXiv:2611.32757v1 (24 November 2026).",
+          "url": "https://arxiv.org/html/2611.32757v1#S6",
+          "locator": "Sections I–II, VI (Table 1 and runtime limitations), IX: fresh sampling of #151 and #245; boundary of demonstrated methods for #264."
+        },
+        {
+          "citation": "Quantum Advantage Tracker, Doped Clifford Sampling – T gate distribution + rank width, issue #264 (opened 10 November 2026).",
+          "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/264",
+          "locator": "Revised circuit description; 277 T gates, seven ancillas, more uniform T distribution, high rank width."
+        }
+      ]
     }
   ],
 
@@ -141,6 +178,7 @@ export const FR_QE_0007 = {
   ],
 
   mutationLog: [
+    {"id":"M-019","date":"2026-12-17","field":"instance_appended","from":"IN-006","to":"IN-007","note":"Operator-approved Normal Record Review of the hard-circuit candidate reserved in LPR-001-D19 and D82. PARTIAL admission only: distinguish Martiel v1/#228 from v3/#245, Manabe existing-output probability evaluation from Qiu fresh sampling of #151/#245, timing uncertainty and the revised #264 circuit outside Qiu's demonstrated methods. No blanket classical-intractability or practical-relevance conclusion. FRAGMENTING / VS-03 and AS-001–AS-003 retained without reassessment; all historical evidence and LPR markers preserved. Approval and source qualifications recorded in docs/programmes/FIP-001/DECISIONS.md."},
     { id: "M-018", date: "2026-11-19", field: "provenance_review", from: "LPR-001-D50", to: "LPR-001-D82", note: "Third-cycle bounded Legacy Provenance Review of all six existing instances (IN-001–IN-006). Existing structured citations and DOIs cross-checked against accessible publisher, preprint and institutional source-level material and the prior governed LPR corrections; no new source attribution guessed or evidence admitted. Prior Sycamore time-indexed comparison, photonic sampling application boundary, IBM classical-reproduction caveat, Google RCS versus Willow QEC distinction, small-model simulation limitation and Quantum Echoes scale separation retained. Some complete publisher full texts not independently accessible; no confirmed new material discrepancy in accessible evidence. No provenance enrichment required. The existing IBM/University of Chicago hard-circuit candidate remains reserved for Normal Record Review. FRAGMENTING / VS-03 unchanged; outcome verified / not_required." },
     {"id":"M-017","date":"2026-10-19","field":"reference_corrected","from":"Named citations without structured verified links","to":"Verified source links on IN-005","note":"Operator-authorised corpus audit Batch 5 / R05, increment 1. Structured provenance enrichment of already admitted citations; no new evidence or reassessment. Scientific descriptions, vectors, sourceReference, assessments, dates, relationships, review status and all prior mutations preserved. Exact field changes, verification limits and deferred work: docs/reviews/VERIFIED-SOURCE-REPAIRS-INCREMENT-1-2026-10-19.json and companion .md."},
     {"id": "M-016", "date": "2026-10-19", "field": "reference_corrected", "from": "IN-001 characterises quantum advantage as established at 2019 publication", "to": "IN-001 follows FR-QE-0001 AS-002: original comparison unresolved; later superseded", "note": "Operator-authorised corpus audit Batch 4B / R08 editorial alignment. Correct the final interpretation sentence and dependent vector reason on IN-001 to follow the existing operator-ratified FR-QE-0001 AS-002 ruling of 2026-07-22. Experimental task performance is distinguished from original practical classical infeasibility; later counter-performance is not backdated as proof of original falsity. Partial polarity, sources, dates, counts, assessments, current FRAGMENTING / VS-03 and all previous mutations are preserved. No new evidence admitted; FR-QE-0001 remains closed and untouched. Exact prior wording and basis: docs/reviews/BATCH-4B-QE-0007-SYCAMORE-2026-10-19.md."},
