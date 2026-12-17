@@ -8,18 +8,25 @@ test("stage provenance documentation note is quiet, visible, and keyboard addres
   const rule = css.match(/\.stage-provenance-disclosure\s*\{([^}]*)\}/)?.[1] ?? "";
 
   assert.match(rule, /background:\s*transparent/);
-  assert.match(rule, /border-top:\s*1px solid var\(--rule-light\)/);
-  assert.doesNotMatch(rule, /border-left:/);
+  assert.match(rule, /border:\s*0/);
+  assert.match(rule, /outline:\s*none/);
+  assert.match(rule, /box-shadow:\s*none/);
   assert.match(rule, /font-size:\s*0\.75rem/);
-  assert.match(rule, /padding:\s*0\.65rem 0/);
-  assert.match(rule, /margin:\s*0 auto 1\.5rem/);
-  const target = css.match(/\.stage-provenance-disclosure:target\s*\{([^}]*)\}/)?.[1] ?? "";
-  assert.match(target, /border-top-color:\s*var\(--rule\)/);
-  assert.doesNotMatch(target, /outline\s*:|background\s*:|box-shadow\s*:/);
-  assert.doesNotMatch(css, /\.stage-provenance-disclosure:target,\s*\.stage-provenance-disclosure:focus/);
-  const keyboard = css.match(/\.stage-provenance-disclosure:focus-visible:not\(:target\)\s*\{([^}]*)\}/)?.[1] ?? "";
-  assert.match(keyboard, /outline:\s*2px solid var\(--accent\)/);
-  assert.match(css, /@media \(max-width: 700px\)\s*\{\s*\.stage-provenance-disclosure \{ margin: 0 1rem 1\.5rem; \}/);
+  assert.match(rule, /padding:\s*0\.45rem 0\.75rem/);
+  assert.match(rule, /margin:\s*0 auto 1\.25rem/);
+
+  // The URL-targeted, programmatically focused, or focused-visible note
+  // must never be rendered as an attention-grabbing rectangular callout.
+  const focus = css.match(/\.stage-provenance-disclosure:is\(:target, :focus, :focus-visible\)\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(focus, /background:\s*transparent/);
+  assert.match(focus, /border:\s*0/);
+  assert.match(focus, /outline:\s*none/);
+  assert.match(focus, /box-shadow:\s*none/);
+  assert.doesNotMatch(css, /\.stage-provenance-disclosure:focus-visible:not\(:target\)/);
+  assert.doesNotMatch(css, /\.stage-provenance-disclosure:target\s*\{[^}]*border-top-color/);
+  const linkFocus = css.match(/\.stage-provenance-disclosure a:focus-visible\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(linkFocus, /outline:\s*2px solid var\(--accent\)/);
+  assert.match(css, /@media \(max-width: 700px\)\s*\{\s*\.stage-provenance-disclosure \{ margin: 0 1rem 1\.25rem; \}/);
 
   assert.match(jsx, /id="stage-provenance-documentation"/);
   assert.match(jsx, /className="stage-provenance-disclosure"/);
