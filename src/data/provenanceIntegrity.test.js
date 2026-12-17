@@ -303,6 +303,19 @@ test("successive source increments preserve all scientific content and prior his
     const receipt = sourceLinkReceipts[index];
     for (const entry of receipt.records) {
       let record = historicalRecord(Object.values(await import(`./records/${entry.id}.js`))[0]);
+      // IN-007 and M-019 were appended after the frozen source receipts.
+      // Reconstruct the exact pre-admission record; retain all original hashes.
+      if (record.id === "FR-QE-0007" && record.mutationLog[0]?.id === "M-019") {
+        assert.equal(record.mutationLog[0].field, "instance_appended");
+        assert.equal(record.mutationLog[0].to, "IN-007");
+        assert.equal(record.mutationLog[0].date, "2026-12-17");
+        assert.equal(record.instances.at(-1)?.id, "IN-007");
+        assert.equal(record.instances.at(-2)?.id, "IN-006");
+        assert.equal(record.assessments.at(-1)?.id, "AS-003");
+        assert.equal(record.assessments.at(-1)?.pressureState, "fragmenting");
+        assert.equal(record.assessments.at(-1)?.verificationStage, "VS-03");
+        record = { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
+      }
       // D82 is a provenance-only checkpoint after the frozen October source receipts.
       // Reconstruct the exact predecessor metadata before testing their hashes.
       if (record.id === "FR-QE-0007" && record.provenanceReviewId === "LPR-001-D82") {
