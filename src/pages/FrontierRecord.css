@@ -794,45 +794,31 @@
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
-/* This is an informational footnote, not an interactive card or callout.
-   Direct hash navigation can focus the tabindex=-1 note in some browsers:
-   suppress its UA focus rectangle in every state, retaining focus visibility
-   on the real documentation-request link instead. */
-.stage-provenance-disclosure {
+/* Stage-review documentation is a section-level footnote, like the
+   historical-date note, rather than a detached page-ending callout. */
+.stage-provenance-note {
+  scroll-margin-top: calc(var(--nav-height) + 4.5rem);
+  margin: 0.25rem 0 1.25rem;
   background: transparent;
   border: 0;
-  outline: none;
   box-shadow: none;
-  color: var(--ink-mid);
-  font-family: var(--serif);
-  font-size: 0.75rem;
-  font-weight: 300;
-  line-height: 1.55;
-  margin: 0 auto 1.25rem;
-  max-width: var(--col);
-  padding: 0.45rem 0.75rem;
-  scroll-margin-top: calc(var(--nav-height) + 1.5rem);
+  outline: none;
 }
-.stage-provenance-disclosure:is(:target, :focus, :focus-visible) {
+.stage-provenance-note:is(:target, :focus, :focus-visible) {
   background: transparent;
   border: 0;
-  outline: none;
   box-shadow: none;
+  outline: none;
 }
-.stage-provenance-disclosure a {
-  border-bottom: 1px solid var(--accent-dim);
+.stage-provenance-note a {
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-.stage-provenance-disclosure a:focus-visible {
+.stage-provenance-note a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-
-@media (max-width: 700px) {
-  .stage-provenance-disclosure { margin: 0 1rem 1.25rem; }
-}
-
 
 /* PA-002 structured evidence provenance */
 .ev-structured-sources {
