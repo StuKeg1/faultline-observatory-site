@@ -118,6 +118,8 @@ test("the unresolved assessment reference and two unclassified clinical entries 
 
   assert.deepEqual(unclassified, [
     "FR-QE-0001:M-003:assessment_issued",
+    // Historical recovery is not a new evidence admission or homepage development.
+    "FR-QE-0004:M-024:historical_integrity_recovery",
     // Exact historical recovery exceptions: fail closed rather than inventing homepage eligibility.
     "FR-AI-0007:M-032:historical_integrity_recovery",
     "FR-AI-0007:M-020:instance_and_assessment_appended",
@@ -198,4 +200,29 @@ test("record review count transitions require one real instance increment and fa
  assert.equal(detectMutationType({...mutation, field}, record), "editorial_correction");
  assert.equal(qualifiesForHomepage("editorial_correction").qualifies, false);
  }
+});
+
+
+test("FR-QE-0004 restores the approved heavy-hex evidence under collision-free identifiers", () => {
+  const qe = ALL_RECORDS.find(entry => entry.id === "FR-QE-0004");
+  assert.ok(qe);
+  const heavy = qe.instances.find(item => item.id === "IN-012");
+  const recovery = qe.mutationLog.find(item => item.id === "M-024");
+  assert.match(qe.instances.find(item => item.id === "IN-011").qualifiedEvent, /Helios/);
+  assert.equal(qe.mutationLog.find(item => item.id === "M-019").field, "provenance_review");
+  assert.match(heavy.qualifiedEvent, /McLauchlan/);
+  assert.equal(heavy.sources[0].url, "https://arxiv.org/abs/2610.11658");
+  assert.match(heavy.description, /defect exclusion/);
+  assert.match(heavy.description, /97% only after additional logical-gap post-selection/);
+  assert.match(heavy.description, /d=11 and above/);
+  assert.equal(qe.instances.filter(item => item.sources?.some(source => source.url === heavy.sources[0].url)).length, 1);
+  assert.equal(new Set(qe.instances.map(item => item.id)).size, qe.instances.length);
+  assert.equal(new Set(qe.mutationLog.map(item => item.id)).size, qe.mutationLog.length);
+  assert.equal(recovery.date, "2026-12-17");
+  assert.equal(recovery.field, "historical_integrity_recovery");
+  assert.match(recovery.note, /D97 reviewed only the eleven then-present instances/);
+  assert.equal(qualifiesForHomepage(detectMutationType(recovery, qe)).qualifies, false);
+  assert.equal(qe.assessments.at(-1).id, "AS-005");
+  assert.equal(qe.assessments.at(-1).pressureState, "resolving");
+  assert.equal(qe.assessments.at(-1).verificationStage, "VS-04");
 });

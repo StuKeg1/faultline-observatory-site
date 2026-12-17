@@ -527,7 +527,19 @@ function withoutD85Closure(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// The 17 December integrity repair restores an October instance under a new ID.
+// Reverse only these exact objects for earlier frozen receipts, before D97.
+function withoutQe0004HeavyHexRecovery(record) {
+  if (record.id !== "FR-QE-0004" || !record.mutationLog.some(item => item.id === "M-024")) return record;
+  const evidence = record.instances.find(item => item.id === "IN-012");
+  const mutation = record.mutationLog.find(item => item.id === "M-024");
+  assert.equal(hash(evidence), "9727e21c806c0aadba1026219c0b80d0bd1d8aae711dd1c11bfdb1fbfce4de95");
+  assert.equal(hash(mutation), "0041b5ec81c4b0a1fe971fc55438744964c5bd4316854f42d0dfeb3793fe407a");
+  const restored = { ...record, instances: record.instances.filter(item => item.id !== "IN-012"), mutationLog: record.mutationLog.filter(item => item.id !== "M-024") };
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutQe0004HeavyHexRecovery(record);
   record = withoutD85Closure(record);
   record = withoutD94Closure(record);
   record = withoutD105Completion(record);
