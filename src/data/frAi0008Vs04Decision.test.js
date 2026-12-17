@@ -15,11 +15,14 @@ test("FR-AI-0008 decision is append-only, preserves VSC-001 and records dated VS
   assert.equal(record.verificationStageChallenges[1].status, "resolved");
   assert.equal(record.verificationStageChallenges[1].resolvesChallengeId, "VSC-001");
   assert.equal(record.verificationStageChallenges[1].assessmentId, "AS-005");
-  assert.equal(record.mutationLog[0].id, "M-019");
-  assert.equal(record.mutationLog[0].date, "2026-12-05");
-  assert.equal(record.mutationLog[0].field, "assessment_correction");
-  assert.equal(detectMutationType(record.mutationLog[0], record), "assessment_verification_stage_changed");
-  assert.equal(record.mutationLog[1].id, "M-018");
+  // Later provenance reviews must not invalidate the historical decision assertion.
+  const index = record.mutationLog.findIndex(({ id }) => id === "M-019");
+  assert.ok(index >= 0);
+  const decision = record.mutationLog[index];
+  assert.equal(decision.date, "2026-12-05");
+  assert.equal(decision.field, "assessment_correction");
+  assert.equal(detectMutationType(decision, record), "assessment_verification_stage_changed");
+  assert.equal(record.mutationLog[index + 1].id, "M-018");
 });
 
 test("ratified VS-04 projects consistently without projecting the closed AS-004 challenge", () => {
