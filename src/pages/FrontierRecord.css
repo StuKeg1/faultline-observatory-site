@@ -812,9 +812,13 @@
   color: var(--accent);
   text-decoration: none;
 }
-.stage-provenance-disclosure:target,
-.stage-provenance-disclosure:focus {
-  background: var(--accent-dim);
+/* URL anchors should identify the documentation quietly, not create a callout. */
+.stage-provenance-disclosure:target {
+  border-top-color: var(--rule);
+}
+/* Retain a visible keyboard focus indicator, but do not outline the URL
+   target when the browser programmatically focuses it during hash navigation. */
+.stage-provenance-disclosure:focus-visible:not(:target) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
