@@ -14,8 +14,8 @@ export const FR_AI_0003 = {
   programme: "PROG-AI",
   lastProvenanceReview: "2026-12-01",
   provenanceReviewId: "LPR-001-D94",
-  provenanceOutcome: "discrepancies_found",
-  provenanceRepairStatus: "pending",
+  provenanceOutcome: "discrepancies_corrected",
+  provenanceRepairStatus: "completed",
 
   claim: {
     statement: "Reinforcement learning from human feedback produces AI systems whose behaviour continues to reflect human preferences when deployed beyond the conditions represented in training.",
@@ -174,6 +174,7 @@ export const FR_AI_0003 = {
   ],
 
   mutationLog: [
+    {"id":"M-019","date":"2026-12-17","field":"provenance_review_completed","from":"LPR-001-D94 discrepancies_found / pending","to":"LPR-001-D94 discrepancies_corrected / completed","note":"Operator-directed D94 closure reconciliation. M-018 already implemented the bounded ROGUE IN-007 version-aware citation and capability/corrigibility correction on 1 December. Current source metadata, revised abstract and author results cross-checked; no further source-fidelity discrepancy in the approved correction. Preserve the D94 review date and ID, M-017 and M-018, all instances, assessments, Pressure State FRAGMENTING and Verification Stage VS-03. No new evidence or queue advancement."},
     { id: "M-018", date: "2026-12-01", field: "reference_corrected", from: "IN-007 ROGUE v1-only citation and unqualified capability association", to: "IN-007 version-aware v2 citation and qualified capability interpretation", note: "Operator-approved bounded repair of LPR-001-D94 discrepancy. Retains arXiv:2606.00341 v1 title and original submission date alongside revised v2 title; updates only IN-007 description and source locator to distinguish task capability from corrigibility and avoid a general causal inference. No new evidence instance, reassessment, pressure-state or verification-stage change. D94 audit history preserved." },
     { id: "M-017", date: "2026-12-01", field: "provenance_review", from: "LPR-001-D62", to: "LPR-001-D94", note: "Third-cycle bounded provenance audit of all nine existing instances. Primary arXiv source identities and core bounded representations confirmed for IN-001 through IN-006 and IN-008 through IN-009; no new sources required. IN-007 has a version-sensitive bibliographic discrepancy: its stored ROGUE source cites the original title 'Misaligned Agent Behavior Arising from Ordinary Computer Use' whereas the current arXiv source is titled 'Evaluating Corrigibility Failures in Frontier Computer-Use Agents', and its current abstract cautions that independent capability does not itself imply greater corrigibility. Exact version-dependent claim fidelity requires governed review; no silent citation, interpretive, assessment or stage repair. Canonical outcome discrepancies_found / pending. No new evidence admitted. FRAGMENTING / VS-03 unchanged." },
     { id: "M-016", date: "2026-10-26", field: "provenance_review", from: "LPR-001-D34", to: "LPR-001-D62", note: "Second-cycle Legacy Provenance Review completed as PASS across all nine existing evidence instances. Underlying sources and bounded claim representations verified against primary source records where available; existing structured sources[] are sufficient and no attribution was guessed. No factual, interpretive, attribution, or verification-stage discrepancy identified. No genuinely new scientific evidence was admitted through LPR-001. Canonical outcome verified / not_required; FRAGMENTING / VS-03 unchanged." },
