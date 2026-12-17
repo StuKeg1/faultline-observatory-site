@@ -505,7 +505,30 @@ function withoutD94Closure(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// Rewind D85's approved citation and publication-type repair only for frozen receipts.
+function withoutD85Closure(record) {
+  if (record.id !== "FR-BT-0001" || record.mutationLog[0]?.id !== "M-015") return record;
+  assert.equal(record.mutationLog[0].field, "provenance_repair");
+  assert.equal(record.provenanceReviewId, "LPR-001-D85");
+  assert.equal(record.lastProvenanceReview, "2026-11-22");
+  assert.equal(record.provenanceOutcome, "discrepancies_corrected");
+  assert.equal(record.provenanceRepairStatus, "completed");
+  assert.equal(record.mutationLog[1]?.id, "M-014");
+  const restored = structuredClone(record);
+  const instance = restored.instances.find(item => item.id === "IN-003");
+  assert.ok(instance.description.includes("the published Phase II conference abstract followed in 2021"));
+  instance.description = instance.description.replace("the published Phase II conference abstract followed in 2021", "the peer-reviewed Phase II report followed in 2021");
+  assert.equal(instance.sources[0].citation, "Lane et al., A phase 2, randomized, double-blind, placebo-controlled study of senolytic molecule UBX0101 in the treatment of painful knee osteoarthritis, Osteoarthritis and Cartilage 29, Supplement 1, S52–S53 (April 2021), conference abstract");
+  assert.equal(instance.sources[0].doi, "10.1016/j.joca.2021.02.077");
+  instance.sources[0].citation = "Lane et al., A phase 2, randomized, double-blind, placebo-controlled, multi-center study of UBX0101 in patients with painful knee osteoarthritis, Osteoarthritis and Cartilage 29, 1056–1065 (2021)";
+  delete instance.sources[0].doi;
+  restored.provenanceOutcome = "discrepancies_found";
+  restored.provenanceRepairStatus = "pending";
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutD85Closure(record);
   record = withoutD94Closure(record);
   record = withoutD105Completion(record);
   return withoutMutationOrderCleanup(
