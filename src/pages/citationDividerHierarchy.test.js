@@ -17,6 +17,11 @@ test("the citation utility has one divider from Evidence Sources and no duplicat
   const override = css.match(/\.record-citation-zone \.record-citation\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(override, /border-top:\s*0/);
   assert.match(override, /margin-top:\s*0/);
+  const handoff = css.match(/#s-evidence:has\(\+ \.record-citation-zone\)\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(handoff, /padding-bottom:\s*1rem/);
+  assert.doesNotMatch(css, /\.record-citation-zone:target\s+\.record-citation\s*>\s*summary/);
+  assert.match(zone, /scroll-margin-top:/);
+
 
   // Do not change the component globally or its summary/button interaction.
   assert.match(citation, /\.record-citation\s*\{[^}]*border-top:\s*1px solid var\(--rule-light\)/);
