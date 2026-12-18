@@ -611,7 +611,22 @@ function withoutNovemberScoutRecovery(record) {
   assert.equal(hash(restored), expected.baseline, record.id + ": November recovery predecessor mismatch");
   return restored;
 }
+// QAT #272 is a subsequent, operator-approved instance-only admission.
+// Preserve frozen checkpoints by reversing only the exact receipted append.
+function withoutQe0007Qat272(record) {
+  if (record.id !== "FR-QE-0007") return record;
+  if (!record.instances.some(item => item.id === "IN-008") &&
+      !record.mutationLog.some(item => item.id === "M-020")) return record;
+  assert.equal(record.instances.at(-1)?.id, "IN-008");
+  assert.equal(record.mutationLog[0]?.id, "M-020");
+  assert.equal(hash(record.instances.at(-1)), "997997f27b8609c03621b36b4864c9b3069f1d4ab3c73760b50ac4e30d72f073");
+  assert.equal(hash(record.mutationLog[0]), "791e56c8867f1b204d5b310f4fb1568dc2babacea375e7fc9bf9b24707d8daa7");
+  const restored = { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
+  assert.equal(hash(restored), "23b2ecc9d02d5ba73d0d7fc871de507290cd7f00714edb5b1dd0dd7f62be672d", "FR-QE-0007: QAT #272 predecessor mismatch");
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutQe0007Qat272(record);
   record = withoutNovemberScoutRecovery(record);
   record = withoutQe0004HeavyHexRecovery(record);
   record = withoutD85Closure(record);
