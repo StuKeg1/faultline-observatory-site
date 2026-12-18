@@ -538,7 +538,77 @@ function withoutQe0004HeavyHexRecovery(record) {
   const restored = { ...record, instances: record.instances.filter(item => item.id !== "IN-012"), mutationLog: record.mutationLog.filter(item => item.id !== "M-024") };
   return restored;
 }
+// Reverse the exact November recovery additions for frozen historical receipts only.
+// Keep the old historical hash tests intact, and assert the reconstructed 17 Dec baseline.
+const novemberRecovery = {
+  "FR-QE-0003": {
+    "instances": {
+      "IN-007": "56dd8a20e4f881a246fdecca3a5cd38769186ce95abb822f1a854424a93d5e48"
+    },
+    "mutations": {
+      "M-025": "b59d2fd7eaa22e849898767bcc7c9807c4465e5b76b9ae349b5e60a8580d0259"
+    },
+    "baseline": "24c3816a6317d2ce6ad4be4e0ad565f8e07474761dee14c36ef546b65ed12d61"
+  },
+  "FR-QE-0008": {
+    "instances": {
+      "IN-013": "ee04e366158c5fdd4ad0ca808066221349ba609629cbe182240b2a947a1e6cba",
+      "IN-014": "50229fd269cb8dc60aac36e045279961316ec8d2c7facc6924c852b9e95e7981",
+      "IN-015": "5f17e18e60dd96d625b187a16e52126abe24e01a1ca2f80461f5e535d504cf09"
+    },
+    "mutations": {
+      "M-026": "b33527c0938850c597b188ca4fb45b81f69b03bc9fc6200b4434551df14cfeaa",
+      "M-025": "426a727fcf74303c63adf1fe271afce2fb80c1cb3b8434327bb968276d6e99ae",
+      "M-024": "716b15fd1064fa2f3ea42fbe500ba8a02c4477ded93c2d5e1f36a54a8b66f185"
+    },
+    "baseline": "13e39da6651c969aa696504cd9c320889af40e8a81adcbf535b3775a410a6251"
+  },
+  "FR-AI-0007": {
+    "instances": {
+      "IN-022": "5b98c11eeb7a5570be91fc88e1a247e0cfb440f33f7def4a739929bfd704ffb4",
+      "IN-023": "f8e0ee3a01587ddc37d4d67ad002fdae2c8a8f000bcd18e1cedfb34f0b150b17",
+      "IN-024": "bb5296053d9adbde43ad68516d428f2850514c6f8b24fa3423c5e3e08ed9c865",
+      "IN-025": "f290224412905e8194fcb6ae5ec86a00f80256560f7e6c71faf2a802aaa2da8f",
+      "IN-026": "2ad5bcd2de36349211d39aa5bc1c61d45c12a611eb7ff770062ee6663260d979"
+    },
+    "mutations": {
+      "M-041": "c41029228653b1b1658ccbeb9debf8b142061ea6c1f092b005b2ad4ed00e621f",
+      "M-040": "7067bad4c70aa39dadf3aeb230e310400b02e424631d052e33cd823e6768d4da",
+      "M-039": "0fe557048fde935113bd83888ef6f9e7e98938c7822753565b70c0218af53abd",
+      "M-038": "0acdc3c85e65f0b4ff193c125ddfa373cfe8d95d5bfb9452ab97418e5033b74a",
+      "M-037": "883b9fe8f91af793b8c609466e35c7449e2627f559e37a002cb77af6f8ebe353"
+    },
+    "baseline": "a5226ce37483de5bcd1d139568f19dfc26054f2251354a49642d66f26446cd35"
+  },
+  "FR-AM-0006": {
+    "instances": {
+      "IN-010": "18afe765c0c7af9968125c7aa984f672371461f0b529f30f97496c3aace0ad29",
+      "IN-011": "8d01a33ace70dee2ad3a61bcd92911f36ae278c393bdb0a7245a7fd1f0eec17a",
+      "IN-012": "0d3a129aa2225fce497c1e36d32dddccd35e68d00b9a036de73a8b0e77e0c847"
+    },
+    "mutations": {
+      "M-026": "5b7de97c6f058396181b0a02746188dd6291be21d048028407878eb152889e8f",
+      "M-025": "2c9ce4267527076addc21c25010c836808fd985a93b27abf934d29e961341389",
+      "M-024": "fbde28d3de6981fa481d062aa6a9990438f8c04ba55f50a828ec36ef9ddc90da"
+    },
+    "baseline": "c764c5f71b3b0a9831c9f0a8b4255a7d89801b0cbdc6479feef8c6798444a693"
+  }
+};
+function withoutNovemberScoutRecovery(record) {
+  const expected = novemberRecovery[record.id];
+  if (!expected) return record;
+  const instanceIds = Object.keys(expected.instances);
+  const mutationIds = Object.keys(expected.mutations);
+  assert.deepEqual(record.instances.slice(-instanceIds.length).map(item => item.id), instanceIds);
+  assert.deepEqual(record.mutationLog.slice(0, mutationIds.length).map(item => item.id), mutationIds);
+  for (const item of record.instances.slice(-instanceIds.length)) assert.equal(hash(item), expected.instances[item.id]);
+  for (const item of record.mutationLog.slice(0, mutationIds.length)) assert.equal(hash(item), expected.mutations[item.id]);
+  const restored = { ...record, instances: record.instances.slice(0, -instanceIds.length), mutationLog: record.mutationLog.slice(mutationIds.length) };
+  assert.equal(hash(restored), expected.baseline, record.id + ": November recovery predecessor mismatch");
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutNovemberScoutRecovery(record);
   record = withoutQe0004HeavyHexRecovery(record);
   record = withoutD85Closure(record);
   record = withoutD94Closure(record);
