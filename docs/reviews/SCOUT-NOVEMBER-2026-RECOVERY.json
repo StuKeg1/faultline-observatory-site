@@ -1,0 +1,295 @@
+{
+  "id": "SCOUT-NOVEMBER-2026-RECOVERY",
+  "date": "2026-12-18",
+  "method": "Post-Scout Human Record Review v1.6",
+  "scoutPinnedCommits": {
+    "2026-11-14": "68f4ad9fcf48d8c00755b71e52d265bbff290cdc",
+    "2026-11-21": "fced2a4d73cd30793028daa5b697091e9a0ec3f7"
+  },
+  "scoutReports": [
+    "https://docs.google.com/document/d/16Dt9aJUzbcRiopBlYpmSocgsiFf89FqB0B-wxntnNvw/edit",
+    "https://docs.google.com/document/d/1maS4ba7vhgX8IB13g-lm502rOAq4_u4wbd02vKxBJO4/edit"
+  ],
+  "baseCommit": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+  "operatorAuthorisation": {
+    "verbatim": "Approved and proceed",
+    "date": "2026-12-18",
+    "scope": "All eleven individually approved instance-only flags; preparation and corpus implementation authorised; independent acceptance and separate merge authorisation remain outstanding."
+  },
+  "decisionLedger": [
+    {
+      "Flag": "2026-11-21-01",
+      "Surviving record target(s)": "FR-QE-0003, FR-QE-0008",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "Shared publication; not independent replication; both targets approved INSTANCE ONLY.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-21-02",
+      "Surviving record target(s)": "FR-QE-0008",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-21-03",
+      "Surviving record target(s)": "FR-QE-0008",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-21-04",
+      "Surviving record target(s)": "FR-AI-0007",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-21-05",
+      "Surviving record target(s)": "FR-AI-0007",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-14-01",
+      "Surviving record target(s)": "FR-AI-0007",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-14-02",
+      "Surviving record target(s)": "FR-AI-0007",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-14-03",
+      "Surviving record target(s)": "FR-AI-0007",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-21-06",
+      "Surviving record target(s)": "FR-AM-0006",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-14-04",
+      "Surviving record target(s)": "FR-AM-0006",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    },
+    {
+      "Flag": "2026-11-14-05",
+      "Surviving record target(s)": "FR-AM-0006",
+      "Operator decision": "INSTANCE ONLY",
+      "Operator qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "Corpus SHA reviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d",
+      "Corpus implementation": "Proposed on PR branch; independent acceptance and merge pending",
+      "Website deployment": "Not started"
+    }
+  ],
+  "implementation": [
+    {
+      "flag": "2026-11-21-01",
+      "record": "FR-QE-0003",
+      "source": "https://arxiv.org/abs/2611.21578v1",
+      "instance": "IN-007",
+      "mutation": "M-025",
+      "qualification": "Shared publication; not independent replication; both targets approved INSTANCE ONLY.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-21-01",
+      "record": "FR-QE-0008",
+      "source": "https://arxiv.org/abs/2611.21578v1",
+      "instance": "IN-013",
+      "mutation": "M-024",
+      "qualification": "Shared publication; not independent replication; both targets approved INSTANCE ONLY.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-21-02",
+      "record": "FR-QE-0008",
+      "source": "https://arxiv.org/abs/2611.26447v1",
+      "instance": "IN-014",
+      "mutation": "M-025",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-21-03",
+      "record": "FR-QE-0008",
+      "source": "https://arxiv.org/abs/2611.23165v1",
+      "instance": "IN-015",
+      "mutation": "M-026",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-21-04",
+      "record": "FR-AI-0007",
+      "source": "https://arxiv.org/abs/2611.21541v1",
+      "instance": "IN-022",
+      "mutation": "M-037",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-21-05",
+      "record": "FR-AI-0007",
+      "source": "https://arxiv.org/abs/2611.22490v1",
+      "instance": "IN-023",
+      "mutation": "M-038",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-14-01",
+      "record": "FR-AI-0007",
+      "source": "https://arxiv.org/abs/2611.15831v1",
+      "instance": "IN-024",
+      "mutation": "M-039",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-14-02",
+      "record": "FR-AI-0007",
+      "source": "https://arxiv.org/abs/2611.11796v1",
+      "instance": "IN-025",
+      "mutation": "M-040",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-14-03",
+      "record": "FR-AI-0007",
+      "source": "https://arxiv.org/abs/2611.12014v1",
+      "instance": "IN-026",
+      "mutation": "M-041",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-21-06",
+      "record": "FR-AM-0006",
+      "source": "https://doi.org/10.1038/s41563-026-02813-1",
+      "instance": "IN-010",
+      "mutation": "M-024",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-14-04",
+      "record": "FR-AM-0006",
+      "source": "https://doi.org/10.1038/s41467-026-79393-w",
+      "instance": "IN-011",
+      "mutation": "M-025",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    },
+    {
+      "flag": "2026-11-14-05",
+      "record": "FR-AM-0006",
+      "source": "https://www.quantumscape.com/blog/osprey-the-open-solid-state-platform",
+      "instance": "IN-012",
+      "mutation": "M-026",
+      "qualification": "INSTANCE ONLY; bounded representation and unchanged assessment.",
+      "corpusSHAReviewed": "73219355bd4355bcaa11eff897176dfb87f4b10d"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/data/records/FR-QE-0003.js",
+      "baselineBlob": "d100ec4bfc2c1db0e346c6c867d90803cb01ac26",
+      "branchBlob": "b960720ebdf7c2f1913c0287e42d32c8bba0191b",
+      "verifiedExact": true,
+      "instances": [
+        "IN-007"
+      ],
+      "assessment": "AS-002"
+    },
+    {
+      "path": "src/data/records/FR-QE-0008.js",
+      "baselineBlob": "4a5c562b2716a26c124bceec2381bb3030759120",
+      "branchBlob": "dc76ea622fe1a70d4f7f1bf5436010a7c1fb5347",
+      "verifiedExact": true,
+      "instances": [
+        "IN-013",
+        "IN-014",
+        "IN-015"
+      ],
+      "assessment": "AS-005"
+    },
+    {
+      "path": "src/data/records/FR-AI-0007.js",
+      "baselineBlob": "4780c417aa04bdf9f8e535358b144fd006c44f96",
+      "branchBlob": "eda43c7ec72ab7154a3df51b397aea23eca09808",
+      "verifiedExact": true,
+      "instances": [
+        "IN-022",
+        "IN-023",
+        "IN-024",
+        "IN-025",
+        "IN-026"
+      ],
+      "assessment": "AS-005"
+    },
+    {
+      "path": "src/data/records/FR-AM-0006.js",
+      "baselineBlob": "cbe8647ce522a2adf22b3c703e33d514cde08a62",
+      "branchBlob": "6c85a06baf7779b8701e669d94793cf974e6b963",
+      "verifiedExact": true,
+      "instances": [
+        "IN-010",
+        "IN-011",
+        "IN-012"
+      ],
+      "assessment": "AS-005"
+    }
+  ],
+  "validation": {
+    "exactObjectComparison": "PASS — remove appended instances and newest mutation rows to reconstruct original four records; all other properties unchanged",
+    "branchReadback": "PASS — exact content match for all four records",
+    "counts": "11 flags, 12 instances, 12 mutations, four records",
+    "ci": "Pending",
+    "independentReview": "Pending"
+  },
+  "humanReview": "Complete",
+  "operatorDecisions": "Recorded",
+  "corpusImplementation": "Prepared on branch, not merged",
+  "websiteDeployment": "Not started",
+  "sourcePostDiscovery": "Not triggered until verified live; no publication authorised",
+  "publicationDecision": "Not made",
+  "platformPublication": "Not started",
+  "operatorActionRequired": "Independent acceptance and separate merge authorisation"
+}
