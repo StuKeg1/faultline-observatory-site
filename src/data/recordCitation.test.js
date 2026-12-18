@@ -129,6 +129,6 @@ test("citation section remains a closed native disclosure with keyboard focus an
   assert.match(css, /\.rp-cite-link:focus-visible/);
   assert.match(css, /\.rp-meta-panel > \.rp-cite-link/);
   assert.match(css, /\.record-citation-zone\s*\{[^}]*scroll-margin-top/);
-  assert.match(css, /\.record-citation-zone:target \.record-citation > summary/);
+  assert.doesNotMatch(css, /\.record-citation-zone:target \.record-citation > summary/);
   assert.match(citationCss, /\.record-citation > summary:focus-visible/);
 });

@@ -87,10 +87,14 @@
   border-top: 0;
   margin-top: 0;
 }
-.record-citation-zone:target .record-citation > summary {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* The evidence divider remains the only visible boundary. Tighten the
+   handoff when citation immediately follows Evidence Sources, without
+   changing spacing before intervening Related Records sections. */
+#s-evidence:has(+ .record-citation-zone) {
+  padding-bottom: 1rem;
 }
+/* A URL fragment is not keyboard focus: summary:focus-visible in
+   RecordCitation.css remains the accessible focus indicator. */
 .rp-title {
   font-family: var(--serif);
   font-weight: 400;
