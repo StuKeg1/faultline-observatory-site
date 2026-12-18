@@ -599,6 +599,10 @@ function withoutNovemberScoutRecovery(record) {
   if (!expected) return record;
   const instanceIds = Object.keys(expected.instances);
   const mutationIds = Object.keys(expected.mutations);
+  // Historical callers can pass a snapshot already rewound by this helper.
+  // Skip only if none of the recovery IDs remains; partial recovery still fails.
+  if (!record.instances.some(item => instanceIds.includes(item.id)) &&
+      !record.mutationLog.some(item => mutationIds.includes(item.id))) return record;
   assert.deepEqual(record.instances.slice(-instanceIds.length).map(item => item.id), instanceIds);
   assert.deepEqual(record.mutationLog.slice(0, mutationIds.length).map(item => item.id), mutationIds);
   for (const item of record.instances.slice(-instanceIds.length)) assert.equal(hash(item), expected.instances[item.id]);
