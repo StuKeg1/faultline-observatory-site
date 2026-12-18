@@ -79,22 +79,28 @@
 }
 /* Evidence Sources supplies the single boundary above citation tools.
    Avoid a second rule and the full main-section vertical gap. */
+/* Collapsed footer utilities must not occupy full record-section spacing.
+   Open evidence / citation panels keep the original full-section padding. */
 .record-citation-zone {
   scroll-margin-top: calc(var(--nav-height) + 4rem);
-  padding-top: 0.75rem;
+}
+.record-citation-zone:has(> .record-citation:not([open])) {
+  padding-top: 0.625rem;
+  padding-bottom: 1rem;
 }
 .record-citation-zone .record-citation {
   border-top: 0;
   margin-top: 0;
 }
-/* The evidence divider remains the only visible boundary. Tighten the
-   handoff when citation immediately follows Evidence Sources, without
-   changing spacing before intervening Related Records sections. */
-#s-evidence:has(+ .record-citation-zone) {
-  padding-bottom: 1rem;
+#s-evidence:has(> .evidence-sources:not([open])) {
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
 }
-/* A URL fragment is not keyboard focus: summary:focus-visible in
-   RecordCitation.css remains the accessible focus indicator. */
+#s-evidence:has(> .evidence-sources:not([open])) > .rs-header {
+  margin-bottom: 0.625rem;
+}
+/* Only the existing Evidence Sources section border separates the
+   utilities; hash navigation does not add a rectangular highlight. */
 .rp-title {
   font-family: var(--serif);
   font-weight: 400;
