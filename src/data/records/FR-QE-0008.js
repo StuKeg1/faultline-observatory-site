@@ -179,6 +179,57 @@ export const FR_QE_0008 = {
         }
       ]
     },
+    {
+      "id": "IN-013",
+      "qualifiedEvent": "Willow temporal stability — correlated-error floor mitigation",
+      "description": "On Google's 105-qubit Willow device, stability experiments show a timelike block suppression factor of 1.47 ± 0.25 across 3×3 to 7×7 patches. A 3×3 walking circuit yields an upper bound of 3.20×10⁻⁸ at 60 cycles (about 100-fold below standard, but roughly tenfold worse at ten cycles); the bound uses one failure in 3.2×10⁸ nonoverlapping subsamples. Leakage-related correlations and a remaining radiation-limited floor constrain extrapolation. Adaptive stopping was offline, and larger walking patches, sustained logical operations and application-scale suppression remain untested. Same publication as FR-QE-0003's November recovery instance, not independent replication.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-17",
+      "sources": [
+        {
+          "citation": "Google Quantum AI and collaborators, Resolving and Suppressing Temporally Correlated Noise in Quantum Error Correction, arXiv:2611.21578v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.21578v1",
+          "doi": "10.48550/arXiv.2611.21578",
+          "locator": "Stability patch sweep, walking circuit, 60-cycle likelihood bound, radiation-limited floor and offline adaptive stopping."
+        }
+      ]
+    },
+    {
+      "id": "IN-014",
+      "qualifiedEvent": "Rapids — simulated decoding accuracy and FPGA timing",
+      "description": "Jin, Yelin and Gu report a distance-19 surface-code decoder with throughput above one million syndrome rounds per second on a single FPGA after place and route and decision latency of 20.36 μs. Under SI1000 circuit simulation at p=0.15%, logical error is 240-fold lower than union-find and about tenfold lower than MWPM; suppression per two distance units is 4.4 versus 2.5 and 3.5 respectively. The estimated 62% physical-qubit saving is model-derived. The comparison is conditional on the modeled noise and operating point; FPGA throughput is not decision latency and the result is not integrated quantum-processor feedback or measured logical-error scaling.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-20",
+      "sources": [
+        {
+          "citation": "Jin, Yelin and Gu, Scaling classical hardware for accurate real-time quantum error correction, arXiv:2611.26447v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.26447v1",
+          "doi": "10.48550/arXiv.2611.26447",
+          "locator": "Surface-code simulations, hardware place-and-route results, decision latency and projected qubit savings."
+        }
+      ]
+    },
+    {
+      "id": "IN-015",
+      "qualifiedEvent": "Lattice-surgery teleportation — fixed-distance temporal recovery",
+      "description": "Hofele et al. use 41 superconducting physical qubits to teleport Z/X eigenstates between two distance-three logical qubits. Additional stabilizer measurements suppress faults following the lattice merge; optimizing the circuit raises reported Z/X success probabilities from 0.57/0.65 to 0.65/0.73. The results use leakage rejection, matching decoding and post-processed Pauli-frame updates. These are fixed-distance, basis-specific probabilities, not arbitrary-state process fidelity, below-physical performance, cross-distance scaling or real-time feedforward. Distinct experimental operation-level evidence complementing IN-008's distributed protocol design.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-18",
+      "sources": [
+        {
+          "citation": "Hofele et al., Teleportation of Logical Qubits using Lattice Surgery with Superconducting Circuits, arXiv:2611.23165v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.23165v1",
+          "doi": "10.48550/arXiv.2611.23165",
+          "locator": "Sections III–VI, Figs. 3–4, Appendices C and E; leakage rejection, post-processing and protocol fault tolerance."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -282,6 +333,30 @@ export const FR_QE_0008 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-026",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-014",
+      "to": "IN-015",
+      "note": "November Scout recovery flag 2026-11-21-03; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-025",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-013",
+      "to": "IN-014",
+      "note": "November Scout recovery flag 2026-11-21-02; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-024",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-012",
+      "to": "IN-013",
+      "note": "November Scout recovery flag 2026-11-21-01; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
     { id: "M-023", date: "2026-11-25", field: "provenance_review", from: "LPR-001-D56", to: "LPR-001-D88", note: "Third-cycle bounded LPR of all twelve existing evidence instances IN-001 through IN-012. Existing structured sources retained; no ungrounded provenance enrichment. Cross-checked primary publications and source metadata including foundational threshold/surface-code results, Google Nature scaling and correlated-floor papers, Microsoft/Quantinuum first-party demonstrations, Sivak Nature 2026, Berthusen and Lavasani Helios preprints, Burt distributed lattice surgery, Siegel NeST simulation, Wang correlation-sensitive distillation, and Cheng/Guo/Pan exact-distance certification. Hardware measurements, modeling, projections, shared publications and independence limitations remain separated. No confirmed material attribution, factual, interpretive or verification-stage discrepancy; no new evidence admitted. Canonical outcome verified / not_required; RESOLVING / VS-04 unchanged." },
     {
       "id": "M-022",
