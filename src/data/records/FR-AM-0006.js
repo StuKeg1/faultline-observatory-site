@@ -148,6 +148,56 @@ export const FR_AM_0006 = {
         },
       ],
     },
+    {
+      "id": "IN-010",
+      "qualifiedEvent": "High-loading all-solid-state lithium–sulfur cathodes",
+      "description": "Cho et al. report sulfur-interface treatment enabling about 15 mAh/cm² areal capacity and over 90% sulfur utilization at 15–25 MPa. A cycling configuration retains 82.1% after 500 cycles at 1C; a separate lithium-metal anode test operates at 10 MPa. Above 500 Wh/kg is a projected pouch-cell energy density, not a measured commercial cell result. Full methods were not accessible; joint headline performance on one cell and cell-to-cell uncertainty are not established. Authors developed cells and disclose a provisional patent. No EV-scale safety, cost, manufacture or independently verified joint performance.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-20",
+      "sources": [
+        {
+          "citation": "Cho et al., High-loading all-solid-state lithium–sulfur batteries enabled by tailored sulfur–sulfide and sulfur–carbon interfaces, Nature Materials (2026).",
+          "url": "https://doi.org/10.1038/s41563-026-02813-1",
+          "doi": "10.1038/s41563-026-02813-1",
+          "locator": "Publisher abstract, Fig. 3–4 source-data descriptions, competing interests; full methods unavailable."
+        }
+      ]
+    },
+    {
+      "id": "IN-011",
+      "qualifiedEvent": "Reinforced sulfide electrolyte and stress relaxation at sub-MPa pressure",
+      "description": "Lee et al. report 73.4% retention after 150 cycles at 2.4 mAh/cm², 0.1C and about 0.3 MPa in a CR2032 coin cell at 25 ± 1 °C. The bare-electrolyte failure comparator is from a separate 1.4 mAh/cm², 0.3C test (Fig. 6d), not this endpoint. Fabrication involves high pressing pressures. Authors report more than five independent cells per key configuration but present representative average or slightly above-average curves. No EV-scale joint energy density, safety, cycle life or manufacturing evidence.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-07",
+      "sources": [
+        {
+          "citation": "Lee et al., Coupling electrolyte mechanical reinforcement and interfacial stress relaxation for near-ambient sulfide all-solid-state lithium metal batteries, Nature Communications (2026).",
+          "url": "https://doi.org/10.1038/s41467-026-79393-w",
+          "doi": "10.1038/s41467-026-79393-w",
+          "locator": "Article in press, Fig. 6d–f and cell assembly/testing methods."
+        }
+      ]
+    },
+    {
+      "id": "IN-012",
+      "qualifiedEvent": "Osprey — company-reported all-solid-state two-layer cycling",
+      "description": "QuantumScape reports 1,000 cycles to 80% retention at 30 °C, 1C/1C, full depth of discharge and about 1 atm stack pressure in a two-layer cell with 5.5 mAh/cm² dry cathode. Unlike QSE-5's liquid catholyte, Osprey uses a solid sulfide catholyte. Separate five-minute charge testing is at 80 °C; up to 1,100 Wh/L is a large-format design projection. First-party unit-cell evidence, not independent automotive multilayer qualification, simultaneous commercial performance or manufacturing economics.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-11",
+      "sources": [
+        {
+          "citation": "QuantumScape, Osprey: The Open Solid-State Platform, technical white paper (2026).",
+          "url": "https://www.quantumscape.com/blog/osprey-the-open-solid-state-platform",
+          "locator": "Long Cycle Life at Low Pressure; Five-Minute Fast Charging; Shifting the Energy-Power Frontier; Next Steps."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -254,6 +304,30 @@ export const FR_AM_0006 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-026",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-011",
+      "to": "IN-012",
+      "note": "November Scout recovery flag 2026-11-14-05; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-025",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-010",
+      "to": "IN-011",
+      "note": "November Scout recovery flag 2026-11-14-04; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-024",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-009",
+      "to": "IN-010",
+      "note": "November Scout recovery flag 2026-11-21-06; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
     { id: "M-023", date: "2026-11-28", field: "instance_appended", from: "IN-008", to: "IN-009", note: "Normal Record Review of flag 2026-11-28-03. Instance-only admission of Chen et al. merged on 28 November before operator approval; retention ratified by the operator on 5 December 2026 as partial evidence on low operating pressure in a laboratory cell. Scout publication-window hold retained. AS-005 remains ESCALATING / VS-02." },
     { id: "M-022", date: "2026-11-28", field: "instance_appended", from: "IN-007", to: "IN-008", note: "Normal Record Review of flag 2026-11-28-02. Instance-only admission of Zhang et al. merged on 28 November before operator approval; retention ratified by the operator on 5 December 2026 as partial evidence on discharge voiding and laboratory full-cell performance. Scout publication-window hold retained. AS-005 remains ESCALATING / VS-02." },
     { id: "M-021", date: "2026-11-20", field: "provenance_review", from: "LPR-001-D51", to: "LPR-001-D83", note: "Third-cycle bounded provenance review of IN-001–IN-007. Seven instances examined against accessible primary institutional, company, regulator and SEC evidence, with structured attribution added only for IN-002, IN-004 and IN-006. IN-001 and IN-005 remain bounded background/industrial-activity summaries without invented precise source attribution; IN-003 is supported by dated company roadmap and manufacturing evidence; IN-007 SEC filings checked. No confirmed material discrepancy or newly admitted evidence. Some original full-text and broad background chains remain inaccessible or nonspecific. ESCALATING / VS-02 unchanged; outcome verified / not_required." },

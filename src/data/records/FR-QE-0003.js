@@ -88,7 +88,24 @@ export const FR_QE_0003 = {
           doi: "10.1038/s41586-024-08449-y",
         },
       ],
-    }
+    },
+    {
+      "id": "IN-007",
+      "qualifiedEvent": "Willow temporal stability — patch-size sweep and walking-circuit error floor",
+      "description": "On Google's 105-qubit Willow device, surface-code stability experiments probe timelike errors rather than ordinary logical-memory distance scaling. The reported block suppression factor is 1.47 ± 0.25 across 3×3 to 7×7 patches. In a 3×3 walking circuit at 60 cycles the failure-probability upper bound is 3.20×10⁻⁸, approximately 100-fold below the standard circuit; the walking circuit is roughly tenfold worse at ten cycles. One failure in 3.2×10⁸ nonoverlapping subsamples informs the reported bound. Larger walking patches, real-time adaptive stopping (only offline here), and logical-memory scaling beyond the existing record remain unverified. This is the same publication as FR-QE-0008's November recovery instance, not independent replication.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-17",
+      "sources": [
+        {
+          "citation": "Google Quantum AI and collaborators, Resolving and Suppressing Temporally Correlated Noise in Quantum Error Correction, arXiv:2611.21578v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.21578v1",
+          "doi": "10.48550/arXiv.2611.21578",
+          "locator": "Stability patch sweep, walking circuit, 60-cycle likelihood bound, radiation-limited floor and offline adaptive stopping."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -171,6 +188,14 @@ export const FR_QE_0003 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-025",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-006",
+      "to": "IN-007",
+      "note": "November Scout recovery flag 2026-11-21-01; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
     { id: "M-024", date: "2026-12-03", field: "provenance_review", from: "LPR-001-D64 discrepancies_corrected / completed", to: "LPR-001-D96 verified / not_required", note: "Third-cycle bounded provenance audit: all six existing evidence instances (IN-001–IN-006) checked against the cited primary publications and claim limits. Prior D64 corrections remain preserved; no fresh instance-level source or representation discrepancy identified, no enrichment necessary and no new evidence admitted. IN-005 and IN-006 intentionally share one Willow publication, not independent experiments. Nature displays a 28 April 2026 Author Correction for the Willow publication; its exact effect was not established during this bounded review and is referred for separate normal scientific review, without silent alteration to any instance or assessment. ESCALATING / VS-03 unchanged." },
     { id: "M-023", date: "2026-10-29", field: "provenance_marker_validation_repair", from: "LPR-001-D64 discrepancies_found / completed (invalid governed field pairing)", to: "LPR-001-D64 discrepancies_corrected / completed", note: "Transactional governance repair after operator-approved M-018 through M-022 corrections. The D64 audit originally found four discrepancies, preserved in M-017 and the historical mutation trail. The subsequent approved corrections completed all four instance repairs and historical-consistency qualification; the canonical governed completion pair must be discrepancies_corrected / completed under validate-provenance.js. No evidence, assessment, State, Stage, source or review date changed." },
     { id: "M-022", date: "2026-10-28", field: "historical_assessment_consistency_correction", from: "AS-001 historical interpretation and 2021–24 lineage predate source-level corrections", to: "Historical AS-001 retained verbatim; corrected lineage and explicit qualification", note: "Editorial correction notice for AS-001 (2024-01-15), preserved verbatim as a historical decision, not a currently source-faithful account of every experiment: IN-002 below-physical error wording refers to selected SPAM/circuit performance, not general logical-gate error advantage; IN-003 2023 d=3/5 showed approximately 4% improvement, not d=7 scaling or sustained below-threshold operation. The latter was demonstrated by Willow (IN-005/IN-006). Corrected 2021–23 and 2024 lineage. AS-002 remains consistent; no reassessment, State or Stage change. Approved source-level repairs M-018–M-021 complete. D15/D64 provenance repair completed; historical provenanceOutcome discrepancies_found remains unchanged." },
