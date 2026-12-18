@@ -339,6 +339,91 @@ export const FR_AI_0007 = {
         },
       ],
     },
+    {
+      "id": "IN-022",
+      "qualifiedEvent": "SciResearch-Eval — calibration under simulator misspecification",
+      "description": "Weston et al. evaluate nine models on 93 held-out thermal-property tasks (2,511 episodes). When the simulator omits relevant physics, coverage of nominal 95% intervals is 20–62% for most models versus 94% for GPT-6 Astra and 99% for Claude Fable 5.2 at default effort. Fable's interval score is 1.9× better than default Astra (reported CI 1.3–2.7×) with roughly six times the output tokens; against Astra at maximum effort the difference is not detectable (ratio CI 0.70–1.08). Exact generated truth enables objective scoring, but the simulated single domain, supplied problem and unequal effort budgets bound the result. No independently validated novel discovery.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-17",
+      "sources": [
+        {
+          "citation": "Weston, Torres Contreras and Gongora, SciResearch-Eval: Evaluating Scientific Judgment in Autonomous Experimental Agents, arXiv:2611.21541v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.21541v1",
+          "doi": "10.48550/arXiv.2611.21541",
+          "locator": "Held-out results, interval scoring, Table 3, effort and token comparisons, limitations."
+        }
+      ]
+    },
+    {
+      "id": "IN-023",
+      "qualifiedEvent": "SciWorkBench — model–harness dependence in scientific workflows",
+      "description": "Zhang et al. evaluate 13 model–harness configurations on 98 supplied research tasks. Mean rubric scores for Claude Code versus Codex are 46.97/32.85 (GLM-5.3-Flash), 47.42/40.82 (Kimi K3), 22.12/37.59 (Gemini 3.5 Flash) and 32.04/37.63 (Seed2.1 Pro). The top two scores, 57.38 and 57.31, lack uncertainty intervals establishing a meaningful rank. An anonymized Codex/GPT-5.6 Sol evaluator applies expert-authored rubrics; limited repetitions, incomplete public data/code and grader validation constrain inference. Supports system-level rather than model-only interpretation; does not test autonomous novel discovery.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-18",
+      "sources": [
+        {
+          "citation": "Zhang et al., SciWorkBench: A Benchmark for Real Scientific Workflows, arXiv:2611.22490v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.22490v1",
+          "doi": "10.48550/arXiv.2611.22490",
+          "locator": "Sections 5.2–5.7, Figure 6 and Table 3, data and code availability."
+        }
+      ]
+    },
+    {
+      "id": "IN-024",
+      "qualifiedEvent": "NIBench — numerical reproduction versus biomedical scientific judgment",
+      "description": "Zhong et al. benchmark neuroimaging execution and judgment; the claim evaluation uses 36 supplied claims from three studies and one cohort, repeated three times per model. All 18 data-enabled runs pass the authors' numerical and analytic-route checks, but each of Claude Opus 5.5 and GPT-6 Astra agrees with expert-derived conclusions in only 79/108 judgments (73.1%); without data the respective scores are 59.3% and 40.7%. Repeated judgments are not independent discoveries. Interpretation errors persist despite computation; independent cohort transfer and autonomous novel discovery remain open.",
+      "vectors": [
+        "CONTESTING"
+      ],
+      "date": "2026-11-13",
+      "sources": [
+        {
+          "citation": "Zhong et al., NIBench: benchmarking autonomous AI agents for execution, skill evolution and scientific judgment in neuroimaging, arXiv:2611.15831v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.15831v1",
+          "doi": "10.48550/arXiv.2611.15831",
+          "locator": "Scientific judgment results, Figure 4, discussion; repeated claims, reference conclusions and numerical checks."
+        }
+      ]
+    },
+    {
+      "id": "IN-025",
+      "qualifiedEvent": "Spatial transcriptomics alignment — best-run versus repeatable performance",
+      "description": "Chen et al. compare six agents with 16 published methods across 121 alignment tasks. On 28 known-coordinate tasks best agent runs tie or beat all published baselines on 22 (79%), whereas individual runs do so on 21–64%. The external scorer and isolated inputs matter; authors identify a 20-fold coordinate-unit mismatch in a prior benchmark and show proxy expression metrics may reward incorrect alignments. Results are bounded research engineering on supplied problems, not independently validated novel discoveries; best-run selection is not repeatable success.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-11-10",
+      "sources": [
+        {
+          "citation": "Chen et al., Publications as benchmarks: auditing AI agents on spatial transcriptomics alignment, arXiv:2611.11796v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.11796v1",
+          "doi": "10.48550/arXiv.2611.11796",
+          "locator": "Figure 2, methods and Supplementary Note 1; known coordinates, per-run comparisons and benchmark audit."
+        }
+      ]
+    },
+    {
+      "id": "IN-026",
+      "qualifiedEvent": "MatScope — quantitative prediction and repeatability limits",
+      "description": "Dong et al. evaluate 11 model deployments on 200 materials tasks. Weighted normalized scores across 49 supplied-input calculation targets are 92.38–99.05%, versus 22.74–31.21% on 476 conditional numerical prediction targets; different scoring requirements make the gap descriptive. Across 19 comparable triplets per deployment median prediction spans are 4.57 and 5.00 grade-five error thresholds for Astra and Opus 5.5. Plausible mechanisms do not ensure accurate magnitudes or state comparisons; supplied tasks do not establish autonomous discovery or transfer to new physical experiments.",
+      "vectors": [
+        "CONTESTING"
+      ],
+      "date": "2026-11-10",
+      "sources": [
+        {
+          "citation": "Dong et al., Benchmarking language models and agents for scientific reasoning in evolving materials laboratories, arXiv:2611.12014v1 (2026).",
+          "url": "https://arxiv.org/abs/2611.12014v1",
+          "doi": "10.48550/arXiv.2611.12014",
+          "locator": "Figure 3a–c, numerical targets and repeatability diagnostics; scoring conventions."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -433,6 +518,46 @@ export const FR_AI_0007 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-041",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-025",
+      "to": "IN-026",
+      "note": "November Scout recovery flag 2026-11-14-03; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-040",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-024",
+      "to": "IN-025",
+      "note": "November Scout recovery flag 2026-11-14-02; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-039",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-023",
+      "to": "IN-024",
+      "note": "November Scout recovery flag 2026-11-14-01; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-038",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-022",
+      "to": "IN-023",
+      "note": "November Scout recovery flag 2026-11-21-05; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
+    {
+      "id": "M-037",
+      "date": "2026-12-18",
+      "field": "instance_appended",
+      "from": "IN-021",
+      "to": "IN-022",
+      "note": "November Scout recovery flag 2026-11-21-04; operator approved INSTANCE ONLY and separately authorised implementation on 2026-12-18 (“Approved and proceed”). No assessment, state, stage, claim, mechanisms or open questions changed. Receipt: docs/reviews/SCOUT-NOVEMBER-2026-RECOVERY.json."
+    },
     { id: "M-036", date: "2026-12-14", field: "provenance_review", from: "LPR-001-D72 verified / not_required", to: "LPR-001-D104 verified / not_required", note: "Operator accepted D104 with explicit non-blocking residuals on 2026-12-14. All 21 logged instances preserved: 20 admitted, IN-005 remains excluded for unresolved legacy provenance. IN-008–IN-010 original-version URL pins previously merged in PR #365. Retained evidence classifications and AS-005 / FRAGMENTING / VS-03 unchanged. Automated judging, selected human validation, benchmark generalisation and independent computational reproduction remain limitations; full appendix-level verification was not universal. No new evidence or scientific assessment admitted." },
     { id: "M-035", date: "2026-12-12", field: "instance_appended", from: "IN-020", to: "IN-021", note: "2026-12-12 Scout flag 02 (Ou et al. Playground Platform, arXiv:2612.10165v1) admitted as INSTANCE only following explicit operator decision and corpus implementation authorisation. No new assessment, state or stage; AS-005 / FRAGMENTING / VS-03 unchanged. Receipt docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json." },
     { id: "M-034", date: "2026-12-12", field: "instance_appended", from: "IN-019", to: "IN-020", note: "2026-12-12 Scout flag 01 (Luo et al. AI4Sci-Bench, arXiv:2612.13502v1) admitted as INSTANCE only following explicit operator decision and corpus implementation authorisation. AS-005 / FRAGMENTING / VS-03 unchanged. Receipt docs/reviews/FR-AI-0007-SCOUT-2026-12-12.json." },
