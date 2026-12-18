@@ -148,6 +148,53 @@ export const FR_QE_0007 = {
           "locator": "Revised circuit description; 277 T gates, seven ancillas, more uniform T distribution, high rank width."
         }
       ]
+    },
+    {
+      "id": "IN-008",
+      "qualifiedEvent": "Single-consumer-GPU classical sampling submission for IBM DCS64 #245",
+      "description": "Dirk Nesner (Coolblack GmbH / Qubitwerk) reports a separate classical implementation of the already classically challenged IBM DCS64 circuit #245 (64 data qubits, 76 physical qubits on IBM, depth 73, 314 T gates). On one RTX 3090 (24 GB), the reported fresh-sample generation runs each target 1,389 samples: an approximate fast mode removing three early T gates took 759 s with a reported 95% lower fidelity bound of 0.579 against the original circuit; a full-circuit mode took 1,935 s with a reported bound of 0.994 (finite precision, not mathematical exactness). Qiu et al. previously reported 864 s and a 0.908 classical lower bound on eight H200s; IBM reported 870 s and a 0.349 hardware lower bound for #245. The submitter's uniform-prefix block KL-Chernoff certification is distinct from IBM's device-dependent certificate. The one-GPU result concerns sample generation: the timer includes GPU-kernel compilation through the final sample but excludes graph/order preparation and separate full-circuit verification; an A100 was used for a separate double-precision audit of the full-circuit run. One reported generation run per configuration and non-equivalent timing boundaries preclude an established end-to-end speed advantage. The 13 December author clarification explicitly excludes the revised 277-T #264 circuit. The open QAT submission and pinned result artifacts are first-party evidence, not independently reproduced or a rederivation of the fidelity proof. The distinct contribution concerns reported classical generation resources for #245, not a refutation of #264, a family-wide conclusion, or practical relevance of the sampling task.",
+      "vectors": [
+        "partial--reduced-classical-sampling-resources-practical-relevance-absent"
+      ],
+      "date": "2026-12-05",
+      "sourceReference": "Nesner, Quantum Advantage Tracker #272 (5 December 2026), pinned dcs64-rtx3090 repository, author clarification (13 December 2026).",
+      "sources": [
+        {
+          "citation": "Dirk Nesner, Quantum Advantage Tracker #272 (5 December 2026).",
+          "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/272",
+          "locator": "Submission and comparison table for #245; reported modes, certification and timing scope; open at review."
+        },
+        {
+          "citation": "Nesner, dcs64-rtx3090, pinned implementation and documentation.",
+          "url": "https://github.com/dirknesner/dcs64-rtx3090/tree/4042b718444e833a000034d0d6ea1bf0a4e73164",
+          "locator": "README, sampling protocol and timing boundaries."
+        },
+        {
+          "citation": "Nesner, fast-mode result summary.",
+          "url": "https://github.com/dirknesner/dcs64-rtx3090/blob/4042b718444e833a000034d0d6ea1bf0a4e73164/results/fast/auswertung.json",
+          "locator": "1,389 samples; 759.0003 s; original-circuit reference XEB."
+        },
+        {
+          "citation": "Nesner, fast-mode original-circuit audit.",
+          "url": "https://github.com/dirknesner/dcs64-rtx3090/blob/4042b718444e833a000034d0d6ea1bf0a4e73164/results/fast/pruefung.json",
+          "locator": "1,389 audited; lower bound 0.5790535."
+        },
+        {
+          "citation": "Nesner, full-circuit result summary.",
+          "url": "https://github.com/dirknesner/dcs64-rtx3090/blob/4042b718444e833a000034d0d6ea1bf0a4e73164/results/exact/auswertung.json",
+          "locator": "1,389 samples; 1,935.1807 s."
+        },
+        {
+          "citation": "Nesner, separate double-precision audit.",
+          "url": "https://github.com/dirknesner/dcs64-rtx3090/blob/4042b718444e833a000034d0d6ea1bf0a4e73164/results/exact/schranke_doppelt.json",
+          "locator": "A100 audit; reported lower bound 0.9942537."
+        },
+        {
+          "citation": "Nesner, author clarification (13 December 2026).",
+          "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/272#issuecomment-7673694866",
+          "locator": "Explicit exclusion of revised #264."
+        }
+      ]
     }
   ],
 
@@ -178,6 +225,7 @@ export const FR_QE_0007 = {
   ],
 
   mutationLog: [
+    {"id":"M-020","date":"2026-12-18","field":"instance_appended","from":"IN-007","to":"IN-008","note":"Operator-approved INSTANCE ONLY (PARTIAL) admission following QAT #272 screen. First-party single RTX 3090 sample generation for #245 with approximate and full-circuit modes distinguished; timing and certification boundaries retained, separate A100 audit excluded from generation timer, revised #264 explicitly outside demonstration. No independent rerun, end-to-end speed claim or practical-relevance conclusion. FRAGMENTING / VS-03, AS-001–AS-003 and provenance markers retained without reassessment. Approval and source qualifications recorded in FIP-001 DECISIONS.md and screening receipt."},
     {"id":"M-019","date":"2026-12-17","field":"instance_appended","from":"IN-006","to":"IN-007","note":"Operator-approved Normal Record Review of the hard-circuit candidate reserved in LPR-001-D19 and D82. PARTIAL admission only: distinguish Martiel v1/#228 from v3/#245, Manabe existing-output probability evaluation from Qiu fresh sampling of #151/#245, timing uncertainty and the revised #264 circuit outside Qiu's demonstrated methods. No blanket classical-intractability or practical-relevance conclusion. FRAGMENTING / VS-03 and AS-001–AS-003 retained without reassessment; all historical evidence and LPR markers preserved. Approval and source qualifications recorded in docs/programmes/FIP-001/DECISIONS.md."},
     { id: "M-018", date: "2026-11-19", field: "provenance_review", from: "LPR-001-D50", to: "LPR-001-D82", note: "Third-cycle bounded Legacy Provenance Review of all six existing instances (IN-001–IN-006). Existing structured citations and DOIs cross-checked against accessible publisher, preprint and institutional source-level material and the prior governed LPR corrections; no new source attribution guessed or evidence admitted. Prior Sycamore time-indexed comparison, photonic sampling application boundary, IBM classical-reproduction caveat, Google RCS versus Willow QEC distinction, small-model simulation limitation and Quantum Echoes scale separation retained. Some complete publisher full texts not independently accessible; no confirmed new material discrepancy in accessible evidence. No provenance enrichment required. The existing IBM/University of Chicago hard-circuit candidate remains reserved for Normal Record Review. FRAGMENTING / VS-03 unchanged; outcome verified / not_required." },
     {"id":"M-017","date":"2026-10-19","field":"reference_corrected","from":"Named citations without structured verified links","to":"Verified source links on IN-005","note":"Operator-authorised corpus audit Batch 5 / R05, increment 1. Structured provenance enrichment of already admitted citations; no new evidence or reassessment. Scientific descriptions, vectors, sourceReference, assessments, dates, relationships, review status and all prior mutations preserved. Exact field changes, verification limits and deferred work: docs/reviews/VERIFIED-SOURCE-REPAIRS-INCREMENT-1-2026-10-19.json and companion .md."},
