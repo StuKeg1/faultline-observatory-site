@@ -98,6 +98,13 @@ const EVIDENCE_BRIEF_LEADS = {
     finding: "The Helios preprint measured below-threshold error suppression for logical memory at colour-code distances 3, 5 and 7, and for two-qubit Clifford benchmarks from distance 3 to 5. FR-QE-0004 cites the same experiment.",
     consequence: "The assessment reaffirmed Resolving. The experiment extends earlier fixed-distance trapped-ion results. Resource estimates for larger systems remain projections, and sustained universal computation remains open.",
   },
+  "FR-AM-0005": {
+    assessmentId: "AS-006",
+    evidenceId: "IN-008",
+    evidenceLabel: "Du et al. evidence entry",
+    finding: "Du and colleagues reported superconducting onsets up to 267 K and zero resistance up to 243 K under extreme pressure in La–Sc–H.",
+    consequence: "The distinct-team result strengthens near-room-temperature evidence, not independent reproduction of 298 K. The assessment reaffirmed Collapsed / VS-04; the Wu institutional report is not an assessment basis.",
+  },
 };
 
 // Assessment-only corrections use the assessment date, not an earlier evidence date.
@@ -136,8 +143,8 @@ const NEWCOMER_FINDINGS = {
     why: "Fragmenting: strong bounded-task results and clinical successes coexist with important limits on how reliably results transfer.",
   },
   "FR-AM-0005": {
-    assessmentId: "AS-005",
-    supported: "Prominent reported candidates have not met the independent reproducibility standard for the claimed room-temperature capability.",
+    assessmentId: "AS-006",
+    supported: "A distinct team reported near-room-temperature superconducting behaviour under extreme pressure, but represented room-temperature claims still lack independent reproduction.",
     uncertain: "Negative tests of particular candidates and preparation methods do not prove room-temperature superconductivity physically impossible or rule out every untested method.",
     why: "Collapsed means the specific reported reproducibility claims failed independent checks; it does not mean room-temperature superconductivity is impossible. An earlier verification-stage label was corrected from operation to replication, because testing a candidate does not establish that the capability operated.",
     statusNote: "Closed is the administrative status of this record, not a statement that room-temperature superconductivity is physically impossible. Governed reopening can be considered if a future candidate is independently reproduced with coherent, inspectable evidence.",
@@ -167,3 +174,4 @@ export function getEvidenceBrief(record) {
     questionCount: questions.length,
   };
 }
+
