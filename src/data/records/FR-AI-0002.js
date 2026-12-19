@@ -172,6 +172,7 @@ export const FR_AI_0002 = {
     },
     {
       "id": "IN-010",
+      "sourceReference": "Ozturk et al. (2026), Archi, arXiv:2612.21129v1",
       "qualifiedEvent": "Archi — grounded operational question answering and off-reference errors",
       "description": "Ozturk et al. evaluate read-only operational assistants using 127 real-user questions from three CERN/MIT scientific computing deployments and expert-reviewed reference facts. Best grounded configurations recover 81–90% of reference facts; in 150 sampled CompOps answers, 41% contained an off-reference error (95% CI 33–50%), despite reference-fact contradictions in only 7% of those answers. These metrics differ: fact recall is not whole-answer reliability. The offline evaluation uses AI grading, partially human-checked, private benchmarks, a single-provider commercial model family and predominantly one harness; exact external reproduction and generalisation are limited. The authors developed Archi. The result supports bounded grounded assistance while exposing a remaining review requirement; it does not measure workplace productivity, economic return or reliable autonomous task execution and does not resolve OQ-001.",
       "vectors": [
