@@ -124,6 +124,7 @@ export const FR_AM_0005 = {
     },
     {
       "id": "IN-008",
+      "sourceReference": "Du, Guo et al. (2026), Nature, DOI 10.1038/s41586-026-11367-w",
       "qualifiedEvent": "Du and Guo — microfabricated La–Sc hydrides with near-freezing transition onsets",
       "description": "Du, Guo and colleagues report peer-reviewed high-pressure La–Sc–H transport experiments with controlled focused-ion-beam precursor preparation at approximately 240–260 GPa. Onsets span 258–267 K; measured resistance below instrumental resolution occurs up to 243 K (not 267 K). Magnetic-field suppression, magnetoresistance hysteresis consistent with vortex pinning and XRD indicating a dominant hexagonal LaSc₂H₂₄-type phase with minority phases provide convergent but bounded evidence. One sample was remeasured across more than 280 days and in two laboratory measurement setups; this is not separate independent synthesis of that sample. This distinct research team's results corroborate high-temperature behaviour in the material system recorded in IN-006 and address synthesis variability in RM-001, but neither reproduce the 298 K claim nor establish independently reproducible room-temperature superconductivity. Phase attribution, synthesis equivalence and the microscopic origin of oscillations remain constrained. The paper reports no competing interests; authors report their own experiments.",
       "vectors": [
@@ -141,6 +142,7 @@ export const FR_AM_0005 = {
     },
     {
       "id": "IN-009",
+      "sourceReference": "Jilin University institutional release (17 December 2026); original Wu et al. paper not retrieved",
       "qualifiedEvent": "Wu et al. — institutional report of high-pressure La–Sc–H and isotope response",
       "description": "Jilin University's 17 December technical release reports a distinct team's La–Sc–H experiments at 200–270 GPa, transitions near 270 K, repeat zero-resistance observations in multiple samples, magnetic-field suppression and a roughly 72 K hydrogen-to-deuterium transition shift. The release attributes the result to Wu et al., Nature 16 December 2026, DOI 10.1038/s41586-026-11437-z. The journal full text and PDF could not be retrieved; the figures and statements in the author institution's release are the only primary evidential object admitted here. Exact zero-resistance temperatures, sample comparison, methodology and first public research version remain unverified. This is a bounded Emerging Signal, not a verified independent replication of Song's 298 K claim, Du's sample, or a room-temperature result. No separate assessment basis is assigned to this institutional account.",
       "vectors": [
