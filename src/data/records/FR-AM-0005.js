@@ -122,6 +122,39 @@ export const FR_AM_0005 = {
         { citation: "Semenok et al., 'Stability Analysis of Superconductivity in P6/mmm-LaSc₂H₂₄ and its Experimental Reproducibility from La-Sc Alloys', arXiv:2605.29985v2 (20 August 2026)", url: "https://arxiv.org/abs/2605.29985v2", doi: "10.48550/arXiv.2605.29985", locator: "Seven alloy-precursor synthesis attempts at 250–280 GPa; no superconductivity at 245–300 K; different precursor method may account for non-reproduction; preprint, not verified peer reviewed" },
       ],
     },
+    {
+      "id": "IN-008",
+      "qualifiedEvent": "Du and Guo — microfabricated La–Sc hydrides with near-freezing transition onsets",
+      "description": "Du, Guo and colleagues report peer-reviewed high-pressure La–Sc–H transport experiments with controlled focused-ion-beam precursor preparation at approximately 240–260 GPa. Onsets span 258–267 K; measured resistance below instrumental resolution occurs up to 243 K (not 267 K). Magnetic-field suppression, magnetoresistance hysteresis consistent with vortex pinning and XRD indicating a dominant hexagonal LaSc₂H₂₄-type phase with minority phases provide convergent but bounded evidence. One sample was remeasured across more than 280 days and in two laboratory measurement setups; this is not separate independent synthesis of that sample. This distinct research team's results corroborate high-temperature behaviour in the material system recorded in IN-006 and address synthesis variability in RM-001, but neither reproduce the 298 K claim nor establish independently reproducible room-temperature superconductivity. Phase attribution, synthesis equivalence and the microscopic origin of oscillations remain constrained. The paper reports no competing interests; authors report their own experiments.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-16",
+      "sources": [
+        {
+          "citation": "Du, F., Guo, C. M. et al. (2026), Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H, Nature.",
+          "url": "https://www.nature.com/articles/s41586-026-11367-w.pdf#page=1",
+          "locator": "Abstract; Figs. 1–4, Table 1, Methods and extended data; published 16 December 2026.",
+          "doi": "10.1038/s41586-026-11367-w"
+        }
+      ]
+    },
+    {
+      "id": "IN-009",
+      "qualifiedEvent": "Wu et al. — institutional report of high-pressure La–Sc–H and isotope response",
+      "description": "Jilin University's 17 December technical release reports a distinct team's La–Sc–H experiments at 200–270 GPa, transitions near 270 K, repeat zero-resistance observations in multiple samples, magnetic-field suppression and a roughly 72 K hydrogen-to-deuterium transition shift. The release attributes the result to Wu et al., Nature 16 December 2026, DOI 10.1038/s41586-026-11437-z. The journal full text and PDF could not be retrieved; the figures and statements in the author institution's release are the only primary evidential object admitted here. Exact zero-resistance temperatures, sample comparison, methodology and first public research version remain unverified. This is a bounded Emerging Signal, not a verified independent replication of Song's 298 K claim, Du's sample, or a room-temperature result. No separate assessment basis is assigned to this institutional account.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-17",
+      "sources": [
+        {
+          "citation": "Jilin University School of Physics (2026), 吉林大学黄晓丽教授团队在氢化物超导研究领域取得新突破 (Huang Xiaoli team's hydride superconductivity advance).",
+          "url": "https://news.jlu.edu.cn/info/1306/62449.htm",
+          "locator": "17 December technical release, Figs. 1–3; author institution reporting its own research. Underlying Nature DOI 10.1038/s41586-026-11437-z is a publication locator, not the reviewed full text."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -166,7 +199,23 @@ export const FR_AM_0005 = {
       changeKind: "verification_stage_correction",
       summary: "This is a governed current Verification Stage correction using existing evidence, not the observation of a new material or a change in the COLLAPSED Pressure State. The claim concerns a room-temperature superconductor reproducible under laboratory conditions; high pressure is not automatically outside that wording. The independent experimental LK-99 replication campaign (IN-002) and documented candidate-specific adversarial scrutiny reached Replication (VS-04), even though they did not confirm superconductivity. The later LaSc₂H₂₄ candidate (IN-006) remains a single-team high-pressure preprint with repeat measurements, not independently reproduced operation of a room-temperature superconductor. Semenok and colleagues (IN-007) report seven negative alloy-precursor synthesis attempts; the DPG abstract and subsequent preprint are related accounts of overlapping work, not independent successful confirmations, and their precursor differs from the original simultaneous La/Sc preparation. This constrains exact-method falsification and prohibits a universal null inference. Earlier reproduced hydride superconductors remain below room temperature; the testing campaign and material-science field are not themselves the sustained or applied operation of the claimed reproducible room-temperature capability required for VS-05. The July historical reviews interpreted AS-001/AS-002 VS-05 as VS-04, but do not automatically revise subsequent AS-003/AS-004. This assessment explicitly corrects the latter present-day stage warrant, while preserving their original conclusions and every recorded limitation. COLLAPSED is retained for represented failures under the existing claim boundary, not as proof of physical impossibility. No new evidence, source, claim, status or Pressure State change.",
       assessorNote: "Proposed FIP-A03 operator-ratified stage reconciliation, with issuance date to be confirmed at implementation. Authority: July 2026 ratified semantic ruling and legacy assignment review; docs/programmes/FIP-001/reviews/A03-BOUNDED-CURRENT-STAGE-WARRANT-2026-11-15.md. Sources already admitted: IN-001 Dias retractions; IN-002 LK-99 replication campaign; IN-003 lower-than-room-temperature hydrides; IN-006 unreplicated Song et al. LaSc₂H₂₄ preprint; IN-007 Semenok et al. DPG 2026 and arXiv:2605.29985v2 with synthesis-equivalence limit. No independent replication count is inferred from seven experiments within one team or two related reports. Retain AS-001 through AS-004, all mutations and July AS-001/AS-002 interpreted-stage overlays. The September AS-003 and October AS-004 operator-approved reaffirmations are not erased; only their previously controlling current VS-05 stage is prospectively corrected."
-    }
+    },
+    {
+      "id": "AS-006",
+      "date": "2026-12-19",
+      "pressureState": "collapsed",
+      "verificationStage": "VS-04",
+      "summary": "IN-008 provides substantial peer-reviewed, distinct-team experimental corroboration of superconducting behaviour in the high-pressure La–Sc–H material family: controlled precursor preparation, onsets up to 267 K, zero resistance within measurement resolution up to 243 K, field-dependent transitions and corroborating structural/magnetotransport evidence. The evidential balance has changed from an unreplicated 298 K candidate and a negative synthesis attempt (IN-006/IN-007) to credible corroboration of near-room-temperature high-pressure behaviour. The result is not replication of the 298 K claim, and different precursor routes, mixed phases and exact synthesis equivalence remain open. Repeated measurements of one sample are not independent new synthesis. High pressure is within the claim's laboratory wording, but the demonstrated transition temperatures remain below conventional room temperature. IN-009 records the Wu institutional Emerging Signal separately; its inaccessible original paper is not relied on for this assessment. COLLAPSED / VS-04 is reaffirmed for represented room-temperature claims and the unsatisfied AT-001, not physical impossibility. The new evidence changes the candidate-specific rationale without establishing independently reproduced room-temperature superconductivity or warranting reopening.",
+      "assessorNote": "Operator-approved 19 December Scout flag 03 INSTANCE + NEW ASSESSMENT; basis is Du/Guo et al. (IN-008) alone for the new evidential finding. Wu flag 04 is separately INSTANCE ONLY and cannot independently drive reassessment. Same-state reaffirmation; historical assessments, claim and questions retained.",
+      "sources": [
+        {
+          "citation": "Du, F., Guo, C. M. et al. (2026), Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H, Nature.",
+          "url": "https://www.nature.com/articles/s41586-026-11367-w.pdf#page=1",
+          "locator": "Abstract; Figs. 1–4, Table 1, Methods and extended data; published 16 December 2026.",
+          "doi": "10.1038/s41586-026-11367-w"
+        }
+      ]
+    },
   ],
 
   mechanisms: [
@@ -222,6 +271,30 @@ export const FR_AM_0005 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-030",
+      "date": "2026-12-19",
+      "field": "assessment_issued",
+      "from": "AS-005",
+      "to": "AS-006",
+      "note": "Operator-approved flag 2026-12-19-03; reassessment based on admitted Du IN-008 only, COLLAPSED / VS-04 reaffirmed. Wu IN-009 remains bounded and is not independent assessment basis. Receipt: docs/reviews/SCOUT-2026-12-19-APPROVED-INSTANCES.json."
+    },
+    {
+      "id": "M-029",
+      "date": "2026-12-19",
+      "field": "instance_appended",
+      "from": "IN-008",
+      "to": "IN-009",
+      "note": "Approved Scout flag 2026-12-19-04; explicit separate implementation authorisation “AUTHORISED” on 19 December. INSTANCE ONLY; institutional Emerging Signal, primary paper unavailable. Receipt: docs/reviews/SCOUT-2026-12-19-APPROVED-INSTANCES.json."
+    },
+    {
+      "id": "M-028",
+      "date": "2026-12-19",
+      "field": "instance_appended",
+      "from": "IN-007",
+      "to": "IN-008",
+      "note": "Approved Scout flag 2026-12-19-03; explicit separate implementation authorisation “AUTHORISED” on 19 December. INSTANCE + NEW ASSESSMENT; admitted before reassessment. Receipt: docs/reviews/SCOUT-2026-12-19-APPROVED-INSTANCES.json."
+    },
     { id: "M-027", date: "2026-12-06", field: "provenance_review_completed", from: "LPR-001-D99 discrepancies_found / pending", to: "LPR-001-D99 discrepancies_corrected / completed", note: "Governed D99 repair closure following separately merged source repairs (M-024, PR #317), vector alignment (M-025, PR #321), and final author-reference/document-link residual repairs (M-026, PR #323). Seven existing instances rechecked against retained D67/D99 review and residual audit; IN-001, IN-002, IN-004, IN-005, IN-006 substantive discrepancies corrected; IN-003 enrichment and IN-007 verification retained. The original D99 findings and pre-closure residual audit are preserved unchanged. Separate Song-versus-Semenok synthesis equivalence remains a scientific-review question, not an unresolved D99 attribution defect. No new evidence, new provenance review cycle, claim/assessment/pressure-state/verification-stage/status change. Source: docs/provenance/LPR-001-D99-FR-AM-0005-CLOSURE-2026-12-06.md. Original review ID and date retained." },
     { id: "M-026", date: "2026-12-06", field: "editorial_correction", from: "IN-002 sourceReference: Guo, Li and Jia (2023), LK-99-like sample tests; Karn et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis", to: "IN-002 sourceReference: Guo, Li and Jia (2023), LK-99-like sample tests; Kumar et al. (2023), independent LK-99 negative replication; Nature (2023) synthesis", note: "LPR-001-D99 residual R1: corrected the stale IN-002 sourceReference first-author name to match the already corrected ACS Omega primary citation for DOI 10.1021/acsomega.3c06096 (Kapil Kumar first author). R2 resolved separately by preserving the exact PR #320 IN-001 scope document at the M-025 cited canonical path. This is attribution/documentation-only cleanup; no new evidence, instances, descriptions, vectors, assessments, stage, pressure state, status or D99 provenance disposition change. D99 remains discrepancies_found/pending pending final independent residual acceptance and authorised closure." },
     { id: "M-025", date: "2026-12-06", field: "vector_corrected", from: "IN-001: contesting--data-manipulation-both-papers-retracted", to: "IN-001: contesting--both-claims-retracted-data-integrity-and-provenance-concerns", note: "Bounded editorial alignment of IN-001 vector with the two original Nature retraction notices and existing scientific description. Both papers were retracted; documented data-integrity and material-provenance concerns do not establish deliberate manipulation of both datasets. No evidence instance added, no description/date/source/claim/assessment, pressureState, verificationStage, record status or LPR D99 disposition changed. The original vector is preserved in this from field and frozen historical checkpoints are rewound for test parity. See docs/reviews/FR-AM-0005-IN001-VECTOR-ALIGNMENT-SCOPE-2026-12-06.md (scope PR #320). D99 remains discrepancies_found/pending until residual-discrepancy review and authorised disposition." },
