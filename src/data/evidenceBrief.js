@@ -103,7 +103,7 @@ const EVIDENCE_BRIEF_LEADS = {
     evidenceId: "IN-008",
     evidenceLabel: "Du et al. evidence entry",
     finding: "Du and colleagues reported superconducting onsets up to 267 K and zero resistance up to 243 K under extreme pressure in La–Sc–H.",
-    consequence: "The distinct-team result strengthens near-room-temperature evidence, not independent reproduction of 298 K. The assessment reaffirmed Collapsed / VS-04; the Wu institutional report is not an assessment basis.",
+    consequence: "The distinct-team result strengthens near-room-temperature evidence, not independent reproduction of 298 K. The assessment reaffirmed the Collapsed pressure state without changing the verification stage; the Wu institutional report is not an assessment basis.",
   },
 };
 
