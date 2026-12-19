@@ -213,6 +213,7 @@ export const FR_BT_0004 = {
     },
     {
       "id": "IN-010",
+      "sourceReference": "FDA Galleri SSED, PMA P260005, and FDA announcement (15 December 2026)",
       "qualifiedEvent": "FDA Galleri premarket approval — adjunct screening indication",
       "description": "FDA issued PMA P260005 on 15 December 2026 for Galleri as adjunct multi-cancer screening in adults aged 50 or older not undergoing evaluation for suspected cancer. The FDA SSED PATHFINDER 2 retrospective frozen-plasma analysis of the approved Galleri device reports 35.0% 12-month episode sensitivity, 99.85% specificity and 77.0% weighted PPV (Table 15; 303 participants with cancer); new-cancer stage I and II episode sensitivity was 21.4% and 33.3% respectively (Table 20). These regulatory estimates differ from IN-009's published investigational-device cohort estimates and must not be pooled or counted as independent replication. FDA's favourable indication-specific benefit-risk ruling is a new institutional event, not a new randomized efficacy trial, mortality benefit or proof of net clinical utility. A negative test cannot exclude cancer; the indication does not replace guideline-recommended screening. FDA requires a post-approval study on longitudinal performance and screening behaviour. The existing missed NHS-Galleri primary endpoint and AT-001 mortality gap remain controlling.",
       "vectors": [
