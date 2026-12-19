@@ -92,8 +92,11 @@ test("latest-day assessment activity includes corrections logged under other mut
   assert.deepEqual(getRecordUpdateSummary({ ...worldModel,
     mutationLog: worldModel.mutationLog.filter(m => m.date <= "2026-10-08"),
   }), { date: "2026-10-08", labels: ["Editorial correction recorded"] });
+  assert.deepEqual(getRecordUpdateSummary({ ...worldModel,
+    mutationLog: worldModel.mutationLog.filter(m => m.date <= "2026-11-10"),
+  }), { date: "2026-11-10", labels: ["Editorial correction recorded", "Source review completed"] });
   assert.deepEqual(getRecordUpdateSummary(worldModel), {
-    date: "2026-11-10", labels: ["Editorial correction recorded", "Source review completed"],
+    date: "2026-12-19", labels: ["Source review completed"],
   });
   assert.equal(JSON.stringify(ALL_RECORDS), before);
 });
