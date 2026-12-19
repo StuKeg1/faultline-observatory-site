@@ -211,6 +211,27 @@ export const FR_BT_0004 = {
         { citation: "ClinicalTrials.gov. PATHFINDER 2, NCT05155605.", url: "https://clinicaltrials.gov/study/NCT05155605", locator: "Trial identifier and study design; not a separate efficacy dataset." }
       ],
     },
+    {
+      "id": "IN-010",
+      "qualifiedEvent": "FDA Galleri premarket approval — adjunct screening indication",
+      "description": "FDA issued PMA P260005 on 15 December 2026 for Galleri as adjunct multi-cancer screening in adults aged 50 or older not undergoing evaluation for suspected cancer. The FDA SSED PATHFINDER 2 retrospective frozen-plasma analysis of the approved Galleri device reports 35.0% 12-month episode sensitivity, 99.85% specificity and 77.0% weighted PPV (Table 15; 303 participants with cancer); new-cancer stage I and II episode sensitivity was 21.4% and 33.3% respectively (Table 20). These regulatory estimates differ from IN-009's published investigational-device cohort estimates and must not be pooled or counted as independent replication. FDA's favourable indication-specific benefit-risk ruling is a new institutional event, not a new randomized efficacy trial, mortality benefit or proof of net clinical utility. A negative test cannot exclude cancer; the indication does not replace guideline-recommended screening. FDA requires a post-approval study on longitudinal performance and screening behaviour. The existing missed NHS-Galleri primary endpoint and AT-001 mortality gap remain controlling.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-15",
+      "sources": [
+        {
+          "citation": "U.S. Food and Drug Administration (2026), Galleri Summary of Safety and Effectiveness Data, PMA P260005.",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/P260005b.pdf#page=1",
+          "locator": "Sections I–V, XII Table 15 and Table 20, XV–XVI; FDA approval order 15 December 2026."
+        },
+        {
+          "citation": "U.S. Food and Drug Administration (2026), First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older.",
+          "url": "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older",
+          "locator": "15 December announcement; same regulatory action, not a separate trial."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -297,6 +318,14 @@ export const FR_BT_0004 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-022",
+      "date": "2026-12-19",
+      "field": "instance_appended",
+      "from": "IN-009",
+      "to": "IN-010",
+      "note": "Approved Scout flag 2026-12-19-05; explicit separate implementation authorisation “AUTHORISED” on 19 December. INSTANCE ONLY; assessment, state, stage and claim unchanged. Receipt: docs/reviews/SCOUT-2026-12-19-APPROVED-INSTANCES.json."
+    },
     { id: "M-021", date: "2026-12-07", field: "provenance_review", from: "LPR-001-D68 discrepancies_corrected / completed", to: "LPR-001-D100 verified / not_required", note: "LPR-001-D100 bounded re-review of all nine existing evidence instances (IN-001–IN-009). Existing structured citations and study/trial relationships retained; source checks reaffirmed the Diehl foundation, 2024 Illumina/GRAIL withdrawal chronology, ASCO LBA100 screen-detected versus total diagnoses, peer-reviewed NHS-Galleri primary and performance reports, and PATHFINDER 2 separate single-arm study. No newly established attribution requiring enrichment, material source/representation discrepancy, or new scientific evidence identified. No instance, assessment, stage, state or scientific text changed." },
     { id: "M-020", date: "2026-11-01", field: "evidence_admitted", from: "8 instances / 4 assessments; PATHFINDER 2 queued for Normal Record Review", to: "9 instances / 5 assessments; IN-009 and AS-005; FRAGMENTING / VS-04 retained", note: "Operator-approved source-verified PATHFINDER 2 admission. Distinct prospective single-arm cohort, not NHS-Galleri randomized efficacy replication. Source DOI 10.1038/s41591-026-04618-w; 32,007 performance set, 35,335 safety set; descriptive results and sponsor involvement noted; mortality/clinical utility unresolved." },
     { id: "M-019", date: "2026-11-01", field: "bounded_correction", from: "D68 three material representation discrepancies pending", to: "IN-001, IN-005, IN-006 corrected and AS-004 appended", note: "Operator-approved bounded repair: remove unsupported FDA-designation generalisation; add September 2024 EU withdrawal and primary source; distinguish screen-detected from total cancer diagnoses; append corrective assessment without rewriting AS-002. PATHFINDER 2 not admitted." },
