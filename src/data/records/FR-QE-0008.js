@@ -232,6 +232,7 @@ export const FR_QE_0008 = {
     },
     {
       "id": "IN-016",
+      "sourceReference": "Zhao, Han and Liu (2026), arXiv:2612.22323v1",
       "qualifiedEvent": "Single-shot qLDPC thresholds under general local circuit noise",
       "description": "Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below an assumed positive threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001.",
       "vectors": [
