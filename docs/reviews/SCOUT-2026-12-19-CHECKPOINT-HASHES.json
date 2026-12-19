@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-19",
+  "base": "d6564605f0c4bcc3c7af36cf78e51ba2b04224f3",
+  "purpose": "Test-only exact append rewind; frozen prior receipt hashes remain unchanged.",
+  "records": {
+    "FR-QE-0008": {
+      "instances": {
+        "IN-016": "dd98109ba18c08045a4f893e58748289e48f305316748673d430a4d7be7d8667"
+      },
+      "assessments": {},
+      "mutations": {
+        "M-027": "d374405d6ada0bd9e31e94edaa7b0e2926082cfa67674a861a4abec96aa1d5dd"
+      },
+      "baseline": "71497971a970fa256ce8bef2feb388a05de1a5d43715d6e633358fc28d9ba39b"
+    },
+    "FR-AI-0002": {
+      "instances": {
+        "IN-010": "a1e3e18279dba4f160d5fea6ec3d81096fd41778684b7e397089f528cda2f2e8"
+      },
+      "assessments": {},
+      "mutations": {
+        "M-018": "36b78d85aad2a092944e9fe4f4446e52ae76c437e16ecc0bd9024a6149f36609"
+      },
+      "baseline": "9de7ff0d52a595361a08b73011e4d34dfeff2efd06959ca6b68c3a34f8b1060e"
+    },
+    "FR-AM-0005": {
+      "instances": {
+        "IN-008": "0ea6e0d0ba966d3ce9f707e604184d1c745864c6750e91faa9b8e347b9247f05",
+        "IN-009": "90e623fa69b8e67fd152d587125065cb2899305a66fd13c91a5739d71ad126ae"
+      },
+      "assessments": {
+        "AS-006": "d6c4f6da4bed99f7faa610c259c8434cc7f9935b53f5acb7f14e7ca9a5f8710a"
+      },
+      "mutations": {
+        "M-030": "06e12b2e4cb35a3a489bc9e2a638d0f7b9dc111402e120cc86ad711f8db99df5",
+        "M-029": "6e33797fd18439bf4b66ef4e2e9575f0e5b9b23dafd95178abdf62b8a087847d",
+        "M-028": "d084558b1b17cc60c0317deb26382dab68b724b61fd77f6464bbb054f197d742"
+      },
+      "baseline": "d9310f7b555628834a33e18c061a480cd2880e13e4f88d6eee8567e25ede2a53"
+    },
+    "FR-BT-0004": {
+      "instances": {
+        "IN-010": "c324e7f54e1c00d18d1020cb851fce0c9c3b613a896d4866578de2b182f8d142"
+      },
+      "assessments": {},
+      "mutations": {
+        "M-022": "d7424963d9aa737aec0a01fb7d16eb4a3e0b6be7952ac9c86ef5313a59e6bad1"
+      },
+      "baseline": "cb2daa963084747f96918970dc7998cd451068ac22302e552509164479c728e8"
+    }
+  }
+}
