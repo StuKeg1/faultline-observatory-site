@@ -13,10 +13,10 @@
 export const FR_AI_0009 = {
   id: "FR-AI-0009",
   programme: "PROG-AI",
-  lastProvenanceReview: "2026-11-10",
-  provenanceReviewId: "LPR-001-D76",
-  provenanceOutcome: "discrepancies_corrected",
-  provenanceRepairStatus: "completed",
+  lastProvenanceReview: "2026-12-19",
+  provenanceReviewId: "LPR-001-D108",
+  provenanceOutcome: "verified",
+  provenanceRepairStatus: "not_required",
 
   claim: {
     statement: "AI systems can learn predictive representations of the physical world that support reliable action when the objects, environment, task, or embodiment differ materially from those encountered during training.",
@@ -217,6 +217,7 @@ export const FR_AI_0009 = {
   ],
 
   mutationLog: [
+    { id: "M-017", date: "2026-12-19", field: "provenance_review", from: "LPR-001-D76", to: "LPR-001-D108", note: "Bounded audit of all nine existing instances completed; nine verified, zero enriched, zero unverifiable, no new material discrepancies. Alternative abstract and manuscript retrieval used for previously inaccessible sources, including Game2Policy; direct arXiv full text remained inaccessible. Normal Record Review candidate only: Gong et al., RoboWorld100, arXiv:2612.11069; not admitted, methodological and duplication checks remain. ESCALATING / VS-02 and all evidence and assessments preserved. Operator accepted audit closure. Outcome verified / not_required." },
     { id: "M-016", date: "2026-11-10", field: "provenance_correction", from: "LPR-001-D76 review_required / pending", to: "LPR-001-D76 discrepancies_corrected / completed", note: "Operator-approved bounded source-fidelity correction to IN-007: early-layer speed and acceleration accessibility distinguished from intermediate-depth motion-direction accessibility. All nine instances reviewed; eight source-faithful and one corrected. No new evidence or reassessment; ESCALATING / VS-02 unchanged." },
     { id: "M-015", date: "2026-11-10", field: "provenance_review", from: "LPR-001-D43", to: "LPR-001-D76", note: "Second-cycle LPR-001 provenance review across all nine existing instances. IN-007 required bounded correction to mechanistic layer-depth description, subsequently approved and applied as M-016. No new scientific evidence admitted. Queue completion marker governed and persisted with refreshed manifest." },
     {
