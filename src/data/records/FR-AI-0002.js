@@ -170,6 +170,24 @@ export const FR_AI_0002 = {
         }
       ]
     },
+    {
+      "id": "IN-010",
+      "sourceReference": "Ozturk et al. (2026), Archi, arXiv:2612.21129v1",
+      "qualifiedEvent": "Archi — grounded operational question answering and off-reference errors",
+      "description": "Ozturk et al. evaluate read-only operational assistants using 127 real-user questions from three CERN/MIT scientific computing deployments and expert-reviewed reference facts. Best grounded configurations recover 81–90% of reference facts; in 150 sampled CompOps answers, 41% contained an off-reference error (95% CI 33–50%), despite reference-fact contradictions in only 7% of those answers. These metrics differ: fact recall is not whole-answer reliability. The offline evaluation uses AI grading, partially human-checked, private benchmarks, a single-provider commercial model family and predominantly one harness; exact external reproduction and generalisation are limited. The authors developed Archi. The result supports bounded grounded assistance while exposing a remaining review requirement; it does not measure workplace productivity, economic return or reliable autonomous task execution and does not resolve OQ-001.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-13",
+      "sources": [
+        {
+          "citation": "Ozturk, H. et al. (2026), Evaluating AI Assistants for Scientific Computing with Archi, arXiv:2612.21129v1.",
+          "url": "https://arxiv.org/html/2612.21129v1",
+          "locator": "Sections 3, 5–7; Table 1, Fig. 3, off-reference check and limitations; v1 submitted 13 December 2026.",
+          "doi": "10.48550/arXiv.2612.21129"
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -260,6 +278,14 @@ export const FR_AI_0002 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-018",
+      "date": "2026-12-19",
+      "field": "instance_appended",
+      "from": "IN-009",
+      "to": "IN-010",
+      "note": "Approved Scout flag 2026-12-19-02; explicit separate implementation authorisation “AUTHORISED” on 19 December. INSTANCE ONLY; assessment, state, stage and claim unchanged. Receipt: docs/reviews/SCOUT-2026-12-19-APPROVED-INSTANCES.json."
+    },
     { id: "M-017", date: "2026-11-29", field: "provenance_review", from: "LPR-001-D60", to: "LPR-001-D92", note: "Third-cycle bounded LPR across nine existing evidence instances. Existing structured source attributions retained; no new sources added. Primary publisher or author evidence confirmed for IN-001, IN-005, IN-006, IN-008 and IN-009; IN-002, IN-003, IN-004 and IN-007 retain their prior source-backed attribution subject to publisher access limits. No established material discrepancy, new evidence admission or reassessment. Claim boundaries between bounded human-reviewed productivity and low-supervision multi-step reliability preserved. Pressure State ESCALATING and Verification Stage VS-02 unchanged. Canonical outcome verified / not_required." },
     {
       "id": "M-016",

@@ -17,12 +17,12 @@ test("Evidence Brief fields are projections of canonical record fields", () => {
   }
 });
 
-test("Newcomer explanations are bounded to the three selected current assessments", () => {
+test("Newcomer explanations are bounded to the four selected current assessments", () => {
   const selected = new Map([
     ["FR-AI-0008", "AS-005"],
     ["FR-QE-0007", "AS-003"],
     ["FR-BT-0004", "AS-005"],
-    ["FR-AM-0005", "AS-005"],
+    ["FR-AM-0005", "AS-006"],
   ]);
   for (const record of ALL_RECORDS) {
     const brief = getEvidenceBrief(record);
@@ -72,10 +72,9 @@ test("The PATHFINDER 2 lead points to the evidence assessed in the current warra
   }
 });
 
-test("AI-0008 and AM-0005 display current stage corrections, not old evidence as the latest change", () => {
+test("AI-0008 displays its current stage correction, not old evidence as the latest change", () => {
   for (const [id, assessmentId, date] of [
     ["FR-AI-0008", "AS-005", "2026-12-05"],
-    ["FR-AM-0005", "AS-005", "2026-11-15"],
   ]) {
     const record = ALL_RECORDS.find((r) => r.id === id);
     const current = getCurrentAssessment(record);
@@ -100,4 +99,21 @@ test("Closed is a status explanation only on the material record, not a pressure
   assert.match(am.newcomerFinding.statusNote, /administrative status/);
   assert.match(am.newcomerFinding.statusNote, /governed reopening/i);
   assert.equal(ai.newcomerFinding.statusNote, undefined);
+});
+
+
+test("AM-0005 displays the assessed Du evidence, not the historical stage correction or Wu signal", () => {
+  const record = ALL_RECORDS.find(r => r.id === "FR-AM-0005");
+  const current = getCurrentAssessment(record);
+  assert.equal(current.id, "AS-006");
+  const brief = getEvidenceBrief(record);
+  assert.equal(brief.assessmentChange, undefined);
+  assert.equal(brief.whatChanged.evidenceId, "IN-008");
+  assert.equal(brief.whatChanged.date, record.instances.find(i => i.id === "IN-008").date);
+  assert.match(brief.whatChanged.finding, /267 K.*243 K/);
+  assert.match(brief.whatChanged.consequence, /not independent reproduction of 298 K/);
+  assert.equal(brief.newcomerFinding.assessmentId, "AS-006");
+  const future = { ...record, assessments: [...record.assessments, { ...current, id: "AS-TEST", date: "2026-12-31" }] };
+  assert.equal(getEvidenceBrief(future).whatChanged, undefined);
+  assert.equal(getEvidenceBrief(future).newcomerFinding, undefined);
 });

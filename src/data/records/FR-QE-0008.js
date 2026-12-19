@@ -230,6 +230,24 @@ export const FR_QE_0008 = {
         }
       ]
     },
+    {
+      "id": "IN-016",
+      "sourceReference": "Zhao, Han and Liu (2026), arXiv:2612.22323v1",
+      "qualifiedEvent": "Single-shot qLDPC thresholds under general local circuit noise",
+      "description": "Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below an assumed positive threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-14",
+      "sources": [
+        {
+          "citation": "Zhao, Y., Han, Z. and Liu, Z.-W. (2026), Fault-tolerant single-shot quantum error correction under general local circuit noise, arXiv:2612.22323v1.",
+          "url": "https://arxiv.org/html/2612.22323v1",
+          "locator": "Sections II–IV, Theorems 1–2 and Discussion; v1 submitted 14 December 2026, primary preprint by theorem authors.",
+          "doi": "10.48550/arXiv.2612.22323"
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -333,6 +351,14 @@ export const FR_QE_0008 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-027",
+      "date": "2026-12-19",
+      "field": "instance_appended",
+      "from": "IN-015",
+      "to": "IN-016",
+      "note": "Approved Scout flag 2026-12-19-01; explicit separate implementation authorisation “AUTHORISED” on 19 December. INSTANCE ONLY; assessment, state, stage and claim unchanged. Receipt: docs/reviews/SCOUT-2026-12-19-APPROVED-INSTANCES.json."
+    },
     {
       "id": "M-026",
       "date": "2026-12-18",
