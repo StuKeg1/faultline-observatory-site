@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FR_AM_0005 as record } from "./records/FR-AM-0005.js";
+import { withoutDecemberScout } from "./historicalCheckpointTestSupport.js";
+import { FR_AM_0005 as currentRecord } from "./records/FR-AM-0005.js";
 
+// D99 controls govern the pre-19 December checkpoint, not the later Scout admission.
+const record = withoutDecemberScout(currentRecord);
 const evidence = (id) => record.instances.find((entry) => entry.id === id);
 const urls = (id) => evidence(id).sources.map((source) => source.url);
 const dois = (id) => evidence(id).sources.map((source) => source.doi).filter(Boolean);
@@ -132,3 +135,4 @@ test("D99 governance closure preserves existing science and historical trail", (
   assert.match(closure, /discrepancies_corrected/);
   assert.match(audit, /D99 NOT YET CLOSED/); // Frozen pre-closure receipt remains intact.
 });
+
