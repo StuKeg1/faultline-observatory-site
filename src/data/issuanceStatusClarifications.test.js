@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ALL_RECORDS } from "./corpus.js";
+import { withoutDecemberScout } from "./historicalCheckpointTestSupport.js";
 import { getCurrentAssessment } from "./derive.js";
 import { ISSUANCE_STATUS_CLARIFICATIONS, getIssuanceStatusClarifications, assertIssuanceStatusClarifications } from "./issuanceStatusClarifications.js";
 import { canonicalRecordView, recordSummary, searchRecords } from "./mcpProjection.js";
@@ -30,12 +31,13 @@ test("FIP-A03 issuance annotations bind only to exact retained records, assessme
     assert.deepEqual(record, original, "read-only annotation must leave canonical source untouched");
     assert.equal(getCurrentAssessment(record).verificationStage, "VS-04");
     assert.equal(getCurrentAssessment(record).pressureState, "collapsed");
-    assert.equal(record.assessments.at(-1).id, item.assessmentId);
+    const issued = withoutDecemberScout(record);
+    assert.equal(issued.assessments.at(-1).id, item.assessmentId);
     assert.equal(record.mutationLog.find(m => m.id === item.mutationId)?.id, item.mutationId);
-    assert.equal(record.assessments.at(-2).id, item.previousId);
-    assert.equal(record.assessments.at(-2).verificationStage, "VS-05");
-    assert.equal(record.assessments.length, item.assessments);
-    assert.equal(record.mutationLog.length, item.mutations + (record.id === "FR-AM-0005" && record.mutationLog[0]?.id === "M-027" ? 5 : record.id === "FR-AM-0005" && record.mutationLog[0]?.id === "M-026" ? 4 : record.id === "FR-AM-0005" && record.mutationLog[0]?.id === "M-025" ? 3 : record.id === "FR-AM-0005" && record.mutationLog[0]?.id === "M-024" ? 2 : record.provenanceReviewId === "LPR-001-D99" ? 1 : 0));
+    assert.equal(issued.assessments.at(-2).id, item.previousId);
+    assert.equal(issued.assessments.at(-2).verificationStage, "VS-05");
+    assert.equal(issued.assessments.length, item.assessments);
+    assert.equal(issued.mutationLog.length, item.mutations + (issued.id === "FR-AM-0005" && issued.mutationLog[0]?.id === "M-027" ? 5 : record.id === "FR-AM-0005" && issued.mutationLog[0]?.id === "M-026" ? 4 : record.id === "FR-AM-0005" && issued.mutationLog[0]?.id === "M-025" ? 3 : record.id === "FR-AM-0005" && issued.mutationLog[0]?.id === "M-024" ? 2 : record.provenanceReviewId === "LPR-001-D99" ? 1 : 0));
   }
   for (const record of ALL_RECORDS.filter(item => !cases.some(c => c.id === item.id))) {
     assert.deepEqual(getIssuanceStatusClarifications(record), [], `${record.id} must not receive a clarification`);
@@ -51,14 +53,14 @@ test("FIP-A03 issue note annotations fail closed under source drift, mismatched 
       assert.deepEqual(getIssuanceStatusClarifications(clone), []);
       assert.throws(() => assertIssuanceStatusClarifications(ALL_RECORDS.map(r => r.id === item.id ? clone : r)), /source mismatch/);
     };
-    mutate(r => { r.assessments.at(-1).assessorNote += " altered"; });
+    mutate(r => { r.assessments.find(a => a.id === item.assessmentId).assessorNote += " altered"; });
     mutate(r => { r.mutationLog.find(m => m.id === item.mutationId).note += " altered"; });
     mutate(r => { r.mutationLog.find(m => m.id === item.mutationId).to = "AS-OTHER / COLLAPSED / VS-04"; });
-    mutate(r => { r.assessments.at(-1).verificationStage = "VS-05"; });
-    mutate(r => { r.assessments.at(-1).date = "2026-11-16"; });
-    mutate(r => { r.assessments.pop(); });
+    mutate(r => { r.assessments.find(a => a.id === item.assessmentId).verificationStage = "VS-05"; });
+    mutate(r => { r.assessments.find(a => a.id === item.assessmentId).date = "2026-11-16"; });
+    mutate(r => { r.assessments.splice(r.assessments.findIndex(a => a.id === item.assessmentId), 1); });
     mutate(r => { r.mutationLog.splice(r.mutationLog.findIndex(m => m.id === item.mutationId), 1); });
-    mutate(r => { r.assessments.push(structuredClone(r.assessments.at(-1))); });
+    mutate(r => { r.assessments.push(structuredClone(r.assessments.find(a => a.id === item.assessmentId))); });
     mutate(r => { r.mutationLog.push(structuredClone(r.mutationLog.find(m => m.id === item.mutationId))); });
   }
 });
@@ -122,3 +124,4 @@ test("FIP-A03 issuance annotations survive newer append-only LPR markers without
     assert.deepEqual(getRecord(item.id), original, "synthetic marker must not mutate canonical records");
   }
 });
+
