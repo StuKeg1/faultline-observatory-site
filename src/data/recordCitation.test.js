@@ -38,7 +38,7 @@ test("evidence citation identifies IN-ID and existing anchor without inventing D
   const citation = evidenceInstanceCitation(FR_AI_0009, "IN-001");
   assert.match(citation, /FR-AI-0009, evidence instance IN-001/);
   assert.match(citation, /#evidence-IN-001$/);
-  assert.match(citation, /Record as of M-016 \(2026-11-10\)/);
+  assert.match(citation, /Record as of M-017 \(2026-12-19\)/);
   assert.doesNotMatch(citation, /doi:/i);
 });
 test("unknown evidence instance is not cited", () => assert.equal(evidenceInstanceCitation(FR_AI_0009, "IN-999"), null));

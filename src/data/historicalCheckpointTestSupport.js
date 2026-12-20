@@ -652,7 +652,18 @@ export function withoutDecemberScout(record) {
   assert.equal(hash(restored), expected.baseline, record.id + ": December Scout predecessor mismatch");
   return restored;
 }
+// D108 provenance-only completion: restore the exact D76 predecessor in tests.
+function withoutD108Completion(record) {
+  if (record.id !== "FR-AI-0009" || record.provenanceReviewId !== "LPR-001-D108") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-017");
+  assert.equal(record.mutationLog[0]?.field, "provenance_review");
+  assert.equal(record.lastProvenanceReview, "2026-12-19");
+  assert.equal(record.provenanceOutcome, "verified");
+  assert.equal(record.provenanceRepairStatus, "not_required");
+  return { ...record, lastProvenanceReview: "2026-11-10", provenanceReviewId: "LPR-001-D76", provenanceOutcome: "discrepancies_corrected", provenanceRepairStatus: "completed", mutationLog: record.mutationLog.slice(1) };
+}
 function atReceipt(record) {
+  record = withoutD108Completion(record);
   record = withoutDecemberScout(record);
   record = withoutQe0007Qat272(record);
   record = withoutNovemberScoutRecovery(record);
