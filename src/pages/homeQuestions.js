@@ -66,7 +66,7 @@ export const HOME_QUESTIONS = [
     icon: "superconductor",
     question: "Whatever happened to room-temperature superconductors?",
     target: { type: "record", id: "FR-AM-0005" },
-    introduction: { assessmentId: "AS-005", text: "The candidates on record still lack independently reproduced room-temperature superconductivity; one unsuccessful reproduction used a different synthesis method, so it does not conclusively rule out the original result." },
+    introduction: { assessmentId: "AS-006", text: "Measurements from Du and colleagues strengthen the evidence for near-room-temperature superconductivity under extreme pressure, but independently reproduced room-temperature superconductivity remains unestablished." },
   },
   {
     id: "ai-evidence-current-state",
@@ -219,3 +219,4 @@ export function resolveHomeIntroduction(entry, record) {
   }
   return entry.introduction.text;
 }
+

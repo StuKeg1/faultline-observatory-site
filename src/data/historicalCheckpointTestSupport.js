@@ -625,6 +625,33 @@ function withoutQe0007Qat272(record) {
   assert.equal(hash(restored), "23b2ecc9d02d5ba73d0d7fc871de507290cd7f00714edb5b1dd0dd7f62be672d", "FR-QE-0007: QAT #272 predecessor mismatch");
   return restored;
 }
+// Rewind only the exact December 19 append, including the authorised assessment.
+// A hash of the full predecessor prevents unreceipted historical edits.
+const decemberScout = JSON.parse(readFileSync(new URL('../../docs/reviews/SCOUT-2026-12-19-CHECKPOINT-HASHES.json', import.meta.url)));
+export function withoutDecemberScout(record) {
+  const expected = decemberScout.records[record.id];
+  if (!expected) return record;
+  const instanceIds = Object.keys(expected.instances);
+  const assessmentIds = Object.keys(expected.assessments);
+  const mutationIds = Object.keys(expected.mutations);
+  const present = record.instances.some(item => instanceIds.includes(item.id)) ||
+    record.assessments.some(item => assessmentIds.includes(item.id)) ||
+    record.mutationLog.some(item => mutationIds.includes(item.id));
+  if (!present) return record; // Earlier frozen snapshot.
+  assert.deepEqual(record.instances.slice(-instanceIds.length).map(item => item.id), instanceIds);
+  assert.deepEqual(record.mutationLog.slice(0, mutationIds.length).map(item => item.id), mutationIds);
+  for (const item of record.instances.slice(-instanceIds.length)) assert.equal(hash(item), expected.instances[item.id]);
+  for (const item of record.mutationLog.slice(0, mutationIds.length)) assert.equal(hash(item), expected.mutations[item.id]);
+  if (assessmentIds.length) {
+    assert.deepEqual(record.assessments.slice(-assessmentIds.length).map(item => item.id), assessmentIds);
+    for (const item of record.assessments.slice(-assessmentIds.length)) assert.equal(hash(item), expected.assessments[item.id]);
+  }
+  const restored = { ...record, instances: record.instances.slice(0, -instanceIds.length),
+    assessments: assessmentIds.length ? record.assessments.slice(0, -assessmentIds.length) : record.assessments,
+    mutationLog: record.mutationLog.slice(mutationIds.length) };
+  assert.equal(hash(restored), expected.baseline, record.id + ": December Scout predecessor mismatch");
+  return restored;
+}
 // D108 provenance-only completion: restore the exact D76 predecessor in tests.
 function withoutD108Completion(record) {
   if (record.id !== "FR-AI-0009" || record.provenanceReviewId !== "LPR-001-D108") return record;
@@ -637,6 +664,7 @@ function withoutD108Completion(record) {
 }
 function atReceipt(record) {
   record = withoutD108Completion(record);
+  record = withoutDecemberScout(record);
   record = withoutQe0007Qat272(record);
   record = withoutNovemberScoutRecovery(record);
   record = withoutQe0004HeavyHexRecovery(record);
@@ -662,3 +690,4 @@ export async function verifyHistoricalCheckpoints(){
   assert.equal(receipt.checkpointCommit,'8d8968ef683118f00b43f05df7d646d3b7fb84dc');
   for(const e of receipt.records){const record=atReceipt(Object.values(await import(`./records/${e.recordId}.js`))[0]);assert.equal(hash(record),e.currentHash);assert.equal(hash(historicalRecord(record)),e.previousHash);}
 }
+
