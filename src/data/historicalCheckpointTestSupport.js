@@ -662,7 +662,20 @@ function withoutD108Completion(record) {
   assert.equal(record.provenanceRepairStatus, "not_required");
   return { ...record, lastProvenanceReview: "2026-11-10", provenanceReviewId: "LPR-001-D76", provenanceOutcome: "discrepancies_corrected", provenanceRepairStatus: "completed", mutationLog: record.mutationLog.slice(1) };
 }
+// D109: exact test-only rewind of the governed D77 predecessor.
+export function withoutD109Completion(record) {
+  if (record.id !== "FR-AM-0001" || record.provenanceReviewId !== "LPR-001-D109") return record;
+  assert.equal(record.mutationLog[0]?.id, "M-018");
+  assert.equal(record.mutationLog[0]?.field, "provenance_review");
+  assert.equal(record.mutationLog[0]?.from, "LPR-001-D77");
+  assert.equal(record.mutationLog[0]?.to, "LPR-001-D109");
+  assert.equal(record.lastProvenanceReview, "2026-12-21");
+  assert.equal(record.provenanceOutcome, "verified");
+  assert.equal(record.provenanceRepairStatus, "not_required");
+  return { ...record, lastProvenanceReview: "2026-11-11", provenanceReviewId: "LPR-001-D77", provenanceOutcome: "discrepancies_corrected", provenanceRepairStatus: "completed", mutationLog: record.mutationLog.slice(1) };
+}
 function atReceipt(record) {
+  record = withoutD109Completion(record);
   record = withoutD108Completion(record);
   record = withoutDecemberScout(record);
   record = withoutQe0007Qat272(record);

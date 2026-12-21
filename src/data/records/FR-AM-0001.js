@@ -12,10 +12,10 @@
 export const FR_AM_0001 = {
   id: "FR-AM-0001",
   programme: "PROG-AM",
-  lastProvenanceReview: "2026-11-11",
-  provenanceReviewId: "LPR-001-D77",
-  provenanceOutcome: "discrepancies_corrected",
-  provenanceRepairStatus: "completed",
+  lastProvenanceReview: "2026-12-21",
+  provenanceReviewId: "LPR-001-D109",
+  provenanceOutcome: "verified",
+  provenanceRepairStatus: "not_required",
 
   claim: {
     statement: "Electrochemical cells can produce nuclear fusion reactions at or near room temperature.",
@@ -279,6 +279,7 @@ export const FR_AM_0001 = {
   ],
 
   mutationLog: [
+    { id: "M-018", date: "2026-12-21", field: "provenance_review", from: "LPR-001-D77", to: "LPR-001-D109", note: "Operator-authorised closure of bounded review of nine existing instances; nine verified, zero enriched, zero unverifiable, no material discrepancies. COLLAPSED / VS-04 retained. Project Callisto remains a separate Normal Record Review candidate, not admitted." },
     {
       id: "M-017",
       date: "2026-11-15",
