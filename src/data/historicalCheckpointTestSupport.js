@@ -674,7 +674,18 @@ export function withoutD109Completion(record) {
   assert.equal(record.provenanceRepairStatus, "not_required");
   return { ...record, lastProvenanceReview: "2026-11-11", provenanceReviewId: "LPR-001-D77", provenanceOutcome: "discrepancies_corrected", provenanceRepairStatus: "completed", mutationLog: record.mutationLog.slice(1) };
 }
+// Rewind the exact instance-only Callisto admission for frozen checkpoints.
+export function withoutCallistoAdmission(record) {
+  if (record.id !== "FR-AM-0001" || !record.instances.some(item => item.id === "IN-010")) return record;
+  assert.equal(record.instances.at(-1)?.id, "IN-010");
+  assert.equal(record.mutationLog[0]?.id, "M-019");
+  assert.equal(record.mutationLog[0]?.field, "instances_added");
+  assert.equal(record.mutationLog[0]?.to, "IN-010");
+  assert.equal(record.mutationLog[1]?.id, "M-018");
+  return { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
+}
 function atReceipt(record) {
+  record = withoutCallistoAdmission(record);
   record = withoutD109Completion(record);
   record = withoutD108Completion(record);
   record = withoutDecemberScout(record);
