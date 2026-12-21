@@ -3832,7 +3832,401 @@
           "sampleInterval": 1
         }
       ]
+    },
+    {
+      "periodStart": "2026-12-14",
+      "periodEnd": "2026-12-20",
+      "capturedAt": "2026-12-21T13:46:25.193Z",
+      "status": "available",
+      "methodology": "Best-effort reader-facing traffic. Includes only Cloudflare's requestSource=eyeball data; this is not a people count and may include automation.",
+      "limitations": [
+        "Referrer data is unavailable for this zone's current Cloudflare access level.",
+        "Adaptive data can be sampled; each row retains Cloudflare's sample interval.",
+        "Known operational, asset and hostile-probe paths are excluded from reader-facing routes."
+      ],
+      "referrerSources": "unavailable",
+      "exclusions": [
+        "deployment.json",
+        "robots and sitemaps",
+        "assets",
+        "Cloudflare utility routes",
+        "common hostile probes"
+      ],
+      "readerFacingRoutes": [
+        {
+          "path": "/evidence-trajectories/",
+          "requests": 844,
+          "visits": 802,
+          "sampleInterval": 1.002375296912114
+        },
+        {
+          "path": "/",
+          "requests": 705,
+          "visits": 316,
+          "sampleInterval": 1.01878612716763
+        },
+        {
+          "path": "/mcp",
+          "requests": 408,
+          "visits": 0,
+          "sampleInterval": 1.0049261083743843
+        },
+        {
+          "path": "/the-record/fr-am-0005/",
+          "requests": 212,
+          "visits": 195,
+          "sampleInterval": 1.0095238095238095
+        },
+        {
+          "path": "/the-record/fr-qe-0005/",
+          "requests": 160,
+          "visits": 158,
+          "sampleInterval": 1
+        },
+        {
+          "path": "/the-record/fr-am-0004/",
+          "requests": 158,
+          "visits": 154,
+          "sampleInterval": 1
+        },
+        {
+          "path": "/the-record/fr-bt-0002/",
+          "requests": 150,
+          "visits": 148,
+          "sampleInterval": 1
+        },
+        {
+          "path": "/institutional-changelog/",
+          "requests": 146,
+          "visits": 135,
+          "sampleInterval": 1.028169014084507
+        },
+        {
+          "path": "/the-record/fr-qe-0001/",
+          "requests": 128,
+          "visits": 127,
+          "sampleInterval": 1
+        },
+        {
+          "path": "/the-record/fr-qe-0004/",
+          "requests": 110,
+          "visits": 102,
+          "sampleInterval": 1.0891089108910892
+        },
+        {
+          "path": "/evidence-trajectories",
+          "requests": 101,
+          "visits": 0,
+          "sampleInterval": 1.01
+        },
+        {
+          "path": "/the-record/fr-ai-0007/",
+          "requests": 81,
+          "visits": 73,
+          "sampleInterval": 1.0657894736842106
+        },
+        {
+          "path": "/the-record/fr-am-0001/",
+          "requests": 80,
+          "visits": 70,
+          "sampleInterval": 1.1267605633802817
+        },
+        {
+          "path": "/public-record/",
+          "requests": 79,
+          "visits": 63,
+          "sampleInterval": 1.0533333333333332
+        },
+        {
+          "path": "/programmes/prog-ai/",
+          "requests": 78,
+          "visits": 59,
+          "sampleInterval": 1.1304347826086956
+        },
+        {
+          "path": "/the-record/fr-am-0006/",
+          "requests": 78,
+          "visits": 69,
+          "sampleInterval": 1.0263157894736843
+        },
+        {
+          "path": "/the-record/fr-bt-0004/",
+          "requests": 71,
+          "visits": 59,
+          "sampleInterval": 1.0441176470588236
+        },
+        {
+          "path": "/the-record/fr-qe-0007/",
+          "requests": 70,
+          "visits": 63,
+          "sampleInterval": 1.0294117647058822
+        },
+        {
+          "path": "/methodology/",
+          "requests": 70,
+          "visits": 48,
+          "sampleInterval": 1.0294117647058822
+        },
+        {
+          "path": "/the-record/",
+          "requests": 69,
+          "visits": 48,
+          "sampleInterval": 1.0615384615384615
+        }
+      ],
+      "countries": [
+        {
+          "country": "US",
+          "requests": 6648,
+          "visits": 2847,
+          "sampleInterval": 1.0265596046942558
+        },
+        {
+          "country": "DE",
+          "requests": 1697,
+          "visits": 59,
+          "sampleInterval": 1.6192748091603053
+        },
+        {
+          "country": "NL",
+          "requests": 1667,
+          "visits": 480,
+          "sampleInterval": 1.081765087605451
+        },
+        {
+          "country": "BE",
+          "requests": 1127,
+          "visits": 29,
+          "sampleInterval": 1.8177419354838709
+        },
+        {
+          "country": "ES",
+          "requests": 581,
+          "visits": 27,
+          "sampleInterval": 1.0449640287769784
+        },
+        {
+          "country": "BR",
+          "requests": 324,
+          "visits": 87,
+          "sampleInterval": 1.0909090909090908
+        },
+        {
+          "country": "GB",
+          "requests": 293,
+          "visits": 74,
+          "sampleInterval": 1.0034246575342465
+        },
+        {
+          "country": "CN",
+          "requests": 276,
+          "visits": 62,
+          "sampleInterval": 1
+        },
+        {
+          "country": "SI",
+          "requests": 256,
+          "visits": 5,
+          "sampleInterval": 1
+        },
+        {
+          "country": "SG",
+          "requests": 203,
+          "visits": 40,
+          "sampleInterval": 1
+        },
+        {
+          "country": "FI",
+          "requests": 169,
+          "visits": 108,
+          "sampleInterval": 1
+        },
+        {
+          "country": "FR",
+          "requests": 89,
+          "visits": 31,
+          "sampleInterval": 1.0229885057471264
+        },
+        {
+          "country": "PL",
+          "requests": 81,
+          "visits": 11,
+          "sampleInterval": 1.125
+        },
+        {
+          "country": "CO",
+          "requests": 80,
+          "visits": 15,
+          "sampleInterval": 1
+        },
+        {
+          "country": "VE",
+          "requests": 73,
+          "visits": 7,
+          "sampleInterval": 1
+        },
+        {
+          "country": "VN",
+          "requests": 71,
+          "visits": 38,
+          "sampleInterval": 1
+        },
+        {
+          "country": "EC",
+          "requests": 71,
+          "visits": 7,
+          "sampleInterval": 1
+        },
+        {
+          "country": "HK",
+          "requests": 48,
+          "visits": 14,
+          "sampleInterval": 1
+        },
+        {
+          "country": "JP",
+          "requests": 46,
+          "visits": 19,
+          "sampleInterval": 1.2432432432432432
+        },
+        {
+          "country": "BD",
+          "requests": 46,
+          "visits": 30,
+          "sampleInterval": 1
+        }
+      ],
+      "deviceTypes": [
+        {
+          "device": "desktop",
+          "requests": 13579,
+          "visits": 3718,
+          "sampleInterval": 1.1250207125103562
+        },
+        {
+          "device": "mobile",
+          "requests": 847,
+          "visits": 530,
+          "sampleInterval": 1.0217129071170084
+        },
+        {
+          "device": "tablet",
+          "requests": 61,
+          "visits": 1,
+          "sampleInterval": 1
+        }
+      ],
+      "browsers": [
+        {
+          "browser": "Unknown",
+          "requests": 6900,
+          "visits": 2727,
+          "sampleInterval": 1.171875
+        },
+        {
+          "browser": "Chrome",
+          "requests": 5688,
+          "visits": 825,
+          "sampleInterval": 1.075642965204236
+        },
+        {
+          "browser": "ChromeMobile",
+          "requests": 560,
+          "visits": 413,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "Edge",
+          "requests": 296,
+          "visits": 22,
+          "sampleInterval": 1.3333333333333333
+        },
+        {
+          "browser": "MobileSafari",
+          "requests": 224,
+          "visits": 106,
+          "sampleInterval": 1.087378640776699
+        },
+        {
+          "browser": "Curl",
+          "requests": 214,
+          "visits": 0,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "Firefox",
+          "requests": 150,
+          "visits": 56,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "ChromeDerivative",
+          "requests": 114,
+          "visits": 20,
+          "sampleInterval": 1.2527472527472527
+        },
+        {
+          "browser": "Safari",
+          "requests": 105,
+          "visits": 28,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "GoogleBot",
+          "requests": 89,
+          "visits": 20,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "BingBot",
+          "requests": 64,
+          "visits": 15,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "TwitterBot",
+          "requests": 58,
+          "visits": 12,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "AppleBot",
+          "requests": 16,
+          "visits": 2,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "SamsungInternet",
+          "requests": 3,
+          "visits": 0,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "Opera",
+          "requests": 2,
+          "visits": 2,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "ChromeMobileWebview",
+          "requests": 2,
+          "visits": 0,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "ChromeHeadless",
+          "requests": 1,
+          "visits": 1,
+          "sampleInterval": 1
+        },
+        {
+          "browser": "UCBrowserMobile",
+          "requests": 1,
+          "visits": 0,
+          "sampleInterval": 1
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-14T23:50:18.438Z"
+  "updatedAt": "2026-12-21T13:46:25.193Z"
 }
