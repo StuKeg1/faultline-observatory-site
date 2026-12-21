@@ -167,6 +167,27 @@ export const FR_AM_0001 = {
           locator: "Abstract; dual-chamber electrochemical-loading/ion-beam platform; sub-2-keV yield plateau; enhancement analysis; discussion",
         },
       ],
+    },
+    {
+      "id": "IN-010",
+      "qualifiedEvent": "Project Callisto electrochemical replication programme reports null anomalous-heat findings",
+      "description": "Project Callisto reports extensive attempts to reproduce anomalous heat in palladium-based electrochemical systems, including more than 40 formal and modified Fleischmann–Pons replications and more than 200 Staker-related experiments. No definite anomalous heat was established in these campaigns. The programme identifies conventional chemical, electrical and calorimetric mechanisms capable of producing apparent excess-heat signals. Replication fidelity varied; some originally claimed material and loading conditions were not reproduced. An October 2026 external technical critique challenges replication fidelity, loading, calorimetry and the absence of helium-4 measurements in sealed electrochemical cells. These limitations qualify the scope of the null findings; they do not establish positive evidence of autonomous electrochemical fusion. The findings add contesting evidence under the investigated conditions, not a universal exclusion of LENR mechanisms. The work is reported as a distinct experimental programme from IN-007, but personnel and funding independence are not established. Full-report inspection remains incomplete.",
+      "vectors": [
+        "contesting--extended-replication-null-results-with-methodological-limitations"
+      ],
+      "date": "2026-09-08",
+      "sources": [
+        {
+          "citation": "Project Callisto (2026), electrochemical loading technical report.",
+          "url": "https://callisto.report/",
+          "locator": "Chapter 7, sections 7.1–7.8; operator-supplied report text, pp. 99–154"
+        },
+        {
+          "citation": "Callisto technical critique (October 2026).",
+          "url": "https://callisto.review/review.html",
+          "locator": "Replication fidelity, loading, calorimetry and helium-4 objections"
+        }
+      ]
     }
   ],
 
@@ -279,6 +300,7 @@ export const FR_AM_0001 = {
   ],
 
   mutationLog: [
+    {"id":"M-019","date":"2026-12-21","field":"instances_added","from":"IN-009","to":"IN-010","note":"Operator-approved instance-only Normal Record Review of Project Callisto and October critique. COLLAPSED / VS-04 retained; prior assessments, evidence and D109 provenance marker preserved. Full-report and organisational-independence residuals explicit."},
     { id: "M-018", date: "2026-12-21", field: "provenance_review", from: "LPR-001-D77", to: "LPR-001-D109", note: "Operator-authorised closure of bounded review of nine existing instances; nine verified, zero enriched, zero unverifiable, no material discrepancies. COLLAPSED / VS-04 retained. Project Callisto remains a separate Normal Record Review candidate, not admitted." },
     {
       id: "M-017",
