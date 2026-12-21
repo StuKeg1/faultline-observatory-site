@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ALL_RECORDS } from "./corpus.js";
-import { withoutDecemberScout, withoutD109Completion } from "./historicalCheckpointTestSupport.js";
+import { withoutDecemberScout, withoutD109Completion, withoutCallistoAdmission } from "./historicalCheckpointTestSupport.js";
 import { getCurrentAssessment } from "./derive.js";
 import { ISSUANCE_STATUS_CLARIFICATIONS, getIssuanceStatusClarifications, assertIssuanceStatusClarifications } from "./issuanceStatusClarifications.js";
 import { canonicalRecordView, recordSummary, searchRecords } from "./mcpProjection.js";
@@ -31,7 +31,7 @@ test("FIP-A03 issuance annotations bind only to exact retained records, assessme
     assert.deepEqual(record, original, "read-only annotation must leave canonical source untouched");
     assert.equal(getCurrentAssessment(record).verificationStage, "VS-04");
     assert.equal(getCurrentAssessment(record).pressureState, "collapsed");
-    const issued = withoutDecemberScout(withoutD109Completion(record));
+    const issued = withoutDecemberScout(withoutD109Completion(withoutCallistoAdmission(record)));
     assert.equal(issued.assessments.at(-1).id, item.assessmentId);
     assert.equal(record.mutationLog.find(m => m.id === item.mutationId)?.id, item.mutationId);
     assert.equal(issued.assessments.at(-2).id, item.previousId);
