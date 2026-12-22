@@ -98,6 +98,27 @@ export const FR_AM_0002 = {
           locator: "2020 Physical Review C work; deuterated-metal lattice; externally created energetic conditions for fusion",
         },
       ],
+    },
+    {
+      "id": "IN-006",
+      "qualifiedEvent": "Project Callisto — electrochemical null results and identification of calorimetric artefacts",
+      "description": "Project Callisto reports extensive electrochemical replication and parameter-exploration campaigns without confirmed anomalous excess heat, including more than 40 formal and modified Fleischmann–Pons replications and more than 200 Staker-related experiments. Reported apparent excess-heat signals were attributed in specific experiments to conventional mechanisms including recombination, electrical measurement errors, sensor faults and oxidation of cell materials. Experiments using materials supplied by Storms also reported null results. Replication fidelity varied; original loading and material conditions were not always attained. The October 2026 external technical critique challenges replication fidelity, loading and calorimetric methodology. These limitations constrain the generality of the null findings and do not establish that all historical excess-heat reports are artefacts. Helium-4 objections bear primarily on nuclear interpretation rather than the narrower heat claim. Organisational independence from IN-004 is not established; full-report inspection remains incomplete.",
+      "vectors": [
+        "contesting--extended-null-results-and-calorimetric-artefacts-with-methodological-limitations"
+      ],
+      "date": "2026-09-08",
+      "sources": [
+        {
+          "citation": "Project Callisto (2026), electrochemical loading technical report.",
+          "url": "https://callisto.report/",
+          "locator": "Chapter 7, sections 7.1–7.8, operator-supplied text pp. 99–154"
+        },
+        {
+          "citation": "Callisto technical critique (October 2026).",
+          "url": "https://callisto.review/review.html",
+          "locator": "Replication fidelity, loading and calorimetric objections"
+        }
+      ]
     }
   ],
 
@@ -180,6 +201,7 @@ export const FR_AM_0002 = {
   ],
 
   mutationLog: [
+    { id: "M-014", date: "2026-12-22", field: "instances_added", from: "IN-005", to: "IN-006", note: "Operator-approved instance-only Normal Record Review of Project Callisto and October critique. FRAGMENTING / VS-03 retained; historical assessments and D110 marker preserved. Full-report and organisational-independence limitations explicit." },
     { id: "M-013", date: "2026-12-22", field: "provenance_review", from: "LPR-001-D78", to: "LPR-001-D110", note: "Bounded review of five existing instances; audit reported five verified, zero enriched, zero unverifiable and no material discrepancies. FRAGMENTING / VS-03 retained. Project Callisto retained separately as a Normal Record Review candidate." },
     { id: "M-012", date: "2026-11-12", field: "provenance_review", from: "LPR-001-D45", to: "LPR-001-D78", note: "Third-cycle Legacy Provenance Review PASS across five existing evidence instances. DOE 1989 chronology, SRI 1992/93 primary paper, Storms 2010 review metadata/abstract, Berlinguette 2019 Nature article, and NASA Glenn 2020 lattice-confinement account checked against the bounded claims. The SRI 2009 proceedings volume was not directly retrievable, and the full Storms article was not accessible; those limitations do not establish a discrepancy in the bounded descriptions. Existing structured sources are sufficient; no new attribution guessed. No material discrepancy or new evidence identified; no Normal Record Review candidate. Canonical outcome verified / not_required; FRAGMENTING / VS-03 retained." },
     { id: "M-011", date: "2026-10-08", field: "provenance_review", from: "LPR-001-D11", to: "LPR-001-D45", note: "Second-cycle Legacy Provenance Review completed as PASS across all five existing evidence instances. Underlying sources and claim representation verified; existing structured provenance is sufficient and no unverifiable attribution was introduced. No factual, interpretive, attribution, or verification-stage discrepancy identified. No genuinely new scientific evidence admitted or flagged for Normal Record Review. Canonical outcome verified / not_required; Pressure State and Verification Stage unchanged." },
