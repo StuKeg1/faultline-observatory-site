@@ -13,11 +13,11 @@
   "discrepancies": [
     {
       "instanceId": "IN-007",
-      "issue": "Stored categorical absence at U scale exceeds the arXiv v2 body’s negligible-contribution finding and explicit caveat."
+      "issue": "The stored IN-007 description follows the strong wording in both abstracts but omits the arXiv v2 body's caveat that processes at frequencies of order U cannot be ruled out and contribute negligibly."
     }
   ],
   "recordReviewCandidates": [
-    "IN-007: inspect the published APS body and reconcile categorical absence with the model's sensitivity limit before any wording amendment."
+    "IN-007: independently confirm the proposed clause against both abstracts and the arXiv v2 body: “and report that any contribution to pairing on the scale of the bare on-site interaction U is negligible”. Scope the candidate to this clause."
   ],
   "sources": [
     {
@@ -35,7 +35,7 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1007/BF01303701",
+        "observedMetadata": "Published abstract",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
@@ -96,7 +96,7 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1126/science.235.4793.1196",
+        "observedMetadata": "Published abstract via OSTI",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
@@ -157,7 +157,7 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1103/PhysRevLett.73.593",
+        "observedMetadata": "Primary abstract mirrored by IBM",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
@@ -267,7 +267,7 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1038/nature14165",
+        "observedMetadata": "arXiv:1409.4673v1",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
@@ -343,7 +343,7 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1103/PhysRevX.5.041041",
+        "observedMetadata": "arXiv:1505.02290v2",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
@@ -419,7 +419,7 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1038/nature22362",
+        "observedMetadata": "arXiv:1612.08436v1 and published abstract",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
@@ -502,13 +502,13 @@
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1038/s41467-026-71319-w",
+        "observedMetadata": "Nature Communications published 2026-03-28 and arXiv:2503.13600v2",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
       "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
       "disposition": "fresh",
-      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings. The earlier-underdoped-measurements attribution was not independently confirmed in the published text. The logged underdoped find returned no match in a three-line response, so it does not establish absence from the paper. The verification finding covers the measured scaling and published spatial-disorder conclusion; the earlier-measurements clause remains a limitation.",
       "retrievalAttempts": [
         {
           "date": "2026-12-23",
@@ -580,18 +580,18 @@
       "verificationDepth": "partial_text",
       "locator": "arXiv:2512.01124v2 abstract, §§ III.2–III.3, especially lines 95 and 112–113",
       "inspectedMaterial": "arXiv:2512.01124v2 abstract, §§ III.2–III.3, especially lines 95 and 112–113",
-      "verifiedFinding": "The model finds superexchange-scale net pairing. The body explicitly says higher-frequency processes of order U cannot be ruled out and reports negligible contribution. The stored absolute statement of absence is stronger than that qualification. Published APS text was inaccessible, so the version of record comparison remains open.",
+      "verifiedFinding": "The APS published abstract as surfaced in search and the directly opened arXiv v2 abstract both state that the results rule out pair-forming and pair-breaking at the scale of U. The stored description follows that abstract-level wording. The arXiv v2 body (lines 95 and 112–113) explicitly says such processes cannot be ruled out at frequencies of order U and finds their contribution negligible. The issue is an omitted body caveat. The net pairing contribution remains at the superexchange scale within the model.",
       "claimFingerprint": "1f99a5b1466bbd6d66b4e5912c0eac3a338ade89bb1d16db4669fea1a020274f",
       "metadataCheck": {
         "date": "2026-12-23",
         "status": "partial",
-        "observedMetadata": "10.1103/22h2-jxh4",
+        "observedMetadata": "arXiv:2512.01124v2",
         "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
         "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
       },
       "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
       "disposition": "unresolved",
-      "limitations": "Published APS text and correction status remain unconfirmed. Normal Record Review needed.",
+      "limitations": "APS abstract wording was supplied by the independent reviewer from search and is lead-level evidence in this receipt. The APS full article was inaccessible. The arXiv v2 abstract and body were opened and inspected. No change is proposed to the title, AS-003, AT-001, lineage, FRAGMENTING or VS-03.",
       "retrievalAttempts": [
         {
           "date": "2026-12-23",
