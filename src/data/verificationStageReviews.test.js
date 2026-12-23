@@ -138,6 +138,23 @@ test("three-record date pilot qualifies history while preserving every canonical
   assert.deepEqual(receipt.records.map(entry => entry.recordId), ["FR-QE-0002", "FR-AM-0003", "FR-BT-0004"]);
   for (const entry of receipt.records) {
     let record = historicalRecord(ALL_RECORDS.find(record => record.id === entry.recordId));
+    // Reverse the bounded D111 repair before replaying the D79 checkpoint.
+    if (entry.recordId === "FR-AM-0003" && record.provenanceReviewId === "LPR-001-D111") {
+      const restored = structuredClone(record);
+      const instance = restored.instances.find(({ id }) => id === "IN-007");
+      const corrected = "and report that any contribution to pairing on the scale of the bare on-site interaction U is negligible";
+      const historical = ", with no pair-forming or pair-breaking processes on the scale of the bare on-site interaction U";
+      assert.ok(instance.description.includes(` ${corrected}`));
+      instance.description = instance.description.replace(` ${corrected}`, historical);
+      assert.equal(restored.mutationLog[0]?.id, "M-014");
+      assert.equal(restored.mutationLog[0]?.field, "provenance_correction");
+      restored.mutationLog = restored.mutationLog.slice(1);
+      restored.lastProvenanceReview = "2026-11-13";
+      restored.provenanceReviewId = "LPR-001-D79";
+      restored.provenanceOutcome = "verified";
+      restored.provenanceRepairStatus = "not_required";
+      record = restored;
+    }
     // The October date-pilot receipt predates D79. Reconstruct the exact
     // pre-D79 governed metadata before comparing its frozen canonical hash.
     if (entry.recordId === "FR-AM-0003" && record.provenanceReviewId === "LPR-001-D79") {
