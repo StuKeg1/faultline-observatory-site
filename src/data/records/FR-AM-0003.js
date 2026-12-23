@@ -12,10 +12,10 @@
 export const FR_AM_0003 = {
   id: "FR-AM-0003",
   programme: "PROG-AM",
-  lastProvenanceReview: "2026-11-13",
-  provenanceReviewId: "LPR-001-D79",
-  provenanceOutcome: "verified",
-  provenanceRepairStatus: "not_required",
+  lastProvenanceReview: "2026-12-23",
+  provenanceReviewId: "LPR-001-D111",
+  provenanceOutcome: "discrepancies_corrected",
+  provenanceRepairStatus: "completed",
 
   claim: {
     statement: "The mechanism responsible for high-temperature superconductivity in cuprate materials has been identified.",
@@ -78,7 +78,7 @@ export const FR_AM_0003 = {
     {
       id: "IN-007",
       qualifiedEvent: "Hubbard-model calculation localises net d-wave pair formation to the superexchange scale",
-      description: "Sordi et al. used cellular dynamical mean-field theory to study the frequency structure of superconducting correlations in the two-dimensional Hubbard model across doping and interaction strength. They find pair-forming processes confined to frequencies set by the superexchange interaction, followed by pair-breaking processes, with no pair-forming or pair-breaking processes on the scale of the bare on-site interaction U. Within the studied Hubbard model, low-frequency superexchange-scale processes provide the net contribution to d-wave pairing. This is a more discriminating mechanistic result than generic model benchmarking, but it remains a model calculation and does not establish that the two-dimensional Hubbard model uniquely or completely describes pairing in real cuprate materials.",
+      description: "Sordi et al. used cellular dynamical mean-field theory to study the frequency structure of superconducting correlations in the two-dimensional Hubbard model across doping and interaction strength. They find pair-forming processes confined to frequencies set by the superexchange interaction, followed by pair-breaking processes and report that any contribution to pairing on the scale of the bare on-site interaction U is negligible. Within the studied Hubbard model, low-frequency superexchange-scale processes provide the net contribution to d-wave pairing. This is a more discriminating mechanistic result than generic model benchmarking, but it remains a model calculation and does not establish that the two-dimensional Hubbard model uniquely or completely describes pairing in real cuprate materials.",
       vectors: ["supportive--superexchange-scale-d-wave-pairing"],
       date: "2026-06-24",
       sources: [{ citation: "Sordi, G. et al. Dynamics of Superconducting Pairs in the Two-Dimensional Hubbard Model. Phys. Rev. Lett. 136, 256503 (2026).", url: "https://journals.aps.org/prl/abstract/10.1103/22h2-jxh4", doi: "10.1103/22h2-jxh4" }],
@@ -118,6 +118,7 @@ export const FR_AM_0003 = {
   ],
 
   mutationLog: [
+    {"id":"M-014","date":"2026-12-23","field":"provenance_correction","from":"IN-007 categorical absence of pairing processes at the scale of U","to":"IN-007 negligible contribution to pairing at the scale of U","note":"LPR-001-D111 corrected the IN-007 description to include the caveat in arXiv:2512.01124v2. Assessments and scientific status retained."},
     { id: "M-013", date: "2026-11-13", field: "provenance_review", from: "LPR-001-D46", to: "LPR-001-D79", note: "Third-cycle Legacy Provenance Review completed as PASS across seven existing instances (IN-001 through IN-007). Original publisher or institutional abstracts and bibliographic records checked for all; primary publisher full text was inaccessible for Mazurenko 2017, with independent bibliographic and Nature abstract corroboration. All seven bounded representations supported, zero enriched, zero material discrepancies, zero unverified at abstract/metadata level. Existing structured sources sufficient. No new scientific evidence admitted or Normal Record Review candidate identified. FRAGMENTING / VS-03 retained. Governed outcome verified / not_required." },
     { id: "M-012", date: "2026-10-09", field: "provenance_review", from: "LPR-001-D12", to: "LPR-001-D46", note: "Second-cycle Legacy Provenance Review completed as PASS across all seven existing evidence instances. Underlying sources and claim representation verified; existing structured provenance is sufficient and no unverifiable attribution was introduced. No factual, interpretive, attribution, or verification-stage discrepancy identified. No genuinely new scientific evidence admitted or flagged for Normal Record Review. Canonical outcome verified / not_required; Pressure State and Verification Stage unchanged." },
     { id: "M-011", date: "2026-09-10", field: "record_review", from: "2026 evidence candidates", to: "IN-006 + IN-007 admitted", note: "Governed Record Review admitted Radaelli et al. 2026 critical-spin-fluctuation evidence as IN-006 and Sordi et al. 2026 Hubbard-model pairing-dynamics evidence as IN-007. Append-only AS-003 records the combined assessment and reaffirms FRAGMENTING / VS-03. AT-001 was strengthened only to reflect the discriminating computational progress demonstrated by IN-007; lineage extended through 2026. Neither paper is treated as identifying the microscopic pairing mechanism in real cuprates." },

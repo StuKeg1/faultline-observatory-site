@@ -1,0 +1,37 @@
+{
+  "reviewId": "LPR-001-D111",
+  "recordId": "FR-AM-0003",
+  "reviewDate": "2026-12-23",
+  "previousReview": "LPR-001-D79",
+  "status": "COMPLETED",
+  "provenanceOutcome": "discrepancies_corrected",
+  "provenanceRepairStatus": "completed",
+  "baseCommit": "ccb1f2d2c037fec3234ce080149fca16a01eb9aa",
+  "rerunReceipt": "docs/reviews/LPR-001-D111-FR-AM-0003-2026-12-23-RERUN.json",
+  "mutationId": "M-014",
+  "priorClaimFingerprint": "1f99a5b1466bbd6d66b4e5912c0eac3a338ade89bb1d16db4669fea1a020274f",
+  "sources": [
+    {
+      "instanceId": "IN-006",
+      "sourceId": "10.1038/s41467-026-71319-w",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194800/pdf/#page=1",
+      "sourceVersion": "Published Nature Communications article",
+      "locator": "Results, Modelling the low-energy spin fluctuations, Fig. 3C and ref. 17",
+      "claimFingerprint": "591e74546ba3d6fcb29ebc4644dc19b0dbb9eb3068dcd0f2a8d06152b3ed6332",
+      "verifiedFinding": "The published Results reanalyse earlier normal-state underdoped LSCO x = 0.14 data alongside the new overdoped x = 0.22 measurements. The earlier data show related omega/T scaling, consistent with the stored cross-phase-diagram comparison.",
+      "retrievalDate": "2026-12-23"
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "10.1103/22h2-jxh4",
+      "sourceUrl": "https://arxiv.org/html/2512.01124v2",
+      "sourceVersion": "arXiv:2512.01124v2",
+      "locator": "Abstract and body lines 95 and 112–113",
+      "claimFingerprint": "af9216dd65470a8290dd73c955142b09994d3c0b4db10b92a6a1adcd5fe05250",
+      "comparedDescription": "Sordi et al. used cellular dynamical mean-field theory to study the frequency structure of superconducting correlations in the two-dimensional Hubbard model across doping and interaction strength. They find pair-forming processes confined to frequencies set by the superexchange interaction, followed by pair-breaking processes and report that any contribution to pairing on the scale of the bare on-site interaction U is negligible. Within the studied Hubbard model, low-frequency superexchange-scale processes provide the net contribution to d-wave pairing. This is a more discriminating mechanistic result than generic model benchmarking, but it remains a model calculation and does not establish that the two-dimensional Hubbard model uniquely or completely describes pairing in real cuprate materials.",
+      "verifiedFinding": "The abstract rules out U-scale processes in its summary. The body distinguishes possible U-scale processes from their negligible contribution to pairing. The replacement wording follows the quantitative conclusion and preserves the superexchange-scale net pairing finding.",
+      "retrievalDate": "2026-12-23"
+    }
+  ],
+  "notes": "Closure addresses the discrepancy and the IN-006 limitation recorded in the linked rerun. Earlier retrieval and DOI correction-status limitations remain documented there. The proposed branch is pending independent review."
+}
