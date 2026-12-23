@@ -1,0 +1,651 @@
+{
+  "reviewId": "LPR-001-D111",
+  "recordId": "FR-AM-0003",
+  "reviewDate": "2026-12-23",
+  "previousReview": "LPR-001-D79",
+  "baseCommit": "c2a7722ba63d66543ad8a3b843f3a3ac84e67ad3",
+  "status": "REVIEW REQUIRED",
+  "instancesAudited": 7,
+  "instancesVerified": 6,
+  "instancesEnriched": 0,
+  "instancesUnverifiable": 0,
+  "instancesUnresolved": 1,
+  "discrepancies": [
+    {
+      "instanceId": "IN-007",
+      "issue": "Stored categorical absence at U scale exceeds the arXiv v2 body’s negligible-contribution finding and explicit caveat."
+    }
+  ],
+  "recordReviewCandidates": [
+    "IN-007: inspect the published APS body and reconcile categorical absence with the model's sensitivity limit before any wording amendment."
+  ],
+  "sources": [
+    {
+      "instanceId": "IN-001",
+      "sourceId": "10.1007/BF01303701",
+      "sourceUrl": "https://research.ibm.com/publications/possible-high-tlessinfgreaterclessinfgreater-superconductivity-in-the-ba-la-cu-o-system",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "Published abstract",
+      "verificationDepth": "abstract",
+      "locator": "Published abstract via IBM and Springer",
+      "inspectedMaterial": "Published abstract via IBM and Springer",
+      "verifiedFinding": "Ba–La–Cu–O resistivity drop and onset in the 30 K range agree. The abstract does not identify a microscopic interaction. Field-launch and state language are historical and institutional interpretation.",
+      "claimFingerprint": "4889761d5444093984b765f4a406837f71d6c8d7bd896b5973e0d985170107d1",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1007/BF01303701",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://research.ibm.com/publications/possible-high-tlessinfgreaterclessinfgreater-superconductivity-in-the-ba-la-cu-o-system",
+          "outcome": "abstract opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1007/BF01303701\" Bednorz",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1007/BF01303701",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1007/BF01303701 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1007/BF01303701\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://link.springer.com/article/10.1007/BF01303701",
+          "outcome": "opened and inspected",
+          "error": null
+        }
+      ],
+      "comparedDescription": "J. Georg Bednorz and K. Alex Müller reported an abrupt resistivity decrease in the Ba-La-Cu-O system with the highest onset temperature in the 30 K range, launching the cuprate high-temperature-superconductivity field. The result established a new superconducting materials regime but did not by itself determine the microscopic pairing mechanism or categorically exclude all electron-phonon contributions. The mechanism-identification question therefore opens in an EMERGING state."
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "10.1126/science.235.4793.1196",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/17818979/",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "Published abstract via OSTI",
+      "verificationDepth": "abstract",
+      "locator": "OSTI 6717258 abstract",
+      "inspectedMaterial": "OSTI 6717258 abstract",
+      "verifiedFinding": "Anderson proposes an RVB spin liquid whose magnetic singlets become superconducting pairs on sufficient doping. He explicitly allows weak phonon interactions to favour the state. Later competition and consensus are record synthesis.",
+      "claimFingerprint": "5109ce683bed9d28b8a774113f562a241bdba734a15924edc88efc2bc0dda53b",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1126/science.235.4793.1196",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17818979/",
+          "outcome": "blocked",
+          "error": "Checking your browser before accessing pubmed.ncbi.nlm.nih.gov ..."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1126/science.235.4793.1196\" Anderson OSTI 6717258",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1126/science.235.4793.1196",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1126/science.235.4793.1196 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1126/science.235.4793.1196\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://www.osti.gov/biblio/6717258",
+          "outcome": "opened and inspected",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Philip Anderson proposed in 1987 that the insulating parent state of the cuprates could be a resonating-valence-bond quantum spin liquid and that doping could yield superconductivity from pre-existing magnetic singlet pairs. The proposal was explicitly predominantly electronic and magnetic while allowing that weak phonon interactions might favour the state. RVB became one of several competing strongly correlated-electron frameworks pursued as the field diversified. No single framework achieved mechanism-level consensus, contributing to a FRAGMENTING trajectory rather than resolving the claim."
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "10.1103/PhysRevLett.73.593",
+      "sourceUrl": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.73.593",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "Primary abstract mirrored by IBM",
+      "verificationDepth": "abstract",
+      "locator": "IBM Research primary abstract and author review introduction",
+      "inspectedMaterial": "IBM Research primary abstract and author review introduction",
+      "verifiedFinding": "The three-junction ring exhibited spontaneous half flux absent in the two-junction rings. The authors report consistency with d-wave pairing. The later author review corroborates predominantly d-wave pairing. The primary abstract establishes symmetry evidence, with broader mechanism discussion treated as synthesis.",
+      "claimFingerprint": "b3635cb4b89160131c5f6ea6997e2662c098baab21b91fbde44f6ef942e2e815",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1103/PhysRevLett.73.593",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.73.593",
+          "outcome": "blocked",
+          "error": "URL https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.73.593 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1103/PhysRevLett.73.593\" Tsuei IBM Research",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1103/PhysRevLett.73.593",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1103/PhysRevLett.73.593 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1103/PhysRevLett.73.593\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://scixplorer.org/abs/1994PhRvL..73..593T/abstract?ads_compat=1&fromADS=true",
+          "outcome": "blocked",
+          "error": "URL https://scixplorer.org/abs/1994PhRvL..73..593T/abstract?ads_compat=1&fromADS=true is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.73.593",
+          "outcome": "blocked",
+          "error": "URL https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.73.593 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10057486/",
+          "outcome": "blocked",
+          "error": "Checking your browser before accessing pubmed.ncbi.nlm.nih.gov ..."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://research.ibm.com/publications/pairing-symmetry-and-flux-quantization-in-a-tricrystal-superconducting-ring-of-yba2cu3o7-delta",
+          "outcome": "blocked",
+          "error": "URL https://research.ibm.com/publications/pairing-symmetry-and-flux-quantization-in-a-tricrystal-superconducting-ring-of-yba2cu3o7-delta is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://link.aps.org/doi/10.1103/PhysRevLett.73.593",
+          "outcome": "blocked",
+          "error": "URL https://link.aps.org/doi/10.1103/PhysRevLett.73.593 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://www.physics.umd.edu/courses/Phys798C/AnlageSpring22/Kirtley%20Tsuei%20RMP.pdf",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "title_search",
+          "query": "Tsuei Kirtley tricrystal 1994 593 site:research.ibm.com publications pairing symmetry flux quantization",
+          "outcome": "IBM page located",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "institutional_abstract",
+          "url": "https://research.ibm.com/publications/pairing-symmetry-and-flux-quantization-in-a-tricrystal-superconducting-ring-of-yba2cu3o7-d",
+          "outcome": "abstract opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Phase-sensitive Josephson-junction experiments, including the 1994 tricrystal-ring work by Tsuei, Kirtley, and colleagues, produced direct evidence consistent with d-wave pairing symmetry in YBa2Cu3O7−δ. Together with other measurements, this established d-wave symmetry as a major empirical constraint on viable cuprate theories. The result excludes a simple conventional isotropic s-wave description, but d-wave symmetry alone does not identify the pairing interaction or categorically exclude every phonon contribution. Electronic frameworks including spin-fluctuation and RVB-based approaches can accommodate d-wave pairing, so the result narrows the mechanism space without resolving it."
+    },
+    {
+      "instanceId": "IN-004",
+      "sourceId": "10.1038/nature14165",
+      "sourceUrl": "https://www.nature.com/articles/nature14165",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "arXiv:1409.4673v1",
+      "verificationDepth": "partial_text",
+      "locator": "arXiv:1409.4673v1 abstract and PDF opening and charge-order discussion",
+      "inspectedMaterial": "arXiv:1409.4673v1 abstract and PDF opening and charge-order discussion",
+      "verifiedFinding": "The review discusses d-wave superconductivity, pseudogap and charge order and identifies unresolved issues in phase structure, collective fluctuations and the normal state. Its qualitative understanding does not resolve a single mechanism.",
+      "claimFingerprint": "ea8c914b72f1fe83f984da58f87cd2d256df7f2b36960715cd928a15025f0cb5",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1038/nature14165",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/nature14165",
+          "outcome": "blocked",
+          "error": "URL https://www.nature.com/articles/nature14165 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1038/nature14165\" Keimer arXiv",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1038/nature14165",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1038/nature14165 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1038/nature14165\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/1409.4673",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/pdf/1409.4673",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "page_find",
+          "url": "https://arxiv.org/pdf/1409.4673",
+          "outcome": "passage inspected",
+          "error": null,
+          "pattern": "charge density wave"
+        }
+      ],
+      "comparedDescription": "Experiments across the cuprate phase diagram revealed a pseudogap regime, charge-density-wave order, and other intertwined or competing phenomena in addition to d-wave superconductivity. These observations increased the explanatory burden on candidate mechanisms without providing a clean elimination of either spin-fluctuation or RVB-based approaches. Keimer et al. (2015) described a qualitative understanding of the superconducting state alongside major unresolved issues, including the complexity of the phase diagram, collective fluctuations, and anomalous normal-state behaviour. The evidence therefore strengthens the conclusion that mechanism identification remains unresolved rather than establishing a single theory as complete."
+    },
+    {
+      "instanceId": "IN-005",
+      "sourceId": "10.1103/PhysRevX.5.041041",
+      "sourceUrl": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.5.041041",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "arXiv:1505.02290v2",
+      "verificationDepth": "abstract",
+      "locator": "arXiv:1505.02290v2 abstract",
+      "inspectedMaterial": "arXiv:1505.02290v2 abstract",
+      "verifiedFinding": "The benchmark compares many numerical methods for a two-dimensional single-band Hubbard model. It does not experimentally reproduce cuprate superconductivity or identify its pairing interaction. Collaboration attribution was not independently pinned to a passage in this open.",
+      "claimFingerprint": "4cdb850061c18813cd87e9cc7c10a66908fd5de8d3f654d00321df1e66252c0f",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1103/PhysRevX.5.041041",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.5.041041",
+          "outcome": "blocked",
+          "error": "URL https://journals.aps.org/prx/abstract/10.1103/PhysRevX.5.041041 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1103/PhysRevX.5.041041\" Hubbard 1505.02290",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1103/PhysRevX.5.041041",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1103/PhysRevX.5.041041 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1103/PhysRevX.5.041041\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/1505.02290",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://inspirehep.net/literature/2798993",
+          "outcome": "page returned one line; substantive text unavailable",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "page_find",
+          "url": "https://arxiv.org/abs/1505.02290",
+          "outcome": "no match",
+          "error": "No matching text found for \"Simons Collaboration\"",
+          "pattern": "Simons Collaboration"
+        }
+      ],
+      "comparedDescription": "From 2015 onward, coordinated numerical benchmarking and cold-atom quantum simulation materially improved the field's ability to test strongly correlated models relevant to cuprates. The Simons Collaboration compared a wide range of numerical methods on the two-dimensional Hubbard model, while Mazurenko et al. (2017) demonstrated long-range antiferromagnetic correlations in a cold-atom Fermi-Hubbard system and framed access to doped regimes as a route toward open questions associated with high-temperature superconductivity. These advances strengthen computational control over candidate models, but neither result directly reproduces cuprate superconductivity or identifies its microscopic pairing mechanism. The record therefore remains unresolved while the available resolution tools improve."
+    },
+    {
+      "instanceId": "IN-005",
+      "sourceId": "10.1038/nature22362",
+      "sourceUrl": "https://www.nature.com/articles/nature22362",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "arXiv:1612.08436v1 and published abstract",
+      "verificationDepth": "abstract",
+      "locator": "arXiv:1612.08436v1 and published abstract record on PubMed",
+      "inspectedMaterial": "arXiv:1612.08436v1 and published abstract record on PubMed",
+      "verifiedFinding": "The cold-atom Hubbard experiment demonstrates long-range antiferromagnetic order and frames doped Hubbard studies as a path to open questions. This is a model platform, without a direct identification of real cuprate pairing.",
+      "claimFingerprint": "4cdb850061c18813cd87e9cc7c10a66908fd5de8d3f654d00321df1e66252c0f",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1038/nature22362",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/nature22362",
+          "outcome": "blocked",
+          "error": "URL https://www.nature.com/articles/nature22362 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1038/nature22362\" Mazurenko 1612.08436",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1038/nature22362",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1038/nature22362 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1038/nature22362\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/1612.08436",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://dash.harvard.edu/entities/publication/73120378-f6e1-6bd4-e053-0100007fdf3b",
+          "outcome": "blocked",
+          "error": "URL https://dash.harvard.edu/entities/publication/73120378-f6e1-6bd4-e053-0100007fdf3b is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28541324/",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "page_find",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28541324/",
+          "outcome": "no match",
+          "error": "No matching text found for \"encompasses\"",
+          "pattern": "encompasses"
+        }
+      ],
+      "comparedDescription": "From 2015 onward, coordinated numerical benchmarking and cold-atom quantum simulation materially improved the field's ability to test strongly correlated models relevant to cuprates. The Simons Collaboration compared a wide range of numerical methods on the two-dimensional Hubbard model, while Mazurenko et al. (2017) demonstrated long-range antiferromagnetic correlations in a cold-atom Fermi-Hubbard system and framed access to doped regimes as a route toward open questions associated with high-temperature superconductivity. These advances strengthen computational control over candidate models, but neither result directly reproduces cuprate superconductivity or identifies its microscopic pairing mechanism. The record therefore remains unresolved while the available resolution tools improve."
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "10.1038/s41467-026-71319-w",
+      "sourceUrl": "https://www.nature.com/articles/s41467-026-71319-w",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "Nature Communications published 2026-03-28 and arXiv:2503.13600v2",
+      "verificationDepth": "partial_text",
+      "locator": "Published Nature Communications version on PMC, abstract and discussion near Fig. 4, and arXiv:2503.13600v2",
+      "inspectedMaterial": "Published Nature Communications version on PMC, abstract and discussion near Fig. 4, and arXiv:2503.13600v2",
+      "verifiedFinding": "Published text supports dynamical scaling and explicitly concludes low-energy spin excitations and spatial disorder are central to strange-metal behaviour. The evidence combines neutron scattering with disordered-model calculations. The disorder interpretation is model-supported; the experiment does not establish a microscopic pairing interaction.",
+      "claimFingerprint": "591e74546ba3d6fcb29ebc4644dc19b0dbb9eb3068dcd0f2a8d06152b3ed6332",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1038/s41467-026-71319-w",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "fresh",
+      "limitations": "Verification applies at the stated depth; later historical and institutional synthesis is distinguished from source findings.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41467-026-71319-w",
+          "outcome": "blocked",
+          "error": "URL https://www.nature.com/articles/s41467-026-71319-w is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1038/s41467-026-71319-w\" Radaelli 2503.13600",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1038/s41467-026-71319-w",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1038/s41467-026-71319-w is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1038/s41467-026-71319-w\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "published_repository_find",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194800/",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/2503.13600",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://www.nature.com/articles/s41467-026-71319-w.pdf",
+          "outcome": "blocked",
+          "error": "URL https://www.nature.com/articles/s41467-026-71319-w.pdf is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "page_find",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13194800/",
+          "outcome": "no match",
+          "error": "No matching text found for \"underdoped\"",
+          "pattern": "underdoped"
+        }
+      ],
+      "comparedDescription": "Radaelli et al. reported inelastic-neutron-scattering measurements of overdoped La2−xSrxCuO4 showing strongly temperature-dependent low-energy spin fluctuations with dynamical scaling. Combined with earlier underdoped measurements, the study identifies an extended region of critical spin fluctuations across the LSCO phase diagram and concludes that low-energy spin excitations and spatial disorder are central to strange-metal behaviour. This materially strengthens the empirical connection between magnetic fluctuations and the anomalous normal state from which superconductivity emerges, but the experiment does not demonstrate that those fluctuations are the microscopic superconducting pairing interaction. It is therefore supportive mechanistic evidence rather than mechanism identification."
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "10.1103/22h2-jxh4",
+      "sourceUrl": "https://journals.aps.org/prl/abstract/10.1103/22h2-jxh4",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-23",
+      "sourceVersion": "arXiv:2512.01124v2",
+      "verificationDepth": "partial_text",
+      "locator": "arXiv:2512.01124v2 abstract, §§ III.2–III.3, especially lines 95 and 112–113",
+      "inspectedMaterial": "arXiv:2512.01124v2 abstract, §§ III.2–III.3, especially lines 95 and 112–113",
+      "verifiedFinding": "The model finds superexchange-scale net pairing. The body explicitly says higher-frequency processes of order U cannot be ruled out and reports negligible contribution. The stored absolute statement of absence is stronger than that qualification. Published APS text was inaccessible, so the version of record comparison remains open.",
+      "claimFingerprint": "1f99a5b1466bbd6d66b4e5912c0eac3a338ade89bb1d16db4669fea1a020274f",
+      "metadataCheck": {
+        "date": "2026-12-23",
+        "status": "partial",
+        "observedMetadata": "10.1103/22h2-jxh4",
+        "correctionRetractionCheck": "Unconfirmed after DOI-specific correction search and failed Crossref open",
+        "limitations": "Version scope is stated per source. No assurance of absence of corrections or retractions."
+      },
+      "accessibility": "Evidence opened through the routes listed; see attempt-specific failures",
+      "disposition": "unresolved",
+      "limitations": "Published APS text and correction status remain unconfirmed. Normal Record Review needed.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-23",
+          "route": "stored_link",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/22h2-jxh4",
+          "outcome": "blocked",
+          "error": "URL https://journals.aps.org/prl/abstract/10.1103/22h2-jxh4 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "doi_search",
+          "query": "\"10.1103/22h2-jxh4\" Sordi 2512.01124",
+          "outcome": "discovery query executed; excerpts used as leads",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "crossref_metadata",
+          "url": "https://api.crossref.org/works/10.1103/22h2-jxh4",
+          "outcome": "blocked",
+          "error": "URL https://api.crossref.org/works/10.1103/22h2-jxh4 is not accessible via this tool."
+        },
+        {
+          "date": "2026-12-23",
+          "route": "correction_search",
+          "query": "\"10.1103/22h2-jxh4\" correction erratum retraction",
+          "outcome": "query executed; correction status remains unconfirmed",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/2512.01124",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/html/2512.01124v2",
+          "outcome": "opened and inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-23",
+          "route": "page_find",
+          "url": "https://arxiv.org/html/2512.01124v2",
+          "outcome": "passage inspected",
+          "error": null,
+          "pattern": "scale of"
+        }
+      ],
+      "comparedDescription": "Sordi et al. used cellular dynamical mean-field theory to study the frequency structure of superconducting correlations in the two-dimensional Hubbard model across doping and interaction strength. They find pair-forming processes confined to frequencies set by the superexchange interaction, followed by pair-breaking processes, with no pair-forming or pair-breaking processes on the scale of the bare on-site interaction U. Within the studied Hubbard model, low-frequency superexchange-scale processes provide the net contribution to d-wave pairing. This is a more discriminating mechanistic result than generic model benchmarking, but it remains a model calculation and does not establish that the two-dimensional Hubbard model uniquely or completely describes pairing in real cuprate materials."
+    }
+  ],
+  "notes": "Independent review requested. Prior D111 receipts retained. No deferral because the governing issue is scientific wording, not access alone. No record marker advance."
+}
