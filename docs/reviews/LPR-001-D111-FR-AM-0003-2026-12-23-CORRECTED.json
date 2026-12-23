@@ -203,7 +203,8 @@
       "retrievalAttempts": []
     }
   ],
-  "notes": "Corrected receipt; no PASS. Fingerprints supplied by independent reviewer, pending script cross-check. Prior retrieval routes and errors not recorded.",
+  "notes": "Corrected receipt; no PASS. Fingerprints supplied by independent reviewer, pending script cross-check. Prior retrieval routes and errors not recorded. IN-003 was downgraded because the original pilot reported partial PubMed metadata and corroboration from an author review. The corrected receipt has no traceable inspection of the cited primary article or confirmed current version and correction status, so the instance remains unresolved.",
   "supersedes": "docs/reviews/LPR-001-D111-FR-AM-0003-2026-12-23-PILOT.json",
+  "instancesUnverifiable": 0,
   "instancesUnresolved": 7
 }
