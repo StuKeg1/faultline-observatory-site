@@ -1,136 +1,232 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": "src/data/corpus.js",
   "selectionRule": "never-reviewed, oldest lastProvenanceReview, Record ID",
   "nextRecordId": "FR-AM-0003",
   "records": [
     {
       "id": "FR-AM-0003",
-      "lastProvenanceReview": "2026-11-13"
+      "lastProvenanceReview": "2026-11-13",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0005",
-      "lastProvenanceReview": "2026-11-14"
+      "lastProvenanceReview": "2026-11-14",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0006",
-      "lastProvenanceReview": "2026-11-15"
+      "lastProvenanceReview": "2026-11-15",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0007",
-      "lastProvenanceReview": "2026-11-19"
+      "lastProvenanceReview": "2026-11-19",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0006",
-      "lastProvenanceReview": "2026-11-20"
+      "lastProvenanceReview": "2026-11-20",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0007",
-      "lastProvenanceReview": "2026-11-21"
+      "lastProvenanceReview": "2026-11-21",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0001",
-      "lastProvenanceReview": "2026-11-22"
+      "lastProvenanceReview": "2026-11-22",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0002",
-      "lastProvenanceReview": "2026-11-23"
+      "lastProvenanceReview": "2026-11-23",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0003",
-      "lastProvenanceReview": "2026-11-24"
+      "lastProvenanceReview": "2026-11-24",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0008",
-      "lastProvenanceReview": "2026-11-25"
+      "lastProvenanceReview": "2026-11-25",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0005",
-      "lastProvenanceReview": "2026-11-26"
+      "lastProvenanceReview": "2026-11-26",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0006",
-      "lastProvenanceReview": "2026-11-27"
+      "lastProvenanceReview": "2026-11-27",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0007",
-      "lastProvenanceReview": "2026-11-28"
+      "lastProvenanceReview": "2026-11-28",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0002",
-      "lastProvenanceReview": "2026-11-29"
+      "lastProvenanceReview": "2026-11-29",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0001",
-      "lastProvenanceReview": "2026-11-30"
+      "lastProvenanceReview": "2026-11-30",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0003",
-      "lastProvenanceReview": "2026-12-01"
+      "lastProvenanceReview": "2026-12-01",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0001",
-      "lastProvenanceReview": "2026-12-02"
+      "lastProvenanceReview": "2026-12-02",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0003",
-      "lastProvenanceReview": "2026-12-03"
+      "lastProvenanceReview": "2026-12-03",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0004",
-      "lastProvenanceReview": "2026-12-04"
+      "lastProvenanceReview": "2026-12-04",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0004",
-      "lastProvenanceReview": "2026-12-05"
+      "lastProvenanceReview": "2026-12-05",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0005",
-      "lastProvenanceReview": "2026-12-06"
+      "lastProvenanceReview": "2026-12-06",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-BT-0004",
-      "lastProvenanceReview": "2026-12-07"
+      "lastProvenanceReview": "2026-12-07",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0004",
-      "lastProvenanceReview": "2026-12-10"
+      "lastProvenanceReview": "2026-12-10",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0006",
-      "lastProvenanceReview": "2026-12-11"
+      "lastProvenanceReview": "2026-12-11",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0005",
-      "lastProvenanceReview": "2026-12-13"
+      "lastProvenanceReview": "2026-12-13",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0007",
-      "lastProvenanceReview": "2026-12-14"
+      "lastProvenanceReview": "2026-12-14",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-QE-0002",
-      "lastProvenanceReview": "2026-12-16"
+      "lastProvenanceReview": "2026-12-16",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0008",
-      "lastProvenanceReview": "2026-12-17"
+      "lastProvenanceReview": "2026-12-17",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0008",
-      "lastProvenanceReview": "2026-12-18"
+      "lastProvenanceReview": "2026-12-18",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AI-0009",
-      "lastProvenanceReview": "2026-12-19"
+      "lastProvenanceReview": "2026-12-19",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0001",
-      "lastProvenanceReview": "2026-12-21"
+      "lastProvenanceReview": "2026-12-21",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     },
     {
       "id": "FR-AM-0002",
-      "lastProvenanceReview": "2026-12-22"
+      "lastProvenanceReview": "2026-12-22",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
     }
   ]
 }

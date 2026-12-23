@@ -17,6 +17,29 @@ export function sortProvenanceReviewQueue(records) {
   });
 }
 
-export function getNextProvenanceReviewRecord(records) {
-  return sortProvenanceReviewQueue(records)[0] ?? null;
+export function getNextProvenanceReviewRecord(records, { deferrals = {}, date } = {}) {
+  if (Object.keys(deferrals).length && !date) {
+    throw new TypeError("An evaluation date is required when applying LPR deferrals");
+  }
+  return sortProvenanceReviewQueue(records).find(({ id }) => {
+    const deferral = deferrals[id];
+    return !deferral || (!deferral.escalated && deferral.deferredUntil <= date);
+  }) ?? null;
+}
+
+export function buildLprQueueManifest(records, deferrals) {
+  const ordered = sortProvenanceReviewQueue(records);
+  return {
+    schemaVersion: 2,
+    source: "src/data/corpus.js",
+    selectionRule: "never-reviewed, oldest lastProvenanceReview, Record ID",
+    nextRecordId: ordered[0]?.id ?? null,
+    records: ordered.map(({ id, lastProvenanceReview }) => ({
+      id,
+      lastProvenanceReview: lastProvenanceReview ?? null,
+      deferredUntil: deferrals[id]?.deferredUntil ?? null,
+      attemptCount: deferrals[id]?.attemptCount ?? 0,
+      escalated: deferrals[id]?.escalated ?? false,
+    })),
+  };
 }

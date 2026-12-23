@@ -1,16 +1,10 @@
 import fs from "node:fs";
 import { ALL_RECORDS } from "../src/data/corpus.js";
-import { getNextProvenanceReviewRecord, sortProvenanceReviewQueue } from "../src/data/provenanceReviewQueue.js";
+import { buildLprQueueManifest } from "../src/data/provenanceReviewQueue.js";
+import { readLprDeferrals } from "./lpr-deferrals.js";
 
 const path = new URL("../data/lpr-queue-manifest.json", import.meta.url);
-const records = sortProvenanceReviewQueue(ALL_RECORDS).map(({ id, lastProvenanceReview }) => ({ id, lastProvenanceReview: lastProvenanceReview ?? null }));
-const manifest = {
-  schemaVersion: 1,
-  source: "src/data/corpus.js",
-  selectionRule: "never-reviewed, oldest lastProvenanceReview, Record ID",
-  nextRecordId: getNextProvenanceReviewRecord(ALL_RECORDS)?.id ?? null,
-  records,
-};
+const manifest = buildLprQueueManifest(ALL_RECORDS, readLprDeferrals(ALL_RECORDS));
 const expected = JSON.stringify(manifest, null, 2) + "\n";
 if (process.argv.includes("--check")) {
   const actual = fs.readFileSync(path, "utf8");
