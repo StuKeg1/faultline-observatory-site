@@ -87,7 +87,12 @@ test("FIP-A04: all four revised public copies survive SSR/prerender", { skip: re
 test("LPR-002: public copy distinguishes provenance review, uncertainty and governed corrections", () => {
   const guide = readSource("./Stubs.jsx");
   assert.match(welcome, /Existing evidence is also subject to recurring provenance review/);
-  assert.match(welcome, /that limitation is retained rather than resolved by speculation/);
+  assert.match(welcome, /the aim is to state that limitation rather than resolve it by speculation/);
+  assert.match(guide, /Evidence entries normally carry a source, though some legacy entries do not\. Each also shows its relationship to the claim\./);
+  assert.match(methodology, /Where attribution cannot be established, the Observatory's practice is to state that limitation rather than infer a source\./);
+  assert.match(methodology, /Confirmed discrepancies are corrected through a governed process, and some corrections may remain pending\./);
+  assert.match(guide, /The mutation log records changes to the record — amendments to the claim scope, additions to the evidence log, state transitions, scope narrowings\./);
+  assert.doesNotMatch(guide, /Each evidence entry carries a source/);
   assert.match(methodology, /Evidence Provenance/);
   assert.match(methodology, /This is distinct from admitting new evidence or changing an assessment/);
   assert.match(methodology, /Their presence does not, by itself, establish independent verification/);
