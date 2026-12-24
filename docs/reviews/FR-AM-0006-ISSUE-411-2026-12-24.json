@@ -1,0 +1,20 @@
+{
+  "id": "ISSUE-411-FR-AM-0006",
+  "date": "2026-12-24",
+  "recordId": "FR-AM-0006",
+  "baselineCommit": "a9651de813634098df413f88bb5f1a8777e08641",
+  "classification": "provenance enrichment (IN-001) and non-evidential editorial correction (IN-003)",
+  "predecessorHash": "83b3257744114bfb1c9215b7b3a1a5beb7a6b37e7b95b60dfe3721e87b12908e",
+  "currentHashes": {
+    "IN-001": "3a90c132beb5289e56313377f15134c28d63ac5ae5c1bb924b4c1ad762ee0437",
+    "IN-003": "d3629111e627c5f6b0e0e42a235d0d786ee21845fd08a48d1d55c163b1b90c8e",
+    "M-028": "e6c4c50bbd2d75f4114fe48b8a64dea74f8b25ff9cf26adbb1aa129fd3f21f45",
+    "M-027": "2cd577da1a8c76e8cbe8a761d7c646021c3147af7880d0e94ae9241eeb23573c"
+  },
+  "changes": {
+    "IN-003.description": {
+      "previous": "Company timetable revisions and manufacturing pivots indicate that commercialisation has taken longer than early public expectations. Toyota moved its public all-solid-state vehicle objective to 2027–28; QuantumScape and Solid Power also changed public manufacturing or commercialisation approaches. These changes are not retractions of the underlying research, but they do not establish commercial manufacture either. Interface stability, dendrite control, cell architecture, processing, and manufacturing yield are relevant scale-up challenges; this record does not attribute a single, broad obstacle finding to Argonne or Fraunhofer without a source-bounded assessment.",
+      "current": "Company timetable revisions indicate that commercialisation has taken longer than early public expectations. Toyota's stated target moved from the early 2020s, for the technology generally, to 2027–28. In July 2024 QuantumScape replaced its manufacturing joint venture with Volkswagen by a licensing agreement with PowerCo. Solid Power's licensing and electrolyte-supply model was already stated in 2021 and is not treated here as a change of strategy. These developments are not retractions of the underlying research, but they do not establish commercial manufacture either. Interface stability, dendrite control, cell architecture, processing, and manufacturing yield are relevant scale-up challenges; this record does not attribute a single, broad obstacle finding to Argonne or Fraunhofer without a source-bounded assessment."
+    }
+  }
+}
