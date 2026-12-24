@@ -685,7 +685,7 @@ export function withoutCallistoAdmission(record) {
   return { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
 }
 const f313 = JSON.parse(readFileSync(new URL('../../docs/reviews/F3-13-STAGE2-2026-12-24.json', import.meta.url)));
-function withoutF313Pilot(record) {
+export function withoutF313Pilot(record) {
   const entry = f313.records.find(item => item.recordId === record.id);
   if (!entry || !record.mutationLog.some(item => item.id === entry.mutationId)) return record;
   const restored = structuredClone(record);
