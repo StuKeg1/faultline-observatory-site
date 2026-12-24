@@ -697,7 +697,22 @@ export function withoutF313Pilot(record) {
   restored.mutationLog.shift();
   return restored;
 }
+// Issue #411: rewind only the receipted IN-001 enrichment and IN-003 correction.
+const issue411 = JSON.parse(readFileSync(new URL('../../docs/reviews/FR-AM-0006-ISSUE-411-2026-12-24.json', import.meta.url)));
+export function withoutIssue411(record) {
+  if (record.id !== issue411.recordId || !record.mutationLog.some(item => ["M-027", "M-028"].includes(item.id))) return record;
+  assert.deepEqual(record.mutationLog.slice(0, 2).map(item => item.id), ["M-028", "M-027"]);
+  const restored = structuredClone(record);
+  const changed = [...restored.instances.filter(item => ["IN-001", "IN-003"].includes(item.id)), ...restored.mutationLog.slice(0, 2)];
+  assert.deepEqual(Object.fromEntries(changed.map(item => [item.id, hash(item)])), issue411.currentHashes);
+  for (const id of ["IN-001", "IN-003"]) delete restored.instances.find(item => item.id === id).sources;
+  restored.instances.find(item => item.id === "IN-003").description = issue411.changes["IN-003.description"].previous;
+  restored.mutationLog = restored.mutationLog.slice(2);
+  assert.equal(hash(restored), issue411.predecessorHash, "FR-AM-0006: issue #411 predecessor mismatch");
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutIssue411(record);
   record = withoutF313Pilot(record);
   record = withoutCallistoAdmission(record);
   record = withoutD109Completion(record);
