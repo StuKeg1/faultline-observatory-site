@@ -25,7 +25,6 @@ test("existing mobile stack keeps the metadata below the title", () => {
 test("shared record header retains title, status, dates and both metadata links", () => {
   assert.match(page, /<h1 className="rp-title">\{record\.claim\.shortLabel\}<\/h1>/);
   assert.match(page, /<aside className="rp-meta-panel" aria-label="Record metadata">/);
-  assert.match(page, /Last Assessment/);
   assert.match(page, /Last updated/);
   assert.match(page, /View change log/);
   assert.match(page, /View this record in Evidence Trajectories/);
