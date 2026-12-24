@@ -34,6 +34,9 @@ export const FR_AM_0006 = {
       description: "Laboratory work establishes that solid electrolytes can support lithium-ion transport and solid-state cells across oxide, sulfide, and polymer classes. Those classes have different trade-offs in conductivity, stability, processability, and interface behaviour. This is feasibility context rather than evidence that the commercial claim is satisfied: requirements around interfaces, dendrite control, processing, and scale-up remain relevant. This record does not rely on unspecified institution-level assessments or on the unqualified proposition that every commercial threshold was unmet in every laboratory cell.",
       vectors: ["neutral--laboratory-feasibility-established-no-commercial-threshold-met"],
       date: "2011–20",
+      sources: [
+        {"citation":"Mauger et al., Materials 12 (2019), 3892","url":"https://doi.org/10.3390/ma12233892","locator":"Newly established supporting reference, not recovered original. Review of polymer, sulfide and oxide electrolyte classes and limitations; commercial polymer EV evidence reserved for separate Normal Record Review.","doi":"10.3390/ma12233892"},
+      ],
     },
     {
       id: "IN-002",
@@ -49,9 +52,16 @@ export const FR_AM_0006 = {
     {
       id: "IN-003",
       qualifiedEvent: "Timeline slippage and manufacturing bottlenecks",
-      description: "Company timetable revisions and manufacturing pivots indicate that commercialisation has taken longer than early public expectations. Toyota moved its public all-solid-state vehicle objective to 2027–28; QuantumScape and Solid Power also changed public manufacturing or commercialisation approaches. These changes are not retractions of the underlying research, but they do not establish commercial manufacture either. Interface stability, dendrite control, cell architecture, processing, and manufacturing yield are relevant scale-up challenges; this record does not attribute a single, broad obstacle finding to Argonne or Fraunhofer without a source-bounded assessment.",
+      description: "Company timetable revisions indicate that commercialisation has taken longer than early public expectations. Toyota's stated target moved from the early 2020s, for the technology generally, to 2027–28. In July 2024 QuantumScape replaced its manufacturing joint venture with Volkswagen by a licensing agreement with PowerCo. Solid Power's licensing and electrolyte-supply model was already stated in 2021 and is not treated here as a change of strategy. These developments are not retractions of the underlying research, but they do not establish commercial manufacture either. Interface stability, dendrite control, cell architecture, processing, and manufacturing yield are relevant scale-up challenges; this record does not attribute a single, broad obstacle finding to Argonne or Fraunhofer without a source-bounded assessment.",
       vectors: ["partial--progress-confirmed-commercial-threshold-receding"],
       date: "2022–24",
+      sources: [
+        {"citation":"Toyota, 2017 Tokyo Motor Show speech","url":"https://global.toyota/en/detail/19313569/","locator":"Newly established supporting reference, not recovered original. Early 2020s technology commercialisation objective."},
+        {"citation":"Toyota, Media Briefing on Batteries and Carbon Neutrality, 7 September 2021","url":"https://global.toyota/pages/news/images/2021/09/battery/battery_03_en.pdf","locator":"Newly established supporting reference, not recovered original. Q&A on first-half-of-2020s target and HEV route."},
+        {"citation":"Toyota, Electrified Technologies — Batteries, 13 June 2023","url":"https://global.toyota/en/newsroom/corporate/39330500.html","locator":"Newly established supporting reference, not recovered original. 2027–28 objective."},
+        {"citation":"QuantumScape and PowerCo, 11 July 2024 industrialisation agreement","url":"https://www.quantumscape.com/news/powerco-and-quantumscape-announce-landmark-agreement-to-industrialize-solid-state-batteries","locator":"Newly established supporting reference, not recovered original. Licensing replaces manufacturing joint venture."},
+        {"citation":"Solid Power, June 2021 investor presentation, SEC exhibit","url":"https://www.sec.gov/Archives/edgar/data/1844862/000119312521190525/d124653dex993.htm","locator":"Newly established supporting reference, not recovered original. Slide 40, licensing and electrolyte supply model."},
+      ],
     },
     {
       id: "IN-004",
@@ -304,6 +314,8 @@ export const FR_AM_0006 = {
   ],
 
   mutationLog: [
+    {"id":"M-028","date":"2026-12-24","field":"editorial_correction","from":"IN-003: Solid Power strategy-change assertion and unqualified Toyota timetable","to":"IN-003: source-bounded timetable and licensing descriptions","note":"Issue #411, operator-authorised independent review correction. D83/M-021 finding of no confirmed discrepancy is superseded for IN-003: Solid Power strategy change was unsupported; Toyota earlier target was technology-general. Newly established references, not recovered originals. M-021 and all assessments preserved; ESCALATING / VS-02 unchanged."},
+    {"id":"M-027","date":"2026-12-24","field":"provenance_enriched","from":"IN-001: no structured sources","to":"IN-001: Mauger et al. 2019 supporting reference","note":"Issue #411, operator-authorised provenance enrichment. Newly established reference, not recovered original. Description and vector unchanged; commercial polymer EV evidence reserved for separate Normal Record Review. No assessment, state or stage change."},
     {
       "id": "M-026",
       "date": "2026-12-18",
