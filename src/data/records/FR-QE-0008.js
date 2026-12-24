@@ -63,7 +63,7 @@ export const FR_QE_0008 = {
     {
       id: "IN-004",
       qualifiedEvent: "Microsoft and Quantinuum — logical error reduction on trapped-ion hardware",
-      description: "Microsoft and Quantinuum report logical-qubit experiments that apply Microsoft's qubit-virtualization and error-correction protocols to Quantinuum's trapped-ion H-Series hardware. In the April 2024 demonstration, four logical qubits were created from 30 physical qubits; the strongest reported Bell-state circuit comparison showed an approximately 800× reduction in logical circuit error relative to the corresponding physical circuit baseline, alongside active syndrome extraction and more than 14,000 circuit instances without an observed error. Later work expanded to 12 logical qubits and reported a 22× circuit-error improvement for an entangled logical state. This is independent architectural evidence that encoding and error correction can improve logical reliability on trapped-ion hardware. It is not evidence from Microsoft's separate topological-qubit hardware programme, and the reported improvements should not be converted into generic 10⁻³ or 10⁻⁴ per-gate logical error rates.",
+      description: "Microsoft and Quantinuum report logical-qubit experiments that apply Microsoft's qubit-virtualization and error-correction protocols to Quantinuum's trapped-ion H-Series hardware. In the April 2024 demonstration, four logical qubits were created from 30 physical qubits; the strongest reported Bell-state circuit comparison showed an approximately 800× reduction in logical circuit error relative to the corresponding physical circuit baseline, alongside active syndrome extraction and more than 14,000 circuit instances without an observed error. Later work expanded to 12 logical qubits and reported a 22× circuit-error improvement for an entangled logical state. This provides evidence from a distinct hardware architecture that encoding and error correction can improve logical reliability on trapped-ion hardware. The cited results are first-party reports from the collaborating developers, not independent replication. It is not evidence from Microsoft's separate topological-qubit hardware programme, and the reported improvements should not be converted into generic 10⁻³ or 10⁻⁴ per-gate logical error rates.",
       vectors: ["supportive--trapped-ion-logical-error-reduction"],
       date: "2024",
       sourceReference: "Microsoft and Quantinuum logical-qubit demonstrations, 2024",
@@ -351,6 +351,7 @@ export const FR_QE_0008 = {
   ],
 
   mutationLog: [
+    {"id":"M-028","date":"2026-12-24","field":"editorial_correction","from":"IN-004 previous disclosure wording","to":"IN-004 clarified disclosure wording","note":"Operator-approved F3-13 Stage 2 bounded editorial pilot; no new evidence, reassessment or LPR marker change. Exact prior and revised wording: docs/reviews/F3-13-STAGE2-2026-12-24.json."},
     {
       "id": "M-027",
       "date": "2026-12-19",
