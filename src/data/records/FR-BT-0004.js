@@ -319,7 +319,7 @@ export const FR_BT_0004 = {
   ],
 
   mutationLog: [
-    {"id":"M-023","date":"2026-12-24","field":"editorial_correction","from":"IN-007 previous disclosure wording","to":"IN-007 clarified disclosure wording","note":"Operator-approved F3-13 Stage 2 bounded editorial pilot; no new evidence, reassessment or LPR marker change. Exact prior and revised wording: docs/reviews/F3-13-STAGE2-2026-12-24.json."},
+    {"id":"M-023","date":"2026-12-24","field":"editorial_correction","from":"IN-007 funding source not stated","to":"IN-007 funding source stated (GRAIL)","note":"Operator-approved F3-13 Stage 2 bounded editorial pilot; no new evidence, reassessment or LPR marker change. Exact prior and revised wording: docs/reviews/F3-13-STAGE2-2026-12-24.json."},
     {
       "id": "M-022",
       "date": "2026-12-19",
