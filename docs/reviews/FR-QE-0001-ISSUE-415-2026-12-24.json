@@ -1,0 +1,12 @@
+{
+  "id": "ISSUE-415-FR-QE-0001",
+  "baselineCommit": "762fac6f20d55fcd41f081b22724ed76fa4d57cc",
+  "recordId": "FR-QE-0001",
+  "assessmentId": "AS-002",
+  "mutationId": "M-014",
+  "predecessorHash": "40731bbc371f9bc96aaf03d462dcc15b179f9f65fe84dc54fd24dca8086ccf10",
+  "assessmentHash": "6cf6f19d1a8940be16f6ff6efc4e003e268e75030499d7545cc01360fc59945f",
+  "mutationHash": "288c43f5595c2549e151fe8f04ff21408c7691c6707e4eaed359b9282630a1c3",
+  "originalNote": "Ratified by Stuart Kegg on 2026-07-22 through the Claim-Type Determination, Material-Commitment Reconstruction, Temporality-and-Evidence Application, Institutional Verdict Determination, and Assessment-State Determination. VS-04 was assigned afresh under the canonical evidence-depth semantics and does not rely on the provenance-suspect legacy Pressure-State-to-VS alias.",
+  "clarification": "Name correction (2026-12-24): the ratifying operator is Stuart Kegel. 'Kegg' above is a spelling error in the original note. This changes no assessment, evidence, Pressure State or Verification Stage."
+}
