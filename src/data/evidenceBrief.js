@@ -29,11 +29,11 @@ const EVIDENCE_BRIEF_LEADS = {
     consequence: "The conclusions depend on modelling assumptions for that design. A plant demonstrating net electricity at grid scale and commercial viability remains the test of the broader claim.",
   },
   "FR-AM-0006": {
-    assessmentId: "AS-005",
-    evidenceId: "IN-007",
-    evidenceLabel: "QuantumScape pilot-line evidence",
-    finding: "QuantumScape reported producing initial QSE-5 cells and shipping samples from its automated pilot line.",
-    consequence: "That tests one step toward larger-scale manufacturing. Meeting energy-density, safety, cycle-life, yield and cost requirements together at commercial scale remains open.",
+    assessmentId: "AS-006",
+    evidenceId: "IN-014",
+    evidenceLabel: "BEA-TT bus fire investigation",
+    finding: "French investigators traced two 2022 Paris electric bus fires to a probable battery manufacturing defect: misplaced insulation between cells.",
+    consequence: "That is independent scrutiny of safety in solid-state batteries already used on the road. It concerns one design. Meeting energy-density, safety and cycle-life requirements together at commercial scale remains open.",
   },
   "FR-AM-0007": {
     assessmentId: "AS-001",

@@ -59,7 +59,7 @@ Many claims simply don't naturally generate the kind of long-lived evidence pres
   },
   {
     heading: "How does the Observatory decide which claims become Frontier Records?",
-    body: `A Frontier Record neets to meet specific criteria.
+    body: `A Frontier Record needs to meet specific criteria.
 
 A claim is admitted when it satisfies three conditions: it makes a specific, checkable assertion rather than a general trend; the evidence available today is insufficient to resolve it; and further evidence — a publication, a replication attempt, a deployment, a retraction — can realistically be expected to arrive.
 
