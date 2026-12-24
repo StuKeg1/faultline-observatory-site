@@ -45,3 +45,12 @@ test("RD-001 metadata hides only Open and qualifies Closed", () => {
   assert.match(page, /S4 reconstruction\{record\.reconstruction\?\.effectiveCreationDate/);
   assert.doesNotMatch(page, /className="record-stands-date"/);
 });
+
+test("record timeline and warrant values wrap unbreakable content without horizontal overflow", () => {
+  const cleanCss = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const selector of [".tl-content", ".wp-value"]) {
+    const rule = cleanCss.match(new RegExp("(?:^|})\\s*" + selector.replace(".", "\\.") + "\\s*\\{([^}]*)\\}"))?.[1] ?? "";
+    assert.match(rule, /(?:^|;)\s*min-width:\s*0\s*;/, selector);
+    assert.match(rule, /(?:^|;)\s*overflow-wrap:\s*anywhere\s*;/, selector);
+  }
+});

@@ -378,6 +378,8 @@
   padding-top: 0.1rem;
 }
 .wp-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--serif);
   font-size: 0.9rem;
   color: var(--ink-mid);
@@ -457,6 +459,10 @@
 .tl-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink-faint); margin-top: 1px; flex-shrink: 0; position: relative; z-index: 1; }
 .tl-dot.major { border-color: var(--accent); background: var(--accent-dim); }
 .tl-dot.current { border-color: var(--accent); background: var(--accent); }
+.tl-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .tl-event { font-family: var(--serif); font-weight: 400; font-size: 1rem; color: var(--ink); margin-bottom: 0.3rem; }
 /* RELEASE-013 — reuses the existing italic + ink-mid de-emphasis
    pattern (.tl-assessor-note, .prog-desc) to mark a reaffirmation
