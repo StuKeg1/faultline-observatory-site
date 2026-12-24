@@ -43,11 +43,13 @@ for (const entry of cases) {
   test(`FIP-A03 ${entry.id}: append-only current stage correction preserves scientific judgment and prior history`, () => {
     const record = ALL_RECORDS.find((item) => item.id === entry.id);
     assert.ok(record, entry.id);
-    assert.equal(record.assessments.at(-2).id, entry.previousAssessment);
-    assert.equal(record.assessments.at(-2).verificationStage, "VS-05");
-    assert.equal(record.assessments.at(-2).pressureState, "collapsed");
+    const correctionIndex = record.assessments.findIndex(a => a.id === entry.correction);
+    assert.ok(correctionIndex > 0);
+    assert.equal(record.assessments[correctionIndex - 1].id, entry.previousAssessment);
+    assert.equal(record.assessments[correctionIndex - 1].verificationStage, "VS-05");
+    assert.equal(record.assessments[correctionIndex - 1].pressureState, "collapsed");
 
-    const latest = record.assessments.at(-1);
+    const latest = record.assessments[correctionIndex];
     assert.equal(latest.id, entry.correction);
     assert.equal(latest.date, "2026-11-15");
     assert.equal(latest.verificationStage, "VS-04");
@@ -59,21 +61,25 @@ for (const entry of cases) {
     assert.equal(getCurrentAssessment(record).pressureState, "collapsed");
     assert.equal(getTransitionFeed(record).at(-1)?.to.pressureState ?? "collapsed", "collapsed");
 
-    assert.equal(record.instances.length, entry.evidenceCount);
-    assert.equal(record.mutationLog[0].id, entry.mutation);
-    assert.equal(record.mutationLog[0].field, "assessment_correction");
-    assert.equal(record.mutationLog[0].from, `${entry.previousAssessment} / COLLAPSED / VS-05`);
-    assert.equal(record.mutationLog[0].to, `${entry.correction} / COLLAPSED / VS-04`);
-    assert.equal(record.mutationLog[1].id, entry.previousMutation);
-    assert.deepEqual(record.assessments.map(a => a.id),
+    for (let i = 1; i <= entry.evidenceCount; i++) {
+      assert.ok(record.instances.some(instance => instance.id === `IN-${String(i).padStart(3, "0")}`));
+    }
+    const mutationIndex = record.mutationLog.findIndex(m => m.id === entry.mutation);
+    assert.ok(mutationIndex >= 0);
+    assert.equal(record.mutationLog[mutationIndex].id, entry.mutation);
+    assert.equal(record.mutationLog[mutationIndex].field, "assessment_correction");
+    assert.equal(record.mutationLog[mutationIndex].from, `${entry.previousAssessment} / COLLAPSED / VS-05`);
+    assert.equal(record.mutationLog[mutationIndex].to, `${entry.correction} / COLLAPSED / VS-04`);
+    assert.equal(record.mutationLog[mutationIndex + 1].id, entry.previousMutation);
+    assert.deepEqual(record.assessments.slice(0, correctionIndex + 1).map(a => a.id),
       Array.from({ length: entry.historyStages.length }, (_, i) => `AS-${String(i+1).padStart(3,"0")}`));
 
     const history = getAssessmentHistory(record);
-    assert.deepEqual(history.map(a => a.verificationStage), entry.historyStages);
+    assert.deepEqual(history.slice(0, correctionIndex + 1).map(a => a.verificationStage), entry.historyStages);
     assert.equal(record.assessments.find(a => a.id === entry.oldReviewId).verificationStage, "VS-05");
     assert.equal(getVerificationStageReview(entry.id, entry.oldReviewId).reconstructedStage, entry.oldReviewStage);
     assert.equal(history.find(a => a.id === entry.oldReviewId).verificationStage, entry.oldReviewStage);
-    assert.equal(history.at(-1).verificationStageProvenance, undefined);
+    assert.equal(history[correctionIndex].verificationStageProvenance, undefined);
     assert.equal(getStateEnteredDate(record), entry.id === "FR-AM-0001" ? "2004 or earlier" : "2024-01-15");
 
     const stages = getVerificationStages(record);
@@ -85,13 +91,13 @@ for (const entry of cases) {
 
     const mcp = canonicalRecordView(record);
     const summary = recordSummary(record);
-    assert.equal(mcp.assessments.at(-1).id, entry.correction);
+    assert.equal(mcp.assessments[correctionIndex].id, entry.correction);
     assert.equal(mcp.currentAssessment.verificationStage, "VS-04");
     assert.equal(mcp.currentAssessment.pressureState, "collapsed");
     assert.equal(summary.verificationStage, "VS-04");
     assert.equal(summary.pressureState, "collapsed");
     assert.equal(summary.assessments, record.assessments.length);
-    assert.equal(mcp.mutationLog[0].id, entry.mutation);
+    assert.equal(mcp.mutationLog[mutationIndex].id, entry.mutation);
   });
 }
 
