@@ -25,11 +25,23 @@ test("existing mobile stack keeps the metadata below the title", () => {
 test("shared record header retains title, status, dates and both metadata links", () => {
   assert.match(page, /<h1 className="rp-title">\{record\.claim\.shortLabel\}<\/h1>/);
   assert.match(page, /<aside className="rp-meta-panel" aria-label="Record metadata">/);
-  assert.match(page, /Last Assessment/);
   assert.match(page, /Last updated/);
   assert.match(page, /View change log/);
   assert.match(page, /View this record in Evidence Trajectories/);
-  assert.match(page, /\{record\.status\}/);
+  assert.match(page, /\{record\.status \?\? "Not specified"\}/);
   assert.ok(ALL_RECORDS.some(r => r.claim.shortLabel.length > 65), "long record title fixture must exist");
   assert.ok(ALL_RECORDS.some(r => r.claim.subject || r.claim.claimClass || r.reconstruction?.effectiveCreationDate), "expanded metadata fixture must exist");
+});
+
+test("RD-001 metadata hides only Open and qualifies Closed", () => {
+  const panel = page.slice(page.indexOf('<aside className="rp-meta-panel"'), page.indexOf("</aside>", page.indexOf('<aside className="rp-meta-panel"')));
+  assert.match(panel, /\{record\.status !== "open" && \(/);
+  assert.match(panel, /Record status/);
+  assert.match(panel, /\{record\.status \?\? "Not specified"\}/);
+  assert.match(panel, /\{record\.status === "closed" && <p[^>]*>Administrative record status; not a scientific verdict or Pressure State\.<\/p>\}/);
+  assert.doesNotMatch(panel, /Claim Subject|Claim Class|Effective Reconstruction|Last Assessment/);
+  assert.equal(ALL_RECORDS.length, 32);
+  assert.deepEqual(ALL_RECORDS.filter(r => r.status !== "open").map(r => r.id).sort(), ["FR-AM-0001", "FR-AM-0005"]);
+  assert.match(page, /S4 reconstruction\{record\.reconstruction\?\.effectiveCreationDate/);
+  assert.doesNotMatch(page, /className="record-stands-date"/);
 });

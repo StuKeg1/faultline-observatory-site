@@ -195,7 +195,6 @@ function WhereRecordStands({ legibility }) {
     <section className="record-stands" aria-labelledby="record-stands-title">
       <div className="record-stands-header">
         <h2 id="record-stands-title">Where the record stands</h2>
-        <span className="record-stands-date">Assessed {current.date}</span>
       </div>
       <div className="record-stands-assessment">
         <span className="record-stands-label">Current assessment</span>
@@ -797,7 +796,7 @@ export default function FrontierRecord() {
                 <span className="rp-status-sep">·</span>
                 <span className="rp-status-since">Assessed {current.date}</span>
                 {current.provenanceNote && (
-                  <span className="rp-status-provenance">S4 reconstruction · not reaffirmed by realignment</span>
+                  <span className="rp-status-provenance">S4 reconstruction{record.reconstruction?.effectiveCreationDate ? ` (${record.reconstruction.effectiveCreationDate})` : ""} · not reaffirmed by realignment</span>
                 )}
               </div>
               <p className="rp-state-explanation">
@@ -808,24 +807,6 @@ export default function FrontierRecord() {
               {assessmentTrajectory && <RecordAssessmentHistory trajectory={assessmentTrajectory} record={record} />}
             </div>
             <aside className="rp-meta-panel" aria-label="Record metadata">
-              {record.claim.subject && (
-                <div className="rp-meta-row">
-                  <span className="rp-status-label">Claim Subject</span>
-                  <span className="rp-status-value">{record.claim.subject}</span>
-                </div>
-              )}
-              {record.claim.claimClass && (
-                <div className="rp-meta-row">
-                  <span className="rp-status-label">Claim Class</span>
-                  <span className="rp-status-value">{record.claim.claimClass}</span>
-                </div>
-              )}
-              {record.reconstruction?.effectiveCreationDate && (
-                <div className="rp-meta-row">
-                  <span className="rp-status-label">Effective Reconstruction</span>
-                  <span className="rp-status-value">{record.reconstruction.effectiveCreationDate} · S4</span>
-                </div>
-              )}
               <div className="rp-meta-row">
                 <span className="rp-status-label">Last updated</span>
                 <span className="rp-status-value">{recordReference.updateDate ?? "—"}{recordReference.latestMutationId ? ` · ${recordReference.latestMutationId}` : ""}</span>
@@ -836,10 +817,13 @@ export default function FrontierRecord() {
                 </ul>
                 <a href="#s-mutations">View change log</a>
               </div>
-              <div className="rp-meta-row">
-                <span className="rp-status-label">Status</span>
-                <span className="rp-status-value" style={{ textTransform: "capitalize" }}>{record.status}</span>
-              </div>
+              {record.status !== "open" && (
+                <div className="rp-meta-row">
+                  <span className="rp-status-label">Record status</span>
+                  <span className="rp-status-value" style={{ textTransform: "capitalize" }}>{record.status ?? "Not specified"}</span>
+                  {record.status === "closed" && <p className="rp-update-description">Administrative record status; not a scientific verdict or Pressure State.</p>}
+                </div>
+              )}
               <Link
                 to={`/evidence-trajectories/?record=${record.id}`}
                 className="rp-trajectory-link"
