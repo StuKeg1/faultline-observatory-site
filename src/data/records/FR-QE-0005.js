@@ -12,8 +12,8 @@
 export const FR_QE_0005 = {
   id: "FR-QE-0005",
   programme: "PROG-QE",
-  lastProvenanceReview: "2026-11-14",
-  provenanceReviewId: "LPR-001-D80",
+  lastProvenanceReview: "2026-12-24",
+  provenanceReviewId: "LPR-001-D112",
   provenanceOutcome: "verified",
   provenanceRepairStatus: "not_required",
 
@@ -92,7 +92,7 @@ export const FR_QE_0005 = {
       description: "Mundada et al. present a heterogeneous fault-tolerant architecture and detailed compiler-level resource accounting. For RSA-2048, their configuration using an experimentally demonstrated grid-coupling topology requires approximately 381,000 physical qubits and 9.2 days; adding an algorithm-specific adder accelerator changes the trade-off to approximately 439,000 qubits and 4.9 days. Under a separate hypothetical long-range-coupling assumption with QLDPC quantum memory, the estimate falls to approximately 190,000 physical qubits and under ten days. These are theoretical architecture and compilation estimates rather than an experimental RSA factorisation. The grid-connectivity case is particularly relevant because it provides an independent resource estimate with a more hardware-grounded connectivity assumption than the lowest headline QLDPC figures.",
       vectors: ["supportive--independent-resource-architecture-estimate"],
       date: "2026",
-      sources: [{ citation: "Mundada, P. S. et al. Heterogeneous architectures enable a 138x reduction in physical qubit requirements for fault-tolerant quantum computing under detailed accounting. arXiv:2604.06319 (2026).", url: "https://arxiv.org/abs/2604.06319", locator: "Abstract; RSA-2048 resource estimates" }],
+      sources: [{ citation: "Mundada, P. S. et al. Heterogeneous architectures enable a 138x reduction in physical qubit requirements for fault-tolerant quantum computing under detailed accounting. arXiv:2604.06319 (2026).", url: "https://arxiv.org/abs/2604.06319", locator: "Abstract; RSA-2048 resource estimates" }, { citation: "Mundada, P. S. et al. Heterogeneous architectures enable a 138x reduction in physical qubit requirements for fault-tolerant quantum computing under detailed accounting. New J. Phys. 28, 114501 (2026).", url: "https://iopscience.iop.org/article/10.1088/1367-2630/aeb71b", doi: "10.1088/1367-2630/aeb71b", locator: "Published abstract; section 6.3" }],
     },
     {
       id: "IN-009",
@@ -219,6 +219,7 @@ export const FR_QE_0005 = {
   ],
 
   mutationLog: [
+    { id: "M-020", date: "2026-12-24", field: "provenance_review", from: "LPR-001-D80", to: "LPR-001-D112", note: "Fourth-cycle Legacy Provenance Review PASS. All ten existing instances supported; IN-008 enriched with its published journal counterpart. IN-003 author correction checked and found immaterial to the stored surface-code scaling. Access and metadata monitoring limitations documented in the D112 receipt. No new scientific admission or material discrepancy. ESCALATING / VS-02 retained; governed outcome verified / not_required." },
     { id: "M-019", date: "2026-11-24", field: "instance_added", from: "—", to: "IN-010", note: "Normal Record Review admitted Pappalardo et al.'s compiled cat-qubit RSA-2048 resource estimate with the finite bit-flip sensitivity case. The evidence is theoretical. AS-004 remains current at ESCALATING / VS-02." },
     { id: "M-018", date: "2026-11-24", field: "instance_added", from: "—", to: "IN-009", note: "Normal Record Review admitted Cain et al.'s modelled RSA-2048 space and runtime trade-offs for reconfigurable neutral atoms. AS-004 remains current at ESCALATING / VS-02." },
     { id: "M-017", date: "2026-11-14", field: "provenance_review", from: "LPR-001-D48", to: "LPR-001-D80", note: "Third-cycle Legacy Provenance Review completed as PASS across all eight existing instances (IN-001 through IN-008). Primary journal, preprint, publisher and institutional source abstracts checked for claim representation and bounded distinctions; IEEE Shor full text not directly retrievable, with bibliographic and independent journal corroboration. Eight supported at source/abstract level; zero enriched, zero material discrepancies, zero unverified at that level. Existing structured sources sufficient. No new scientific evidence admitted or Normal Record Review candidate identified. ESCALATING / VS-02 retained. Governed outcome verified / not_required." },
