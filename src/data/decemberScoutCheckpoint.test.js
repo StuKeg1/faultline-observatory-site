@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
-import { withoutDecemberScout } from "./historicalCheckpointTestSupport.js";
+import { withoutDecemberScout, withoutF313Pilot } from "./historicalCheckpointTestSupport.js";
 
 const expected = [
   ["FR-QE-0008", ["IN-016"], [], ["M-027"]],
@@ -11,7 +11,7 @@ const expected = [
 ];
 test("19 December admissions are exact, independently reversible append-only checkpoints", () => {
   for (const [id, instanceIds, assessmentIds, mutationIds] of expected) {
-    const record = ALL_RECORDS.find(r => r.id === id);
+    const record = withoutF313Pilot(ALL_RECORDS.find(r => r.id === id));
     const previous = withoutDecemberScout(record);
     assert.deepEqual(record.instances.slice(previous.instances.length).map(x => x.id), instanceIds);
     assert.deepEqual(record.assessments.slice(previous.assessments.length).map(x => x.id), assessmentIds);
