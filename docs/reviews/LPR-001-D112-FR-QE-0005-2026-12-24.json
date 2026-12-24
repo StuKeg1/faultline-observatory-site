@@ -1,0 +1,638 @@
+{
+  "reviewId": "LPR-001-D112",
+  "recordId": "FR-QE-0005",
+  "reviewDate": "2026-12-24",
+  "previousReview": "LPR-001-D80",
+  "baseCommit": "e6a68e8a23bad12b86791a32664cb54aec4da2ba",
+  "status": "PASS",
+  "instancesAudited": 10,
+  "instancesVerified": 10,
+  "instancesEnriched": 1,
+  "instancesUnverifiable": 0,
+  "instancesUnresolved": 0,
+  "discrepancies": [],
+  "recordReviewCandidates": [],
+  "provenanceOutcome": "verified",
+  "provenanceRepairStatus": "not_required",
+  "sources": [
+    {
+      "instanceId": "IN-001",
+      "sourceId": "10.1109/SFCS.1994.365700",
+      "sourceUrl": "https://ieeexplore.ieee.org/document/365700",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "FOCS 1994; expanded author text arXiv:quant-ph/9508027v2",
+      "verificationDepth": "abstract",
+      "locator": "IEEE indexed abstract; author-expanded paper abstract and comments",
+      "inspectedMaterial": "IEEE indexed abstract; author-expanded paper abstract and comments",
+      "verifiedFinding": "Polynomial-time integer factoring and discrete logarithms on hypothetical quantum hardware; no physical RSA-2048 resource estimate in the cited algorithm result.",
+      "claimFingerprint": "f8d40e5e6c22b9cdb3168d219ab2837e5f4d84b769a5dd6baaf13cd275c37477",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "IEEE DOI and DBLP FOCS 1994 pages 124–134; author explicitly identifies 1994 conference antecedent.",
+        "correctionRetractionCheck": "DOI correction/retraction query attempted; status unconfirmed.",
+        "limitations": "Original conference full text not retrieved; author-expanded abstract directly supports bounded claim; not claiming inspection of original PDF."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "Original conference full text not retrieved; author-expanded abstract directly supports bounded claim; not claiming inspection of original PDF.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://ieeexplore.ieee.org/document/365700",
+          "outcome": "blocked",
+          "error": "JavaScript robot verification"
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/quant-ph/9508027",
+          "outcome": "author abstract and version history opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "10.1109/SFCS.1994.365700 Shor correction retraction",
+          "outcome": "query attempted; no conclusive status",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "\"10.1109/SFCS.1994.365700\" Shor algorithms quantum computation discrete logarithms factoring bibliographic",
+          "outcome": "IEEE indexed abstract and DBLP metadata corroborated",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Peter Shor publishes a polynomial-time quantum algorithm for integer factorisation and discrete logarithms. This establishes the algorithmic basis for a future quantum attack on RSA, conditional on a sufficiently capable quantum computer. Shor's 1994 result does not itself provide a physical-resource estimate for factoring RSA-2048; later engineering estimates are recorded separately. This instance therefore establishes the theoretical basis of the tracked claim, not practical cryptographic capability."
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "10.22331/q-2021-04-15-433",
+      "sourceUrl": "https://quantum-journal.org/papers/q-2021-04-15-433/",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "Quantum 5, 433 (2021); arXiv v3",
+      "verificationDepth": "abstract",
+      "locator": "Publisher title, abstract, metadata; arXiv version history",
+      "inspectedMaterial": "Publisher title, abstract, metadata; arXiv version history",
+      "verifiedFinding": "Eight-hour, 20-million noisy-qubit estimate and stated hardware assumptions match; theoretical estimate.",
+      "claimFingerprint": "6b63cc226971ce0cb36001801fb9d6c9d5f6128262e337aa554eb48a85966f20",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "2019 v1; 2021 v3 and journal DOI.",
+        "correctionRetractionCheck": "DOI-specific correction and Crossmark searches attempted; status unconfirmed.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://quantum-journal.org/papers/q-2021-04-15-433/",
+          "outcome": "publisher abstract opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "10.22331/q-2021-04-15-433 correction retraction Gidney Ekerå",
+          "outcome": "query attempted",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/1905.09749",
+          "outcome": "version history opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "\"10.22331/q-2021-04-15-433\" Crossmark correction",
+          "outcome": "query attempted; no conclusive status",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Gidney and Ekerå estimate that a surface-code quantum computer could factor an RSA-2048 integer in about eight hours using approximately 20 million noisy physical qubits under specified hardware assumptions, including a physical gate error rate of 10^-3, a one-microsecond surface-code cycle and a ten-microsecond reaction time. The work was first posted in 2019 and published in Quantum in 2021. It is a resource estimate, not an experimental factorisation result, and it quantifies the engineering gap rather than demonstrating that the required machine exists."
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "10.1038/s41586-024-08449-y",
+      "sourceUrl": "https://www.nature.com/articles/s41586-024-08449-y",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "Nature 638 (2025); author arXiv:2408.13687v1; 2026 author correction",
+      "verificationDepth": "partial_text",
+      "locator": "Author text Fig. 1–2 and distance scaling; Crossmark; PMC correction text",
+      "inspectedMaterial": "Author text Fig. 1–2 and distance scaling; Crossmark; PMC correction text",
+      "verifiedFinding": "Distances 3/5/7 and below-threshold suppression supported. Correction concerns repetition-code Fig. 3a labels, not the surface-code scaling in this instance.",
+      "claimFingerprint": "0df592e6bb954187c0cb2d4d7b87f8ee76c5e3d7c5603c446829020887709bc2",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "Online 2024-12-09; print 2025-02-27; correction 2026-04-28, DOI 10.1038/s41586-026-10559-8.",
+        "correctionRetractionCheck": "Correction observed and inspected; no effect on bounded representation.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41586-024-08449-y",
+          "outcome": "blocked",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/2408.13687",
+          "outcome": "author abstract and version history opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/html/2408.13687",
+          "outcome": "partial text Fig.1–2 inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "10.1038/s41586-024-08449-y correction retraction quantum error correction",
+          "outcome": "Crossmark correction and publisher search results",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171424/",
+          "outcome": "correction text inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864966/",
+          "outcome": "blocked",
+          "error": "Browser verification page"
+        }
+      ],
+      "comparedDescription": "The error-correction results tracked in FR-QE-0003 and FR-QE-0004 provide relevant substrate evidence for cryptographically relevant quantum computation. In particular, Google's Willow work demonstrates below-threshold surface-code memories with logical error suppression as code distance increases from d=3 to d=5 to d=7, while Microsoft and Quantinuum reported four logical qubits with substantial logical-error suppression on trapped-ion hardware in 2024. These results support a credible engineering trajectory for fault-tolerant computation, but neither demonstrates RSA-scale resources, and the Microsoft/Quantinuum announcement must not be represented as a generic 10^-4 error rate per two-qubit logical gate. The gap to cryptographically relevant factorisation remains large."
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "Quantinuum-Microsoft-2024-04-03",
+      "sourceUrl": "https://www.quantinuum.com/press-releases/quantinuum-and-microsoft-announce-new-era-in-quantum-computing-with-breakthrough-demonstration-of-reliable-qubits",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "Institutional announcement dated 2024-04-03",
+      "verificationDepth": "partial_text",
+      "locator": "Company announcement title, opening results paragraphs",
+      "inspectedMaterial": "Company announcement title, opening results paragraphs",
+      "verifiedFinding": "Four logical qubits with reported suppression relative to physical error; not generic two-qubit logical gate rate.",
+      "claimFingerprint": "0df592e6bb954187c0cb2d4d7b87f8ee76c5e3d7c5603c446829020887709bc2",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "Date and institutional authorship confirmed.",
+        "correctionRetractionCheck": "No DOI/arXiv identifier for this press announcement; no revision notice in inspected sections.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://www.quantinuum.com/press-releases/quantinuum-and-microsoft-announce-new-era-in-quantum-computing-with-breakthrough-demonstration-of-reliable-qubits",
+          "outcome": "announcement opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "The error-correction results tracked in FR-QE-0003 and FR-QE-0004 provide relevant substrate evidence for cryptographically relevant quantum computation. In particular, Google's Willow work demonstrates below-threshold surface-code memories with logical error suppression as code distance increases from d=3 to d=5 to d=7, while Microsoft and Quantinuum reported four logical qubits with substantial logical-error suppression on trapped-ion hardware in 2024. These results support a credible engineering trajectory for fault-tolerant computation, but neither demonstrates RSA-scale resources, and the Microsoft/Quantinuum announcement must not be represented as a generic 10^-4 error rate per two-qubit logical gate. The gap to cryptographically relevant factorisation remains large."
+    },
+    {
+      "instanceId": "IN-004",
+      "sourceId": "NIST-FIPS-2024-08-13",
+      "sourceUrl": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "NIST release 2024-08-13",
+      "verificationDepth": "partial_text",
+      "locator": "Approval release and algorithms paragraphs",
+      "inspectedMaterial": "Approval release and algorithms paragraphs",
+      "verifiedFinding": "FIPS 203/204/205 and respective submission derivation confirmed; prospective threat not evidence of present factorisation.",
+      "claimFingerprint": "a3551eb2da9215ddc2c054b27de9023f82d0d3b7a6ae8229d0bebe4fda27c25c",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "Release date, named standards and institutional attribution confirmed.",
+        "correctionRetractionCheck": "No DOI/arXiv identifier for release; no correction notice in inspected section.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+          "outcome": "official release opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "source_section",
+          "url": "https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips",
+          "outcome": "approval and algorithm paragraphs inspected",
+          "error": null
+        }
+      ],
+      "comparedDescription": "On 13 August 2024 NIST finalises FIPS 203, FIPS 204 and FIPS 205: ML-KEM, ML-DSA and SLH-DSA, derived respectively from the CRYSTALS-Kyber, CRYSTALS-Dilithium and SPHINCS+ submissions. The standards are designed to resist future quantum-computer attacks on current public-key cryptography. This is anticipatory institutional evidence rather than evidence that a quantum computer can presently factor RSA-2048: it demonstrates migration planning in response to the prospective quantum threat, not satisfaction of the tracked technical claim."
+    },
+    {
+      "instanceId": "IN-005",
+      "sourceId": "arXiv:2212.12372",
+      "sourceUrl": "https://arxiv.org/abs/2212.12372",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "v1, 2022-12-23",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and submission history",
+      "inspectedMaterial": "Author abstract and submission history",
+      "verifiedFinding": "Hybrid approach demonstrated at 48 bits with ten qubits; 372-qubit claim is a proposal, not an RSA-2048 demonstration.",
+      "claimFingerprint": "228d31b11bc3cf5b33a0a940e929a953f59774211711bc06371e1c0a623dc0d8",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "arXiv submission 23 Dec 2022, v1 observed.",
+        "correctionRetractionCheck": "No withdrawal or later version shown in inspected arXiv history; external correction status unconfirmed.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2212.12372",
+          "outcome": "abstract and metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Yan et al. post a preprint in December 2022 proposing a hybrid classical–quantum integer-factorisation method based on lattice reduction and QAOA. They experimentally factor integers up to 48 bits using ten superconducting qubits and estimate that a 372-qubit circuit could challenge RSA-2048; they do not factor RSA-2048 experimentally. Khattar and Yosri subsequently implement the proposed approach and report that, even with an idealised quantum optimiser, the claimed sublinear scaling fails to generate enough factoring relations for random 80-bit integers and beyond. The episode is therefore contesting evidence against the proposal's claimed scaling, not a failed experimental RSA-2048 factorisation."
+    },
+    {
+      "instanceId": "IN-005",
+      "sourceId": "arXiv:2307.09651",
+      "sourceUrl": "https://arxiv.org/abs/2307.09651",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "v2, 2023-07-21",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and history",
+      "inspectedMaterial": "Author abstract and history",
+      "verifiedFinding": "Ideal optimiser assumption still fails to find enough relations for random 80-bit and larger inputs.",
+      "claimFingerprint": "228d31b11bc3cf5b33a0a940e929a953f59774211711bc06371e1c0a623dc0d8",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "v1 July 18, v2 July 21 2023.",
+        "correctionRetractionCheck": "No withdrawal shown in inspected history; independent correction status unconfirmed.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2307.09651",
+          "outcome": "abstract and metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Yan et al. post a preprint in December 2022 proposing a hybrid classical–quantum integer-factorisation method based on lattice reduction and QAOA. They experimentally factor integers up to 48 bits using ten superconducting qubits and estimate that a 372-qubit circuit could challenge RSA-2048; they do not factor RSA-2048 experimentally. Khattar and Yosri subsequently implement the proposed approach and report that, even with an idealised quantum optimiser, the claimed sublinear scaling fails to generate enough factoring relations for random 80-bit integers and beyond. The episode is therefore contesting evidence against the proposal's claimed scaling, not a failed experimental RSA-2048 factorisation."
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "arXiv:2505.15917",
+      "sourceUrl": "https://arxiv.org/abs/2505.15917",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "v1, 2025-05-21",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and history",
+      "inspectedMaterial": "Author abstract and history",
+      "verifiedFinding": "Sub-million qubits and less than one week; same assumptions, three improvement categories and estimate nature match.",
+      "claimFingerprint": "a89cba83ae70b3d2e537cc12896726fcec1f4df70946dd5df64430c893489207",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "v1 May 21 2025 observed.",
+        "correctionRetractionCheck": "No later version or withdrawal shown; independent correction status unconfirmed.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2505.15917",
+          "outcome": "abstract and metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Craig Gidney publishes a revised RSA-2048 resource estimate in May 2025. Under the same headline hardware assumptions used in the earlier Gidney–Ekerå estimate, the analysis estimates that RSA-2048 could be factored in less than a week using fewer than one million noisy physical qubits, compared with the earlier approximately 20-million-qubit estimate. The reduction comes from algorithmic and fault-tolerance improvements, including approximate residue arithmetic, denser storage of idle logical qubits and reduced magic-state-factory overhead. This is a theoretical resource estimate, not an experimental factorisation result, and therefore re-quantifies the engineering gap without demonstrating cryptographically relevant quantum capability."
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "arXiv:2602.11457",
+      "sourceUrl": "https://arxiv.org/abs/2602.11457",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "v2, 2026-05-05",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and history",
+      "inspectedMaterial": "Author abstract and history",
+      "verifiedFinding": "QLDPC architecture and sub-100,000 estimate under the stated assumptions; theoretical architectural estimate.",
+      "claimFingerprint": "282c9d780334689981b24183afd4aead8d8c1da69001a8bafab80839f841c2c7",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "v1 Feb 12 and v2 May 5 2026.",
+        "correctionRetractionCheck": "No further version or withdrawal shown; external correction status unconfirmed.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2602.11457",
+          "outcome": "abstract and metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Webster et al. introduce the Pinnacle Architecture, a fault-tolerant architecture based on quantum low-density parity-check codes, and estimate that RSA-2048 factorisation can be performed with fewer than 100,000 physical qubits under stated assumptions of a 10^-3 physical error rate, one-microsecond code cycles and ten-microsecond reaction time. The estimate obtains lower qubit overhead by changing the fault-tolerant architecture relative to the surface-code analyses in IN-002 and IN-006. It is a preprint resource estimate on an unbuilt architecture, not an experimental factorisation result or a like-for-like continuation of the surface-code trend. It materially lowers one modelled resource boundary while shifting weight onto QLDPC implementation, connectivity, decoding and sustained fault-tolerant operation assumptions."
+    },
+    {
+      "instanceId": "IN-008",
+      "sourceId": "arXiv:2604.06319",
+      "sourceUrl": "https://arxiv.org/abs/2604.06319",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "v2, 2026-04-13",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and related DOI",
+      "inspectedMaterial": "Author abstract and related DOI",
+      "verifiedFinding": "All three resource estimates and demonstrated-grid versus hypothetical long-range distinction supported.",
+      "claimFingerprint": "f02483cf152cfe03272c16b88c4887aefab364279cfb96d14b68752342992ffb",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "v1 Apr 7, v2 Apr 13; related published DOI 10.1088/1367-2630/aeb71b.",
+        "correctionRetractionCheck": "Later journal publication identified and targeted revalidation confirms stored results; no withdrawal shown.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2604.06319",
+          "outcome": "abstract and version history opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "\"1367-2630/aeb71b\" Mundada heterogeneous architectures publication",
+          "outcome": "published journal result identified",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Mundada et al. present a heterogeneous fault-tolerant architecture and detailed compiler-level resource accounting. For RSA-2048, their configuration using an experimentally demonstrated grid-coupling topology requires approximately 381,000 physical qubits and 9.2 days; adding an algorithm-specific adder accelerator changes the trade-off to approximately 439,000 qubits and 4.9 days. Under a separate hypothetical long-range-coupling assumption with QLDPC quantum memory, the estimate falls to approximately 190,000 physical qubits and under ten days. These are theoretical architecture and compilation estimates rather than an experimental RSA factorisation. The grid-connectivity case is particularly relevant because it provides an independent resource estimate with a more hardware-grounded connectivity assumption than the lowest headline QLDPC figures."
+    },
+    {
+      "instanceId": "IN-008",
+      "sourceId": "10.1088/1367-2630/aeb71b",
+      "sourceUrl": "https://iopscience.iop.org/article/10.1088/1367-2630/aeb71b",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "New J. Phys. 28 (2026) 114501, 2026-11-02",
+      "verificationDepth": "partial_text",
+      "locator": "Publisher PDF abstract and section 6.3",
+      "inspectedMaterial": "Publisher PDF abstract and section 6.3",
+      "verifiedFinding": "Published counterpart retains all three recorded estimates and architecture distinctions; no new scientific admission needed.",
+      "claimFingerprint": "f02483cf152cfe03272c16b88c4887aefab364279cfb96d14b68752342992ffb",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "Received June 29; revised Sept 30; accepted Oct 20; published Nov 2 2026.",
+        "correctionRetractionCheck": "DOI-specific correction query attempted; no conclusive correction status.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "doi_open",
+          "url": "https://doi.org/10.1088/1367-2630/aeb71b",
+          "outcome": "blocked",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "\"1367-2630/aeb71b\" Mundada heterogeneous architectures publication",
+          "outcome": "journal and publisher PDF identified",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://iopscience.iop.org/article/10.1088/1367-2630/aeb71b/pdf#page=2",
+          "outcome": "publisher PDF abstract and section excerpts inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "doi_search",
+          "query": "10.1088/1367-2630/aeb71b correction retraction Mundada",
+          "outcome": "query attempted; no conclusive status",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Mundada et al. present a heterogeneous fault-tolerant architecture and detailed compiler-level resource accounting. For RSA-2048, their configuration using an experimentally demonstrated grid-coupling topology requires approximately 381,000 physical qubits and 9.2 days; adding an algorithm-specific adder accelerator changes the trade-off to approximately 439,000 qubits and 4.9 days. Under a separate hypothetical long-range-coupling assumption with QLDPC quantum memory, the estimate falls to approximately 190,000 physical qubits and under ten days. These are theoretical architecture and compilation estimates rather than an experimental RSA factorisation. The grid-connectivity case is particularly relevant because it provides an independent resource estimate with a more hardware-grounded connectivity assumption than the lowest headline QLDPC figures."
+    },
+    {
+      "instanceId": "IN-009",
+      "sourceId": "arXiv:2603.28627v1",
+      "sourceUrl": "https://arxiv.org/abs/2603.28627v1",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "v1 archive date 2026-03-30",
+      "verificationDepth": "partial_text",
+      "locator": "Browser Figure 3b/c visual labels; Resource estimates; Appendices E.4 and F; arXiv abstract metadata",
+      "inspectedMaterial": "Browser Figure 3b/c visual labels; Resource estimates; Appendices E.4 and F; arXiv abstract metadata",
+      "verifiedFinding": "All three RSA cases, 1 ms cycle and distinct ECC 26k case verified. Figure 3b labels show 4.3×10^4, 1.0×10^4 and 9.7×10^1 days.",
+      "claimFingerprint": "f01b2b3fae9c21d28392edaf29091ca3106c969d030b593ef2262b4d56adccd6",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "arXiv v1 submitted 30 March; HTML internal date Aug 24 not used as submission date.",
+        "correctionRetractionCheck": "Version history showed v1; no withdrawal shown; independent correction status unconfirmed.",
+        "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "No independent exhaustive correction/retraction assurance; verification bounded to inspected material.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/html/2603.28627v1",
+          "outcome": "HTML sections inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2603.28627v1",
+          "outcome": "abstract and archive metadata inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "browser",
+          "url": "https://arxiv.org/html/2603.28627v1",
+          "outcome": "Figure 3b/c visually inspected; labels confirmed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Cain et al. model RSA-2048 factorisation on reconfigurable neutral atoms using high-rate quantum LDPC codes and a 1 ms stabilizer cycle. Figure 3b estimates 11,033 physical qubits and approximately 43,000 days for a space-efficient design, or 13,255 qubits and approximately 10,000 days for a balanced design. A preliminary time-efficient design uses a different circuit and assumes parallel logical operations, yielding approximately 102,000 qubits and 97 days. The 26,000-qubit configuration in the paper is for ECC-256. These modelled trade-offs quantify the runtime cost of reducing the qubit footprint on a proposed architecture. No RSA-2048 factorisation was performed."
+    },
+    {
+      "instanceId": "IN-010",
+      "sourceId": "IACR:2026/2665",
+      "sourceUrl": "https://eprint.iacr.org/2026/2665",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-24",
+      "sourceVersion": "IACR received 2026-10-28, revised 2026-11-19; author text mirrored as arXiv:2610.37839",
+      "verificationDepth": "partial_text",
+      "locator": "Official IACR abstract/history; author manuscript mirror Table I, resource estimation paragraphs, Appendix C.9(c)–(d)",
+      "inspectedMaterial": "Official IACR abstract/history; author manuscript mirror Table I, resource estimation paragraphs, Appendix C.9(c)–(d)",
+      "verifiedFinding": "All stored quantities, expected runtime, per-shot figures and finite bit-flip scenarios supported; proposed compilation not experiment.",
+      "claimFingerprint": "95c8c8dec8944d627579d99aa14ab5b33ef8bf75bdf358a841c254af4a4064d1",
+      "metadataCheck": {
+        "date": "2026-12-24",
+        "status": "partial",
+        "observedMetadata": "IACR revision 19 Nov 2026 observed in browser; alternate arXiv author paper found.",
+        "correctionRetractionCheck": "IACR version change recorded; no withdrawal shown; independent correction status unconfirmed.",
+        "limitations": "Direct official PDF unavailable; specific detailed values inspected in matching author manuscript mirror, not represented as a direct official PDF inspection. IACR abstract and title corroborate."
+      },
+      "accessibility": "Adequate claim evidence retrieved; route-specific failures shown below.",
+      "disposition": "fresh",
+      "limitations": "Direct official PDF unavailable; specific detailed values inspected in matching author manuscript mirror, not represented as a direct official PDF inspection. IACR abstract and title corroborate.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-24",
+          "route": "stored_link",
+          "url": "https://eprint.iacr.org/2026/2665",
+          "outcome": "web retrieval attempted; separate browser retrieval followed",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "browser",
+          "url": "https://eprint.iacr.org/2026/2665",
+          "outcome": "official abstract and history opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "pdf_open",
+          "url": "https://eprint.iacr.org/2026/2665.pdf",
+          "outcome": "blocked",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-24",
+          "route": "title_search",
+          "query": "Pappalardo Goudarzi \"22 593\" \"7.84\" cat qubits Shor 2665 pdf",
+          "outcome": "author manuscript mirror located",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "title_search",
+          "query": "\"Shor's algorithm compiled on cat qubits\" arxiv 11%",
+          "outcome": "arXiv manuscript identified",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/2610.37839",
+          "outcome": "blocked",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/html/2610.37839",
+          "outcome": "blocked",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-24",
+          "route": "title_search",
+          "query": "\"Pappalardo\" \"bit-flip\" \"11%\" \"3.14\" cat qubits",
+          "outcome": "mirror and IACR abstract located",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://arxiv.cnoctave.top/pdf/2610.37839#page=6",
+          "outcome": "author manuscript Table I and text inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-24",
+          "route": "alternate_open",
+          "url": "https://borowiecki.dev/pdf/2610.37839#page=112",
+          "outcome": "author manuscript detailed table corroborated",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Pappalardo et al. estimate 22,593 physical cat qubits and an expected 3.14 days for RSA-2048 in a balanced LDPC-cat configuration, averaging 9.6 shots of 7.84 hours. The model assumes a 1 microsecond correction cycle, a 10 microsecond decoder reaction time, a circuit-level phase-flip probability of 0.0005 and negligible bit flips. The authors associate the last assumption with a physical bit-flip lifetime of about 100 years, at which they estimate about 11% runtime overhead. With about a one-hour physical bit-flip lifetime and an added distance-3 protection layer, they estimate approximately 45,000 cat qubits and at least 3.14 days. These estimates come from compilation and scheduling on a proposed architecture. No RSA-2048 factorisation was performed."
+    }
+  ],
+  "notes": "All bounded instance descriptions supported; no scientific correction. IN-008 publication added as attribution to the same evidence, no new evidence instance. IN-003 author correction affects repetition-code labels only. Access and correction-monitoring limitations explicitly scoped by source. ESCALATING / VS-02 and historical assessments unchanged. D112 executed on operator instruction under amended controls; automation unchanged."
+}
