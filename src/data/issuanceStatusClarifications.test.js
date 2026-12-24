@@ -125,3 +125,27 @@ test("FIP-A03 issuance annotations survive newer append-only LPR markers without
   }
 });
 
+
+import { createHash } from "node:crypto";
+import { getOperatorNameClarifications } from "./operatorNameClarifications.js";
+import { withoutIssue415 } from "./historicalCheckpointTestSupport.js";
+test("operator name clarification is additive, exact, and exposed in full MCP and page provenance", () => {
+  const record = getRecord("FR-QE-0001");
+  const receipt = JSON.parse(readFileSync(new URL("../../docs/reviews/FR-QE-0001-ISSUE-415-2026-12-24.json", import.meta.url)));
+  const as = record.assessments.find(a => a.id === "AS-002");
+  assert.equal(createHash("sha256").update(JSON.stringify(as)).digest("hex"), receipt.assessmentHash);
+  const annotation = getOperatorNameClarifications(record);
+  assert.equal(annotation.length, 1);
+  assert.equal(annotation[0].text, receipt.clarification);
+  assert.deepEqual(canonicalRecordView(record).operatorNameClarifications, annotation);
+  assert.deepEqual(withoutIssue415(record).assessments, record.assessments);
+  const source = readFileSync(new URL("../pages/FrontierRecord.jsx", import.meta.url), "utf8");
+  assert.match(source, /current\.provenanceNote\}\{getOperatorNameClarifications\(record\)/);
+  for (const other of ALL_RECORDS.filter(r => r.id !== record.id)) assert.deepEqual(getOperatorNameClarifications(other), []);
+  const altered = structuredClone(record);
+  altered.assessments.find(a => a.id === "AS-002").provenanceNote += " altered";
+  assert.deepEqual(getOperatorNameClarifications(altered), []);
+  const duplicate = structuredClone(record);
+  duplicate.assessments.push(structuredClone(as));
+  assert.deepEqual(getOperatorNameClarifications(duplicate), []);
+});

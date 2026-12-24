@@ -711,7 +711,18 @@ export function withoutIssue411(record) {
   assert.equal(hash(restored), issue411.predecessorHash, "FR-AM-0006: issue #411 predecessor mismatch");
   return restored;
 }
+const issue415 = JSON.parse(readFileSync(new URL('../../docs/reviews/FR-QE-0001-ISSUE-415-2026-12-24.json', import.meta.url)));
+export function withoutIssue415(record) {
+  if (record.id !== issue415.recordId || !record.mutationLog.some(m => m.id === issue415.mutationId)) return record;
+  assert.equal(record.mutationLog[0].id, issue415.mutationId);
+  assert.equal(hash(record.mutationLog[0]), issue415.mutationHash);
+  assert.equal(hash(record.assessments.find(a => a.id === issue415.assessmentId)), issue415.assessmentHash);
+  const restored = { ...record, mutationLog: record.mutationLog.slice(1) };
+  assert.equal(hash(restored), issue415.predecessorHash);
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutIssue415(record);
   record = withoutIssue411(record);
   record = withoutF313Pilot(record);
   record = withoutCallistoAdmission(record);

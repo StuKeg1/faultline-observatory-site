@@ -279,6 +279,7 @@ export const FR_QE_0001 = {
   ],
 
   mutationLog: [
+    {"id":"M-014","date":"2026-12-24","field":"editorial_correction","from":"AS-002 provenanceNote: Stuart Kegg","to":"Additive clarification: Stuart Kegel","note":"Operator-authorised surname correction (#415). Name correction (2026-12-24): the ratifying operator is Stuart Kegel. 'Kegg' above is a spelling error in the original note. This changes no assessment, evidence, Pressure State or Verification Stage. Original AS-002 preserved. Receipt: docs/reviews/FR-QE-0001-ISSUE-415-2026-12-24.json."},
     {
       id: "M-013",
       date: "2026-12-02",

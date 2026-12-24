@@ -22,6 +22,7 @@ import { getRecordReference } from "../data/recordReference.js";
 import { getPressureStateExplanation } from "../data/pressureStates.js";
 import { getAssessmentMutationReferenceReview } from "../data/assessmentMutationReferences.js";
 import { getIssuanceStatusClarifications } from "../data/issuanceStatusClarifications.js";
+import { getOperatorNameClarifications } from "../data/operatorNameClarifications.js";
 import { HistoricalDateLabel, HistoricalDateNote, publicDateFromHistory } from "../components/HistoricalDateLabel.jsx";
 import "./FrontierRecord.css";
 
@@ -123,7 +124,7 @@ function WarrantPanel({ current, record }) {
       {current.provenanceNote && (
         <div className="wp-row wp-row-provenance">
           <span className="wp-label">Assessment provenance</span>
-          <span className="wp-value">{current.provenanceNote}</span>
+          <span className="wp-value">{current.provenanceNote}{getOperatorNameClarifications(record).filter(item => item.assessmentId === current.id).map(item => <span key={item.mutationId} className="reading-note" role="note"> {item.text}</span>)}</span>
         </div>
       )}
       {current.verificationStageProvenance && (
