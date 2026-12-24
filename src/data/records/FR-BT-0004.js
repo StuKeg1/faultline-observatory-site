@@ -178,7 +178,7 @@ export const FR_BT_0004 = {
       id: "IN-007",
       relationship: {"type": "same_trial_report", "relatedInstanceId": "IN-003", "note": "Same NHS-Galleri trial as IN-003 and IN-006 (NCT05611632 / ISRCTN91431511). This is the peer-reviewed primary-results report, not another trial or independent replication."},
       qualifiedEvent: "NHS-Galleri trial — peer-reviewed primary randomized results",
-      description: "Sasieni et al. publish the NHS-Galleri primary randomized results in the New England Journal of Medicine on 22 September 2026. Among 142,250 randomized participants, the prespecified primary endpoint of Stage III/IV cancer incidence across twelve cancer types is not reduced by MCED screening plus usual care versus usual care alone (incidence-rate ratio 1.03; 95% CI 0.92–1.14; P=0.63). The key Stage IV secondary endpoint has an incidence-rate ratio of 0.86 (95% CI 0.74–1.00). Trial-related adverse events occur in fewer than 1% of participants and none are serious. The peer-reviewed article therefore confirms the mixed evidential state previously represented from ASCO 2026: the primary late-stage endpoint is negative while a Stage IV signal remains compatible with benefit but requires further follow-up. Mortality is not resolved.",
+      description: "Sasieni et al. publish the NHS-Galleri primary randomized results in the New England Journal of Medicine on 22 September 2026. Among 142,250 randomized participants, the prespecified primary endpoint of Stage III/IV cancer incidence across twelve cancer types is not reduced by MCED screening plus usual care versus usual care alone (incidence-rate ratio 1.03; 95% CI 0.92–1.14; P=0.63). The key Stage IV secondary endpoint has an incidence-rate ratio of 0.86 (95% CI 0.74–1.00). Trial-related adverse events occur in fewer than 1% of participants and none are serious. The peer-reviewed article therefore confirms the mixed evidential state previously represented from ASCO 2026: the primary late-stage endpoint is negative while a Stage IV signal remains compatible with benefit but requires further follow-up. Mortality is not resolved. The trial was funded by GRAIL, as disclosed in the published primary-results report.",
       vectors: ["partial--peer-reviewed-primary-endpoint-negative-stage-IV-signal-mortality-pending"],
       date: "2026-09-22",
       sourceReference: "Sasieni et al., New England Journal of Medicine (2026), doi:10.1056/NEJMoa2505723",
@@ -319,6 +319,7 @@ export const FR_BT_0004 = {
   ],
 
   mutationLog: [
+    {"id":"M-023","date":"2026-12-24","field":"editorial_correction","from":"IN-007 previous disclosure wording","to":"IN-007 clarified disclosure wording","note":"Operator-approved F3-13 Stage 2 bounded editorial pilot; no new evidence, reassessment or LPR marker change. Exact prior and revised wording: docs/reviews/F3-13-STAGE2-2026-12-24.json."},
     {
       "id": "M-022",
       "date": "2026-12-19",
