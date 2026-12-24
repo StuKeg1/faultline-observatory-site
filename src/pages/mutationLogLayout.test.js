@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 test("Mutation Log alone expands beyond the prose column without clipping the rightmost value", () => {
-  const css = readFileSync(new URL("./FrontierRecord.css", import.meta.url), "utf8");
-  const jsx = readFileSync(new URL("./FrontierRecord.jsx", import.meta.url), "utf8");
-  const rule = selector => css.match(new RegExp(selector + "\\s*\\{([^}]*)\\}"))?.[1] ?? "";
+  const css = readFileSync(new URL("./FrontierRecord.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const jsx = readFileSync(new URL("./FrontierRecord.jsx", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rule = selector => css.match(new RegExp("(?:^|})\\s*" + selector + "\\s*\\{([^}]*)\\}"))?.[1] ?? "";
   assert.match(rule("#s-mutations"), /max-width:\s*min\(100%, 1160px\)/);
   assert.match(rule("\\.record-section-inner"), /max-width:\s*var\(--col\)/);
   assert.match(rule("\\.mutation-table-scroll"), /overflow-x:\s*auto/);
@@ -21,8 +21,8 @@ test("Mutation Log alone expands beyond the prose column without clipping the ri
 });
 
 test("Mutation Log headings and values have consistent inset on both edges", () => {
-  const css = readFileSync(new URL("./FrontierRecord.css", import.meta.url), "utf8");
-  const rule = selector => css.match(new RegExp(selector + "\\s*\\{([^}]*)\\}"))?.[1] ?? "";
+  const css = readFileSync(new URL("./FrontierRecord.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rule = selector => css.match(new RegExp("(?:^|})\\s*" + selector + "\\s*\\{([^}]*)\\}"))?.[1] ?? "";
   const heading = rule("\\.mutation-table th");
   const cell = rule("\\.mutation-table td");
   assert.match(heading, /padding:\s*0 0\.75rem 0\.875rem/);
