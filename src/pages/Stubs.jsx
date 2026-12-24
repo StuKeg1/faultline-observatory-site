@@ -80,7 +80,7 @@ export function Programmes() {
 const HOW_TO_READ_SECTIONS = [
   {
     heading: "What is a Frontier Record?",
-    body: `A Frontier Record is a permanent, structured observation of a scientific or technology claim — from the moment it was made through every significant development in the evidence since. It is not a summary. It is not a verdict. It is the record of what has been claimed, what evidence has tested it, how the assessment has changed, and what remains unresolved. Every record is append-only: nothing is deleted, and the history of the observation is preserved in full.`,
+    body: `A Frontier Record is a permanent, structured observation of a scientific or technology claim — from the moment it was made through every significant development in the evidence since. It is not a summary. It is not a verdict. It is the record of what has been claimed, what evidence has tested it, how the assessment has changed, and what remains unresolved. Assessment history and the Mutation Log are append-only. Other record fields may be corrected through governed amendments, with the changes recorded.`,
   },
   {
     heading: "The claim",
@@ -109,7 +109,7 @@ Read the plain claim first, then the current State Warrant, and distinguish what
   },
   {
     heading: "Evidence and instances",
-    body: `The evidence section records each significant development in the evidentiary trail — papers, independent replications, challenge results, revised baselines. Each evidence entry carries a source and an indication of its relationship to the claim. The displayed evidence labels include Supportive, Partial, Neutral and Contesting: Supportive backs a material part of the claim; Partial supports some elements but not the whole; Neutral provides context without deciding the claim; Contesting challenges a material part. A Partial label is not a numerical reliability score, and several Partial entries are not necessarily independent tests. Reading the evidence chronologically reveals how the evidential landscape has built or shifted. A claim with extensive counter-evidence is not necessarily false — it may be a claim where the mechanism is disputed while the core result holds. The evidence section shows you the character of the challenge, not just its existence.`,
+    body: `The evidence section records each significant development in the evidentiary trail — papers, independent replications, challenge results, revised baselines. Evidence entries normally carry a source, though some legacy entries do not. Each also shows its relationship to the claim. The displayed evidence labels include Supportive, Partial, Neutral and Contesting: Supportive backs a material part of the claim; Partial supports some elements but not the whole; Neutral provides context without deciding the claim; Contesting challenges a material part. A Partial label is not a numerical reliability score, and several Partial entries are not necessarily independent tests. Reading the evidence chronologically reveals how the evidential landscape has built or shifted. A claim with extensive counter-evidence is not necessarily false — it may be a claim where the mechanism is disputed while the core result holds. The evidence section shows you the character of the challenge, not just its existence.`,
   },
   {
     heading: "Mechanisms and record codes",
@@ -123,7 +123,7 @@ IN identifies an evidence instance, AS an assessment, and M an entry in the Muta
   },
   {
     heading: "The mutation log",
-    body: `The mutation log records every structural change to the record — amendments to the claim scope, additions to the evidence log, state transitions, scope narrowings. It is append-only and timestamped. Nothing is deleted.\n\nThe mutation log is where the record's history becomes visible. A scope narrowing in the mutation log tells you the claim was originally broader and has been refined under evidential pressure. A state transition tells you the assessment changed and when. Reading the mutation log is reading the record's biography.`,
+    body: `The mutation log records changes to the record — amendments to the claim scope, additions to the evidence log, state transitions, scope narrowings. It is append-only and timestamped. Entries may summarise corrections without reproducing the complete earlier wording.\n\nThe mutation log is where the record's history becomes visible. A scope narrowing in the mutation log tells you the claim was originally broader and has been refined under evidential pressure. A state transition tells you the assessment changed and when. Reading the mutation log is reading the record's biography.`,
   },
   {
     heading: "What to pay attention to",

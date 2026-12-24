@@ -107,7 +107,9 @@ The Observatory is built from five connected parts: Frontier Records, Programmes
     heading: "How does the Observatory evaluate evidence, and why should I trust it?",
     body: `Trust should come from transparency rather than authority.
 
-The Observatory evaluates evidence using a published methodology rather than personal opinion. Every assessment considers the quality of the evidence, the reliability of its source, and its significance for the underlying claim.
+The Observatory evaluates evidence using a published methodology, considering source reliability, evidentiary quality and relevance to the underlying claim.
+
+Existing evidence is also subject to recurring provenance review. Where discrepancies are identified, corrections are recorded. Where original attribution cannot be established, the aim is to state that limitation rather than resolve it by speculation.
 
 That reasoning is recorded publicly, alongside the linked evidence and the assessment history, and previous conclusions remain visible even when later evidence changes them. This lets readers examine not only what the Observatory concluded, but why — and not only the current assessment, but how it was reached.`,
   },
