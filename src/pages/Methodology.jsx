@@ -311,7 +311,7 @@ export default function Methodology() {
           <div className="inst-methodology-prose">
             <p>Evidence already admitted to a Frontier Record is subject to recurring provenance review. This is distinct from admitting new evidence or changing an assessment.</p>
             <p>Structured citations and source locators support inspection of the evidence. Their presence does not, by itself, establish independent verification. Legacy evidence may have incomplete or unverifiable provenance.</p>
-            <p>Identified discrepancies are addressed through governed corrections. Where attribution cannot be established, uncertainty is explicitly retained. Earlier assessments remain preserved, with subsequent corrections recorded in the Mutation Log.</p>
+            <p>Confirmed discrepancies are corrected through a governed process, and some corrections may remain pending. Where attribution cannot be established, the Observatory's practice is to state that limitation rather than infer a source. Earlier assessments remain preserved, with subsequent corrections recorded in the Mutation Log.</p>
           </div>
         </div>
       </div>
