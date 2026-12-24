@@ -90,3 +90,21 @@ test("stage correction is not described as a newly observed capability advance",
   }
 });
 
+
+test("stage correction wording survives a later reaffirmation", () => {
+  for (const [id, stage] of [["FR-AM-0004", "VS-03"], ["FR-AM-0005", "VS-04"]]) {
+    const record = ALL_RECORDS.find(r => r.id === id);
+    const history = getAssessmentHistory(record);
+    const current = history.at(-1);
+    assert.equal(current.verificationStage, stage);
+    let index = history.length - 1;
+    while (index > 0 && history[index - 1].verificationStage === stage) index--;
+    const correction = history[index];
+    assert.equal(correction.changeKind, "verification_stage_correction");
+    assert.ok(index < history.length - 1);
+    const row = getRegisterRow(record, `stage-${stage.toLowerCase()}`);
+    assert.equal(row.reason, `Stage corrected to ${stage} on ${correction.date}; existing evidence`);
+    assert.equal(row.sortDate, correction.date);
+    if (id === "FR-AM-0005") assert.equal(correction.date, "2026-11-15");
+  }
+});
