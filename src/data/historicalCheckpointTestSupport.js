@@ -684,7 +684,21 @@ export function withoutCallistoAdmission(record) {
   assert.equal(record.mutationLog[1]?.id, "M-018");
   return { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
 }
+const f313 = JSON.parse(readFileSync(new URL('../../docs/reviews/F3-13-STAGE2-2026-12-24.json', import.meta.url)));
+function withoutF313Pilot(record) {
+  const entry = f313.records.find(item => item.recordId === record.id);
+  if (!entry || !record.mutationLog.some(item => item.id === entry.mutationId)) return record;
+  const restored = structuredClone(record);
+  const instance = restored.instances.find(item => item.id === entry.instanceId);
+  assert.equal(instance.description, entry.current);
+  assert.equal(restored.mutationLog[0]?.id, entry.mutationId);
+  assert.equal(restored.mutationLog[0]?.field, "editorial_correction");
+  instance.description = entry.previous;
+  restored.mutationLog.shift();
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutF313Pilot(record);
   record = withoutCallistoAdmission(record);
   record = withoutD109Completion(record);
   record = withoutD108Completion(record);
