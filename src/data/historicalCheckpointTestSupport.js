@@ -721,7 +721,27 @@ export function withoutIssue415(record) {
   assert.equal(hash(restored), issue415.predecessorHash);
   return restored;
 }
+const issue414 = JSON.parse(readFileSync(new URL('../../docs/reviews/FR-AM-0006-ISSUE-414-2026-12-24.json', import.meta.url)));
+function withoutIssue414(record) {
+  if (record.id !== issue414.recordId || !record.mutationLog.some(m => m.id === "M-034")) return record;
+  const c = issue414.current;
+  assert.deepEqual(record.mutationLog.slice(0,6), c.mutations);
+  assert.deepEqual(record.instances.slice(-2), c.instances);
+  assert.deepEqual(record.assessments.at(-1), c.assessment);
+  const restored = structuredClone(record);
+  assert.deepEqual(restored.instances[0].vectors, c.vectors);
+  assert.equal(restored.mechanisms.find(m => m.id === "RM-001").description, c.RM001);
+  assert.equal(restored.mechanisms.find(m => m.id === "AT-001").description, c.AT001);
+  restored.instances[0].vectors = issue414.previous.vectors;
+  restored.mechanisms.find(m => m.id === "RM-001").description = issue414.previous.RM001;
+  restored.mechanisms.find(m => m.id === "AT-001").description = issue414.previous.AT001;
+  restored.instances = restored.instances.slice(0,-2);
+  restored.assessments = restored.assessments.slice(0,-1);
+  restored.mutationLog = restored.mutationLog.slice(6);
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutIssue414(record);
   record = withoutIssue415(record);
   record = withoutIssue411(record);
   record = withoutF313Pilot(record);
