@@ -109,7 +109,7 @@ The Observatory is built from five connected parts: Frontier Records, Programmes
 
 The Observatory evaluates evidence using a published methodology, considering source reliability, evidentiary quality and relevance to the underlying claim.
 
-Existing evidence is also subject to recurring provenance review. Where discrepancies are identified, corrections are recorded. Where original attribution cannot be established, that limitation is retained rather than resolved by speculation.
+Existing evidence is also subject to recurring provenance review. Where discrepancies are identified, corrections are recorded. Where original attribution cannot be established, the aim is to state that limitation rather than resolve it by speculation.
 
 That reasoning is recorded publicly, alongside the linked evidence and the assessment history, and previous conclusions remain visible even when later evidence changes them. This lets readers examine not only what the Observatory concluded, but why — and not only the current assessment, but how it was reached.`,
   },
