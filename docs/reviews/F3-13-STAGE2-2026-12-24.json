@@ -2,7 +2,7 @@
   "id": "F3-13-STAGE2",
   "date": "2026-12-24",
   "baseline": "b3fd1027d550ebe703ea8029800ed93b7c887eb1",
-  "authority": "Operator approved both exact clarifications; independent acceptance and merge approval pending.",
+  "authority": "Operator approved both exact clarifications. Independent acceptance recorded at 2b321b2. Merge approval pending.",
   "classification": "non-evidential editorial correction",
   "sources": [
     "https://doi.org/10.1056/NEJMoa2505723",
@@ -26,5 +26,5 @@
       "baselineBlob": "ca74f0443310edfc497f6ac7e7425c43d2e8a2e2"
     }
   ],
-  "validation": "Pending CI and visual review; prior source retrieval limitations documented in Stage 1."
+  "validation": "CI #1420 passed at 2b321b2. Desktop and narrow-width display checked by independent review. Source retrieval limitations documented in Stage 1."
 }
