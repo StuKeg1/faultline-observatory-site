@@ -23,7 +23,7 @@
           {
             "citation": "Bolloré, Business Report 2017",
             "url": "https://www.bollore.com/wp-content/uploads/2018/09/bollore_ra_2017_gb_bag-11-juin.pdf",
-            "locator": "pp. 32–33; deployment; LMP battery section for company cycle-life claim"
+            "locator": "p. 30, company cycle-life claim; pp. 32–33, deployment"
           },
           {
             "citation": "A Roadmap for Solid-State Batteries, Advanced Energy Materials (2023)",
@@ -59,13 +59,13 @@
       "date": "2026-12-24",
       "pressureState": "escalating",
       "verificationStage": "VS-03",
-      "summary": "Heated polymer solid-state batteries fall within the unchanged claim's scope. IN-013 establishes production and operational deployment but not simultaneous commercially viable energy density, safety and cycle life. IN-014 independently scrutinises safety in actual commercial systems. ESCALATING remains warranted because industrial and technical progress continues alongside unresolved combined performance and commercial constraints. FRAGMENTING is not warranted: the evidence qualifies a single unchanged conjunction rather than establishing divergent claim trajectories. VS-03 (Audit), medium confidence, is recommended under the July 2026 Legacy VS Assignment Review's evidence-depth distinction: independent technical scrutiny of a material claim dimension rather than company demonstrations or policy certification. Unlike AS-004 and AS-005, the admitted corpus now includes an independent accident investigation of operational systems, with explicit causal and evidential limitations. VS-02 is the strongest alternative because examination occurred at the manufacturer and scrutiny is safety-specific, not a full conjunction audit. VS-05 is not warranted because neither deployment nor the investigation establishes operational satisfaction of the combined thresholds. This is newly admitted historical evidence, not a new 2026 scientific event.",
-      "assessorNote": "Normal Record Review #414, independent scope accepted with revisions and operator authorised draft preparation on 2026-12-24. Medium confidence in VS-03; final issuance subject to merge approval. AS-001–005 preserved."
+      "summary": "Heated polymer solid-state batteries fall within the unchanged claim's scope. IN-013 establishes production and operational deployment but not simultaneous commercially viable energy density, safety and cycle life. IN-014 independently scrutinises safety in actual commercial systems. ESCALATING remains warranted because industrial and technical progress continues alongside unresolved combined performance and commercial constraints. FRAGMENTING is not warranted: the evidence qualifies a single unchanged conjunction rather than establishing divergent claim trajectories. VS-03 (Audit) is assigned with medium confidence under the July 2026 Legacy VS Assignment Review, which requires independent scrutiny of the claim, method, comparison or measurement meaning. IN-014 supplies independent technical scrutiny of a material claim dimension rather than company demonstrations or policy certification. Unlike AS-004 and AS-005, the admitted corpus now includes an independent accident investigation of operational systems, with explicit causal and evidential limitations. VS-02 is the strongest alternative because examination occurred at the manufacturer and scrutiny is safety-specific, not a full conjunction audit. VS-05 is not warranted because neither deployment nor the investigation establishes operational satisfaction of the combined thresholds. This is newly admitted historical evidence, not a new 2026 scientific event.",
+      "assessorNote": "Normal Record Review #414, 2026-12-24. Independently reviewed and ratified by Stuart Kegel. Medium confidence in VS-03. AS-001–005 preserved."
     },
     "vectors": [
       "neutral--laboratory-feasibility-established-commercial-conjunction-not-established"
     ],
-    "RM001": "Manufacturing scale-up gap. Commercial lithium-metal polymer EV deployment establishes industrial manufacture and operation, but not the full commercial energy-density, safety and cycle-life conjunction at sustainable yield and cost. Heating requirements, interface resistance, mechanical stress, dendrite control and manufacturing consistency remain relevant engineering constraints, varying by architecture. Laboratory performance does not automatically transfer to reliable commercial production.",
+    "RM001": "Manufacturing scale-up gap. Solid-state battery performance demonstrated in single-layer laboratory cells does not automatically translate to multi-layer pouch or prismatic cells manufactured at commercial yield and cost. Interface resistance, mechanical stress during cycling, and dendrite formation at the solid electrolyte interface scale nonlinearly with cell size and layer count. This is an engineering scale-up problem rather than a physics problem: the phenomena are understood; the manufacturing solutions are not yet fully developed. The resistance mechanism is standard engineering scale-up challenge — not a fundamental physical obstacle, but a practical barrier that requires iteration across materials, cell design, and manufacturing process simultaneously. Commercial lithium-metal polymer EV deployment (IN-013) shows that industrial manufacture and operation are possible for one heated architecture. It does not establish the full energy-density, safety and cycle-life conjunction at commercial yield and cost.",
     "AT001": "Production EV deployment with solid-state polymer batteries has already occurred. The remaining attractor is independently scrutinised evidence that a production EV meets the full energy-density, safety and cycle-life conjunction at commercially viable manufacturing yield and cost. Toyota's 2027–28 objective remains a monitored company timetable, not proof of delivery. Any resulting state or stage change requires governed reassessment.",
     "mutations": [
       {
@@ -119,7 +119,6 @@
     ]
   },
   "limitations": [
-    "Full July review package not retrieved; canonical overlay and AS-004/005 boundary consulted.",
-    "Daimler recall and Bluebus closure omitted pending official source verification."
+    "Daimler recall omitted: no official source verified. Bluebus discontinuation omitted: Bolloré's 8 September 2026 release describes an envisaged plan and cites market conditions."
   ]
 }
