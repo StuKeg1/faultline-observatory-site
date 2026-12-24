@@ -144,8 +144,8 @@ export function getRegisterRow(record, registerId = "full") {
   let sortDate = stateEnteredDate;
 
   if (register.group === "Stage") {
-    reason = current.changeKind === "verification_stage_correction"
-      ? `Stage corrected to ${current.verificationStage} on ${current.date}; existing evidence`
+    reason = stageRun.assessment.changeKind === "verification_stage_correction"
+      ? `Stage corrected to ${current.verificationStage} on ${stageReachedDate}; existing evidence`
       : `Reached ${current.verificationStage} on ${stageReachedDate}`;
     sortDate = stageReachedDate;
   } else if (register.id === "changed" && latestTransition) {
