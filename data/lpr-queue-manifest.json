@@ -2,15 +2,8 @@
   "schemaVersion": 2,
   "source": "src/data/corpus.js",
   "selectionRule": "never-reviewed, oldest lastProvenanceReview, Record ID",
-  "nextRecordId": "FR-QE-0006",
+  "nextRecordId": "FR-QE-0007",
   "records": [
-    {
-      "id": "FR-QE-0006",
-      "lastProvenanceReview": "2026-11-15",
-      "deferredUntil": null,
-      "attemptCount": 0,
-      "escalated": false
-    },
     {
       "id": "FR-QE-0007",
       "lastProvenanceReview": "2026-11-19",
@@ -224,6 +217,13 @@
     {
       "id": "FR-QE-0005",
       "lastProvenanceReview": "2026-12-24",
+      "deferredUntil": null,
+      "attemptCount": 0,
+      "escalated": false
+    },
+    {
+      "id": "FR-QE-0006",
+      "lastProvenanceReview": "2026-12-25",
       "deferredUntil": null,
       "attemptCount": 0,
       "escalated": false

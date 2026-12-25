@@ -1,0 +1,581 @@
+{
+  "reviewId": "LPR-001-D113",
+  "recordId": "FR-QE-0006",
+  "reviewDate": "2026-12-25",
+  "previousReview": "LPR-001-D81",
+  "baseCommit": "4e6c65e5b8a4093331f7fc679fe6453280478f6c",
+  "status": "PASS AFTER CORRECTION",
+  "instancesAudited": 7,
+  "instancesVerified": 7,
+  "instancesEnriched": 1,
+  "instancesUnverifiable": 0,
+  "instancesUnresolved": 0,
+  "discrepancies": [
+    {
+      "instanceId": "IN-006",
+      "classification": "publication-status correction and provenance enrichment",
+      "previous": "peer review pending",
+      "current": "published in Science on 3 December 2026",
+      "status": "corrected",
+      "approval": "Operator explicitly approved the bounded IN-006 correction and execution, validation, merge and canonical persistence on 2026-12-25."
+    }
+  ],
+  "recordReviewCandidates": [],
+  "provenanceOutcome": "pass_after_correction",
+  "provenanceRepairStatus": "completed",
+  "predecessorHash": "e676ab690f85b5ca39fca0ba61d730f6786c88221aa7b910f0971d054263b75f",
+  "currentRecordHash": "4fea5a3acf76f74803897b6e59e9622384a362e077e15b4b435652c789aed5a0",
+  "previousReviewFields": {
+    "lastProvenanceReview": "2026-11-15",
+    "provenanceReviewId": "LPR-001-D81",
+    "provenanceOutcome": "verified",
+    "provenanceRepairStatus": "not_required"
+  },
+  "mutationId": "M-018",
+  "mutationHash": "ee7974b491b0014e0ef9bcda83f0f4e6fea2c00f71ed100bcafff67739e06c43",
+  "correction": {
+    "instanceId": "IN-006",
+    "previousDescription": "A 107-qubit superconducting surface-code processor demonstrates composed logical Clifford operations — lattice-surgery merge/split, patch expansion and shrinkage, and logical CNOT, Hadamard, and phase gates — with multi-round syndrome extraction and neural-network decoding, without post-selection. This advances the fault-tolerant substrate but does not demonstrate a practically useful quantum algorithm beyond classical simulation: the demonstrated set is Clifford-only, the codes are distance-three, and the work supplies no target problem. No independent replication yet; peer review pending.",
+    "currentDescription": "A 107-qubit superconducting surface-code processor demonstrates composed logical Clifford operations — lattice-surgery merge/split, patch expansion and shrinkage, and logical CNOT, Hadamard, and phase gates — with multi-round syndrome extraction and neural-network decoding, without post-selection. This advances the fault-tolerant substrate but does not demonstrate a practically useful quantum algorithm beyond classical simulation: the demonstrated set is Clifford-only, the codes are distance-three, and the work supplies no target problem. No independent replication identified; published in Science on 3 December 2026.",
+    "previousSources": [
+      {
+        "citation": "Lin, W. et al. Surface code logical operations on a superconducting quantum processor. arXiv:2607.01473 (2026).",
+        "url": "https://arxiv.org/abs/2607.01473",
+        "doi": "10.48550/arXiv.2607.01473",
+        "locator": "Abstract; submitted 1 July 2026"
+      }
+    ],
+    "currentSources": [
+      {
+        "citation": "Lin, W. et al. Surface code logical operations on a superconducting quantum processor. arXiv:2607.01473 (2026).",
+        "url": "https://arxiv.org/abs/2607.01473",
+        "doi": "10.48550/arXiv.2607.01473",
+        "locator": "Abstract; submitted 1 July 2026"
+      },
+      {
+        "citation": "Lin, W. et al. Surface-code logical operations on a superconducting quantum processor. Science 394, 1115–1120 (2026).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43131372/",
+        "doi": "10.1126/science.aek2102",
+        "locator": "Published abstract and bibliographic record; published 3 December 2026"
+      }
+    ],
+    "previousClaimFingerprint": "ed3c51bd0e4c1a1ad34c246dbb193deb3d3d66b02154e681ff439e16e1de4cd1",
+    "currentClaimFingerprint": "444f5d7c3ac68929993116f930ab0f1700d374a77df93d8078a8c496932a9922"
+  },
+  "sources": [
+    {
+      "instanceId": "IN-001",
+      "sourceId": "10.1109/SFCS.1994.365700",
+      "sourceUrl": "https://ieeexplore.ieee.org/document/365700",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "FOCS 1994; author-expanded 1995/1996 manuscript; SIAM 1997",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and SIAM abstract, polynomial steps in input size",
+      "inspectedMaterial": "Author abstract and SIAM abstract, polynomial steps in input size",
+      "verifiedFinding": "Theoretical polynomial-time factoring and discrete logarithms, not hardware utility.",
+      "claimFingerprint": "8a01e14944f9482f643642bab6a82e7316f1ddeca4baed8eccd1aa9086d8c713",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "FOCS 1994; author-expanded 1995/1996 manuscript; SIAM 1997",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Original conference PDF not inspected."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Original conference PDF not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/quant-ph/9508027",
+          "outcome": "author abstract indexed",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://epubs.siam.org/doi/10.1137/S0097539795293172",
+          "outcome": "published abstract indexed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Foundational quantum algorithms establish that sufficiently capable quantum computers can offer asymptotic speedups for specified computational problems. Shor's 1994 algorithm gives polynomial-time quantum algorithms for integer factorisation and discrete logarithms; Grover's 1996 algorithm gives a quadratic query-complexity improvement for unstructured search; and Harrow, Hassidim and Lloyd's 2009 algorithm gives an exponential improvement in system size for preparing a state proportional to the solution of a sparse, well-conditioned linear system under restrictive input, conditioning and output assumptions. These are theoretical algorithmic results, not demonstrations of practical utility on fault-tolerant hardware, and their real-world advantage depends on end-to-end resource and data-access costs."
+    },
+    {
+      "instanceId": "IN-001",
+      "sourceId": "10.1145/237814.237866",
+      "sourceUrl": "https://dl.acm.org/doi/10.1145/237814.237866",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "STOC 1996 author manuscript",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract, O(sqrt(N)) search",
+      "inspectedMaterial": "Author abstract, O(sqrt(N)) search",
+      "verifiedFinding": "Quadratic query complexity improvement for unstructured search.",
+      "claimFingerprint": "8a01e14944f9482f643642bab6a82e7316f1ddeca4baed8eccd1aa9086d8c713",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "STOC 1996 author manuscript",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Original ACM full text not inspected."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Original ACM full text not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/quant-ph/9605043",
+          "outcome": "author abstract indexed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Foundational quantum algorithms establish that sufficiently capable quantum computers can offer asymptotic speedups for specified computational problems. Shor's 1994 algorithm gives polynomial-time quantum algorithms for integer factorisation and discrete logarithms; Grover's 1996 algorithm gives a quadratic query-complexity improvement for unstructured search; and Harrow, Hassidim and Lloyd's 2009 algorithm gives an exponential improvement in system size for preparing a state proportional to the solution of a sparse, well-conditioned linear system under restrictive input, conditioning and output assumptions. These are theoretical algorithmic results, not demonstrations of practical utility on fault-tolerant hardware, and their real-world advantage depends on end-to-end resource and data-access costs."
+    },
+    {
+      "instanceId": "IN-001",
+      "sourceId": "10.1103/PhysRevLett.103.150502",
+      "sourceUrl": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.103.150502",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "2008 author manuscript; 2009 PRL citation",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and assumptions; state output corroborated by Childs et al.",
+      "inspectedMaterial": "Author abstract and assumptions; state output corroborated by Childs et al.",
+      "verifiedFinding": "Sparse well-conditioned linear systems, poly(log N, condition number) for expectation-value task; not full classical output.",
+      "claimFingerprint": "8a01e14944f9482f643642bab6a82e7316f1ddeca4baed8eccd1aa9086d8c713",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "2008 author manuscript; 2009 PRL citation",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Publisher full text not inspected."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Publisher full text not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/0811.3171",
+          "outcome": "author abstract indexed",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/1511.02306",
+          "outcome": "state-output qualification corroborated",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Foundational quantum algorithms establish that sufficiently capable quantum computers can offer asymptotic speedups for specified computational problems. Shor's 1994 algorithm gives polynomial-time quantum algorithms for integer factorisation and discrete logarithms; Grover's 1996 algorithm gives a quadratic query-complexity improvement for unstructured search; and Harrow, Hassidim and Lloyd's 2009 algorithm gives an exponential improvement in system size for preparing a state proportional to the solution of a sparse, well-conditioned linear system under restrictive input, conditioning and output assumptions. These are theoretical algorithmic results, not demonstrations of practical utility on fault-tolerant hardware, and their real-world advantage depends on end-to-end resource and data-access costs."
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "10.1038/s41586-023-06096-3",
+      "sourceUrl": "https://www.nature.com/articles/s41586-023-06096-3",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "Nature 618 (2023)",
+      "verificationDepth": "abstract",
+      "locator": "Publisher abstract",
+      "inspectedMaterial": "Publisher abstract",
+      "verifiedFinding": "Noisy 127-qubit processor; beyond brute force and tested classical approximations, not all classical methods.",
+      "claimFingerprint": "61e62fec3414d9023521777a737abde3b6afb63efb24ba9c60e9c63e30391878",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "Nature 618 (2023)",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Abstract-level verification."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Abstract-level verification.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41586-023-06096-3",
+          "outcome": "publisher abstract retrieved in search result",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Kim et al. report accurate expectation values from a noisy 127-qubit superconducting processor at circuit volumes beyond brute-force classical computation and in regimes where the particular classical approximations tested in the paper break down. The result was presented as evidence for pre-fault-tolerant quantum utility, not as a general proof that classical simulation could not match the calculation. Subsequent tensor-network work, including Tindall et al., reproduced the relevant regime classically with greater accuracy, demonstrating that the classical comparison boundary was not settled by the original experiment. This evidence is contextual to the present fault-tolerant claim: it shows why 'beyond classical simulation' must be tested against evolving best classical methods."
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "https://arxiv.org/abs/2306.14887",
+      "sourceUrl": "https://arxiv.org/abs/2306.14887",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "arXiv v3; PRX Quantum 5, 010308 (2024)",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and publication/version history",
+      "inspectedMaterial": "Author abstract and publication/version history",
+      "verifiedFinding": "Tensor-network simulation more accurate and precise for the IBM experiment; no general class-wide simulation conclusion.",
+      "claimFingerprint": "61e62fec3414d9023521777a737abde3b6afb63efb24ba9c60e9c63e30391878",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "arXiv v3; PRX Quantum 5, 010308 (2024)",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Existing preprint reference retained."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Existing preprint reference retained.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2306.14887",
+          "outcome": "abstract and v3 metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Kim et al. report accurate expectation values from a noisy 127-qubit superconducting processor at circuit volumes beyond brute-force classical computation and in regimes where the particular classical approximations tested in the paper break down. The result was presented as evidence for pre-fault-tolerant quantum utility, not as a general proof that classical simulation could not match the calculation. Subsequent tensor-network work, including Tindall et al., reproduced the relevant regime classically with greater accuracy, demonstrating that the classical comparison boundary was not settled by the original experiment. This evidence is contextual to the present fault-tolerant claim: it shows why 'beyond classical simulation' must be tested against evolving best classical methods."
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "10.1038/s41586-024-08449-y",
+      "sourceUrl": "https://www.nature.com/articles/s41586-024-08449-y",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "Nature 638 (2025), online 9 Dec 2024; 2026 correction",
+      "verificationDepth": "partial_text",
+      "locator": "Publisher abstract/main text; author correction",
+      "inspectedMaterial": "Publisher abstract/main text; author correction",
+      "verifiedFinding": "Below-threshold memory suppression with increasing distance. Correction to Fig. 3a repetition-code labels does not change bounded claim.",
+      "claimFingerprint": "d5be243d00aa58c28153e6250b2cbaf6c906326afd2180a116f12ecaf1a46039",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "Nature 638 (2025), online 9 Dec 2024; 2026 correction",
+        "correctionRetractionCheck": "2026 author correction checked; figure labels only.",
+        "limitations": "Not a generic logical-gate rate or useful algorithm."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Not a generic logical-gate rate or useful algorithm.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41586-024-08449-y",
+          "outcome": "publisher text indexed",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/2408.13687",
+          "outcome": "author abstract indexed",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://www.nature.com/articles/s41586-026-10559-8",
+          "outcome": "correction text indexed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Error-correction results tracked in FR-QE-0003 and FR-QE-0004 demonstrate material progress in the substrate required for fault-tolerant computation. Google's Willow work demonstrates below-threshold surface-code memories with logical error suppression as code distance increases, while Microsoft and Quantinuum reported four logical qubits with substantial circuit-level error suppression on trapped-ion hardware in 2024. These results do not establish a generic logical error rate below 10^-4 per gate, do not justify a general hundreds-to-thousands-of-gates executable-depth threshold, and do not demonstrate a practically useful fault-tolerant algorithm beyond classical simulation. They support the engineering path while leaving this record's application threshold unsatisfied."
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "https://www.quantinuum.com/press-releases/quantinuum-and-microsoft-announce-new-era-in-quantum-computing-with-breakthrough-demonstration-of-reliable-qubits",
+      "sourceUrl": "https://www.quantinuum.com/press-releases/quantinuum-and-microsoft-announce-new-era-in-quantum-computing-with-breakthrough-demonstration-of-reliable-qubits",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "Quantinuum and Microsoft 3 April 2024",
+      "verificationDepth": "partial_text",
+      "locator": "Institutional announcements, Microsoft technical explanation",
+      "inspectedMaterial": "Institutional announcements, Microsoft technical explanation",
+      "verifiedFinding": "Four logical qubits with reported circuit suppression; run rejection/error correction, not universal logical gate error rate.",
+      "claimFingerprint": "d5be243d00aa58c28153e6250b2cbaf6c906326afd2180a116f12ecaf1a46039",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "Quantinuum and Microsoft 3 April 2024",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Institutional report, not independent replication."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Institutional report, not independent replication.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://www.quantinuum.com/press-releases/quantinuum-and-microsoft-announce-new-era-in-quantum-computing-with-breakthrough-demonstration-of-reliable-qubits",
+          "outcome": "company announcement indexed",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://quantum.microsoft.com/en-us/insights/blogs/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing",
+          "outcome": "technical explanation indexed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Error-correction results tracked in FR-QE-0003 and FR-QE-0004 demonstrate material progress in the substrate required for fault-tolerant computation. Google's Willow work demonstrates below-threshold surface-code memories with logical error suppression as code distance increases, while Microsoft and Quantinuum reported four logical qubits with substantial circuit-level error suppression on trapped-ion hardware in 2024. These results do not establish a generic logical error rate below 10^-4 per gate, do not justify a general hundreds-to-thousands-of-gates executable-depth threshold, and do not demonstrate a practically useful fault-tolerant algorithm beyond classical simulation. They support the engineering path while leaving this record's application threshold unsatisfied."
+    },
+    {
+      "instanceId": "IN-004",
+      "sourceId": "10.1103/PRXQuantum.2.030305",
+      "sourceUrl": "https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.030305",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "arXiv:2011.03494v3; PRX Quantum 2, 030305 (2021)",
+      "verificationDepth": "partial_text",
+      "locator": "Tables III/IV and sections I.2, IV.3, V; abstract",
+      "inspectedMaterial": "Tables III/IV and sections I.2, IV.3, V; abstract",
+      "verifiedFinding": "Reiher active space: 2142 logical qubits and 5.3e9 Toffoli gates in resource table; approximately four million physical qubits and days in surface-code implementation with 0.1% physical gate error and 1 microsecond cycle. Layout-specific count differs (6.7e9 Toffolis); not a universal threshold.",
+      "claimFingerprint": "6150af9238680f954bbcead471c9584cb8adb7eae610cb717d82665b4abd451e",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "arXiv:2011.03494v3; PRX Quantum 2, 030305 (2021)",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Different implementation accounting retained as explicit limitation; record describes a representative calculation and implementation."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Different implementation accounting retained as explicit limitation; record describes a representative calculation and implementation.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.2.030305",
+          "outcome": "unavailable",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/abs/2011.03494",
+          "outcome": "abstract and metadata opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/html/2011.03494v3",
+          "outcome": "tables and implementation discussion inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "pdf_open",
+          "url": "https://arxiv.org/pdf/2011.03494",
+          "outcome": "Table IV inspected",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Lee et al. provide a concrete fault-tolerant resource estimate for quantum simulation of the FeMoco active space using tensor hypercontraction. Their 2020 preprint, published in 2021, estimates 2,142 logical qubits and approximately 5.3×10^9 Toffoli gates for a representative calculation; under a specified surface-code architecture and physical-error assumptions, the analysis gives a representative implementation using roughly four million physical qubits and a runtime of days. The result is an architecture- and algorithm-dependent resource estimate, not a generic 1,000–4,000-logical-qubit threshold, and 10^-3 is a physical-error assumption rather than a claimed logical-gate error requirement. It nevertheless quantifies the large gap between small-scale logical demonstrations and a prominent candidate application."
+    },
+    {
+      "instanceId": "IN-005",
+      "sourceId": "10.1038/s41586-023-06096-3",
+      "sourceUrl": "https://www.nature.com/articles/s41586-023-06096-3",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "Nature 618 (2023)",
+      "verificationDepth": "abstract",
+      "locator": "Publisher abstract, classical comparison",
+      "inspectedMaterial": "Publisher abstract, classical comparison",
+      "verifiedFinding": "Same IBM experiment as IN-002; original comparison bounded to tested methods.",
+      "claimFingerprint": "28c951f9304f748c46c6e118d2a516c642ec0920f0b23e9ea611f394cb688d47",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "Nature 618 (2023)",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Shared source, not a second quantum experiment."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Shared source, not a second quantum experiment.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41586-023-06096-3",
+          "outcome": "publisher abstract indexed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "The classical comparison boundary relevant to quantum utility can move materially after a quantum result is published. The 2023 IBM kicked-Ising experiment provides a directly documented example: the original work identified a regime beyond brute-force computation and beyond the classical approximations it tested, while subsequent tensor-network work reproduced the relevant calculations classically with improved accuracy. This does not establish that every proposed chemistry or materials target will become classically tractable. It establishes the narrower resistance mechanism needed by this record: any future useful-quantum claim must be evaluated against the best classical method available at the time of comparison."
+    },
+    {
+      "instanceId": "IN-005",
+      "sourceId": "https://arxiv.org/abs/2306.14887",
+      "sourceUrl": "https://arxiv.org/abs/2306.14887",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "arXiv v3; PRX Quantum 5, 010308 (2024)",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and version history",
+      "inspectedMaterial": "Author abstract and version history",
+      "verifiedFinding": "Same Tindall classical result as IN-002; stronger comparator does not establish universal tractability.",
+      "claimFingerprint": "28c951f9304f748c46c6e118d2a516c642ec0920f0b23e9ea611f394cb688d47",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "arXiv v3; PRX Quantum 5, 010308 (2024)",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Shared source, not independent of IN-002."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Shared source, not independent of IN-002.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2306.14887",
+          "outcome": "abstract and publication metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "The classical comparison boundary relevant to quantum utility can move materially after a quantum result is published. The 2023 IBM kicked-Ising experiment provides a directly documented example: the original work identified a regime beyond brute-force computation and beyond the classical approximations it tested, while subsequent tensor-network work reproduced the relevant calculations classically with improved accuracy. This does not establish that every proposed chemistry or materials target will become classically tractable. It establishes the narrower resistance mechanism needed by this record: any future useful-quantum claim must be evaluated against the best classical method available at the time of comparison."
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "10.48550/arXiv.2607.01473",
+      "sourceUrl": "https://arxiv.org/abs/2607.01473",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "arXiv:2607.01473v1",
+      "verificationDepth": "abstract",
+      "locator": "Author abstract and submission date",
+      "inspectedMaterial": "Author abstract and submission date",
+      "verifiedFinding": "107-qubit processor, patch operations, Clifford generators, distance three and no postselection; published journal abstract matches.",
+      "claimFingerprint": "444f5d7c3ac68929993116f930ab0f1700d374a77df93d8078a8c496932a9922",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "arXiv:2607.01473v1",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Preprint retained as historical source; no independent replication located in bounded search."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Preprint retained as historical source; no independent replication located in bounded search.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2607.01473",
+          "outcome": "author abstract and version indexed",
+          "error": null
+        }
+      ],
+      "comparedDescription": "A 107-qubit superconducting surface-code processor demonstrates composed logical Clifford operations — lattice-surgery merge/split, patch expansion and shrinkage, and logical CNOT, Hadamard, and phase gates — with multi-round syndrome extraction and neural-network decoding, without post-selection. This advances the fault-tolerant substrate but does not demonstrate a practically useful quantum algorithm beyond classical simulation: the demonstrated set is Clifford-only, the codes are distance-three, and the work supplies no target problem. No independent replication identified; published in Science on 3 December 2026."
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "10.1126/science.aek2102",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/43131372/",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "Science 394(6828), 1115–1120, 3 Dec 2026",
+      "verificationDepth": "abstract",
+      "locator": "PubMed published abstract and bibliographic metadata",
+      "inspectedMaterial": "PubMed published abstract and bibliographic metadata",
+      "verifiedFinding": "Publication status changed; experimental description materially agrees with preprint abstract.",
+      "claimFingerprint": "444f5d7c3ac68929993116f930ab0f1700d374a77df93d8078a8c496932a9922",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "Science 394(6828), 1115–1120, 3 Dec 2026",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Journal full text not retrieved; no claim of independent replication."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Journal full text not retrieved; no claim of independent replication.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://doi.org/10.1126/science.aek2102",
+          "outcome": "unavailable",
+          "error": "DOI resolver not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43131372/",
+          "outcome": "published abstract and metadata opened",
+          "error": null
+        }
+      ],
+      "comparedDescription": "A 107-qubit superconducting surface-code processor demonstrates composed logical Clifford operations — lattice-surgery merge/split, patch expansion and shrinkage, and logical CNOT, Hadamard, and phase gates — with multi-round syndrome extraction and neural-network decoding, without post-selection. This advances the fault-tolerant substrate but does not demonstrate a practically useful quantum algorithm beyond classical simulation: the demonstrated set is Clifford-only, the codes are distance-three, and the work supplies no target problem. No independent replication identified; published in Science on 3 December 2026."
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "10.48550/arXiv.2609.12146",
+      "sourceUrl": "https://arxiv.org/abs/2609.12146",
+      "reviewer": "ChatGPT",
+      "verificationDate": "2026-12-25",
+      "sourceVersion": "arXiv:2609.12146v1, submitted 10 Sep 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Abstract, Figure 2, challenge problem discussion, appendix Table II and Eq. 83",
+      "inspectedMaterial": "Abstract, Figure 2, challenge problem discussion, appendix Table II and Eq. 83",
+      "verifiedFinding": "Up to eight Steane-encoded logical qubits on Helios-1; FeMoco 76-orbital estimate 1459 logical data qubits, 9.99e8 Toffolis, target 3.4e8 QUOPS; measured score gap approximately five orders; model-dependent conversion.",
+      "claimFingerprint": "8bb9f1e9e0d39c591757e7ca6e4a105ab8ade1925a0d6f3c8000942205e1a1a4",
+      "metadataCheck": {
+        "date": "2026-12-25",
+        "status": "partial",
+        "observedMetadata": "arXiv:2609.12146v1, submitted 10 Sep 2026",
+        "correctionRetractionCheck": "No exhaustive correction/retraction assurance; bounded source and metadata review.",
+        "limitations": "Preprint, no later publication identified in bounded search; not practical utility."
+      },
+      "accessibility": "Adequate bounded evidence retrieved; retrieval routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Preprint, no later publication identified in bounded search; not practical utility.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-25",
+          "route": "stored_link",
+          "url": "https://arxiv.org/abs/2609.12146",
+          "outcome": "abstract and version history opened",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "alternate_open",
+          "url": "https://arxiv.org/html/2609.12146v1",
+          "outcome": "unavailable",
+          "error": "URL not accessible via web retrieval"
+        },
+        {
+          "date": "2026-12-25",
+          "route": "pdf_open",
+          "url": "https://arxiv.org/pdf/2609.12146",
+          "outcome": "main text, Fig. 2 and appendix inspected",
+          "error": null
+        },
+        {
+          "date": "2026-12-25",
+          "route": "browser",
+          "url": "https://arxiv.org/abs/2609.12146",
+          "outcome": "live abstract and submission history inspected",
+          "error": null
+        }
+      ],
+      "comparedDescription": "Proctor et al. introduce QUOPS, a cross-platform system-level benchmark of the largest computationally relevant universal circuits a processor can execute successfully and their execution rate. The authors measure QUOPS on physical processors from Quantinuum, Google and IBM and on a simple fault-tolerant logical processor using up to eight [[7,1,3]]-encoded logical qubits on Quantinuum Helios-1. Translating recognised challenge workloads into the same benchmark, they estimate a FeMoco workload at 1,459 logical qubits and approximately 10^9 Toffoli gates, corresponding to about 3.4×10^8 QUOPS, while present measured circuit-size capability remains about five orders of magnitude below utility-scale targets. The result is supportive as a quantified system-level map of the remaining utility gap, not a demonstration of practical quantum advantage. Challenge-workload conversions and future fault-tolerant projections depend on architecture, compilation and gate-decomposition assumptions, and the work is a preprint pending peer review."
+    }
+  ],
+  "notes": "All seven scientific representations supported. One authorised publication-status correction and one journal citation enrichment; no scientific admission or current assessment changes. Full-text access varied; absence of independent replication is bounded, not exhaustive. Queue proceeds only after canonical main verification."
+}
