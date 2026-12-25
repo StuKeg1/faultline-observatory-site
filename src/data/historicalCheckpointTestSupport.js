@@ -740,7 +740,31 @@ function withoutIssue414(record) {
   restored.mutationLog = restored.mutationLog.slice(6);
   return restored;
 }
+// D113: reverse only the operator-approved IN-006 publication-status correction
+// and governed marker when reconstructing frozen historical checkpoints.
+const d113 = JSON.parse(readFileSync(new URL('../../docs/reviews/LPR-001-D113-FR-QE-0006-2026-12-25.json', import.meta.url)));
+function withoutD113(record) {
+  if (record.id !== d113.recordId || !record.mutationLog.some(m => m.id === d113.mutationId)) return record;
+  assert.equal(record.provenanceReviewId, d113.reviewId);
+  assert.equal(record.lastProvenanceReview, d113.reviewDate);
+  assert.equal(record.provenanceOutcome, d113.provenanceOutcome);
+  assert.equal(record.provenanceRepairStatus, d113.provenanceRepairStatus);
+  assert.equal(record.mutationLog[0]?.id, d113.mutationId);
+  assert.equal(hash(record.mutationLog[0]), d113.mutationHash);
+  assert.equal(hash(record), d113.currentRecordHash, "FR-QE-0006: D113 current record mismatch");
+  const restored = structuredClone(record);
+  const instance = restored.instances.find(i => i.id === d113.correction.instanceId);
+  assert.equal(instance.description, d113.correction.currentDescription);
+  assert.deepEqual(instance.sources, d113.correction.currentSources);
+  instance.description = d113.correction.previousDescription;
+  instance.sources = d113.correction.previousSources;
+  Object.assign(restored, d113.previousReviewFields);
+  restored.mutationLog.shift();
+  assert.equal(hash(restored), d113.predecessorHash, "FR-QE-0006: D113 predecessor mismatch");
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutD113(record);
   record = withoutIssue414(record);
   record = withoutIssue415(record);
   record = withoutIssue411(record);
