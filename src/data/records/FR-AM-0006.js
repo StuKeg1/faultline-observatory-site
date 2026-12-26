@@ -318,7 +318,7 @@ export const FR_AM_0006 = {
   ],
 
   mutationLog: [
-    {"id":"M-035","date":"2026-12-26","field":"instance_appended","from":"IN-014","to":"IN-015","note":"Post-Scout flag 2026-12-26-03: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Decision ledger: https://docs.google.com/document/d/1nASADwt-z7Az8cJWZNeqxYhlXQVG9cst3Eaf9nKWWh8/edit."},
+    {"id":"M-035","date":"2026-12-26","field":"instance_appended","from":"IN-014","to":"IN-015","note":"Post-Scout flag 2026-12-26-03: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2026-12-26-APPROVED-INSTANCES.json."},
     {"id":"M-034","date":"2026-12-24","field":"assessment_issued","from":"AS-005 / ESCALATING / VS-02","to":"AS-006 / ESCALATING / VS-03","note":"Normal Record Review #414. Append reassessment; medium confidence. Receipt: docs/reviews/FR-AM-0006-ISSUE-414-2026-12-24.json."},
     {"id":"M-033","date":"2026-12-24","field":"editorial_correction","from":"AT-001: future deployment framing","to":"AT-001: full conjunction remains open","note":"Normal Record Review #414. Reconcile attractor. Receipt: docs/reviews/FR-AM-0006-ISSUE-414-2026-12-24.json."},
     {"id":"M-032","date":"2026-12-24","field":"editorial_correction","from":"RM-001: prior scale-up framing","to":"RM-001: past deployment acknowledged","note":"Normal Record Review #414. Reconcile manufacturing gap. Receipt: docs/reviews/FR-AM-0006-ISSUE-414-2026-12-24.json."},
