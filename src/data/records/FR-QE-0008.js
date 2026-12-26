@@ -248,6 +248,23 @@ export const FR_QE_0008 = {
         }
       ]
     },
+    {
+      "id": "IN-017",
+      "qualifiedEvent": "Native three-qubit gates in modelled erasure-aware quantum memories",
+      "description": "Zheng, Yu and Gao model native three-qubit Rydberg gates against matched two-qubit gates in planar and cluster-state memories. Per-gate fault thresholds rise by 35–44% in the tested models, while the two native pulses studied show no clear intrinsic logical advantage. Below-threshold performance depends on relative gate quality, circuit architecture, auxiliary faults and elapsed cycle time. This is a modelling constraint on logical-memory design, not measured hardware scaling, an empirical break-even result or application-scale validation.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-24",
+      "sources": [
+        {
+          "citation": "Zheng, J., Yu, L.-J. and Gao, C. (2026), Logical performance of erasure-aware quantum memories with a native three-qubit Rydberg gate, arXiv:2612.40682v1.",
+          "url": "https://arxiv.org/html/2612.40682v1",
+          "doi": "10.48550/arXiv.2612.40682",
+          "locator": "Abstract; Sections IV–VI, per-gate thresholds, subthreshold comparisons and cycle-time caveat."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -351,6 +368,14 @@ export const FR_QE_0008 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-029",
+      "date": "2026-12-26",
+      "field": "instance_appended",
+      "from": "IN-016",
+      "to": "IN-017",
+      "note": "Post-Scout flag 2026-12-26-01: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Decision ledger: https://docs.google.com/document/d/1nASADwt-z7Az8cJWZNeqxYhlXQVG9cst3Eaf9nKWWh8/edit."
+    },
     {"id":"M-028","date":"2026-12-24","field":"editorial_correction","from":"IN-004 previous disclosure wording","to":"IN-004 clarified disclosure wording","note":"Operator-approved F3-13 Stage 2 bounded editorial pilot; no new evidence, reassessment or LPR marker change. Exact prior and revised wording: docs/reviews/F3-13-STAGE2-2026-12-24.json."},
     {
       "id": "M-027",
