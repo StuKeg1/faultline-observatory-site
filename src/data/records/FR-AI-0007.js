@@ -424,6 +424,23 @@ export const FR_AI_0007 = {
         }
       ]
     },
+    {
+      "id": "IN-027",
+      "qualifiedEvent": "LabAtlas separates simulated protocol execution from obtaining required observations",
+      "description": "Fu et al. evaluate eight agents on 45 supplied experimental protocols in simulation, with one trial per agent per protocol. Among 81 trials meeting every object-handling and apparatus-control criterion on protocols requiring observations, 24 (29.6%) missed at least one required observation. This shows a bounded gap between executing operations and obtaining the evidence needed to answer the supplied question. The benchmark does not establish run-to-run reliability, transfer to physical laboratories, autonomous question selection or independently validated novel discovery.",
+      "vectors": [
+        "CONTESTING"
+      ],
+      "date": "2026-12-21",
+      "sources": [
+        {
+          "citation": "Fu et al. (2026), Measuring progress in embodied AI for autonomous scientific experimentation, arXiv:2612.35038v1.",
+          "url": "https://arxiv.org/html/2612.35038v1",
+          "doi": "10.48550/arXiv.2612.35038",
+          "locator": "Sections 2.6, 3 and 3.2, Figure 7 and Section 5 limitations."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -518,6 +535,14 @@ export const FR_AI_0007 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-042",
+      "date": "2026-12-26",
+      "field": "instance_appended",
+      "from": "IN-026",
+      "to": "IN-027",
+      "note": "Post-Scout flag 2026-12-26-02: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2026-12-26-APPROVED-INSTANCES.json."
+    },
     {
       "id": "M-041",
       "date": "2026-12-18",

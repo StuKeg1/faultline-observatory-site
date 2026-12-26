@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-26",
+  "cycle": "26 December 2026",
+  "authority": {
+    "operator": "Stuart",
+    "instruction": "Authorised.",
+    "scope": "Implementation of the three approved INSTANCE decisions"
+  },
+  "reviewedBase": "81b9a3e29f06dc3643d345a8316e008e7f4305ab",
+  "decisions": [
+    {
+      "flag": "01",
+      "record": "FR-QE-0008",
+      "decision": "INSTANCE",
+      "instance": "IN-017",
+      "mutation": "M-029",
+      "source": "arXiv:2612.40682v1",
+      "qualification": "Bounded logical-memory modelling. No measured hardware scaling."
+    },
+    {
+      "flag": "02",
+      "record": "FR-AI-0007",
+      "decision": "INSTANCE",
+      "instance": "IN-027",
+      "mutation": "M-042",
+      "source": "arXiv:2612.35038v1",
+      "qualification": "Bounded simulated-experiment evidence on observation validity under supplied protocols."
+    },
+    {
+      "flag": "03",
+      "record": "FR-AM-0006",
+      "decision": "INSTANCE",
+      "instance": "IN-015",
+      "mutation": "M-035",
+      "source": "doi:10.1002/adma.76216",
+      "qualification": "Bounded cold-cell laboratory evidence. Symmetric-cell stability is a separate result and does not establish commercial EV performance."
+    }
+  ],
+  "merge": "NOT AUTHORISED"
+}
