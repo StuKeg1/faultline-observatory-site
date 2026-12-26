@@ -374,7 +374,7 @@ export const FR_QE_0008 = {
       "field": "instance_appended",
       "from": "IN-016",
       "to": "IN-017",
-      "note": "Post-Scout flag 2026-12-26-01: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Decision ledger: https://docs.google.com/document/d/1nASADwt-z7Az8cJWZNeqxYhlXQVG9cst3Eaf9nKWWh8/edit."
+      "note": "Post-Scout flag 2026-12-26-01: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2026-12-26-APPROVED-INSTANCES.json."
     },
     {"id":"M-028","date":"2026-12-24","field":"editorial_correction","from":"IN-004 previous disclosure wording","to":"IN-004 clarified disclosure wording","note":"Operator-approved F3-13 Stage 2 bounded editorial pilot; no new evidence, reassessment or LPR marker change. Exact prior and revised wording: docs/reviews/F3-13-STAGE2-2026-12-24.json."},
     {
