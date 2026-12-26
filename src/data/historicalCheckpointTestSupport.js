@@ -628,8 +628,48 @@ function withoutQe0007Qat272(record) {
 // Rewind only the exact December 19 append, including the authorised assessment.
 // A hash of the full predecessor prevents unreceipted historical edits.
 const decemberScout = JSON.parse(readFileSync(new URL('../../docs/reviews/SCOUT-2026-12-19-CHECKPOINT-HASHES.json', import.meta.url)));
+const december26Scout = {
+  "FR-QE-0008": {
+    "baseline": "e9fcc204c68e0d5a13801c5a64cc7a515754b7b09a728338cf30957d676cb091",
+    "instances": {
+      "IN-017": "7b0a3cb25a05755da379bf8451822b06ad5db0542ddff0e68fe803e6f688d136"
+    },
+    "assessments": {},
+    "mutations": {
+      "M-029": "560956b9920f762f63c43d207bd1b3b05e3e3a8e618467043e6e0b03f684f9d1"
+    }
+  },
+  "FR-AI-0007": {
+    "baseline": "fde36cc5c747e6ecbbe80a1831f085cbbc25a856261568b6d48d0b6529343e06",
+    "instances": {
+      "IN-027": "f71f0e0aa31473d31b4b19887b798235be75eb3965350ed2294c9fe5650f790a"
+    },
+    "assessments": {},
+    "mutations": {
+      "M-042": "0fac4f6f903bccb88b04b70a5117a5ec47ba98210230f269093a05abda44871e"
+    }
+  },
+  "FR-AM-0006": {
+    "baseline": "feaa4659075c9d8d54307cbfa89ada3f164afee58a285b13a4b996fbbc22f6fb",
+    "instances": {
+      "IN-015": "8ddd8a7a25c912ec4a063aa69932d1e701ac0b5c08b1af2228c7b8734e11f8b7"
+    },
+    "assessments": {},
+    "mutations": {
+      "M-035": "af775688b46758f8fa31ce82c8eb102b1c301ddf51c7dc19aca96167aa75b8f3"
+    }
+  }
+};
+
+export function withoutDecember26Scout(record) {
+  return withoutScoutAdmissions(record, december26Scout[record.id]);
+}
+
 export function withoutDecemberScout(record) {
-  const expected = decemberScout.records[record.id];
+  return withoutScoutAdmissions(record, decemberScout.records[record.id]);
+}
+
+function withoutScoutAdmissions(record, expected) {
   if (!expected) return record;
   const instanceIds = Object.keys(expected.instances);
   const assessmentIds = Object.keys(expected.assessments);
@@ -764,6 +804,7 @@ function withoutD113(record) {
   return restored;
 }
 function atReceipt(record) {
+  record = withoutDecember26Scout(record);
   record = withoutD113(record);
   record = withoutIssue414(record);
   record = withoutIssue415(record);
