@@ -636,7 +636,7 @@ const december26Scout = {
     },
     "assessments": {},
     "mutations": {
-      "M-029": "560956b9920f762f63c43d207bd1b3b05e3e3a8e618467043e6e0b03f684f9d1"
+      "M-029": "acccf3ac2e29af64e564f530646a544881e4388d4259dbbf0087f49aa980a45a"
     }
   },
   "FR-AI-0007": {
@@ -646,7 +646,7 @@ const december26Scout = {
     },
     "assessments": {},
     "mutations": {
-      "M-042": "0fac4f6f903bccb88b04b70a5117a5ec47ba98210230f269093a05abda44871e"
+      "M-042": "08354bc3d268292ac911bc4d0db14709d347997388f3a4cd8be44a85e90e7fda"
     }
   },
   "FR-AM-0006": {
@@ -656,7 +656,7 @@ const december26Scout = {
     },
     "assessments": {},
     "mutations": {
-      "M-035": "af775688b46758f8fa31ce82c8eb102b1c301ddf51c7dc19aca96167aa75b8f3"
+      "M-035": "bd61ecec64d0d36f90cf2be4fcb65498d99d29a6aea66b320db40722605880e2"
     }
   }
 };
