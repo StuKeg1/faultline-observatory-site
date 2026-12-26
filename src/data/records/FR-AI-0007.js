@@ -541,7 +541,7 @@ export const FR_AI_0007 = {
       "field": "instance_appended",
       "from": "IN-026",
       "to": "IN-027",
-      "note": "Post-Scout flag 2026-12-26-02: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Decision ledger: https://docs.google.com/document/d/1nASADwt-z7Az8cJWZNeqxYhlXQVG9cst3Eaf9nKWWh8/edit."
+      "note": "Post-Scout flag 2026-12-26-02: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2026-12-26-APPROVED-INSTANCES.json."
     },
     {
       "id": "M-041",
