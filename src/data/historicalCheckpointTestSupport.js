@@ -615,6 +615,13 @@ function withoutNovemberScoutRecovery(record) {
 // Preserve frozen checkpoints by reversing only the exact receipted append.
 function withoutQe0007Qat272(record) {
   if (record.id !== "FR-QE-0007") return record;
+  if (record.mutationLog.some(item => item.id === "M-021")) {
+    assert.deepEqual(record.mutationLog[0], {"id":"M-021","date":"2026-12-27","field":"provenance_enriched","from":"IN-008 describes #264 as the revised 277-T circuit without citing #264","to":"QAT #264 added to IN-008 sources","note":"Provenance enrichment only. The 277-T descriptor is sourced to #264; Nesner's 13 December 2026 comment is the source only for the exclusion of #264 from his #245 submission. IN-008 description, vectors, sourceReference, date and existing sources unchanged. No new evidence or reassessment; FRAGMENTING / VS-03 and AS-001–AS-003 retained."});
+    const instance = record.instances.at(-1);
+    assert.equal(instance.id, "IN-008");
+    assert.deepEqual(instance.sources.at(-1), {"citation":"IBM / University of Chicago et al., Quantum Advantage Tracker #264 (10 November 2026).","url":"https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/264","locator":"Revised circuit: depth 70, 277 T gates, more uniform T-gate distribution, linear rank width 62. Cited for circuit identity only."});
+    record = { ...record, instances: [...record.instances.slice(0, -1), { ...instance, sources: instance.sources.slice(0, -1) }], mutationLog: record.mutationLog.slice(1) };
+  }
   if (!record.instances.some(item => item.id === "IN-008") &&
       !record.mutationLog.some(item => item.id === "M-020")) return record;
   assert.equal(record.instances.at(-1)?.id, "IN-008");
