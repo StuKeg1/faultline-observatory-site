@@ -193,6 +193,11 @@ export const FR_QE_0007 = {
           "citation": "Nesner, author clarification (13 December 2026).",
           "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/272#issuecomment-7673694866",
           "locator": "Explicit exclusion of revised #264."
+        },
+        {
+          "citation": "IBM / University of Chicago et al., Quantum Advantage Tracker #264 (10 November 2026).",
+          "url": "https://github.com/quantum-advantage-tracker/quantum-advantage-tracker.github.io/issues/264",
+          "locator": "Revised circuit: depth 70, 277 T gates, more uniform T-gate distribution, linear rank width 62. Cited for circuit identity only."
         }
       ]
     }
@@ -225,6 +230,7 @@ export const FR_QE_0007 = {
   ],
 
   mutationLog: [
+    {"id":"M-021","date":"2026-12-27","field":"provenance_enriched","from":"IN-008 describes #264 as the revised 277-T circuit without citing #264","to":"QAT #264 added to IN-008 sources","note":"Provenance enrichment only. The 277-T descriptor is sourced to #264; Nesner's 13 December 2026 comment is the source only for the exclusion of #264 from his #245 submission. IN-008 description, vectors, sourceReference, date and existing sources unchanged. No new evidence or reassessment; FRAGMENTING / VS-03 and AS-001–AS-003 retained."},
     {"id":"M-020","date":"2026-12-18","field":"instance_appended","from":"IN-007","to":"IN-008","note":"Operator-approved INSTANCE ONLY (PARTIAL) admission following QAT #272 screen. First-party single RTX 3090 sample generation for #245 with approximate and full-circuit modes distinguished; timing and certification boundaries retained, separate A100 audit excluded from generation timer, revised #264 explicitly outside demonstration. No independent rerun, end-to-end speed claim or practical-relevance conclusion. FRAGMENTING / VS-03, AS-001–AS-003 and provenance markers retained without reassessment. Approval and source qualifications recorded in FIP-001 DECISIONS.md and screening receipt."},
     {"id":"M-019","date":"2026-12-17","field":"instance_appended","from":"IN-006","to":"IN-007","note":"Operator-approved Normal Record Review of the hard-circuit candidate reserved in LPR-001-D19 and D82. PARTIAL admission only: distinguish Martiel v1/#228 from v3/#245, Manabe existing-output probability evaluation from Qiu fresh sampling of #151/#245, timing uncertainty and the revised #264 circuit outside Qiu's demonstrated methods. No blanket classical-intractability or practical-relevance conclusion. FRAGMENTING / VS-03 and AS-001–AS-003 retained without reassessment; all historical evidence and LPR markers preserved. Approval and source qualifications recorded in docs/programmes/FIP-001/DECISIONS.md."},
     { id: "M-018", date: "2026-11-19", field: "provenance_review", from: "LPR-001-D50", to: "LPR-001-D82", note: "Third-cycle bounded Legacy Provenance Review of all six existing instances (IN-001–IN-006). Existing structured citations and DOIs cross-checked against accessible publisher, preprint and institutional source-level material and the prior governed LPR corrections; no new source attribution guessed or evidence admitted. Prior Sycamore time-indexed comparison, photonic sampling application boundary, IBM classical-reproduction caveat, Google RCS versus Willow QEC distinction, small-model simulation limitation and Quantum Echoes scale separation retained. Some complete publisher full texts not independently accessible; no confirmed new material discrepancy in accessible evidence. No provenance enrichment required. The existing IBM/University of Chicago hard-circuit candidate remains reserved for Normal Record Review. FRAGMENTING / VS-03 unchanged; outcome verified / not_required." },
