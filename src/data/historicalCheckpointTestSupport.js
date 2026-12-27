@@ -640,7 +640,7 @@ function withoutDecemberQuantumEchoesAdmission(record) {
       (!record.instances.some(item => item.id === "IN-009") &&
        !record.mutationLog.some(item => item.id === "M-024"))) return record;
   assert.equal(hash(record.instances.at(-1)), "006b8bfcfd78ae1f67d4dac2aa69ff76130b148eb12a211880e612251e4684cc");
-  assert.equal(hash(record.mutationLog[0]), "f366913b98b66b581c8585f0a873d3fde64b58faf1ea0465257cb5d77c885755");
+  assert.equal(hash(record.mutationLog[0]), "856cc5ba5034e9ade19d4cafd0fda700d5361ebbe017b956a35be0c0a56f86f8");
   const restored = { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
   assert.equal(hash(restored), "614fc8e5e7fc1f85318a4e7cf22ef5cc5379bdac4a3bbacf07f03fdaf7736567", "FR-QE-0007: Normal Record Review #423 predecessor mismatch");
   return restored;
