@@ -200,6 +200,28 @@ export const FR_QE_0007 = {
           "locator": "Revised circuit: depth 70, 277 T gates, more uniform T-gate distribution, linear rank width 62. Cited for circuit identity only."
         }
       ]
+    },
+    {
+      "id": "IN-009",
+      "qualifiedEvent": "Classical approximations of Willow’s 65-qubit second-order Quantum Echoes signal",
+      "description": "Two December 2026 preprints report classical approximations of the off-diagonal second-order OTOC measured on Google Willow’s 65-qubit circuits. Bermejo and Cerezo report a standardized-fluctuation SNR of 2.24 against Willow in their nested coherent-core calculation. That configuration has larger absolute error against Willow than other configurations in their comparison. Cárdenas Wuttig et al. compare reduced-register predictions across all 50 circuits. A 30-worldline register reaches the authors’ expected correlation range in a few seconds per circuit on four GPUs; most signals converge by 43 worldlines, with exceptions. The reported timing applies to the 30-worldline approximation. The comparisons challenge the classical cost implied by the original Frontier estimate for reproducing the measured signal at experimental precision. Accuracy against the ideal 65-qubit correlators remains unresolved. The separate molecular-geometry workflow is outside these comparisons.",
+      "vectors": [
+        "contesting--classical-comparator-for-experimental-precision"
+      ],
+      "date": "2026-12-16",
+      "sourceReference": "Bermejo and Cerezo, arXiv:2612.17283; Cárdenas Wuttig et al., arXiv:2612.25068v1.",
+      "sources": [
+        {
+          "citation": "Bermejo and Cerezo. Coherent-core simulation of out-of-time-order correlators. arXiv:2612.17283 (December 2026).",
+          "url": "https://arxiv.org/abs/2612.17283",
+          "locator": "65-qubit off-diagonal second-order OTOCs; standardized fluctuations and absolute errors."
+        },
+        {
+          "citation": "Cárdenas Wuttig et al. Classical simulation of quantum scrambling experiments. arXiv:2612.25068v1 (15 December 2026).",
+          "url": "https://arxiv.org/abs/2612.25068v1",
+          "locator": "Section III A, Figure 2 and Appendix 2: Google 65-qubit circuit coverage, timing, and convergence."
+        }
+      ]
     }
   ],
 
@@ -230,6 +252,7 @@ export const FR_QE_0007 = {
   ],
 
   mutationLog: [
+    {"id":"M-024","date":"2026-12-27","field":"instance_admitted","from":"December Quantum Echoes preprints under Normal Record Review #423","to":"IN-009 admitted as classical-comparator counterevidence","note":"Operator approved. IN-006 keeps the original reported benchmark in its historical context. FRAGMENTING / VS-03 retained."},
     {"id":"M-023","date":"2026-12-27","field":"reference_corrected","from":"IN-006 broad classical-intractability interpretation and noncanonical titles","to":"Method-specific conclusion and canonical preprint titles","note":"Operator-approved D114 bounded correction. Affiliated corroboration retained; no new evidence or reassessment. FRAGMENTING / VS-03 retained."},
     {"id":"M-022","date":"2026-12-27","field":"reference_corrected","from":"IN-002 stronger-than-Sycamore and categorical no-applications wording","to":"Comparator-specific sampling advantage and unestablished practical advantage","note":"Operator-approved D114 bounded correction. Existing vector retained as authorised; stronger-advantage label is a residual legacy wording inconsistency, not a renewed comparative claim. No new evidence or reassessment."},
     {"id":"M-021","date":"2026-12-27","field":"provenance_enriched","from":"IN-008 describes #264 as the revised 277-T circuit without citing #264","to":"QAT #264 added to IN-008 sources","note":"Provenance enrichment only. The 277-T descriptor is sourced to #264; Nesner's 13 December 2026 comment is the source only for the exclusion of #264 from his #245 submission. IN-008 description, vectors, sourceReference, date and existing sources unchanged. No new evidence or reassessment; FRAGMENTING / VS-03 and AS-001–AS-003 retained."},

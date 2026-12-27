@@ -634,7 +634,18 @@ function withoutQe0007Qat272(record) {
 }
 const d114Rewind = JSON.parse(readFileSync(new URL('../../docs/reviews/D114-FR-QE-0007-REWIND-2026-12-27.json', import.meta.url)));
 
-// Reverse the D114 corrections before reversing the earlier QAT admission.
+// Reverse the #423 admission before the D114 and QAT rewinds.
+function withoutDecemberQuantumEchoesAdmission(record) {
+  if (record.id !== "FR-QE-0007" ||
+      (!record.instances.some(item => item.id === "IN-009") &&
+       !record.mutationLog.some(item => item.id === "M-024"))) return record;
+  assert.equal(hash(record.instances.at(-1)), "006b8bfcfd78ae1f67d4dac2aa69ff76130b148eb12a211880e612251e4684cc");
+  assert.equal(hash(record.mutationLog[0]), "f366913b98b66b581c8585f0a873d3fde64b58faf1ea0465257cb5d77c885755");
+  const restored = { ...record, instances: record.instances.slice(0, -1), mutationLog: record.mutationLog.slice(1) };
+  assert.equal(hash(restored), "614fc8e5e7fc1f85318a4e7cf22ef5cc5379bdac4a3bbacf07f03fdaf7736567", "FR-QE-0007: Normal Record Review #423 predecessor mismatch");
+  return restored;
+}
+
 function withoutD114Corrections(record) {
   if (record.id !== d114Rewind.recordId ||
       !record.mutationLog.some(item => d114Rewind.mutationIds.includes(item.id))) return record;
@@ -841,6 +852,7 @@ function atReceipt(record) {
   record = withoutD109Completion(record);
   record = withoutD108Completion(record);
   record = withoutDecemberScout(record);
+  record = withoutDecemberQuantumEchoesAdmission(record);
   record = withoutD114Corrections(record);
   record = withoutQe0007Qat272(record);
   record = withoutNovemberScoutRecovery(record);
