@@ -852,6 +852,13 @@ function atReceipt(record) {
   record = withoutD109Completion(record);
   record = withoutD108Completion(record);
   record = withoutDecemberScout(record);
+  if (record.id === "FR-QE-0007" && record.provenanceReviewId === "LPR-001-D114") {
+    const closure = JSON.parse(readFileSync(new URL("../../docs/reviews/LPR-001-D114-FR-QE-0007-2026-12-27.json", import.meta.url)));
+    assert.equal(hash(record), closure.currentRecordHash, "FR-QE-0007: D114 closure mismatch");
+    assert.equal(record.mutationLog[0]?.id, closure.mutationId);
+    record = { ...record, ...closure.previousReviewFields, mutationLog: record.mutationLog.slice(1) };
+    assert.equal(hash(record), closure.predecessorHash, "FR-QE-0007: D114 closure predecessor mismatch");
+  }
   record = withoutDecemberQuantumEchoesAdmission(record);
   record = withoutD114Corrections(record);
   record = withoutQe0007Qat272(record);

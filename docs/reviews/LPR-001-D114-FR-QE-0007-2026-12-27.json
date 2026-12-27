@@ -1,0 +1,64 @@
+{
+  "reviewId": "LPR-001-D114",
+  "recordId": "FR-QE-0007",
+  "reviewDate": "2026-12-27",
+  "previousReview": "LPR-001-D82",
+  "baseCommit": "bd61720c619588fc923adf7eb43fc5301ddb9a64",
+  "status": "PASS AFTER CORRECTION",
+  "instancesAudited": 8,
+  "instancesUnresolved": 0,
+  "provenanceOutcome": "pass_after_correction",
+  "provenanceRepairStatus": "completed",
+  "predecessorHash": "3fdc823dc6f7aa836f8dbc8a6cebde4e00204efa37c79c83ae1ea540be5b64e5",
+  "currentRecordHash": "9ee8050efc74c752069ba0367dae6b288344859cae85e82a2310b7139d648c29",
+  "previousReviewFields": {
+    "lastProvenanceReview": "2026-11-19",
+    "provenanceReviewId": "LPR-001-D82",
+    "provenanceOutcome": "verified",
+    "provenanceRepairStatus": "not_required"
+  },
+  "mutationId": "M-025",
+  "dispositions": [
+    {
+      "instanceId": "IN-001",
+      "disposition": "Retained",
+      "evidence": "Arute (doi:10.1038/s41586-019-1666-5), abstract; IBM, On quantum supremacy, opening comparison (2.5-day estimate); Pan et al., doi:10.1103/PhysRevLett.129.090502, abstract via PMID 36083655 (reported 15 h on 512 GPUs)."
+    },
+    {
+      "instanceId": "IN-002",
+      "disposition": "Corrected",
+      "evidence": "PR #422, M-022; Zhong and Madsen comparators. Legacy stronger-advantage vector retained as authorised; it does not renew the comparative claim."
+    },
+    {
+      "instanceId": "IN-003",
+      "disposition": "Retained",
+      "evidence": "Kim, doi:10.1038/s41586-023-06096-3, abstract and classical-comparison discussion; Tindall, arXiv:2306.14887, abstract. The original approximation boundary and subsequent tensor-network comparison are distinct."
+    },
+    {
+      "instanceId": "IN-004",
+      "disposition": "Retained",
+      "evidence": "Morvan, arXiv:2304.11119, abstract (67 qubits, 32 cycles); Google, Meet Willow, RCS benchmark section (company estimate); Nature doi:10.1038/s41586-024-08449-y, abstract (separate surface-code work)."
+    },
+    {
+      "instanceId": "IN-005",
+      "disposition": "Retained",
+      "evidence": "Mi arXiv:2107.13571 abstract; Kandala arXiv:1704.05018v2 abstract; Yamamoto doi:10.1103/PhysRevResearch.4.033110 abstract. Supports the bounded demonstrations."
+    },
+    {
+      "instanceId": "IN-006",
+      "disposition": "Corrected",
+      "evidence": "PR #422, M-023. AS-002 says Bermejo further supports the classical-intractability component; M-023 narrows current IN-006 to the method-specific conclusion. Historical wording preserved."
+    },
+    {
+      "instanceId": "IN-007",
+      "disposition": "Retained",
+      "evidence": "Manabe arXiv:2608.13110v2 §5.2 and Table 1, retrieved via unversioned arXiv PDF after versioned HTML/PDF and mirror attempts failed. PDF front matter confirms v2. #228: 37 min 16 s measured for 2,051 published outputs on 32 eight-H100 nodes; 10.6 min projected for 583 contractions. Qiu arXiv:2611.32757v1 §VI, Table I and §IX (PDF mirror): #151 fresh sampling 1,265 s including scheduling, startup and scoring; #245 fresh sampling 864 s excluding queue, startup and separate verification, comparable to 870 s within uncertainty; #264 beyond demonstrated methods."
+    },
+    {
+      "instanceId": "IN-008",
+      "disposition": "Corrected",
+      "evidence": "PR #421, M-021 and QAT #272 screen addendum; direct QAT #264 citation supports circuit identity. Source-fidelity check preserves the audit and timing qualifications."
+    }
+  ],
+  "subsequentReview": "IN-009 / M-024 from Normal Record Review #423 and PR #424 sits outside the original D114 scope and is included in the pinned predecessor."
+}

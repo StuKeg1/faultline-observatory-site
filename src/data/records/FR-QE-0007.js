@@ -12,10 +12,10 @@
 export const FR_QE_0007 = {
   id: "FR-QE-0007",
   programme: "PROG-QE",
-  lastProvenanceReview: "2026-11-19",
-  provenanceReviewId: "LPR-001-D82",
-  provenanceOutcome: "verified",
-  provenanceRepairStatus: "not_required",
+  lastProvenanceReview: "2026-12-27",
+  provenanceReviewId: "LPR-001-D114",
+  provenanceOutcome: "pass_after_correction",
+  provenanceRepairStatus: "completed",
 
   claim: {
     statement: "A quantum computer has achieved quantum advantage on a practically relevant problem.",
@@ -252,6 +252,7 @@ export const FR_QE_0007 = {
   ],
 
   mutationLog: [
+    {"id":"M-025","date":"2026-12-27","field":"provenance_review","from":"LPR-001-D82","to":"LPR-001-D114","note":"Legacy provenance review passed after the bounded corrections in PRs #421 and #422. FRAGMENTING / VS-03 retained. IN-009 was admitted separately through Normal Record Review #423."},
     {"id":"M-024","date":"2026-12-27","field":"instance_appended","from":"December Quantum Echoes preprints under Normal Record Review #423","to":"IN-009 admitted as classical-comparator counterevidence","note":"Operator approved. IN-006 keeps the original reported benchmark in its historical context. FRAGMENTING / VS-03 retained."},
     {"id":"M-023","date":"2026-12-27","field":"reference_corrected","from":"IN-006 broad classical-intractability interpretation and noncanonical titles","to":"Method-specific conclusion and canonical preprint titles","note":"Operator-approved D114 bounded correction. Affiliated corroboration retained; no new evidence or reassessment. FRAGMENTING / VS-03 retained."},
     {"id":"M-022","date":"2026-12-27","field":"reference_corrected","from":"IN-002 stronger-than-Sycamore and categorical no-applications wording","to":"Comparator-specific sampling advantage and unestablished practical advantage","note":"Operator-approved D114 bounded correction. Existing vector retained as authorised; stronger-advantage label is a residual legacy wording inconsistency, not a renewed comparative claim. No new evidence or reassessment."},
