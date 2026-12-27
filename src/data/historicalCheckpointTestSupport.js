@@ -632,6 +632,26 @@ function withoutQe0007Qat272(record) {
   assert.equal(hash(restored), "23b2ecc9d02d5ba73d0d7fc871de507290cd7f00714edb5b1dd0dd7f62be672d", "FR-QE-0007: QAT #272 predecessor mismatch");
   return restored;
 }
+const d114Rewind = JSON.parse(readFileSync(new URL('../../docs/reviews/D114-FR-QE-0007-REWIND-2026-12-27.json', import.meta.url)));
+
+// Reverse the D114 corrections before reversing the earlier QAT admission.
+function withoutD114Corrections(record) {
+  if (record.id !== d114Rewind.recordId ||
+      !record.mutationLog.some(item => d114Rewind.mutationIds.includes(item.id))) return record;
+
+  assert.equal(hash(record), d114Rewind.currentRecordHash, 'FR-QE-0007: D114 content mismatch');
+  const restored = structuredClone(record);
+  const mutations = restored.mutationLog.splice(0, d114Rewind.mutationIds.length);
+  assert.deepEqual(mutations.map(item => item.id), d114Rewind.mutationIds);
+  for (const { id, fields } of d114Rewind.changes) {
+    const instance = restored.instances.find(item => item.id === id);
+    assert.ok(instance, `FR-QE-0007: D114 instance ${id} is missing`);
+    Object.assign(instance, fields);
+  }
+  assert.equal(hash(restored), d114Rewind.predecessorHash, 'FR-QE-0007: D114 predecessor mismatch');
+  return restored;
+}
+
 // Rewind only the exact December 19 append, including the authorised assessment.
 // A hash of the full predecessor prevents unreceipted historical edits.
 const decemberScout = JSON.parse(readFileSync(new URL('../../docs/reviews/SCOUT-2026-12-19-CHECKPOINT-HASHES.json', import.meta.url)));
@@ -821,6 +841,7 @@ function atReceipt(record) {
   record = withoutD109Completion(record);
   record = withoutD108Completion(record);
   record = withoutDecemberScout(record);
+  record = withoutD114Corrections(record);
   record = withoutQe0007Qat272(record);
   record = withoutNovemberScoutRecovery(record);
   record = withoutQe0004HeavyHexRecovery(record);
