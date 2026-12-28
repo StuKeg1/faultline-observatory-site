@@ -890,9 +890,14 @@ const d115FollowUp = d115.amendments.find(a => a.checkpoint).checkpoint;
 export function withoutD115FollowUp(record) {
   return record.id === d115.recordId ? withoutRevision(record, d115FollowUp) : record;
 }
+// Issue #431: reverse only the exact IN-005 wording and source revision.
+const issue431 = JSON.parse(readFileSync(new URL('../../docs/reviews/FR-AM-0006-ISSUE-431-2026-12-28.json', import.meta.url)));
+export function withoutIssue431(record) {
+  return record.id === issue431.recordId ? withoutRevision(record, issue431.checkpoint) : record;
+}
 // Every FR-AM-0006 change made after IN-016, newest first.
 export function withoutChangesAfterIssue427(record) {
-  return withoutD115FollowUp(record);
+  return withoutD115FollowUp(withoutIssue431(record));
 }
 function atReceipt(record) {
   record = withoutChangesAfterIssue427(record);
