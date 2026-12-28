@@ -337,5 +337,1382 @@
       "url": "https://toyotatimes.jp/en/toyota_news/toyota_technology_day/003.html",
       "bearing": "IN-004, IN-006 and AT-001. Not admitted under LPR-001."
     }
+  ],
+  "sources": [
+    {
+      "instanceId": "IN-001",
+      "sourceId": "10.3390/ma12233892",
+      "sourceUrl": "https://doi.org/10.3390/ma12233892",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Materials 12 (2019), 3892",
+      "verificationDepth": "partial_text",
+      "locator": "Polymer, sulfide and oxide electrolyte sections",
+      "inspectedMaterial": "PMC full text, first 100,000 characters",
+      "verifiedFinding": "Reviews polymer, sulfide and oxide solid electrolytes and their differing conductivity, stability, processing, interface and dendrite limitations.",
+      "claimFingerprint": "99930f2fcf9e4339f9a38435a0de94595a937a09735af0e0118ecd7fc61cc0e5",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Building Better Batteries in the Solid State: A Review; Mauger, Julien, Paolella, Armand, Zaghib; Materials 12(23), 3892; 25 November 2019",
+        "correctionRetractionCheck": "No notice seen in the inspected part; page truncated. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Remainder of the review not inspected."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Remainder of the review not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "shell",
+          "url": "https://api.crossref.org/works/10.3390/ma12233892",
+          "outcome": "Failed",
+          "error": "Refused by workspace network settings"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.3390/ma12233892",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Mauger 2019 review title",
+          "outcome": "PMC copy and bibliographic record found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6926585",
+          "outcome": "First 100,000 of 380,317 characters extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "https://www.sec.gov/Archives/edgar/data/1811414/000119312520312743/d789193dex992.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1811414/000119312520312743/d789193dex992.htm",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Form 8-K, 8 December 2020, Exhibit 99.2",
+      "verificationDepth": "partial_text",
+      "locator": "Cycle Life slide",
+      "inspectedMaterial": "Cycle-life slide findings; Form 8-K and Exhibit 99.1 also checked",
+      "verifiedFinding": "Reports more than 80% energy retention at 800+ cycles, still on test, for single-layer prototypes at 1C/1C and 30 °C. The Form 8-K and Exhibit 99.1 also give 800 cycles.",
+      "claimFingerprint": "83ecf053edc32db08021873cf1d4e97b21307d86b0e0418f7988dcb4d5b1f275",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape presentation dated December 2020",
+        "correctionRetractionCheck": "A later deck updates the cycle count. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 1 April 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 1 April 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "QuantumScape December 2020 cycle data",
+          "outcome": "Form 8-K and Exhibit 99.1 found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312520312743/d789193dex991.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312520312743/d789193dex992.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312520312743/d789193d8k.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "https://www.quantumscape.com/wp-content/uploads/2021/10/Data-Launch-Updated-Post-Presentation-20210107-2.pdf",
+      "sourceUrl": "https://www.quantumscape.com/wp-content/uploads/2021/10/Data-Launch-Updated-Post-Presentation-20210107-2.pdf",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Deck updated 7 January 2021",
+      "verificationDepth": "partial_text",
+      "locator": "Slide 20, Battery Life",
+      "inspectedMaterial": "Slide 20 findings",
+      "verifiedFinding": "Reports more than 80% energy retention over 1,000+ cycles in single-layer cells. The slide is marked as updated on 7 January 2021.",
+      "claimFingerprint": "83ecf053edc32db08021873cf1d4e97b21307d86b0e0418f7988dcb4d5b1f275",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape data-launch deck, updated 7 January 2021",
+        "correctionRetractionCheck": "Not applicable to a company presentation; no later update searched for. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "QuantumScape December 2020 cycle data",
+          "outcome": "Updated deck found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "pdf_open",
+          "url": "https://www.quantumscape.com/wp-content/uploads/2021/10/Data-Launch-Updated-Post-Presentation-20210107-2.pdf",
+          "outcome": "Slide content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "https://www.quantumscape.com/press-release/quantumscape-releases-third-party-test-results/",
+      "sourceUrl": "https://www.quantumscape.com/press-release/quantumscape-releases-third-party-test-results/",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Press release, 27 October 2021",
+      "verificationDepth": "partial_text",
+      "locator": "Test summary",
+      "inspectedMaterial": "Test summary findings",
+      "verifiedFinding": "Mobile Power Solutions tested three single-layer cells for over 800 cycles at 1C, 25 °C, 100% depth of discharge and 3.4 atm, with energy retention above 80%.",
+      "claimFingerprint": "83ecf053edc32db08021873cf1d4e97b21307d86b0e0418f7988dcb4d5b1f275",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape Releases Third-Party Test Results, 27 October 2021",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Underlying laboratory report not inspected."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Underlying laboratory report not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.quantumscape.com/press-release/quantumscape-releases-third-party-test-results/",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "sourceId": "https://www.sec.gov/Archives/edgar/data/1811414/000119312521331451/d266113dex991.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1811414/000119312521331451/d266113dex991.htm",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "SEC exhibit, 16 November 2021",
+      "verificationDepth": "partial_text",
+      "locator": "10-layer cell results",
+      "inspectedMaterial": "Release findings",
+      "verifiedFinding": "Company reports 800 cycles for a 10-layer cell with energy retention above 80%. It does not state who performed the testing.",
+      "claimFingerprint": "83ecf053edc32db08021873cf1d4e97b21307d86b0e0418f7988dcb4d5b1f275",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape Achieves Final 2021 Goal Ahead of Schedule, 16 November 2021",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 1 April 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 1 April 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "shell",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312521331451/d266113dex991.htm",
+          "outcome": "Failed",
+          "error": "Refused by workspace network settings"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312521331451/d266113dex991.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "https://global.toyota/en/detail/19313569/",
+      "sourceUrl": "https://global.toyota/en/detail/19313569/",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Speech, 25 October 2017",
+      "verificationDepth": "partial_text",
+      "locator": "Solid-state battery passage",
+      "inspectedMaterial": "Solid-state battery passage findings",
+      "verifiedFinding": "States an aim to commercialise solid-state battery technology in the early 2020s. The statement concerns the technology, not a named vehicle.",
+      "claimFingerprint": "51fc489f99bb60d8e8e10782021f5e6f4d834e7660a9b4c349f06ab3456c6bd6",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Executive Vice President Leroy's Speech at the 2017 Tokyo Motor Show",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "shell",
+          "url": "https://global.toyota/en/detail/19313569/",
+          "outcome": "Failed",
+          "error": "Refused by workspace network settings"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/en/detail/19313569/",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "https://global.toyota/pages/news/images/2021/09/battery/battery_03_en.pdf",
+      "sourceUrl": "https://global.toyota/pages/news/images/2021/09/battery/battery_03_en.pdf",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Briefing notes, 7 September 2021",
+      "verificationDepth": "partial_text",
+      "locator": "Q&A on solid-state batteries",
+      "inspectedMaterial": "Q&A findings",
+      "verifiedFinding": "Toyota's CTO confirms the first-half-of-the-2020s target is unchanged and describes HEVs as the fastest route to customers.",
+      "claimFingerprint": "51fc489f99bb60d8e8e10782021f5e6f4d834e7660a9b4c349f06ab3456c6bd6",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Media Briefing on Batteries and Carbon Neutrality, 7 September 2021",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 24 December 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 24 December 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/pages/news/images/2021/09/battery/battery_03_en.pdf",
+          "outcome": "PDF content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "https://global.toyota/en/newsroom/corporate/39330500.html",
+      "sourceUrl": "https://global.toyota/en/newsroom/corporate/39330500.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Newsroom page, 13 June 2023",
+      "verificationDepth": "partial_text",
+      "locator": "All-solid-state battery section",
+      "inspectedMaterial": "All-solid-state battery section findings",
+      "verifiedFinding": "Targets commercialisation in 2027–28.",
+      "claimFingerprint": "51fc489f99bb60d8e8e10782021f5e6f4d834e7660a9b4c349f06ab3456c6bd6",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Electrified Technologies - Batteries, Fundamental technologies to innovate BEV, 13 June 2023",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 25 December 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 25 December 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/en/newsroom/corporate/39330500.html",
+          "outcome": "Page content extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/en/newsroom/corporate/39330500.html",
+          "outcome": "Reopened for exact range and durability wording",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "https://www.quantumscape.com/news/powerco-and-quantumscape-announce-landmark-agreement-to-industrialize-solid-state-batteries",
+      "sourceUrl": "https://www.quantumscape.com/news/powerco-and-quantumscape-announce-landmark-agreement-to-industrialize-solid-state-batteries",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Press release, 11 July 2024",
+      "verificationDepth": "partial_text",
+      "locator": "Licence terms and joint-venture statement",
+      "inspectedMaterial": "Agreement findings",
+      "verifiedFinding": "The PowerCo licence supersedes the earlier Volkswagen–QuantumScape manufacturing joint venture.",
+      "claimFingerprint": "51fc489f99bb60d8e8e10782021f5e6f4d834e7660a9b4c349f06ab3456c6bd6",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "PowerCo and QuantumScape Announce Landmark Agreement to Industrialize Solid-State Batteries, 11 July 2024",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.quantumscape.com/news/powerco-and-quantumscape-announce-landmark-agreement-to-industrialize-solid-state-batteries",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "sourceId": "https://www.sec.gov/Archives/edgar/data/1844862/000119312521190525/d124653dex993.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1844862/000119312521190525/d124653dex993.htm",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "SEC Exhibit 99.3, June 2021",
+      "verificationDepth": "partial_text",
+      "locator": "Slides 24 and 40",
+      "inspectedMaterial": "Business-model slide findings",
+      "verifiedFinding": "Solid Power planned to license cell designs and manufacturing IP to Tier-1 cell makers and to manufacture electrolyte materials.",
+      "claimFingerprint": "51fc489f99bb60d8e8e10782021f5e6f4d834e7660a9b4c349f06ab3456c6bd6",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "A New Breed of Battery Investor Presentation, June 2021",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 1 April 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 1 April 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1844862/000119312521190525/d124653dex993.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "sourceId": "https://global.toyota/en/newsroom/corporate/39330500.html",
+      "sourceUrl": "https://global.toyota/en/newsroom/corporate/39330500.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Newsroom page, 13 June 2023",
+      "verificationDepth": "partial_text",
+      "locator": "All-solid-state and performance battery sections",
+      "inspectedMaterial": "Range, charging, durability and commercialisation findings",
+      "verifiedFinding": "Gives a 20% range improvement over the performance battery, itself up to 1,000 km, charging in 10 minutes or less, a claimed durability breakthrough, a mass-production method in development and a 2027–28 target. It does not state 1,200 km.",
+      "claimFingerprint": "f493cd229e2e365a138256411c1ac3f1b7f657cc60f06d391dcfac3d44834d3d",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Electrified Technologies - Batteries, Fundamental technologies to innovate BEV, 13 June 2023",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 25 December 2026. The 1,200 km figure is derived."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 25 December 2026. The 1,200 km figure is derived.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/en/newsroom/corporate/39330500.html",
+          "outcome": "Page content extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/en/newsroom/corporate/39330500.html",
+          "outcome": "Reopened for exact range and durability wording",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "sourceId": "https://newsroom.toyota.eu/toyota-previews-expanded-dedicated-bev-line-up-and-advanced-battery-technologies/",
+      "sourceUrl": "https://newsroom.toyota.eu/toyota-previews-expanded-dedicated-bev-line-up-and-advanced-battery-technologies/",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Press release, 4 December 2023",
+      "verificationDepth": "partial_text",
+      "locator": "Solid-state battery section",
+      "inspectedMaterial": "Solid-state battery section findings",
+      "verifiedFinding": "Expects market introduction in 2027–28 and aims for a 10–80% charge in 10 minutes. It gives no solid-state range figure.",
+      "claimFingerprint": "f493cd229e2e365a138256411c1ac3f1b7f657cc60f06d391dcfac3d44834d3d",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Toyota previews expanded dedicated BEV line-up and advanced battery technologies, 4 December 2023",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://newsroom.toyota.eu/toyota-previews-expanded-dedicated-bev-line-up-and-advanced-battery-technologies/",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "https://global.toyota/en/newsroom/corporate/41100223.html",
+      "sourceUrl": "https://global.toyota/en/newsroom/corporate/41100223.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Newsroom release, 6 September 2024",
+      "verificationDepth": "partial_text",
+      "locator": "METI certification",
+      "inspectedMaterial": "Certification findings",
+      "verifiedFinding": "METI certified development and production plans that include all-solid-state batteries, under the Supply Assurance Plan for Batteries.",
+      "claimFingerprint": "b6d904a8305ddd79b71f8f02ade69c23b88886fcd42eb59552eb0ca515234e97",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Toyota's Next-Generation BEV Battery Development and Production Plan Certified by METI, 6 September 2024",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 27 December 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 27 December 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://global.toyota/en/newsroom/corporate/41100223.html",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "https://www.smm.co.jp/en/news/release/2025/10/002036.html",
+      "sourceUrl": "https://www.smm.co.jp/en/news/release/2025/10/002036.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Release page, 8 October 2025",
+      "verificationDepth": "partial_text",
+      "locator": "Joint development agreement",
+      "inspectedMaterial": "Release page findings",
+      "verifiedFinding": "Announces a joint development agreement for mass production of cathode materials for all-solid-state batteries. The page itself does not state the 2027–28 aim.",
+      "claimFingerprint": "b6d904a8305ddd79b71f8f02ade69c23b88886fcd42eb59552eb0ca515234e97",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Sumitomo Metal Mining and Toyota Collaborate on Mass Production of Cathode Materials for All-Solid-State Batteries, 8 October 2025",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Linked PDF not opened."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Linked PDF not opened.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.smm.co.jp/en/news/release/2025/10/002036.html",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "sourceId": "https://global.toyota/en/newsroom/corporate/43380876.html",
+      "sourceUrl": "https://global.toyota/en/newsroom/corporate/43380876.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Newsroom release, 8 October 2025",
+      "verificationDepth": "partial_text",
+      "locator": "Market-launch aim",
+      "inspectedMaterial": "Release findings",
+      "verifiedFinding": "Toyota aims for a market launch of BEVs with all-solid-state batteries in 2027–28.",
+      "claimFingerprint": "b6d904a8305ddd79b71f8f02ade69c23b88886fcd42eb59552eb0ca515234e97",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Joint release with Sumitomo Metal Mining, 8 October 2025",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 28 December 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 28 December 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Toyota Sumitomo Metal Mining October 2025 release",
+          "outcome": "Toyota newsroom copy found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://global.toyota/en/newsroom/corporate/43380876.html",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Form 10-Q, quarter ended 30 June 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Product development, commercialisation and risk disclosures",
+      "inspectedMaterial": "Findings from sections covering the 338,905-character filing",
+      "verifiedFinding": "No revenue from principal business activities. Further improvement is needed in quality, consistency, reliability, throughput, safety and cost. The July 2026 PowerCo amendment ties payments to milestones.",
+      "claimFingerprint": "82e15fe2232a528a21edd74800f95381b98993c5abea6d2351bafbd90564cc93",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape Form 10-Q, quarter ended 30 June 2026",
+        "correctionRetractionCheck": "No amendment checked for. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 25 July 2026. The 90% uptime figure was not found here; it is in the shareholder letter."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 25 July 2026. The 90% uptime figure was not found here; it is in the shareholder letter.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+          "outcome": "Characters 0–100,000 extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+          "outcome": "Characters 100,000–200,000 extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+          "outcome": "Characters 200,000–300,000 extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+          "outcome": "Characters 300,000 to end extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526316073/qs-20260630.htm",
+          "outcome": "Characters 98,000–198,000 extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312381/qs-20260716.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312381/qs-20260716.htm",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Form 8-K, event dated 16 July 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Items 1.01 and 1.02",
+      "inspectedMaterial": "Items 1.01 and 1.02 findings",
+      "verifiedFinding": "Replaces cost reimbursement with milestone payments, with cell delivery and validation expected over the next two years.",
+      "claimFingerprint": "82e15fe2232a528a21edd74800f95381b98993c5abea6d2351bafbd90564cc93",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape Form 8-K, event 16 July 2026, signed 22 July 2026",
+        "correctionRetractionCheck": "No amendment checked for. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 22 July 2026."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 22 July 2026.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312381/qs-20260716.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-007",
+      "sourceId": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312423/qs-ex99_1.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312423/qs-ex99_1.htm",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Shareholder letter, Q2 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Eagle Line Update",
+      "inspectedMaterial": "Eagle Line Update findings",
+      "verifiedFinding": "Reports a highly automated pilot line, ramping cell volumes, customer sample shipments and core-tool uptime above 90%, with process stability and control still being improved.",
+      "claimFingerprint": "82e15fe2232a528a21edd74800f95381b98993c5abea6d2351bafbd90564cc93",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "QuantumScape shareholder letter, quarter ended 30 June 2026",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 22 July 2026. Company-reported."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 22 July 2026. Company-reported.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312423/qs-ex99_1.htm",
+          "outcome": "Page content extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526312423/qs-ex99_1.htm",
+          "outcome": "Reopened for line-status wording",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-008",
+      "sourceId": "10.1038/s41560-026-02172-w",
+      "sourceUrl": "https://www.nature.com/articles/s41560-026-02172-w",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Nature Energy 11(12), 1747–1757; published online 23 November 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Abstract, main text full-cell passages, Fig. 7",
+      "inspectedMaterial": "Relevant passages and Fig. 7 read directly in a browser from Europe PMC PMC13881618",
+      "verifiedFinding": "Voiding onset rose from 0.2 to 2 mA/cm² at 2 MPa and 30 °C. The contoured full cell ran 50 cycles at 6 mA/cm² discharge and 0.5 mA/cm² charge at 2 MPa and 60 °C; the flat cell failed on its second charge.",
+      "claimFingerprint": "dcbf44bc467a36a341af23133928684be67cf9730a2b16602e02494f4d4be529",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "PMID 43213813; PMCID PMC13881618; DOI 10.1038/s41560-026-02172-w",
+        "correctionRetractionCheck": "No notice in the Europe PMC record or the inspected text. Not an exhaustive correction or retraction check.",
+        "limitations": "Supplementary files and unrelated sections not inspected. Publisher page unavailable. The 50-cycle count is read from Fig. 7."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Supplementary files and unrelated sections not inspected. Publisher page unavailable. The 50-cycle count is read from Fig. 7.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41560-026-02172-w",
+          "outcome": "Failed",
+          "error": "robots.txt could not be read"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Zhang et al. contouring paper",
+          "outcome": "PubMed and publisher records found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41560-026-02172-w",
+          "outcome": "Failed",
+          "error": "robots.txt could not be read"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43213813",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://www.nature.com/articles/s41560-026-02172-w",
+          "outcome": "Failed",
+          "error": "HTTP 503 from Springer Nature"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "outcome": "Abstract and bibliographic record retrieved by DOI query",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://techxplore.com/news/2026-12-egg-interface-solid-state-batteries.html",
+          "outcome": "Failed",
+          "error": "Client error"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13881618/fullTextXML",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13881618/fullTextXML",
+          "outcome": "Failed on second attempt",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://europepmc.org/articles/PMC13881618",
+          "outcome": "Full text opened; relevant passages read",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://europepmc.org/article/view/PMC13881618/figure/Fig7/version/1",
+          "outcome": "Fig. 7 read",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-008",
+      "sourceId": "10.26434/chemrxiv.15004316/v1",
+      "sourceUrl": "https://doi.org/10.26434/chemrxiv.15004316/v1",
+      "reviewer": "Claude",
+      "verificationDate": null,
+      "sourceVersion": null,
+      "verificationDepth": "none",
+      "locator": null,
+      "inspectedMaterial": "No source text inspected",
+      "verifiedFinding": null,
+      "claimFingerprint": "dcbf44bc467a36a341af23133928684be67cf9730a2b16602e02494f4d4be529",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "unconfirmed",
+        "observedMetadata": null,
+        "correctionRetractionCheck": "Not established",
+        "limitations": "Cited preprint page not reached."
+      },
+      "accessibility": "Not reached; routes recorded.",
+      "disposition": "unresolved",
+      "limitations": "The statement that the June 2026 preprint already reported the voiding threshold was not verified in D115. A ResearchGate profile in search results lists a June 2026 preprint with this title, which is not evidence of its content.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.26434/chemrxiv.15004316/v1",
+          "outcome": "Failed",
+          "error": "Blocked by the fetch tool: doi.org redirect"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Contouring preprint ChemRxiv 15004316",
+          "outcome": "ChemRxiv page not found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-009",
+      "sourceId": "10.1038/s41467-026-79379-8",
+      "sourceUrl": "https://www.nature.com/articles/s41467-026-79379-8",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Nature Communications 17, 11793; 25 November 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Abstract, Fig. 4 results, Methods",
+      "inspectedMaterial": "Abstract, plus findings from the first 100,000 of 120,404 characters of the Europe PMC full text",
+      "verifiedFinding": "80.3% capacity retained after 100 cycles at 0.5C and 1 MPa. Standard active loading is 1.8 mg/cm² and the composite electrode was cold-pressed at 375 MPa.",
+      "claimFingerprint": "1ac964facf6bd1367325f70aef05915e3c3ccd14683ce9759dafdebbcaac2fef",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "PMID 43086268; PMCID PMC13809179; DOI 10.1038/s41467-026-79379-8",
+        "correctionRetractionCheck": "No notice in the Europe PMC record. Not an exhaustive correction or retraction check.",
+        "limitations": "Full text read as extracted findings; abstract read directly. The source does not state which loading Fig. 4 used."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Full text read as extracted findings; abstract read directly. The source does not state which loading Fig. 4 used.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "shell",
+          "url": "https://www.nature.com/articles/s41467-026-79379-8",
+          "outcome": "Failed",
+          "error": "Refused by workspace network settings"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.nature.com/articles/s41467-026-79379-8",
+          "outcome": "Failed",
+          "error": "robots.txt could not be read"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Chen et al. TAQ low-pressure paper",
+          "outcome": "Publisher and PubMed records found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43086268/",
+          "outcome": "Failed",
+          "error": "Page returned no article content"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "outcome": "Abstract and bibliographic record retrieved by DOI query",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.researchgate.net/publication/418347543_Low-pressure_operation_of_all-solid-state_batteries_enabled_by_an_organic_electrode",
+          "outcome": "Failed",
+          "error": "Client error"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809179/fullTextXML",
+          "outcome": "First 100,000 of 120,404 characters extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-009",
+      "sourceId": "10.26434/chemrxiv-2025-0fvvk",
+      "sourceUrl": "https://doi.org/10.26434/chemrxiv-2025-0fvvk",
+      "reviewer": "Claude",
+      "verificationDate": null,
+      "sourceVersion": null,
+      "verificationDepth": "none",
+      "locator": null,
+      "inspectedMaterial": "No source text inspected",
+      "verifiedFinding": null,
+      "claimFingerprint": "1ac964facf6bd1367325f70aef05915e3c3ccd14683ce9759dafdebbcaac2fef",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "unconfirmed",
+        "observedMetadata": null,
+        "correctionRetractionCheck": "Not established",
+        "limitations": "Cited preprint page not reached."
+      },
+      "accessibility": "Not reached; routes recorded.",
+      "disposition": "unresolved",
+      "limitations": "The statement that the November 2025 preprint already reported the headline result was not verified in D115. Search results listed a work with this title on ResearchGate, and an American Chemical Society abstract with nearly the same title that reports the 80.3% result. Neither is the cited preprint.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.26434/chemrxiv-2025-0fvvk",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Low-Hardness Creep-Prone Electrodes ChemRxiv 2025-0fvvk",
+          "outcome": "ChemRxiv page not found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-010",
+      "sourceId": "10.1038/s41563-026-02813-1",
+      "sourceUrl": "https://doi.org/10.1038/s41563-026-02813-1",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Nature Materials, published online 20 November 2026",
+      "verificationDepth": "abstract",
+      "locator": "Abstract",
+      "inspectedMaterial": "Abstract read directly from the Europe PMC record",
+      "verifiedFinding": "Areal capacity near 15 mAh/cm², sulfur utilisation above 90% at 15–25 MPa, 82.1% retention over 500 cycles at 1C, a lithium-metal anode test at 10 MPa and a projected pouch-cell energy density above 500 Wh/kg.",
+      "claimFingerprint": "f2b7cba8b587dd94c9d343f65473b138cb534d16fec4af9ab452072d318e5274",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "PMID 43064792; DOI 10.1038/s41563-026-02813-1",
+        "correctionRetractionCheck": "No notice in the Europe PMC record. Not an exhaustive correction or retraction check.",
+        "limitations": "Full text not inspected. The provisional-patent disclosure and Fig. 3–4 source-data descriptions cited in the record were not re-verified in D115."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Full text not inspected. The provisional-patent disclosure and Fig. 3–4 source-data descriptions cited in the record were not re-verified in D115.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.1038/s41563-026-02813-1",
+          "outcome": "Failed",
+          "error": "Blocked by the fetch tool: doi.org redirect"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Cho et al. lithium-sulfur paper",
+          "outcome": "Publisher and PubMed records found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43064792/",
+          "outcome": "Failed",
+          "error": "Client error"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "outcome": "Abstract and bibliographic record retrieved by DOI query",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-011",
+      "sourceId": "10.1038/s41467-026-79393-w",
+      "sourceUrl": "https://doi.org/10.1038/s41467-026-79393-w",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Nature Communications 17, 12503; 7 November 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Full-cell results for Fig. 6d–f; battery fabrication methods",
+      "inspectedMaterial": "Relevant passages read directly in a browser from Europe PMC PMC13881840",
+      "verifiedFinding": "73.4% retention after 150 cycles at 2.4 mAh/cm² and about 0.3 MPa in CR2032 cells at 25 ± 1 °C. The bare-electrolyte cell failed within 10 cycles in a separate 1.4 mAh/cm², 0.3C test. Pressing reached 500 MPa. More than five cells were tested per key configuration.",
+      "claimFingerprint": "741ec04d55e8c4ae4c11e8a1b033c888f4f899879774378ed71238fcd38ce1f1",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "PMID 43206391; PMCID PMC13881840; DOI 10.1038/s41467-026-79393-w",
+        "correctionRetractionCheck": "No notice in the Europe PMC record or stored Crossref metadata. Not an exhaustive correction or retraction check.",
+        "limitations": "Supplementary files and unrelated sections not inspected."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Supplementary files and unrelated sections not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.1038/s41467-026-79393-w",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Lee et al. sulfide paper",
+          "outcome": "Publisher and PubMed records found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43206391",
+          "outcome": "Failed",
+          "error": "Page returned no article content"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "outcome": "Abstract and bibliographic record retrieved by DOI query",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://api.crossref.org/works/10.1038/s41467-026-79393-w",
+          "outcome": "Metadata extracted from a stored copy dated 7 November 2026",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "pdf_open",
+          "url": "https://www.nature.com/articles/s41467-026-79393-w_reference.pdf",
+          "outcome": "Failed",
+          "error": "robots.txt could not be read"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13881840/fullTextXML",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13881840/fullTextXML",
+          "outcome": "Failed on second attempt",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://europepmc.org/articles/PMC13881840",
+          "outcome": "Full text opened; relevant passages read",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-012",
+      "sourceId": "https://www.quantumscape.com/blog/osprey-the-open-solid-state-platform",
+      "sourceUrl": "https://www.quantumscape.com/blog/osprey-the-open-solid-state-platform",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Company white paper, 11 November 2026",
+      "verificationDepth": "partial_text",
+      "locator": "Cycle life, fast charging and energy-density sections",
+      "inspectedMaterial": "Findings from the cited sections",
+      "verifiedFinding": "Two-layer cell: 1,000 cycles to 80% at 1C/1C, 100% depth of discharge, about 1 atm and about 5.5 mAh/cm². Five-minute charging was tested at 80 °C. About 1,100 Wh/L is a projection. Osprey uses a solid sulfide catholyte.",
+      "claimFingerprint": "2d6e0dbc8adb04d4fd35bfb77f8c5301383269390c40cc81b8774d20944b3e27",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Osprey: The Open Solid-State Platform, 11 November 2026",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 27 December 2026. Company-reported. The text says room temperature; the chart caption says 30 °C."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 27 December 2026. Company-reported. The text says room temperature; the chart caption says 30 °C.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.quantumscape.com/blog/osprey-the-open-solid-state-platform",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-013",
+      "sourceId": "https://www.bollore.com/wp-content/uploads/2018/09/bollore_ra_2017_gb_bag-11-juin.pdf",
+      "sourceUrl": "https://www.bollore.com/wp-content/uploads/2018/09/bollore_ra_2017_gb_bag-11-juin.pdf",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Business Report 2017",
+      "verificationDepth": "partial_text",
+      "locator": "pp. 30–33",
+      "inspectedMaterial": "Findings from pp. 30–33",
+      "verifiedFinding": "3,903 Autolib' Bluecars, over 220 Bluebus vehicles and a company claim of more than 3,000 charge cycles.",
+      "claimFingerprint": "e0cceeeca1705e1904e111380754f1e88782cbbab6c5ce793f51301df518b646",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Bolloré Business Report 2017",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. First 100,000 of 100,689 characters processed."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. First 100,000 of 100,689 characters processed.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://www.bollore.com/wp-content/uploads/2018/09/bollore_ra_2017_gb_bag-11-juin.pdf",
+          "outcome": "PDF content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-013",
+      "sourceId": "10.1002/aenm.202301886",
+      "sourceUrl": "https://doi.org/10.1002/aenm.202301886",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Advanced Energy Materials 13 (2023), 2301886",
+      "verificationDepth": "partial_text",
+      "locator": "Section 3.3; Section 5.2.2",
+      "inspectedMaterial": "Findings from the Giessen University repository copy",
+      "verifiedFinding": "Polymer solid-state batteries typically operate at 50–80 °C and are used mainly in electric buses.",
+      "claimFingerprint": "e0cceeeca1705e1904e111380754f1e88782cbbab6c5ce793f51301df518b646",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Schmaltz, Hartmann, Wicke, Weymann, Neef and Janek; Advanced Energy Materials 13 (2023), 2301886",
+        "correctionRetractionCheck": "No notice seen in the inspected part. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. First 100,000 of 131,650 characters processed."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. First 100,000 of 131,650 characters processed.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.1002/aenm.202301886",
+          "outcome": "Failed",
+          "error": "Blocked by the fetch tool: doi.org redirect"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "A Roadmap for Solid-State Batteries",
+          "outcome": "Giessen repository record found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://jlupub.ub.uni-giessen.de/handle/jlupub/18767",
+          "outcome": "Bibliographic record and PDF link extracted",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "pdf_open",
+          "url": "https://jlupub.ub.uni-giessen.de/bitstreams/1db53c16-80b7-432d-8e42-1c53ba18c18b/download",
+          "outcome": "First 100,000 of 131,650 characters extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-013",
+      "sourceId": "10.3390/ma12233892",
+      "sourceUrl": "https://doi.org/10.3390/ma12233892",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Materials 12 (2019), 3892",
+      "verificationDepth": "partial_text",
+      "locator": "Lithium-metal polymer cell passage",
+      "inspectedMaterial": "PMC full text, first 100,000 characters",
+      "verifiedFinding": "Describes lithium-metal polymer cells with an LFP cathode as commercially available for small EVs since 2011, at about 180 Wh/kg pack level and at least 3,000 cycles. The inspected part does not name Bolloré.",
+      "claimFingerprint": "e0cceeeca1705e1904e111380754f1e88782cbbab6c5ce793f51301df518b646",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Building Better Batteries in the Solid State: A Review; Mauger, Julien, Paolella, Armand, Zaghib; Materials 12(23), 3892; 25 November 2019",
+        "correctionRetractionCheck": "No notice seen in the inspected part; page truncated. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Remainder of the review not inspected. No energy-density value is admitted to the record."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. Remainder of the review not inspected. No energy-density value is admitted to the record.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "shell",
+          "url": "https://api.crossref.org/works/10.3390/ma12233892",
+          "outcome": "Failed",
+          "error": "Refused by workspace network settings"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.3390/ma12233892",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Mauger 2019 review title",
+          "outcome": "PMC copy and bibliographic record found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6926585",
+          "outcome": "First 100,000 of 380,317 characters extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-014",
+      "sourceId": "https://portail.documentation.developpement-durable.gouv.fr/pub/MPDOUV00265388-rapport-enquete-technique-sur-les-incendies-deux-b.html",
+      "sourceUrl": "https://portail.documentation.developpement-durable.gouv.fr/pub/MPDOUV00265388-rapport-enquete-technique-sur-les-incendies-deux-b.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "BEA-TT report, October 2024, case BEATT-2022-02",
+      "verificationDepth": "partial_text",
+      "locator": "Report portal page: cause, examination, recall and fire response",
+      "inspectedMaterial": "Findings from the ministry portal page",
+      "verifiedFinding": "The most probable direct cause is an intercell short circuit leading to thermal runaway, linked to misplaced insulating sheets. Batteries were examined at BlueSolutions, a recall began on 24 May 2022, and rapid full extinguishing was described as nearly impossible.",
+      "claimFingerprint": "2ffc6ef2699cf6f261d2c8236fe746c9c4fb9379958f05fe21cbf022692427ac",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "Rapport d'enquête technique sur les incendies de deux bus électriques, October 2024",
+        "correctionRetractionCheck": "No notice seen. Not an exhaustive correction or retraction check.",
+        "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 24 December 2026. Report PDF not opened."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Read as extracted findings returned by a fetch tool, not as the complete page text. The tool served a stored copy dated 24 December 2026. Report PDF not opened.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://portail.documentation.developpement-durable.gouv.fr/pub/MPDOUV00265388-rapport-enquete-technique-sur-les-incendies-deux-b.html",
+          "outcome": "Page content extracted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-015",
+      "sourceId": "10.1002/adma.76216",
+      "sourceUrl": "https://doi.org/10.1002/adma.76216",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Advanced Materials, e76216; published online 22 December 2026",
+      "verificationDepth": "abstract",
+      "locator": "Abstract",
+      "inspectedMaterial": "Abstract read directly from the Europe PMC record",
+      "verifiedFinding": "Li/NCM811 cells retained 77% of room-temperature capacity at −40 °C. Separate symmetric cells ran for over 400 hours at −20 °C.",
+      "claimFingerprint": "20342a62cc38abb74be3177db5eecd947208ecc26c71e2fae4de9e9364fc805f",
+      "metadataCheck": {
+        "date": "2026-12-28",
+        "status": "partial",
+        "observedMetadata": "PMID 43229709; DOI 10.1002/adma.76216",
+        "correctionRetractionCheck": "No notice in the Europe PMC record. Not an exhaustive correction or retraction check.",
+        "limitations": "Full text not inspected."
+      },
+      "accessibility": "Adequate for the stated finding at the recorded depth; routes recorded.",
+      "disposition": "fresh",
+      "limitations": "Full text not inspected.",
+      "retrievalAttempts": [
+        {
+          "date": "2026-12-28",
+          "route": "stored_link",
+          "url": "https://doi.org/10.1002/adma.76216",
+          "outcome": "Failed",
+          "error": "Client error at the Wiley redirect"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "title_search",
+          "url": "Zheng et al. low-temperature paper",
+          "outcome": "Publisher and PubMed records found",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43229709",
+          "outcome": "Failed",
+          "error": "Rate-limited by the fetch service"
+        },
+        {
+          "date": "2026-12-28",
+          "route": "browser",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "outcome": "Abstract and bibliographic record retrieved by DOI query",
+          "error": null
+        },
+        {
+          "date": "2026-12-28",
+          "route": "alternate_open",
+          "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.76216",
+          "outcome": "Failed",
+          "error": "Client error"
+        }
+      ]
+    }
+  ],
+  "amendments": [
+    {
+      "date": "2026-12-28",
+      "scope": "Adds the per-source sources array required by the LPR-001 execution control amendment. No existing receipt field changed.",
+      "authority": "Operator approved this bounded addition in Claude on 2026-12-28. Merge requires independent review and separate approval.",
+      "basis": "Compiled from the retrieval history of the D115 audit. No new source retrieval was performed.",
+      "depthNote": "The dispositions use “full text” and “primary documents” for access route. The sources array records what was inspected, so these appear as partial_text.",
+      "instancesWithoutCitedSource": [
+        "IN-005"
+      ],
+      "unresolvedSources": [
+        {
+          "instanceId": "IN-008",
+          "sourceId": "10.26434/chemrxiv.15004316/v1"
+        },
+        {
+          "instanceId": "IN-009",
+          "sourceId": "10.26434/chemrxiv-2025-0fvvk"
+        }
+      ],
+      "reviewQuestion": "The control amendment says PASS requires all bounded claims to be adequately supported. D115 closed as pass_after_correction with the two preprint statements in IN-008 and IN-009 unverified, IN-005 without a cited source, and some IN-010 details beyond the abstract not re-verified. These limits were disclosed at closure. Independent review should decide whether the outcome stands."
+    }
   ]
 }
