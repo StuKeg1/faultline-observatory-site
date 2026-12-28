@@ -143,7 +143,7 @@ export const FR_AM_0006 = {
     {
       id: "IN-009",
       qualifiedEvent: "A deformable organic cathode supports laboratory cycling at 1 MPa",
-      description: "A laboratory solid-state cell using a TAQ organic cathode retained 80.3% of its capacity after 100 cycles at 0.5C and 1 MPa operating stack pressure. The deformable cathode helps maintain contact during cycling. The active loading was 1.8 mg/cm² and fabrication used 375 MPa cold pressing. The November 2025 preprint already reported the headline low-pressure cycling result. Practical loading, cell-level energy density, service life and commercial manufacture remain open.",
+      description: "A laboratory solid-state cell using a TAQ organic cathode retained 80.3% of its capacity after 100 cycles at 0.5C and 1 MPa operating stack pressure. The deformable cathode helps maintain contact during cycling. The active loading was 1.8 mg/cm² and fabrication used 375 MPa cold pressing. The September 2025 preprint already reported the headline low-pressure cycling result. Practical loading, cell-level energy density, service life and commercial manufacture remain open.",
       vectors: ["PARTIAL"],
       date: "2026-11-25",
       sources: [
@@ -154,7 +154,7 @@ export const FR_AM_0006 = {
           locator: "Fig. 4 for pressure-specific cycling and Methods for active loading and cold pressing. Journal version published 25 November 2026.",
         },
         {
-          citation: "Chen, Z. et al. (November 2025), Low-Pressure Operation of All-Solid-State Batteries Enabled by Low-Hardness Creep-Prone Electrodes, ChemRxiv.",
+          citation: "Chen, Z. et al. (September 2025), Low-Pressure Operation of All-Solid-State Batteries Enabled by Low-Hardness Creep-Prone Electrodes, ChemRxiv.",
           url: "https://doi.org/10.26434/chemrxiv-2025-0fvvk",
           doi: "10.26434/chemrxiv-2025-0fvvk",
           locator: "Earlier version of the same study. Abstract reports the 1 MPa cycling and 80.3% capacity retention result.",
@@ -322,6 +322,7 @@ export const FR_AM_0006 = {
   ],
 
   mutationLog: [
+    {"id":"M-043","date":"2026-12-28","field":"reference_corrected","from":"IN-009: November 2025 preprint","to":"IN-009: September 2025 preprint","note":"Operator-approved D115 follow-up. The Crossref record gives a posting date of 17 September 2025. Follow-up checks also confirmed the preprint statements in IN-008 and IN-009 and the IN-010 patent disclosure. No assessment, vector, state or stage change; ESCALATING / VS-03 and the LPR-001-D115 marker retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
     {"id":"M-042","date":"2026-12-28","field":"instance_appended","from":"IN-015","to":"IN-016","note":"Normal Record Review #427. Operator-approved instance-only admission of a company progress report. No assessment, state or stage change. Receipt: docs/reviews/FR-AM-0006-ISSUE-427-2026-12-28.json."},
     {"id":"M-041","date":"2026-12-28","field":"provenance_review","from":"LPR-001-D83","to":"LPR-001-D115","note":"Legacy provenance review of IN-001–IN-015 passed after operator-approved bounded corrections. IN-005 remains without a source; IN-010 and IN-015 verified at abstract level; earlier-version preprints cited in IN-008 and IN-009 not reached. No new evidence admitted. ESCALATING / VS-03 unchanged. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
     {"id":"M-040","date":"2026-12-28","field":"provenance_enriched","from":"IN-002, IN-006, IN-008, IN-009 and IN-011: incomplete source references","to":"Primary sources added to IN-002 and IN-006; journal volume and page or article numbers added to IN-008, IN-009 and IN-011","note":"Operator-approved D115 provenance enrichment. IN-011 is no longer an article in press. No assessment, vector, state or stage change; ESCALATING / VS-03 retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
