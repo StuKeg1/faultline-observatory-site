@@ -1,0 +1,43 @@
+{
+  "id": "ISSUE-427-FR-AM-0006",
+  "date": "2026-12-28",
+  "recordId": "FR-AM-0006",
+  "baselineCommit": "22d4fe78773a61bbbe4bceb124e370071ebfad9f",
+  "classification": "Normal Record Review; instance-only admission",
+  "approval": "Operator approved the draft as worded on 2026-12-28. Merge is a separate decision.",
+  "decision": "INSTANCE",
+  "vector": "PARTIAL",
+  "checkpoint": {
+    "baseline": "f6cc0f509ea4a7d0d4074c48eb071583dd53323f21aa0c4c218a7504c829e187",
+    "instances": {
+      "IN-016": "f5e92d8d5659e6af8a2d14e6fd10de2605b7fa65451a2603b1a71409c57f7891"
+    },
+    "assessments": {},
+    "mutations": {
+      "M-042": "ee96300ba70ca05e4718044df6788b8a7b55723fac33262b458c22f3147cf1c6"
+    }
+  },
+  "currentRecordHash": "c90ee298993a51b9ad6f439f64cf171450cb9ad992efc3563cab3b010032f89d",
+  "sources": [
+    {
+      "instanceId": "IN-016",
+      "sourceUrl": "https://toyotatimes.jp/en/toyota_news/toyota_technology_day/003.html",
+      "reviewer": "Claude",
+      "verificationDate": "2026-12-28",
+      "sourceVersion": "Live page, dated 22 December 2026",
+      "verificationDepth": "full_text",
+      "locator": "Sections on all-solid-state batteries and their adoption: durability, production preparation, 2027–28 timeline, small volumes and cost",
+      "claimFingerprint": "3cd75ad8a57a1d461db4ebee4d58e216d4582cc3707685241066c13acff2e178",
+      "verifiedFinding": "The page supports the stated production-preparation phase, 2027–28 schedule, durability challenge, suppressed cell expansion, small initial volumes and cost challenge. It gives no solid-state test data.",
+      "limitations": "Company-controlled outlet. No separate Toyota newsroom release was found. The page also says development has put overcoming the durability challenges within reach; the approved description does not repeat that phrase."
+    }
+  ],
+  "unchanged": [
+    "ESCALATING / VS-03",
+    "AS-001 to AS-006",
+    "IN-001 to IN-015",
+    "AT-001",
+    "LPR-001-D115 marker",
+    "LPR queue manifest"
+  ]
+}
