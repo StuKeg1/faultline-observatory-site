@@ -841,7 +841,30 @@ function withoutD113(record) {
   assert.equal(hash(restored), d113.predecessorHash, "FR-QE-0006: D113 predecessor mismatch");
   return restored;
 }
+// D115: reverse only the operator-approved corrections, enrichments and governed
+// marker when reconstructing frozen historical checkpoints.
+const d115 = JSON.parse(readFileSync(new URL('../../docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json', import.meta.url)));
+export function withoutD115(record) {
+  if (record.id !== d115.recordId || !record.mutationLog.some(m => d115.mutationIds.includes(m.id))) return record;
+  assert.equal(hash(record), d115.currentRecordHash, "FR-AM-0006: D115 current record mismatch");
+  const restored = structuredClone(record);
+  const mutations = restored.mutationLog.splice(0, d115.mutationIds.length);
+  assert.deepEqual(mutations.map(m => m.id), d115.mutationIds);
+  for (const { id, previous, current } of d115.instanceChanges) {
+    const instance = restored.instances.find(i => i.id === id);
+    for (const field of Object.keys(current)) assert.deepEqual(instance[field], current[field]);
+    Object.assign(instance, previous);
+  }
+  for (const { index, previous, current } of d115.lineageChanges) {
+    assert.deepEqual(restored.lineage.items[index], current);
+    restored.lineage.items[index] = previous;
+  }
+  Object.assign(restored, d115.previousReviewFields);
+  assert.equal(hash(restored), d115.predecessorHash, "FR-AM-0006: D115 predecessor mismatch");
+  return restored;
+}
 function atReceipt(record) {
+  record = withoutD115(record);
   record = withoutDecember26Scout(record);
   record = withoutD113(record);
   record = withoutIssue414(record);

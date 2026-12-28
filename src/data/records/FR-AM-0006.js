@@ -16,10 +16,10 @@
 export const FR_AM_0006 = {
   id: "FR-AM-0006",
   programme: "PROG-AM",
-  lastProvenanceReview: "2026-11-20",
-  provenanceReviewId: "LPR-001-D83",
-  provenanceOutcome: "verified",
-  provenanceRepairStatus: "not_required",
+  lastProvenanceReview: "2026-12-28",
+  provenanceReviewId: "LPR-001-D115",
+  provenanceOutcome: "pass_after_correction",
+  provenanceRepairStatus: "completed",
 
   claim: {
     statement: "Solid-state batteries can achieve commercially viable energy density, safety, and cycle life for electric vehicles.",
@@ -41,10 +41,12 @@ export const FR_AM_0006 = {
     {
       id: "IN-002",
       qualifiedEvent: "Toyota, QuantumScape, Solid Power — industrial commitments and claimed milestones",
-      description: "Toyota, QuantumScape, and Solid Power made industrial commitments and public milestones. QuantumScape's December 2020 investor materials reported more than 1,000 cycles in single-layer cells; a 2021 independent test by Mobile Power Solutions reported 800+ cycles for QuantumScape single-layer cells under its stated conditions. Neither result is a peer-reviewed Joule paper, and neither demonstrates automotive multi-layer commercial manufacture. The distinction between single-layer cell results and repeatable multi-layer, pouch or prismatic production at yield and cost remains material. These announcements show industrial interest and reported cell-level progress, not a resolved commercial-viability claim.",
+      description: "Toyota, QuantumScape, and Solid Power made industrial commitments and public milestones. QuantumScape's December 2020 investor materials reported 800+ cycles in single-layer cells, updated to 1,000+ cycles in January 2021; a 2021 independent test by Mobile Power Solutions reported 800+ cycles for QuantumScape single-layer cells under its stated conditions. Neither result is a peer-reviewed Joule paper, and neither demonstrates automotive multi-layer commercial manufacture. The distinction between single-layer cell results and repeatable multi-layer, pouch or prismatic production at yield and cost remains material. These announcements show industrial interest and reported cell-level progress, not a resolved commercial-viability claim.",
       vectors: ["partial--laboratory-cycle-life-demonstrated-manufacturing-scale-up-absent"],
       date: "2020–22",
       sources: [
+        { citation: "QuantumScape, performance data presentation, 8 December 2020, Form 8-K Exhibit 99.2", url: "https://www.sec.gov/Archives/edgar/data/1811414/000119312520312743/d789193dex992.htm", locator: "Cycle-life slide: 800+ cycles, single-layer cells" },
+        { citation: "QuantumScape, performance data presentation, updated 7 January 2021", url: "https://www.quantumscape.com/wp-content/uploads/2021/10/Data-Launch-Updated-Post-Presentation-20210107-2.pdf", locator: "Slide 20, Battery Life: 1,000+ cycles, single-layer cells" },
         { citation: "QuantumScape, Third-Party Test Results, 27 October 2021", url: "https://www.quantumscape.com/press-release/quantumscape-releases-third-party-test-results/", locator: "Mobile Power Solutions single-layer cell test; 800 cycles under specified conditions" },
         { citation: "QuantumScape, 10-layer battery cell testing data, 16 November 2021", url: "https://www.sec.gov/Archives/edgar/data/1811414/000119312521331451/d266113dex991.htm", locator: "Company-reported multilayer result; separate from independent single-layer testing" },
       ],
@@ -66,7 +68,7 @@ export const FR_AM_0006 = {
     {
       id: "IN-004",
       qualifiedEvent: "Toyota sulfide breakthrough claim and initial independent assessment",
-      description: "Toyota's June 2023 technical roadmap described an approximately 1,200 km battery-electric driving-range target and charging in 10 minutes or less, with a stated commercialisation objective of 2027–28. It did not claim 1,200 Wh/L or 1,000+ cycles. Toyota identified durability as continuing development work. The roadmap is a company target, not independently verified production or performance evidence, and it does not by itself establish the record's simultaneous commercial energy-density, safety, cycle-life, yield, and cost conjunction.",
+      description: "Toyota's June 2023 technical roadmap described a 20% driving-range improvement over its planned performance battery, itself quoted at up to 1,000 km (implying about 1,200 km), and charging in 10 minutes or less, with a stated commercialisation objective of 2027–28. It did not claim 1,200 Wh/L or 1,000+ cycles. Toyota said it had found a technological breakthrough on durability, a company claim not independently verified, and that a mass-production method was still being developed. The roadmap is a company target, not independently verified production or performance evidence, and it does not by itself establish the record's simultaneous commercial energy-density, safety, cycle-life, yield, and cost conjunction.",
       vectors: ["partial--claimed-breakthrough-peer-reviewed-verification-absent"],
       date: "2023–24",
       sources: [
@@ -83,13 +85,14 @@ export const FR_AM_0006 = {
     },
     {
       id: "IN-006",
-      qualifiedEvent: "Toyota's 2025 production target elapses; 2027–28 timeline reaffirmed amid renewed delay reports",
+      qualifiedEvent: "Toyota's first-half-2020s commercialisation objective passes; 2027–28 target restated",
       description: "Toyota's development and production plan for next-generation batteries, including all-solid-state batteries, received METI certification under the Battery Supply Assurance Plan on September 6, 2024. Toyota and Sumitomo Metal Mining announced a joint development agreement for cathode materials for all-solid-state batteries on October 8, 2025. Toyota continues to state a 2027–28 market-launch objective. These are industrial-policy and supply-chain events, not independent validation of commercial vehicle performance, yield, safety, cycle life, or execution certainty. Earlier claims in this instance about Chinese pilot lines, energy density, and supply contracts are removed because this record does not retain a sufficient source basis for them.",
       vectors: ["partial--timeline-elapsed-without-delivery-genuine-progress-continues"],
       date: "2025–26",
       sources: [
         { citation: "Toyota, Next-Generation BEV Battery Development and Production Plan Certified by METI, 6 September 2024", url: "https://global.toyota/en/newsroom/corporate/41100223.html", locator: "Supply Assurance Plan certification; industrial policy, not performance validation" },
         { citation: "Toyota and Sumitomo Metal Mining, Mass Production of Cathode Materials for All-Solid-State Batteries, 8 October 2025", url: "https://www.smm.co.jp/en/news/release/2025/10/002036.html", locator: "Cathode material joint development agreement" },
+        { citation: "Toyota and Sumitomo Metal Mining, joint release, Toyota newsroom, 8 October 2025", url: "https://global.toyota/en/newsroom/corporate/43380876.html", locator: "Stated 2027–28 market-launch aim for BEVs with all-solid-state batteries" },
       ],
     },
     {
@@ -124,7 +127,7 @@ export const FR_AM_0006 = {
       date: "2026-11-23",
       sources: [
         {
-          citation: "Zhang, S. et al. (2026), Contouring mitigates voiding at the lithium/ceramic electrolyte interface on discharging solid-state batteries, Nature Energy.",
+          citation: "Zhang, S. et al. (2026), Contouring mitigates voiding at the lithium/ceramic electrolyte interface on discharging solid-state batteries, Nature Energy 11(12), 1747–1757.",
           url: "https://www.nature.com/articles/s41560-026-02172-w",
           doi: "10.1038/s41560-026-02172-w",
           locator: "Discharge voiding threshold and Fig. 7 full-cell comparison. Journal version published 23 November 2026.",
@@ -145,7 +148,7 @@ export const FR_AM_0006 = {
       date: "2026-11-25",
       sources: [
         {
-          citation: "Chen, Z. et al. (2026), Low-pressure operation of all-solid-state batteries enabled by an organic electrode, Nature Communications.",
+          citation: "Chen, Z. et al. (2026), Low-pressure operation of all-solid-state batteries enabled by an organic electrode, Nature Communications 17, 11793.",
           url: "https://www.nature.com/articles/s41467-026-79379-8",
           doi: "10.1038/s41467-026-79379-8",
           locator: "Fig. 4 for pressure-specific cycling and Methods for active loading and cold pressing. Journal version published 25 November 2026.",
@@ -185,10 +188,10 @@ export const FR_AM_0006 = {
       "date": "2026-11-07",
       "sources": [
         {
-          "citation": "Lee et al., Coupling electrolyte mechanical reinforcement and interfacial stress relaxation for near-ambient sulfide all-solid-state lithium metal batteries, Nature Communications (2026).",
+          "citation": "Lee et al., Coupling electrolyte mechanical reinforcement and interfacial stress relaxation for near-ambient sulfide all-solid-state lithium metal batteries, Nature Communications 17, 12503 (2026).",
           "url": "https://doi.org/10.1038/s41467-026-79393-w",
           "doi": "10.1038/s41467-026-79393-w",
-          "locator": "Article in press, Fig. 6d–f and cell assembly/testing methods."
+          "locator": "Fig. 6d–f and cell assembly/testing methods."
         }
       ]
     },
@@ -279,8 +282,8 @@ export const FR_AM_0006 = {
   lineage: {
     items: [
     { year: "1990s–2010", text: "Solid-state electrolyte research established. Ceramic, sulfide, and polymer electrolytes demonstrated in laboratory cells. Performance below commercial thresholds; fundamental materials science advanced." },
-    { year: "2017–20", text: "Industrial interest intensifies. QuantumScape founded; Toyota, Samsung, and others announce major solid-state programmes. Venture capital and OEM investment grows substantially." },
-    { year: "2020–22", text: "Reported single-layer cycle milestones and industrial commitments. QuantumScape reported more than 1,000 cycles in its December 2020 investor materials; Mobile Power Solutions reported 800+ cycles in independent 2021 testing under stated conditions. These did not demonstrate commercial multi-layer manufacture." },
+    { year: "2017–20", text: "Industrial interest intensifies. Toyota, Samsung, and others announce major solid-state programmes. Venture capital and OEM investment grows substantially." },
+    { year: "2020–22", text: "Reported single-layer cycle milestones and industrial commitments. QuantumScape reported 800+ cycles in its December 2020 investor materials, updated to 1,000+ cycles in January 2021; Mobile Power Solutions reported 800+ cycles in independent 2021 testing under stated conditions. These did not demonstrate commercial multi-layer manufacture." },
     { year: "2022–24", text: "Commercialisation targets and manufacturing approaches evolve. Toyota states a 2027–28 all-solid-state vehicle objective; engineering scale-up questions remain open." },
     { year: "2025–26", text: "METI certification and material-development agreement. Toyota’s development and production plan was METI-certified in 2024, and Toyota/Sumitomo Metal Mining announced cathode-material development in 2025; both indicate programme activity, not claim-level commercial validation." }
     ],
@@ -318,6 +321,12 @@ export const FR_AM_0006 = {
   ],
 
   mutationLog: [
+    {"id":"M-041","date":"2026-12-28","field":"provenance_review","from":"LPR-001-D83","to":"LPR-001-D115","note":"Legacy provenance review of IN-001–IN-015 passed after operator-approved bounded corrections. IN-005 remains without a source; IN-010 and IN-015 verified at abstract level; earlier-version preprints cited in IN-008 and IN-009 not reached. No new evidence admitted. ESCALATING / VS-03 unchanged. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
+    {"id":"M-040","date":"2026-12-28","field":"provenance_enriched","from":"IN-002, IN-006, IN-008, IN-009 and IN-011: incomplete source references","to":"Primary sources added to IN-002 and IN-006; journal volume and page or article numbers added to IN-008, IN-009 and IN-011","note":"Operator-approved D115 provenance enrichment. IN-011 is no longer an article in press. No assessment, vector, state or stage change; ESCALATING / VS-03 retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
+    {"id":"M-039","date":"2026-12-28","field":"reference_corrected","from":"Lineage 2017–20: QuantumScape founded","to":"Lineage 2017–20: founding phrase removed","note":"Operator-approved D115 bounded correction. QuantumScape's 2022 Form 10-K/A states that it was founded in 2010. No assessment, vector, state or stage change; ESCALATING / VS-03 retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
+    {"id":"M-038","date":"2026-12-28","field":"reference_corrected","from":"IN-006 title: 2025 production target and renewed delay reports","to":"IN-006 title: first-half-2020s commercialisation objective and restated 2027–28 target","note":"Operator-approved D115 bounded correction. The retained sources do not support the earlier title. Description and vector unchanged. No assessment, vector, state or stage change; ESCALATING / VS-03 retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
+    {"id":"M-037","date":"2026-12-28","field":"reference_corrected","from":"IN-004: stated 1,200 km target and durability as continuing development work","to":"IN-004: derived range and company-claimed durability breakthrough, with mass production in development","note":"Operator-approved D115 bounded correction to match the cited June 2023 Toyota page. No assessment, vector, state or stage change; ESCALATING / VS-03 retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
+    {"id":"M-036","date":"2026-12-28","field":"reference_corrected","from":"IN-002 and lineage 2020–22: more than 1,000 cycles in December 2020 materials","to":"IN-002 and lineage 2020–22: 800+ cycles in December 2020, updated to 1,000+ in January 2021","note":"Operator-approved D115 bounded correction to match QuantumScape's December 2020 Form 8-K and its January 2021 updated presentation. No assessment, vector, state or stage change; ESCALATING / VS-03 retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
     {"id":"M-035","date":"2026-12-26","field":"instance_appended","from":"IN-014","to":"IN-015","note":"Post-Scout flag 2026-12-26-03: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2026-12-26-APPROVED-INSTANCES.json."},
     {"id":"M-034","date":"2026-12-24","field":"assessment_issued","from":"AS-005 / ESCALATING / VS-02","to":"AS-006 / ESCALATING / VS-03","note":"Normal Record Review #414. Append reassessment; medium confidence. Receipt: docs/reviews/FR-AM-0006-ISSUE-414-2026-12-24.json."},
     {"id":"M-033","date":"2026-12-24","field":"editorial_correction","from":"AT-001: future deployment framing","to":"AT-001: full conjunction remains open","note":"Normal Record Review #414. Reconcile attractor. Receipt: docs/reviews/FR-AM-0006-ISSUE-414-2026-12-24.json."},
