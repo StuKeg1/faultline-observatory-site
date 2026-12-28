@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
-import { withoutDecember26Scout, withoutDecemberScout, withoutF313Pilot } from "./historicalCheckpointTestSupport.js";
+import { withoutD115, withoutDecember26Scout, withoutDecemberScout, withoutF313Pilot } from "./historicalCheckpointTestSupport.js";
 
 const expected = [
   ["FR-QE-0008", ["IN-016"], [], ["M-027"]],
@@ -39,7 +39,7 @@ test("26 December instance admissions preserve their exact predecessors", () => 
     ["FR-AM-0006", "IN-015", "M-035"],
   ];
   for (const [id, instanceId, mutationId] of expected) {
-    const record = ALL_RECORDS.find(item => item.id === id);
+    const record = withoutD115(ALL_RECORDS.find(item => item.id === id));
     const previous = withoutDecember26Scout(record);
     assert.deepEqual(record.instances.slice(previous.instances.length).map(item => item.id), [instanceId]);
     assert.deepEqual(record.mutationLog.slice(0, record.mutationLog.length - previous.mutationLog.length).map(item => item.id), [mutationId]);
@@ -48,4 +48,16 @@ test("26 December instance admissions preserve their exact predecessors", () => 
     altered.instances.at(-1).description += " altered";
     assert.throws(() => withoutDecember26Scout(altered));
   }
+});
+
+test("D115 corrections are exactly reversible and reject drift", () => {
+  const record = ALL_RECORDS.find(item => item.id === "FR-AM-0006");
+  const previous = withoutD115(record);
+  assert.equal(previous.provenanceReviewId, "LPR-001-D83");
+  assert.equal(previous.mutationLog[0].id, "M-035");
+  assert.deepEqual(record.assessments, previous.assessments);
+  assert.deepEqual(record.instances.map(item => item.vectors), previous.instances.map(item => item.vectors));
+  const altered = structuredClone(record);
+  altered.instances[4].description += " altered";
+  assert.throws(() => withoutD115(altered), /D115 current record mismatch/);
 });
