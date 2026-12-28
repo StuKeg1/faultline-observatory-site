@@ -863,7 +863,13 @@ export function withoutD115(record) {
   assert.equal(hash(restored), d115.predecessorHash, "FR-AM-0006: D115 predecessor mismatch");
   return restored;
 }
+// Issue #427: reverse only the exact IN-016 / M-042 append.
+const issue427 = JSON.parse(readFileSync(new URL('../../docs/reviews/FR-AM-0006-ISSUE-427-2026-12-28.json', import.meta.url)));
+export function withoutIssue427(record) {
+  return record.id === issue427.recordId ? withoutScoutAdmissions(record, issue427.checkpoint) : record;
+}
 function atReceipt(record) {
+  record = withoutIssue427(record);
   record = withoutD115(record);
   record = withoutDecember26Scout(record);
   record = withoutD113(record);
