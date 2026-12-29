@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "LPR-FINDINGS-1",
+  "reviewId": "LPR-001-D119",
+  "recordId": "FR-BT-0003",
+  "auditor": "ChatGPT",
+  "operatorIssue": null,
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "disposition": "corrected",
+      "finding": "Hannum predates Horvath, and early chronological-age clocks are distinct from later outcome-trained clocks. Clarify pooled test correlation, distinguish physical-function association from prospective individual decline, and add direct citations for Hannum and PhenoAge.",
+      "corrections": {
+        "description": {
+          "oldValue": "Steve Horvath (2013, Genome Biology) publishes the first multi-tissue epigenetic clock, demonstrating that DNA methylation patterns predict chronological age with high accuracy (r ≈ 0.96 across tissues). Subsequent clocks — Hannum (2013), PhenoAge (2018), GrimAge (2019) — improve predictive performance for biological outcomes including mortality, disease incidence, and functional decline. GrimAge in particular demonstrates that accelerated epigenetic age (epigenetic age exceeding chronological age) predicts mortality risk independently of other known risk factors. These results establish that blood-based methylation measurements have predictive validity for biological outcomes — epigenetic age acceleration predicts who will decline faster. The clocks are not purely blood-based in all cases, but blood methylation profiles drive the most practically deployable versions. This is the strongest positive evidence in the record: longitudinal cohort data demonstrating that the measurement predicts subsequent clinical outcomes.",
+          "newValue": "Steve Horvath (2013, Genome Biology) publishes a multi-tissue epigenetic clock, demonstrating that DNA methylation patterns predict chronological age with high accuracy (r = 0.96 across pooled test data; performance varies by tissue). Hannum's earlier 2013 blood-based clock likewise estimated chronological age. Later clocks — PhenoAge (2018) and GrimAge (2019) — improve prediction of outcomes such as mortality and incident disease, and relate to measures of physical functioning. Age-adjusted GrimAge in particular predicts mortality risk after adjustment for other known risk factors. These results establish that blood-based methylation measurements carry predictive information for biological outcomes at the cohort level. The clocks are not purely blood-based in all cases, but blood methylation profiles drive the named blood-based versions. This is positive longitudinal cohort evidence that the measurements predict subsequent clinical outcomes, not proof of calibrated individual prediction of specific functional decline."
+        },
+        "title": null,
+        "source": {
+          "oldSourceReference": null,
+          "oldSources": [
+            {
+              "citation": "Horvath, DNA methylation age of human tissues and cell types, Genome Biology 14:R115 (2013)",
+              "doi": "10.1186/gb-2013-14-10-r115",
+              "locator": "Abstract and Results — multi-tissue methylation age prediction; chronological-age performance, not independent prospective outcome validation"
+            },
+            {
+              "citation": "Lu et al., DNA methylation GrimAge strongly predicts lifespan and healthspan, Aging 11, 303–327 (2019)",
+              "doi": "10.18632/aging.101684",
+              "locator": "Abstract and Results — prospective time-to-death, coronary heart disease and cancer associations; age-adjusted GrimAge"
+            }
+          ],
+          "newSourceReference": null,
+          "newSources": [
+            {
+              "citation": "Horvath, DNA methylation age of human tissues and cell types, Genome Biology 14:R115 (2013)",
+              "doi": "10.1186/gb-2013-14-10-r115",
+              "locator": "Abstract and Results — multi-tissue methylation age prediction; chronological-age performance, not independent prospective outcome validation"
+            },
+            {
+              "citation": "Lu et al., DNA methylation GrimAge strongly predicts lifespan and healthspan, Aging 11, 303–327 (2019)",
+              "doi": "10.18632/aging.101684",
+              "locator": "Abstract and Results — prospective time-to-death, coronary heart disease and cancer associations; age-adjusted GrimAge"
+            },
+            {
+              "citation": "Hannum et al., Genome-wide methylation profiles reveal quantitative views of human aging rates, Molecular Cell 49, 359–367 (2013)",
+              "doi": "10.1016/j.molcel.2012.10.016",
+              "locator": "Summary — blood methylation ageing model in 656 individuals"
+            },
+            {
+              "citation": "Levine et al., An epigenetic biomarker of aging for lifespan and healthspan, Aging 10, 573–591 (2018)",
+              "doi": "10.18632/aging.101414",
+              "locator": "Abstract and Results — DNAm PhenoAge associations with mortality and morbidity, physical functioning and disease-risk measures"
+            }
+          ],
+          "audits": [
+            {
+              "kind": "structured",
+              "reference": {
+                "citation": "Hannum et al., Genome-wide methylation profiles reveal quantitative views of human aging rates, Molecular Cell 49, 359–367 (2013)",
+                "doi": "10.1016/j.molcel.2012.10.016",
+                "locator": "Summary — blood methylation ageing model in 656 individuals"
+              },
+              "status": "verified",
+              "depth": "full text (publisher HTML, summary and study design)",
+              "finding": "Opened https://www.sciencedirect.com/science/article/pii/S1097276512008933. January 2013 (online November 2012), predates Horvath October 2013; model trained from whole blood of 656 individuals aged 19–101, age prediction and molecular correlates, not the later mortality-trained clocks."
+            },
+            {
+              "kind": "structured",
+              "reference": {
+                "citation": "Levine et al., An epigenetic biomarker of aging for lifespan and healthspan, Aging 10, 573–591 (2018)",
+                "doi": "10.18632/aging.101414",
+                "locator": "Abstract and Results — DNAm PhenoAge associations with mortality and morbidity, physical functioning and disease-risk measures"
+              },
+              "status": "verified",
+              "depth": "full text (publisher HTML, outcomes results)",
+              "finding": "Opened https://www.aging-us.com/article/101414/text. DNAm PhenoAge improved prediction of mortality and cancer compared with earlier clocks, associated with morbidity, physical-function problems and CHD risk. Physical-function associations do not by themselves establish prospective prediction of individual functional decline."
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Horvath, DNA methylation age of human tissues and cell types, Genome Biology 14:R115 (2013)",
+            "doi": "10.1186/gb-2013-14-10-r115",
+            "locator": "Abstract and Results — multi-tissue methylation age prediction; chronological-age performance, not independent prospective outcome validation"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML Results and Figs 1–2)",
+          "finding": "Opened cited DOI. Horvath trained a multi-tissue 353-CpG predictor across 51 tissues/cell types; pooled independent test-data correlation 0.96, median absolute error 3.6 years (training correlation 0.97). Individual tissue-specific performance varies. This is chronological-age estimation, not prospective outcome prediction."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lu et al., DNA methylation GrimAge strongly predicts lifespan and healthspan, Aging 11, 303–327 (2019)",
+            "doi": "10.18632/aging.101684",
+            "locator": "Abstract and Results — prospective time-to-death, coronary heart disease and cancer associations; age-adjusted GrimAge"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML, validation and multivariate Cox results)",
+          "finding": "Opened cited DOI at Aging. GrimAge combines methylation surrogates of smoking and plasma proteins with age and sex; age-adjusted AgeAccelGrim was associated with later mortality, incident CHD and cancer. Mean mortality follow-up 13.7 years; associations with mortality and CHD persisted after adjustment for traditional risk factors. Comparison with Horvath, Hannum and PhenoAge used the same validation datasets. Supports prospective risk associations, not certainty about individual decline or clinical utility."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lehallier et al., Undulating changes in human plasma proteome profiles across the lifespan, Nature Medicine 25, 1843–1850 (2019)",
+            "doi": "10.1038/s41591-019-0673-2",
+            "locator": "Abstract — 2,925 proteins, 4,263 people, nonlinear age-related proteome changes and disease-trait associations"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Ahadi et al., Personal aging markers and ageotypes revealed by deep longitudinal profiling, Nature Medicine 26, 83–90 (2020)",
+            "doi": "10.1038/s41591-019-0719-5",
+            "locator": "Abstract — longitudinal multiomics of 106 people and individualized molecular ageotypes"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Oh et al., Organ aging signatures in the plasma proteome track health and disease, Nature 624, 164–172 (2023)",
+            "doi": "10.1038/s41586-023-06802-1",
+            "locator": "Abstract — organ-enriched plasma-protein models across 11 organs, cohort replication and associations with organ disease and mortality"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Belsky et al., DunedinPACE, a DNA methylation biomarker of the pace of aging, eLife 11:e73420 (2022)",
+            "doi": "10.7554/eLife.73420",
+            "locator": "Abstract and cohort analyses — morbidity, disability, mortality, comparison with GrimAge and incremental prediction"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-005",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "InsideTracker, InnerAge 2.0 blood-biomarker test",
+            "url": "https://info.insidetracker.com/innerage2.0",
+            "locator": "Product method — blood biomarkers"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Elysium Health, Index epigenetic biological age test",
+            "url": "https://www.elysiumhealth.com/products/index",
+            "locator": "Product FAQ — saliva-derived DNA methylation"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Tally Health, TallyAge test method",
+            "url": "https://support.tallyhealth.com/en-US/how-does-the-tallyage-test-work-186211",
+            "locator": "Product method — cheek-cell swab DNA methylation"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Oh et al., Plasma proteomics links brain and immune system aging with healthspan and longevity, Nature Medicine 31, 2703–2711 (2025)",
+            "doi": "10.1038/s41591-025-03798-1",
+            "locator": "Abstract, organ-age/incident-disease and mortality Results, Discussion — 44,498 UK Biobank participants, 2,916 proteins, 11 organs, prospective associations and validation limits"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    }
+  ]
+}
