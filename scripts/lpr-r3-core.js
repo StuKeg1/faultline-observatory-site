@@ -188,11 +188,45 @@ export function gapRows(receipt) {
     return sources.map(s => ({ instanceId: i.instanceId, claim: i.description, link: link(s), question: `Can ${citation(s)} be retrieved and does it support this exact claim? ${s.finding}` }));
   });
 }
-export function renderGaps(receipts) {
-  const lines = ["# Open source gaps — laptop follow-up", "", "Generated from the latest LPR-FINAL-1 receipt for each record. Waiting sources do not count as failed attempts or trigger deferral.", ""];
-  const all = [...latestReceipts(receipts).values()].sort((a, b) => a.recordId.localeCompare(b.recordId)).flatMap(r => gapRows(r).map(g => ({ ...g, recordId: r.recordId, reviewId: r.reviewId })));
-  if (!all.length) lines.push("No open gaps in governed final receipts.", "");
-  for (const g of all) lines.push(`## ${g.recordId} · ${g.instanceId} · ${g.reviewId}`, "", `Claim: ${g.claim}`, "", `Link: ${g.link}`, "", `Question: ${g.question}`, "");
+// Legacy final receipts are not R1-validated or used for retention. Carry
+// forward only their explicitly recorded latest residual gaps, not superseded
+// preliminary findings or material discrepancies. A newer final review replaces
+// them. The legacy format may not store full claim text, so label current text.
+function legacyGapRows(receipts, records, governed) {
+  const rows = [];
+  for (const record of records) {
+    if (governed.has(record.id)) continue;
+    const final = Object.values(receipts).find(r => r?.recordId === record.id &&
+      r.reviewId === record.provenanceReviewId && reviewNumber(r.reviewId) < 116 &&
+      ["verified", "pass_after_correction", "discrepancies_corrected"].includes(r.provenanceOutcome ?? r.outcome) &&
+      Array.isArray(r.amendments) && r.amendments.some(a => Array.isArray(a.remainingGaps)));
+    if (!final) continue;
+    const amendment = final.amendments.findLast(a => Array.isArray(a.remainingGaps));
+    for (const remaining of amendment.remainingGaps) {
+      const match = /^(IN-\d{3}):\s*(.+)$/.exec(remaining);
+      require(match, "Unrecognized explicitly recorded legacy gap: " + remaining);
+      const [, instanceId, question] = match;
+      const item = record.instances.find(i => i.id === instanceId);
+      const source = amendment.sourceChecks?.find(s => s.instanceId === instanceId);
+      rows.push({ recordId: record.id, reviewId: final.reviewId, instanceId,
+        claim: item?.description ?? "Full claim text unavailable in the legacy receipt",
+        link: source?.sourceUrl ?? "No direct link cited",
+        question: `Can this recorded gap be resolved: ${question}?`, historical: true });
+    }
+  }
+  return rows;
+}
+
+export function renderGaps(receipts, records = []) {
+  const lines = ["# Open source gaps — laptop follow-up", "", "Generated from the latest governed final receipts and explicitly recorded remaining gaps in applicable legacy final amendments. Waiting sources do not count as failed attempts or trigger deferral.", ""];
+  const governed = latestReceipts(receipts);
+  const all = [...governed.values()].flatMap(r => gapRows(r).map(g => ({ ...g, recordId: r.recordId, reviewId: r.reviewId })));
+  all.push(...legacyGapRows(receipts, records, governed));
+  all.sort((a, b) => a.recordId.localeCompare(b.recordId) || a.instanceId.localeCompare(b.instanceId));
+  if (!all.length) lines.push("No open gaps in final receipts.", "");
+  for (const g of all) lines.push(`## ${g.recordId} · ${g.instanceId} · ${g.reviewId}`, "",
+    ...(g.historical ? ["Historical follow-up; accepted legacy outcome unchanged. Claim text from the current record.", ""] : []),
+    `Claim: ${g.claim}`, "", `Link: ${g.link}`, "", `Question: ${g.question}`, "");
   return lines.join("\n");
 }
 export function describeClose({ receipt, corrections }) {

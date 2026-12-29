@@ -184,7 +184,7 @@ export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = re
     [path]: await renderRecord(mainSource.toString("utf8"), record, result),
     [finalPath(result.receipt)]: json(result.receipt),
     "data/lpr-queue-manifest.json": json(buildLprQueueManifest(result.records, deferrals)),
-    [GAP_PATH]: renderGaps(result.receipts),
+    [GAP_PATH]: renderGaps(result.receipts, result.records),
   };
   // Main is the tree base, so unrelated main changes are preserved. The data
   // branch remains a parent for auditability; the working files are absent.
@@ -208,7 +208,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     } else if (command === "template") {
       console.log(json(resumeFindings(JSON.parse(readFileSync(arg, "utf8")), existing ? JSON.parse(readFileSync(existing, "utf8")) : null)).trimEnd());
     } else if (command === "gaps") {
-      const expected = renderGaps(readReceipts());
+      const expected = renderGaps(readReceipts(), ALL_RECORDS);
       if (arg === "--check") require(readFileSync(join(ROOT, GAP_PATH), "utf8") === expected, "Open source gaps list is stale");
       else writeFileSync(join(ROOT, GAP_PATH), expected);
     } else throw new Error("Usage: lpr-r3.js prepare [recordId] | close <branch> | template <packet> [findings] | gaps [--check]");

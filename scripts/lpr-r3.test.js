@@ -83,6 +83,20 @@ test("partial findings resume without overwriting fields, retained verification 
   assert.equal(result.receipt.provenanceOutcome, "reviewed_with_gaps");
   assert.match(renderGaps(result.receipts), /No source cited/);
 });
+test("legacy amendment gaps are listed without changing the historical outcome, then superseded by a new final", () => {
+  const legacy = { recordId: original.id, reviewId: original.provenanceReviewId, provenanceOutcome: "verified", amendments: [
+    { remainingGaps: ["IN-001: earlier question"] },
+    { remainingGaps: ["IN-002: latest question"], sourceChecks: [{ instanceId: "IN-002", sourceUrl: "https://example.invalid/source" }] },
+  ] };
+  const receipts = { "legacy.json": legacy };
+  const before = renderGaps(receipts, [original]);
+  assert.match(before, /Historical follow-up/);
+  assert.match(before, /latest question/);
+  assert.match(before, /https:\/\/example.invalid\/source/);
+  assert.doesNotMatch(before, /earlier question/);
+  const closed = plan(syntheticFindings(fixture()));
+  assert.match(renderGaps({ ...receipts, ...closed.receipts }, closed.records), /No open gaps/);
+});
 test("findings edited after review require a new review, even whitespace changes", () => {
   const draft = syntheticFindings(fixture());
   const review = syntheticReview(draft);

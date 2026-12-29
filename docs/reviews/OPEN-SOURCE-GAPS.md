@@ -1,5 +1,33 @@
 # Open source gaps — laptop follow-up
 
-Generated from the latest LPR-FINAL-1 receipt for each record. Waiting sources do not count as failed attempts or trigger deferral.
+Generated from the latest governed final receipts and explicitly recorded remaining gaps in applicable legacy final amendments. Waiting sources do not count as failed attempts or trigger deferral.
 
-No open gaps in governed final receipts.
+## FR-AM-0006 · IN-005 · LPR-001-D115
+
+Historical follow-up; accepted legacy outcome unchanged. Claim text from the current record.
+
+Claim: CATL and BYD have announced or reported development and pilot work on condensed-electrolyte or all-solid-state battery technologies. CATL announced a condensed-electrolyte battery in April 2023. In April 2024 its chief scientist was reported as rating the company's all-solid-state technology at 4 on a 1–9 maturity scale, with small-scale production possible in 2027. In February 2025 BYD's battery CTO was reported as saying it had made 20 Ah and 60 Ah all-solid-state cells on a pilot line in 2024. The all-solid-state statements come from press reports of conference remarks. This is evidence of industrial activity, not of commercial deployment, comparative leadership or a verified path to satisfying this claim.
+
+Link: No direct link cited
+
+Question: Can this recorded gap be resolved: no cited source; handled in a separate Normal Record Review?
+
+## FR-AM-0006 · IN-008 · LPR-001-D115
+
+Historical follow-up; accepted legacy outcome unchanged. Claim text from the current record.
+
+Claim: At 2 MPa and 30 °C, a contoured lithium–ceramic interface raised the discharge current density at which voids began from 0.2 to 2 mA/cm² under matched conditions. In a separate thin-electrolyte laboratory full-cell comparison at 2 MPa and 60 °C, the contoured cell cycled for 50 cycles at 6 mA/cm² discharge and 0.5 mA/cm² charge, while the flat-interface comparator failed on its second charge. The June 2026 preprint already reported the voiding threshold. The first appearance of the full-cell comparison remains unverified. Long service life and commercial manufacturing remain open.
+
+Link: https://doi.org/10.26434/chemrxiv.15004316/v1
+
+Question: Can this recorded gap be resolved: first appearance of the full-cell comparison?
+
+## FR-AM-0006 · IN-010 · LPR-001-D115
+
+Historical follow-up; accepted legacy outcome unchanged. Claim text from the current record.
+
+Claim: Cho et al. report sulfur-interface treatment enabling about 15 mAh/cm² areal capacity and over 90% sulfur utilization at 15–25 MPa. A cycling configuration retains 82.1% after 500 cycles at 1C; a separate lithium-metal anode test operates at 10 MPa. Above 500 Wh/kg is a projected pouch-cell energy density, not a measured commercial cell result. Full methods were not accessible; joint headline performance on one cell and cell-to-cell uncertainty are not established. Authors developed cells and disclose a provisional patent. No EV-scale safety, cost, manufacture or independently verified joint performance.
+
+Link: https://doi.org/10.1038/s41563-026-02813-1
+
+Question: Can this recorded gap be resolved: Fig. 3–4 source-data descriptions and full methods?

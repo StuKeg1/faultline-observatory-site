@@ -130,8 +130,7 @@ applies. Do not bypass CI or run a real review until operator approval.
 ## Laptop follow-up
 
 [OPEN-SOURCE-GAPS.md](OPEN-SOURCE-GAPS.md) lists the latest governed receipt
-per record; it contains the exact claim, available cited link (or an explicit
-missing-link indicator) and question. A superseding receipt removes resolved
+per record; it also carries explicitly recorded residual gaps in the latest applicable legacy final amendment, including D115. Legacy entries are labelled, use current claim text where the older receipt lacks it, and do not alter accepted historical outcomes. The list contains the claim, available cited link (or an explicit missing-link indicator) and question. A superseding receipt removes resolved
 gaps. Generate with `node scripts/lpr-r3.js gaps`; CI checks exact content.
 Waiting sources are not failed attempts and do not trigger deferral.
 
