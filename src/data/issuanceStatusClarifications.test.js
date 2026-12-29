@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ALL_RECORDS } from "./corpus.js";
-import { withoutDecemberScout, withoutD109Completion, withoutCallistoAdmission } from "./historicalCheckpointTestSupport.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
+import { withoutDecemberScout, withoutD109Completion, withoutCallistoAdmission } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 import { getCurrentAssessment } from "./derive.js";
 import { ISSUANCE_STATUS_CLARIFICATIONS, getIssuanceStatusClarifications, assertIssuanceStatusClarifications } from "./issuanceStatusClarifications.js";
 import { canonicalRecordView, recordSummary, searchRecords } from "./mcpProjection.js";
@@ -128,7 +128,7 @@ test("FIP-A03 issuance annotations survive newer append-only LPR markers without
 
 import { createHash } from "node:crypto";
 import { getOperatorNameClarifications } from "./operatorNameClarifications.js";
-import { withoutIssue415 } from "./historicalCheckpointTestSupport.js";
+import { withoutIssue415 } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 test("operator name clarification is additive, exact, and exposed in full MCP and page provenance", () => {
   const record = getRecord("FR-QE-0001");
   const receipt = JSON.parse(readFileSync(new URL("../../docs/reviews/FR-QE-0001-ISSUE-415-2026-12-24.json", import.meta.url)));

@@ -1,18 +1,18 @@
-import { historicalRecord, verifyHistoricalCheckpoints } from "./historicalCheckpointTestSupport.js";
+import { historicalRecord, verifyHistoricalCheckpoints } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FR_AI_0001 as RAW_AI_0001 } from "./records/FR-AI-0001.js";
-import { FR_AI_0009 } from "./records/FR-AI-0009.js";
-import { FR_QE_0007 } from "./records/FR-QE-0007.js";
-import { FR_BT_0004 } from "./records/FR-BT-0004.js";
-import { FR_AI_0002 } from "./records/FR-AI-0002.js";
+import { FR_AI_0001 as RAW_AI_0001 } from "../../tests/frozen-r2/records/FR-AI-0001.js";
+import { FR_AI_0009 } from "../../tests/frozen-r2/records/FR-AI-0009.js";
+import { FR_QE_0007 } from "../../tests/frozen-r2/records/FR-QE-0007.js";
+import { FR_BT_0004 } from "../../tests/frozen-r2/records/FR-BT-0004.js";
+import { FR_AI_0002 } from "../../tests/frozen-r2/records/FR-AI-0002.js";
 import { getCurrentAssessment, getTransitionFeed } from "./derive.js";
 import { getRecordLegibility } from "./recordLegibility.js";
-import { FR_QE_0008 } from "./records/FR-QE-0008.js";
+import { FR_QE_0008 } from "../../tests/frozen-r2/records/FR-QE-0008.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { FR_AI_0005 } from "./records/FR-AI-0005.js";
-import { FR_BT_0001 as RAW_BT_0001 } from "./records/FR-BT-0001.js";
+import { FR_AI_0005 } from "../../tests/frozen-r2/records/FR-AI-0005.js";
+import { FR_BT_0001 as RAW_BT_0001 } from "../../tests/frozen-r2/records/FR-BT-0001.js";
 import { detectMutationType, qualifiesForHomepage } from "./mutationClassifier.js";
 
 // Historical editorial receipts govern their original checkpoint, not later reassessments.
@@ -287,7 +287,7 @@ test("FR-AI-0001 AT-001 retirement is receipted and remains editorial only", () 
 
 test("A4 institutional-authority repair is receipted and remains editorial only", async () => {
   for (const entry of a4AuthorityReceipt.records) {
-    const record = historicalRecord(Object.values(await import(`./records/${entry.recordId}.js`))[0]);
+    const record = historicalRecord(Object.values(await import(`../../tests/frozen-r2/records/${entry.recordId}.js`))[0]);
     assert.equal(record.mutationLog[0].id, entry.mutationId);
     assert.equal(detectMutationType(record.mutationLog[0], record), "editorial_correction");
     assert.equal(qualifiesForHomepage("editorial_correction").qualifies, false);
@@ -302,7 +302,7 @@ test("successive source increments preserve all scientific content and prior his
   for (let index = 0; index < sourceLinkReceipts.length; index++) {
     const receipt = sourceLinkReceipts[index];
     for (const entry of receipt.records) {
-      let record = historicalRecord(Object.values(await import(`./records/${entry.id}.js`))[0]);
+      let record = historicalRecord(Object.values(await import(`../../tests/frozen-r2/records/${entry.id}.js`))[0]);
       // IN-007 and M-019 were appended after the frozen source receipts.
       // Reconstruct the exact pre-admission record; retain all original hashes.
       if (record.id === "FR-QE-0007" && record.mutationLog[0]?.id === "M-019") {
@@ -341,7 +341,7 @@ test("successive source increments preserve all scientific content and prior his
 test("each later-record receipt restores its record exactly as it stood before", async () => {
   const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   for (const receipt of laterRecordReceipts) {
-    const record = Object.values(await import(`./records/${receipt.recordId}.js`))[0];
+    const record = Object.values(await import(`../../tests/frozen-r2/records/${receipt.recordId}.js`))[0];
     // Checked at the receipt's own date, so later receipted updates don't break it.
     const atReceipt = atCheckpoint(record, receipt.date);
     assert.equal(digest(atReceipt), receipt.currentRecordHash, `${receipt.id}: record differs from its receipt`);
@@ -353,7 +353,7 @@ test("shared-source labels preserve whole records outside their receipted metada
   assert.equal(sharedSourceReceipt.records.length, 5);
   assert.equal(sharedSourceReceipt.records.reduce((sum, entry) => sum + entry.changes.length, 0), 8);
   for (const entry of sharedSourceReceipt.records) {
-    const record = atCheckpoint(historicalRecord(Object.values(await import(`./records/${entry.id}.js`))[0]), sharedSourceReceipt.date);
+    const record = atCheckpoint(historicalRecord(Object.values(await import(`../../tests/frozen-r2/records/${entry.id}.js`))[0]), sharedSourceReceipt.date);
     const restored = structuredClone(record);
     assert.equal(restored.mutationLog[0].id, entry.mutationId);
     assert.equal(detectMutationType(restored.mutationLog[0], record), "editorial_correction");
@@ -475,7 +475,7 @@ test("FR-QE-0007 corrects the IN-005 source conflation without changing its verd
 });
 
 test("practical-advantage context follows the closed Sycamore ruling without reopening it", async () => {
-  const { FR_QE_0001: sycamore } = await import("./records/FR-QE-0001.js");
+  const { FR_QE_0001: sycamore } = await import("../../tests/frozen-r2/records/FR-QE-0001.js");
   const before = JSON.stringify(sycamore);
   const ruling = getCurrentAssessment(sycamore);
   const entry = FR_QE_0007.instances.find(i => i.id === "IN-001");
@@ -534,7 +534,7 @@ test("priority consistency repairs preserve governed evidence, judgments and his
   const receipt = JSON.parse(readFileSync(new URL("../../docs/reviews/MCP-PRIORITY-CONSISTENCY-REPAIR-2026-10-08.json", import.meta.url)));
   const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   for (const entry of receipt.records) {
-    const record = beforeClarificationRepair(historicalRecord(Object.values(await import(`./records/${entry.id}.js`))[0]));
+    const record = beforeClarificationRepair(historicalRecord(Object.values(await import(`../../tests/frozen-r2/records/${entry.id}.js`))[0]));
     for (const [field, expected] of Object.entries(entry.frozen)) {
       const value = field === "mutationLog" ? record.mutationLog.slice(1) : record[field];
       assert.equal(digest(value), expected, `${entry.id}: ${field} changed`);
@@ -558,9 +558,9 @@ test("priority consistency repairs preserve governed evidence, judgments and his
 });
 
 test("priority explanatory repairs retain the corrected source limits", async () => {
-  const { FR_QE_0002: qe } = await import("./records/FR-QE-0002.js");
-  const { FR_AI_0003: alignment } = await import("./records/FR-AI-0003.js");
-  const { FR_AI_0004: scaling } = await import("./records/FR-AI-0004.js");
+  const { FR_QE_0002: qe } = await import("../../tests/frozen-r2/records/FR-QE-0002.js");
+  const { FR_AI_0003: alignment } = await import("../../tests/frozen-r2/records/FR-AI-0003.js");
+  const { FR_AI_0004: scaling } = await import("../../tests/frozen-r2/records/FR-AI-0004.js");
   assert.match(qe.mechanisms.find(({ id }) => id === "BN-001").description, /kernel is settled/);
   assert.match(qe.lineage.items[2].text, /USRA leases/);
   assert.doesNotMatch(qe.lineage.items[6].text, /Claim partially substantiated/);
@@ -577,7 +577,7 @@ test("second consistency batch preserves evidence, judgments, metadata and bound
   const receipt = JSON.parse(readFileSync(new URL("../../docs/reviews/MCP-SECONDARY-CONSISTENCY-REPAIR-2026-10-08.json", import.meta.url)));
   const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   for (const entry of receipt.records) {
-    const currentRecord = historicalRecord(Object.values(await import(`./records/${entry.id}.js`))[0]);
+    const currentRecord = historicalRecord(Object.values(await import(`../../tests/frozen-r2/records/${entry.id}.js`))[0]);
     const record = atCheckpoint(currentRecord, receipt.date);
     for (const [field, expected] of Object.entries(entry.frozen)) {
       // Later authorised mutations can supersede fields frozen by this historical receipt.
@@ -619,7 +619,7 @@ test("second consistency batch preserves evidence, judgments, metadata and bound
 });
 
 test("second batch retains conditional event, regimen, recurrence and dated corpus boundaries", async () => {
-  const { ALL_RECORDS } = await import("./corpus.js");
+  const { ALL_RECORDS } = await import("../../tests/frozen-r2/corpus.js");
   const qe = ALL_RECORDS.find(({ id }) => id === "FR-QE-0007");
   const bt2 = ALL_RECORDS.find(({ id }) => id === "FR-BT-0002");
   const bt4 = ALL_RECORDS.find(({ id }) => id === "FR-BT-0004");
@@ -642,7 +642,7 @@ test("second batch retains conditional event, regimen, recurrence and dated corp
 });
 
 test("D37 closure preserves assessments, reconstruction and all unreceipted record content", async () => {
-  const { FR_QE_0001: rawRecord } = await import("./records/FR-QE-0001.js");
+  const { FR_QE_0001: rawRecord } = await import("../../tests/frozen-r2/records/FR-QE-0001.js");
   const record = historicalRecord(rawRecord);
   const receipt = JSON.parse(readFileSync(new URL("../../docs/reviews/LPR-001-D37-FR-QE-0001-CORRECTION-2026-10-08.json", import.meta.url)));
   const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -666,7 +666,7 @@ test("D37 closure preserves assessments, reconstruction and all unreceipted reco
 });
 
 test("D37 repair qualifies energy evidence and respects the existing time-indexed verdict", async () => {
-  const { FR_QE_0001: rawRecord } = await import("./records/FR-QE-0001.js");
+  const { FR_QE_0001: rawRecord } = await import("../../tests/frozen-r2/records/FR-QE-0001.js");
   const record = historicalRecord(rawRecord);
   const current = getCurrentAssessment(record);
   assert.deepEqual([current.id, current.pressureState, current.verificationStage], ["AS-002", "stabilising", "VS-04"]);
@@ -689,7 +689,7 @@ test("clarification repairs preserve all content outside their field-level recei
   const receipt = JSON.parse(readFileSync(new URL("../../docs/reviews/MCP-CLARIFICATION-REPAIR-2026-10-08.json", import.meta.url)));
   const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
   for (const entry of receipt.records) {
-    const current = historicalRecord(Object.values(await import(`./records/${entry.id}.js`))[0]);
+    const current = historicalRecord(Object.values(await import(`../../tests/frozen-r2/records/${entry.id}.js`))[0]);
     const record = atCheckpoint(current, receipt.date);
     for (const [field, hash] of Object.entries(entry.immutableHashes)) assert.equal(digest(record[field]), hash, `${entry.id}: ${field} changed`);
     assert.equal(digest(record.mutationLog.slice(1)), entry.previousMutationHash);
@@ -703,7 +703,7 @@ test("clarification repairs preserve all content outside their field-level recei
 });
 
 test("clarifications retain faithfulness, data-access, causal-coverage and simulation distinctions", async () => {
-  const { ALL_RECORDS } = await import("./corpus.js");
+  const { ALL_RECORDS } = await import("../../tests/frozen-r2/corpus.js");
   const record = id => ALL_RECORDS.find(item => item.id === id);
   const reasoning = record("FR-AI-0001");
   assert.match(reasoning.openQuestions[1].question, /Separately.*faithfully/);

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { getCurrentAssessment, getAssessmentHistory, getTransitionFeed } from "./derive.js";
 import { recordSummary, canonicalRecordView } from "./mcpProjection.js";
 

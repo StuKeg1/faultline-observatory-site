@@ -1,4 +1,4 @@
-import { historicalRecord } from "./historicalCheckpointTestSupport.js";
+import { historicalRecord } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { getCompactAssessmentTrajectory } from "./derive.js";
 import { getRegisterRow, sortKey } from "./registerProjection.js";
 import { getCardAssessmentHistory } from "./cardAssessmentHistory.js";
 
-import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import {
   getAssessmentHistory,
   getCurrentAssessment,

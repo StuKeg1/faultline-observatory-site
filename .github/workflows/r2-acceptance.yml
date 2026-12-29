@@ -1,0 +1,86 @@
+name: R2 acceptance (disposable simulations)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    if: github.head_ref == 'review/r2-frozen-historical-tests'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scenario: closure
+            target: ""
+          - scenario: wording
+            target: ""
+          - scenario: addition
+            target: ""
+          - scenario: assessment
+            target: ""
+          - scenario: assessment
+            target: FR-QE-0007
+          - scenario: assessment
+            target: FR-BT-0004
+          - scenario: assessment
+            target: FR-AM-0005
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - run: npm run verify:dependencies
+      - run: npm ci
+      - run: npm ci --prefix faultline-mcp
+      - name: Apply simulated changes in throwaway runner checkout
+        env:
+          R2_DISPOSABLE_CHECKOUT: "yes"
+          SCENARIO: ${{ matrix.scenario }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          node scripts/r2-acceptance.js "$SCENARIO" "$TARGET"
+          node scripts/generate-lpr-queue-manifest.js
+      - run: npm run validate:all
+      - name: R1 gate with exact baseline
+        env:
+          R1_COMPARISON_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/validate-r1-integrity.js
+      - run: node scripts/generate-lpr-queue-manifest.js --check
+      - run: npm run lint
+      - name: Test before build
+        run: npm test
+      - run: npm run build
+      - name: Test after build
+        run: npm test
+      - run: npm run typecheck:mcp
+  rejections:
+    if: github.head_ref == 'review/r2-frozen-historical-tests'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Reject edited past log, past assessment, and frozen file separately
+        run: |
+          set -eu
+          for kind in mutationLog assessments frozen; do
+            if [ "$kind" = frozen ]; then
+              echo '// prohibited edit' >> tests/frozen-r2/records/FR-AM-0007.js
+            else
+              KIND="$kind" node --input-type=module -e 'import { FR_AM_0007 as r } from "./src/data/records/FR-AM-0007.js"; import {writeFileSync} from "node:fs"; r[process.env.KIND][0].note = "prohibited edit"; writeFileSync("src/data/records/FR-AM-0007.js", "export const FR_AM_0007 = "+JSON.stringify(r)+";");'
+            fi
+            if node --test scripts/r2-frozen-integrity.test.js > rejection.log 2>&1; then
+              cat rejection.log
+              echo "ERROR: $kind modification accepted"
+              exit 1
+            fi
+            grep -E 'frozen mutation log changed|frozen assessments changed|frozen SHA-256 mismatch' rejection.log
+            git restore src/data/records/FR-AM-0007.js tests/frozen-r2/records/FR-AM-0007.js
+          done

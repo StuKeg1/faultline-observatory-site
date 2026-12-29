@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ALL_RECORDS } from "./corpus.js";
-import { withoutIssue431, withoutD115FollowUp, withoutChangesAfterIssue427, withoutIssue427, withoutD115, withoutDecember26Scout, withoutDecemberScout, withoutF313Pilot } from "./historicalCheckpointTestSupport.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
+import { withoutIssue431, withoutD115FollowUp, withoutChangesAfterIssue427, withoutIssue427, withoutD115, withoutDecember26Scout, withoutDecemberScout, withoutF313Pilot } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 
 const expected = [
   ["FR-QE-0008", ["IN-016"], [], ["M-027"]],

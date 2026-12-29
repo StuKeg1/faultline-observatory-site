@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FR_QE_0001 } from "./records/FR-QE-0001.js";
-import { FR_QE_0003 } from "./records/FR-QE-0003.js";
-import { FR_BT_0004 } from "./records/FR-BT-0004.js";
-import { FR_AI_0009 } from "./records/FR-AI-0009.js";
+import { FR_QE_0001 } from "../../tests/frozen-r2/records/FR-QE-0001.js";
+import { FR_QE_0003 } from "../../tests/frozen-r2/records/FR-QE-0003.js";
+import { FR_BT_0004 } from "../../tests/frozen-r2/records/FR-BT-0004.js";
+import { FR_AI_0009 } from "../../tests/frozen-r2/records/FR-AI-0009.js";
 import { getCitationDate, recordCitation, currentAssessmentCitation, evidenceInstanceCitation } from "./recordCitation.js";
 import { getAssessmentHistory } from "./derive.js";
 import { getRecordReference, getRecordVersionLabel } from "./recordReference.js";

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { FR_AM_0003 } from "../src/data/records/FR-AM-0003.js";
+import { FR_AM_0003 } from "../tests/frozen-r2/records/FR-AM-0003.js";
 import { claimFingerprint } from "./lpr-claim-fingerprint.js";
 
 const receipt = JSON.parse(readFileSync(new URL(

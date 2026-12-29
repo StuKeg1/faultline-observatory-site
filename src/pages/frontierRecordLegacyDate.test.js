@@ -8,7 +8,7 @@ const frontierRecordSource = readFileSync(
   "utf8",
 );
 const legacyRecordSource = readFileSync(
-  new URL("../data/records/FR-AI-0002.js", import.meta.url),
+  new URL("../../tests/frozen-r2/records/FR-AI-0002.js", import.meta.url),
   "utf8",
 );
 
