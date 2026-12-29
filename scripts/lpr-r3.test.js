@@ -8,7 +8,7 @@ import { ALL_RECORDS as frozen } from "../tests/frozen-r2/corpus.js";
 import { FR_AM_0007 as original } from "../tests/frozen-r2/records/FR-AM-0007.js";
 import { json, makePacket, planClose, resumeFindings, finalPath, renderGaps, describeClose } from "./lpr-r3-core.js";
 import { FOLLOWUPS_DATA, FOLLOWUPS_DOC, renderFollowUps, checkFollowUpHistory, checkFollowUpList } from "./lpr-followups.js";
-import { prepare, close, renderRecord } from "./lpr-r3.js";
+import { prepare, weeklyClose, renderRecord, auditStatus } from "./lpr-r3.js";
 import { syntheticFindings, syntheticReview, sourceLists, syntheticSource, syntheticSources, syntheticAudit, scenarios } from "./lpr-r3-fixture.js";
 import { validateRecordChanges, validateFinalReceipts, citedSources } from "./validate-r1-integrity.js";
 
@@ -294,7 +294,7 @@ function author(root) {
   git(root, "config", "user.name", "Synthetic R3");
   git(root, "config", "user.email", "r3@example.invalid");
 }
-async function withRepo(fn) {
+async function withRepo(fn, records = [original]) {
   const dir = mkdtempSync(join(tmpdir(), "faultline-r3-test-"));
   try {
     const remote = join(dir, "origin.git"), root = join(dir, "main"), audit = join(dir, "audit");
@@ -304,13 +304,16 @@ async function withRepo(fn) {
     mkdirSync(join(root, "src/data/records"), { recursive: true });
     mkdirSync(join(root, "docs/reviews"), { recursive: true });
     mkdirSync(join(root, "data"));
-    writeFileSync(join(root, "src/data/records/FR-AM-0007.js"), readFileSync(recordSource));
+    for (const record of records) {
+      const name = `records/${record.id}.js`;
+      writeFileSync(join(root, "src/data", name), readFileSync(new URL(`../tests/frozen-r2/${name}`, import.meta.url)));
+    }
     writeFileSync(join(root, "docs/reviews/.gitkeep"), "");
     writeFileSync(join(root, FOLLOWUPS_DATA), json([]));
     writeFileSync(join(root, FOLLOWUPS_DOC), renderFollowUps([]));
     git(root, "add", "."); git(root, "commit", "-m", "Synthetic baseline");
     git(root, "remote", "add", "origin", remote); git(root, "push", "-u", "origin", "main");
-    const options = { root, records: [original], deferrals: {}, date };
+    const options = { root, records, deferrals: {}, date };
     const prepared = prepare(options);
     git(dir, "clone", "--branch", prepared.branch, remote, audit); author(audit);
     const draft = syntheticFindings(prepared.packet, "correction-gap");
@@ -325,23 +328,24 @@ async function withRepo(fn) {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
-test("repeated Prepare and incomplete/repeated Close do not commit; real Git closure removes work files", async () => {
+test("Prepare skips an open record and Weekly Close preserves the audit branch", async () => {
   await withRepo(async ({ remote, options, prepared, pushData, remoteHead }) => {
-    assert.match(prepare(options).waiting.join(" "), /Open LPR branch/);
+    assert.match(prepare(options).waiting.join(" "), /No eligible record/);
     assert.equal(remoteHead(), prepared.head);
-    assert.match((await close({ ...options, branch: prepared.branch })).waiting.join(" "), /findings.json/);
+    assert.match((await weeklyClose(options)).waiting.join(" "), /findings.json/);
     assert.equal(remoteHead(), prepared.head);
     pushData();
-    const closed = await close({ ...options, branch: prepared.branch });
-    assert.equal(closed.head, remoteHead());
+    const closed = await weeklyClose(options);
+    assert.notEqual(closed.head, remoteHead());
     assert.match(closed.description, /Before:.*\n {2}After:/);
     assert.match(closed.description, /Open gaps/);
     for (const path of ["packet.json", "findings.json", "review.json"]) assert.equal(git(remote, "ls-tree", closed.head, "--", path), "");
-    assert.ok(git(remote, "ls-tree", closed.head, "--", finalPath(closed.receipt)));
+    assert.ok(git(remote, "ls-tree", closed.head, "--", finalPath(closed.accepted[0].receipt)));
     assert.deepEqual(JSON.parse(git(remote, "show", closed.head + ":" + FOLLOWUPS_DATA)), []);
-    assert.match((await close({ ...options, branch: prepared.branch })).waiting.join(" "), /Already closed/);
-    assert.equal(remoteHead(), closed.head);
-    assert.match(prepare(options).waiting.join(" "), /Open LPR branch/);
+    const rebuilt = await weeklyClose(options);
+    assert.equal(rebuilt.branch, closed.branch);
+    assert.deepEqual(rebuilt.accepted, closed.accepted);
+    assert.match(prepare(options).waiting.join(" "), /No eligible record/);
   });
 });
 
@@ -352,7 +356,7 @@ test("record changed on main since packet stops without a commit", async () => {
     const path = join(root, "src/data/records/FR-AM-0007.js");
     writeFileSync(path, readFileSync(path, "utf8") + "\n// Synthetic main change\n");
     git(root, "add", "."); git(root, "commit", "-m", "Main changed"); git(root, "push");
-    await assert.rejects(close({ ...options, branch: prepared.branch }), /Record changed on main.*delete this lpr\/ branch and run Prepare again/);
+    assert.match((await weeklyClose(options)).waiting.join(" "), /Record changed on main/);
     assert.equal(remoteHead(), head);
   });
 });
@@ -360,7 +364,7 @@ test("extra branch file stops without a commit", async () => {
   await withRepo(async ({ options, prepared, pushData, remoteHead }) => {
     pushData(true);
     const head = remoteHead();
-    await assert.rejects(close({ ...options, branch: prepared.branch }), /Unexpected branch change/);
+    assert.match((await weeklyClose(options)).waiting.join(" "), /Unexpected audit change/);
     assert.equal(remoteHead(), head);
   });
 });
@@ -370,7 +374,7 @@ for (const revised of [true, false]) {
     await withRepo(async ({ options, prepared, draft, pushData, remoteHead, audit }) => {
       pushData(false, { decision: "CHANGES REQUIRED" });
       const rejected = remoteHead();
-      let result = await close({ ...options, branch: prepared.branch });
+      let result = await weeklyClose(options);
       assert.match(result.waiting.join(" "), /CHANGES REQUIRED/);
       assert.equal(remoteHead(), rejected);
       if (revised) {
@@ -380,23 +384,23 @@ for (const revised of [true, false]) {
         writeFileSync(join(audit, "findings.json"), json(draft));
         git(audit, "add", "findings.json"); git(audit, "commit", "-m", "Revised findings"); git(audit, "push");
         const changed = remoteHead();
-        result = await close({ ...options, branch: prepared.branch });
+        result = await weeklyClose(options);
         assert.match(result.waiting.join(" "), /SHA-256/);
         assert.equal(remoteHead(), changed);
         // An ACCEPT for the older version must also wait.
         writeFileSync(join(audit, "review.json"), json(oldReview));
         git(audit, "add", "review.json"); git(audit, "commit", "-m", "Old acceptance"); git(audit, "push");
         const stale = remoteHead();
-        result = await close({ ...options, branch: prepared.branch });
+        result = await weeklyClose(options);
         assert.match(result.waiting.join(" "), /SHA-256/);
         assert.equal(remoteHead(), stale);
       }
       pushData(false, { decision: "ACCEPT" });
       const accepted = remoteHead();
-      const closed = await close({ ...options, branch: prepared.branch });
-      assert.ok(closed.receipt);
+      const closed = await weeklyClose(options);
+      assert.ok(closed.accepted[0].receipt);
       assert.notEqual(closed.head, accepted);
-      assert.equal(remoteHead(), closed.head);
+      assert.equal(remoteHead(), accepted);
     });
   });
 }
@@ -466,13 +470,13 @@ test("a locator-only replacement is visible in the source mutation and closure t
 });
 
 test("accepted normal review follow-ups update both files and preserve history", async () => {
-  await withRepo(async ({ remote, options, prepared, pushData }) => {
+  await withRepo(async ({ remote, options, pushData }) => {
     const followUps = [{ location: "IN-001", issue: "Check wording at the next normal review." }];
     pushData(false, { followUps });
-    const result = await close({ ...options, branch: prepared.branch });
+    const result = await weeklyClose(options);
     const rows = JSON.parse(git(remote, "show", result.head + ":" + FOLLOWUPS_DATA));
     assert.deepEqual(rows, [{
-      recordId: original.id, reviewId: prepared.packet.reviewId, ...followUps[0], status: "open",
+      recordId: original.id, reviewId: result.accepted[0].receipt.reviewId, ...followUps[0], status: "open",
     }]);
     assert.equal(git(remote, "show", result.head + ":" + FOLLOWUPS_DOC).trim(), renderFollowUps(rows).trim());
     assert.throws(() => checkFollowUpList(rows, renderFollowUps([])), /list is stale/);
@@ -550,3 +554,124 @@ for (const [day, first, resolved, edited, remaining] of [
     }
   });
 }
+
+function publishAudit(root, prepared, mode = "accept") {
+  const work = join(root, "..", prepared.packet.auditId);
+  git(root, "clone", "--branch", prepared.branch, git(root, "remote", "get-url", "origin"), work);
+  author(work);
+  const draft = syntheticFindings(prepared.packet);
+  const review = syntheticReview(draft, mode === "reject" ? { decision: "CHANGES REQUIRED" } :
+    mode === "same" ? { reviewer: draft.auditor } : {});
+  if (mode === "incomplete") draft.instances[0].finding = "";
+  if (mode === "stale") draft.instances[0].finding += " Changed after acceptance.";
+  if (mode === "invalid") writeFileSync(join(work, "extra.txt"), "Unexpected branch change.");
+  writeFileSync(join(work, "findings.json"), json(draft));
+  if (mode !== "incomplete") writeFileSync(join(work, "review.json"), json(review));
+  git(work, "add", ".");
+  git(work, "commit", "-m", "Synthetic weekly audit");
+  git(work, "push");
+  return work;
+}
+
+async function mergeWeek(root, result, squash) {
+  git(root, "fetch", "origin", result.branch);
+  git(root, "merge", squash ? "--squash" : "--no-ff", "--no-commit", "FETCH_HEAD");
+  git(root, "commit", "-m", "Synthetic weekly merge");
+  git(root, "push", "origin", "main");
+  const next = [];
+  for (const { receipt } of result.accepted) {
+    const path = join(root, "src/data/records", receipt.recordId + ".js");
+    const loaded = await import("data:text/javascript;base64," + readFileSync(path).toString("base64"));
+    next.push(loaded[receipt.recordId.replaceAll("-", "_")]);
+  }
+  return next;
+}
+
+const batchRecords = [original, ...frozen.filter(row => row.id !== original.id).slice(0, 10)];
+for (const squash of [false, true]) {
+  test(`weekly batch orders five audits, rebuilds on fresh main, and recognises ${squash ? "squash" : "merge"}`, async () => {
+    await withRepo(async ({ root, remote, options, prepared }) => {
+      const audits = [prepared, ...batchRecords.slice(1, 5).map((record, index) =>
+        prepare({ ...options, recordId: record.id, date: `2026-12-${29 - index}` }))];
+      for (const audit of audits) {
+        assert.equal(audit.packet.schemaVersion, "LPR-PACKET-2");
+        assert.ok(!Object.hasOwn(audit.packet, "reviewId"));
+        publishAudit(root, audit);
+      }
+      assert.deepEqual(auditStatus(options).map(row => row.status), Array(5).fill("accepted"));
+      const closeOptions = { ...options, date: "2027-01-01" };
+      const first = await weeklyClose(closeOptions);
+      assert.equal(first.branch, "lpr/week-2026-W53");
+      assert.deepEqual(first.accepted.map(row => row.audit.branch), audits.map(audit => audit.branch).sort());
+      assert.deepEqual(first.accepted.map(row => row.receipt.reviewId), Array.from({ length: 5 }, (_, index) => `LPR-001-D${116 + index}`));
+      assert.equal(git(remote, "show", "-s", "--format=%P", first.head).split(" ").length, 6);
+      writeFileSync(join(root, "unrelated.md"), "New main work.");
+      git(root, "add", "."); git(root, "commit", "-m", "Advance main"); git(root, "push");
+      const main = git(root, "rev-parse", "HEAD");
+      const rebuilt = await weeklyClose(closeOptions);
+      assert.equal(rebuilt.branch, first.branch);
+      assert.notEqual(rebuilt.head, first.head);
+      assert.equal(git(remote, "rev-parse", rebuilt.head + "^1"), main);
+      assert.equal(git(remote, "show", rebuilt.head + ":unrelated.md"), "New main work.");
+      const records = await mergeWeek(root, rebuilt, squash);
+      assert.deepEqual((await weeklyClose({ ...closeOptions, records })).waiting, ["No open audits"]);
+      assert.equal(git(remote, "rev-parse", rebuilt.branch), rebuilt.head);
+    }, batchRecords.slice(0, 5));
+  });
+}
+
+test("weekly rejection skips the middle audit and it receives the next number the following week", async () => {
+  await withRepo(async ({ root, options, prepared }) => {
+    const audits = [prepared, ...batchRecords.slice(1, 5).map(record => prepare({ ...options, recordId: record.id }))];
+    audits.sort((a, b) => a.branch.localeCompare(b.branch));
+    const work = audits.map((audit, index) => publishAudit(root, audit, index === 2 ? "reject" : "accept"));
+    const result = await weeklyClose(options);
+    assert.equal(result.accepted.length, 4);
+    assert.match(result.waiting[0], /CHANGES REQUIRED/);
+    const updated = await mergeWeek(root, result, true);
+    const waiting = work[2];
+    const draft = JSON.parse(readFileSync(join(waiting, "findings.json"), "utf8"));
+    writeFileSync(join(waiting, "review.json"), json(syntheticReview(draft)));
+    git(waiting, "add", "."); git(waiting, "commit", "-m", "Accept current audit"); git(waiting, "push");
+    const records = options.records.map(row => updated.find(record => record.id === row.id) ?? row);
+    const next = await weeklyClose({ ...options, records, date: "2027-01-04" });
+    assert.equal(next.branch, "lpr/week-2027-W01");
+    assert.deepEqual(next.accepted.map(row => [row.audit.branch, row.receipt.reviewId]), [[audits[2].branch, "LPR-001-D120"]]);
+  }, batchRecords.slice(0, 5));
+});
+
+test("invalid, incomplete, stale, record drift and same-author audits leave the valid audit unaffected", async () => {
+  await withRepo(async ({ root, options, prepared }) => {
+    publishAudit(root, prepared);
+    const modes = ["invalid", "incomplete", "stale", "accept", "same"];
+    const audits = modes.map((mode, index) => {
+      const audit = prepare({ ...options, recordId: batchRecords[index + 1].id });
+      publishAudit(root, audit, mode);
+      return audit;
+    });
+    const changed = join(root, "src/data/records", audits[3].packet.recordId + ".js");
+    writeFileSync(changed, readFileSync(changed, "utf8") + "\n// Changed on main\n");
+    git(root, "add", "."); git(root, "commit", "-m", "Change one record"); git(root, "push");
+    const result = await weeklyClose(options);
+    assert.deepEqual(result.accepted.map(row => row.audit.branch), [prepared.branch]);
+    assert.equal(result.waiting.length, 5);
+    for (const [index, reason] of [/Unexpected audit change/, /finding/, /SHA-256/, /Record changed on main/, /must be distinct/].entries()) {
+      assert.match(result.waiting.find(row => row.startsWith(audits[index].branch + ":")), reason);
+    }
+  }, batchRecords.slice(0, 6));
+});
+
+test("scheduled Prepare is disabled without exact opt-in and the queue stops at ten open audits", async () => {
+  assert.match(prepare({ root: "/unavailable", records: [], event: "schedule", schedule: "" }).waiting[0], /not on/);
+  await withRepo(({ root, options, prepared }) => {
+    const deferred = batchRecords.find(record => record.id !== prepared.packet.recordId);
+    const deferrals = { [deferred.id]: { deferredUntil: "2027-01-01" } };
+    const next = prepare({ ...options, deferrals });
+    assert.notEqual(next.packet.recordId, prepared.packet.recordId);
+    assert.notEqual(next.packet.recordId, deferred.id);
+    assert.match(prepare({ ...options, deferrals, recordId: deferred.id }).waiting[0], /deferred/);
+    for (let count = 2; count < 10; count++) assert.ok(prepare({ ...options, deferrals }).head);
+    assert.match(prepare(options).waiting[0], /10 audit branches/);
+    assert.equal(auditStatus({ ...options, root }).length, 10);
+  }, batchRecords);
+});

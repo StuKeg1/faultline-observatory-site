@@ -8,14 +8,15 @@ import { isDeepStrictEqual as equal } from "node:util";
 import { ALL_RECORDS } from "../src/data/corpus.js";
 import { buildLprQueueManifest, getNextProvenanceReviewRecord } from "../src/data/provenanceReviewQueue.js";
 import { readLprDeferrals } from "./lpr-deferrals.js";
-import { json, nextReviewNumber, makePacket, planClose, finalPath, renderGaps, describeClose, resumeFindings, RESTART } from "./lpr-r3-core.js";
+import { json, nextReviewNumber, makePacket, planClose, finalPath, renderGaps, describeClose, resumeFindings, findingsState, sha256 } from "./lpr-r3-core.js";
 
+import { validateFinalReceipts, validateRecordChanges } from "./validate-r1-integrity.js";
 import { editEvidence } from "./lpr-r3-render.js";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const GAP_PATH = "docs/reviews/OPEN-SOURCE-GAPS.md";
 const WORK = ["packet.json", "findings.json", "review.json"];
-const BRANCH = /^lpr\/D([1-9]\d*)-(FR-[A-Z]{2}-\d{4})$/;
+const BRANCH = /^lpr-audit\/(\d{4}-\d{2}-\d{2})-(FR-[A-Z]{2}-\d{4})$/;
 const SHA = /^[a-f0-9]{40}$/;
 const dateNow = () => new Date().toISOString().slice(0, 10);
 const require = (condition, message) => { if (!condition) throw new Error(message); };
@@ -46,12 +47,12 @@ function repository(root) {
     return git(["show", `${ref}:${path}`], { bytes: true });
   };
   const names = (from, to) => git(["diff", "--name-only", "--no-renames", "-z", from, to]).split("\0").filter(Boolean);
-  const remote = () => git(["ls-remote", "--heads", "origin", "refs/heads/main", "refs/heads/lpr/*"]).trim().split("\n").filter(Boolean).map(line => {
+  const remote = () => git(["ls-remote", "--heads", "origin", "refs/heads/main", "refs/heads/lpr-audit/*", "refs/heads/lpr/week-*"]).trim().split("\n").filter(Boolean).map(line => {
     const [head, ref] = line.split("\t");
     return { head, branch: ref.slice("refs/heads/".length) };
   });
   const sync = () => {
-    git(["fetch", "--prune", "origin", "+refs/heads/main:refs/remotes/origin/main", "+refs/heads/lpr/*:refs/remotes/origin/lpr/*"]);
+    git(["fetch", "--prune", "origin", "+refs/heads/main:refs/remotes/origin/main", "+refs/heads/lpr-audit/*:refs/remotes/origin/lpr-audit/*", "+refs/heads/lpr/week-*:refs/remotes/origin/lpr/week-*"]);
     const main = sha("refs/remotes/origin/main");
     require(sha("HEAD") === main, "Trusted checkout is not current main; rerun from main");
     require(!git(["status", "--porcelain", "--untracked-files=no"]).trim(), "Trusted checkout has modified tracked files");
@@ -78,35 +79,40 @@ function repository(root) {
   return { git, sha, read, names, remote, sync, assertCurrent, commit, push };
 }
 
-function mergedOrClosed(repo, main, branch, head, receipts) {
-  try {
-    repo.git(["merge-base", "--is-ancestor", head, main]);
-    return true;
-  } catch { /* Squash merges need receipt identity below. */ }
-  const match = BRANCH.exec(branch);
-  if (!match) return false;
-  const receipt = Object.values(receipts).find(r => r?.schemaVersion === "LPR-FINAL-1" && r.reviewId === "LPR-001-D" + match[1] && r.recordId === match[2]);
-  if (!receipt || repo.read(head, "packet.json")) return false;
-  const actual = repo.read(head, finalPath(receipt));
-  return actual !== null && actual.equals(repo.read(main, finalPath(receipt)));
-}
+const auditId = (date, recordId) => `AUD-${date.replaceAll("-", "")}-${recordId}`;
+const dateValid = date => /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+  Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
+const openAudits = (refs, records) => refs.flatMap(ref => {
+  const match = BRANCH.exec(ref.branch);
+  if (!match || !dateValid(match[1])) return [];
+  const [, date, recordId] = match;
+  const id = auditId(date, recordId);
+  const record = records.find(row => row.id === recordId);
+  const closed = record?.mutationLog.some(row => row.note?.includes(id));
+  return closed ? [] : [{ ...ref, date, recordId, auditId: id }];
+}).sort((a, b) => a.branch.localeCompare(b.branch));
 
-export function prepare({ root = ROOT, records = ALL_RECORDS, deferrals = readLprDeferrals(records), recordId = "", date = dateNow() } = {}) {
+export function prepare({ root = ROOT, records = ALL_RECORDS, deferrals = readLprDeferrals(records), recordId = "",
+  date = dateNow(), event = process.env.GITHUB_EVENT_NAME, schedule = process.env.LPR_SCHEDULE } = {}) {
+  if (event === "schedule" && schedule !== "on") return { waiting: ["LPR_SCHEDULE is not on"] };
+  require(dateValid(date), "Invalid audit date");
   const repo = repository(root);
   const main = repo.sync();
-  const receipts = readReceipts(root);
-  const refs = repo.remote().filter(r => r.branch.startsWith("lpr/"));
-  const open = refs.filter(r => !mergedOrClosed(repo, main, r.branch, r.head, receipts));
-  if (open.length) return { waiting: open.map(r => `Open LPR branch: ${r.branch} (${r.head})`) };
-  const record = recordId ? records.find(r => r.id === recordId) : getNextProvenanceReviewRecord(records, { deferrals, date });
-  require(record, "No eligible record or unknown operator record ID");
-  const number = nextReviewNumber(records, receipts, refs.map(r => Number(BRANCH.exec(r.branch)?.[1] ?? 0)));
-  const branch = `lpr/D${number}-${record.id}`;
-  const packet = makePacket(record, "LPR-001-D" + number, main, receipts);
+  const refs = repo.remote();
+  const open = openAudits(refs, records);
+  if (open.length >= 10) return { waiting: ["10 audit branches are open; Prepare skipped"] };
+  const available = records.filter(record => !open.some(audit => audit.recordId === record.id));
+  const eligible = record => getNextProvenanceReviewRecord([record], { deferrals, date });
+  const record = recordId ? available.find(row => row.id === recordId && eligible(row)) :
+    getNextProvenanceReviewRecord(available, { deferrals, date });
+  if (!record) return { waiting: [recordId ? `Record ${recordId} is unknown, deferred or already has an open audit` : "No eligible record without an open audit"] };
+  const branch = `lpr-audit/${date}-${record.id}`;
+  if (refs.some(ref => ref.branch === branch)) return { waiting: [`Audit already exists for ${record.id} on ${date}`] };
+  const packet = makePacket(record, auditId(date, record.id), main, readReceipts(root));
   require(WORK.every(path => !repo.read(main, path)), "Unexpected working file on main");
-  const head = repo.commit(main, [main], { "packet.json": json(packet) }, `Prepare ${packet.reviewId} ${record.id}\n`);
+  const head = repo.commit(main, [main], { "packet.json": json(packet) }, `Prepare ${packet.auditId}\n`);
   repo.assertCurrent(main);
-  require(!repo.remote().some(r => r.branch.startsWith("lpr/") && !refs.some(old => old.branch === r.branch && old.head === r.head)), "An LPR branch appeared during Prepare");
+  require(equal(openAudits(repo.remote(), records), open), "Open audits changed during Prepare; rerun");
   repo.push(branch, head);
   return { branch, head, packet };
 }
@@ -135,79 +141,133 @@ export async function renderRecord(source, original, result) {
   return output;
 }
 
-export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = readLprDeferrals(records), branch, date = dateNow() } = {}) {
-  const match = BRANCH.exec(branch ?? "");
-  require(match, "Invalid LPR branch name");
-  const repo = repository(root);
-  const main = repo.sync();
-  const remote = repo.remote().find(r => r.branch === branch);
-  require(remote, "LPR branch does not exist");
-  const head = remote.head;
-  require(repo.sha("refs/remotes/origin/" + branch) === head, "Branch advanced during fetch; rerun");
-  const packetBytes = repo.read(head, "packet.json");
-  if (!packetBytes) {
-    const final = repo.git(["ls-tree", "-r", "--name-only", head, "docs/reviews"]).split("\n").filter(p => p.startsWith(`docs/reviews/LPR-001-D${match[1]}-${match[2]}-`) && p.endsWith("-FINAL.json"));
-    require(final.length === 1 && WORK.every(p => !repo.read(head, p)), "Missing packet; not a completed branch");
-    return { waiting: ["Already closed; no second commit"], head };
-  }
+function auditData(repo, audit, main, record, receipts) {
+  const packetBytes = repo.read(audit.head, "packet.json");
+  require(packetBytes, "Missing packet.json");
   const packet = JSON.parse(packetBytes);
-  require(packet.schemaVersion === "LPR-PACKET-1" && packet.reviewId === "LPR-001-D" + match[1] && packet.recordId === match[2] && SHA.test(packet.baseCommit), "Invalid packet identity");
   const base = packet.baseCommit;
+  require(packet.schemaVersion === "LPR-PACKET-2" && packet.auditId === audit.auditId &&
+    packet.recordId === audit.recordId && SHA.test(base), "Invalid packet identity");
   repo.git(["merge-base", "--is-ancestor", base, main]);
-  const chain = repo.git(["rev-list", "--reverse", `${base}..${head}`]).trim().split("\n").filter(Boolean);
+  const chain = repo.git(["rev-list", "--reverse", `${base}..${audit.head}`]).trim().split("\n").filter(Boolean);
   require(chain.length > 0, "Missing Prepare commit");
   let previous = base;
-  for (const [i, commit] of chain.entries()) {
-    require(repo.git(["show", "-s", "--format=%P", commit]).trim() === previous, "Unexpected branch history or merge");
+  for (const [index, commit] of chain.entries()) {
+    require(repo.git(["show", "-s", "--format=%P", commit]).trim() === previous, "Unexpected audit history or merge");
     const names = repo.names(previous, commit);
-    require(i === 0 ? equal(names, ["packet.json"]) : names.every(p => ["findings.json", "review.json"].includes(p)), "Unexpected branch change; only findings.json and review.json may change after Prepare");
+    require(index === 0 ? equal(names, ["packet.json"]) : names.every(path => WORK.slice(1).includes(path)),
+      "Unexpected audit change; only findings.json and review.json may change after Prepare");
     previous = commit;
   }
   require(packetBytes.equals(repo.read(chain[0], "packet.json")), "Packet changed after Prepare");
-  const record = records.find(r => r.id === packet.recordId);
-  require(record, "Record missing on main");
   const path = `src/data/records/${record.id}.js`;
-  const mainSource = repo.read(main, path);
-  require(mainSource && mainSource.equals(repo.read(base, path)), "Record changed on main since packet. " + RESTART);
-  const receipts = readReceipts(root);
-  // A prior receipt for this record cannot change while the record is unchanged.
-  require(equal(packet, makePacket(record, packet.reviewId, base, receipts)), "Packet does not match canonical evidence and retained receipt data; operator inspection required");
-  const result = planClose({ packet, record, records, receipts, findingsBytes: repo.read(head, "findings.json"), reviewBytes: repo.read(head, "review.json"), date });
-  if (result.waiting) return { waiting: result.waiting, head };
-  const description = describeClose(result);
-  const files = {
-    [path]: await renderRecord(mainSource.toString("utf8"), record, result),
-    [finalPath(result.receipt)]: json(result.receipt),
-    "data/lpr-queue-manifest.json": json(buildLprQueueManifest(result.records, deferrals)),
-    [GAP_PATH]: renderGaps(result.receipts, result.records),
-  };
-  if (result.followUps.length) {
-    const rows = readFollowUps(pathToFileURL(resolve(root) + "/"));
-    checkFollowUpList(rows, repo.read(main, FOLLOWUPS_DOC)?.toString());
-    rows.push(...result.followUps.map(row => ({
-      recordId: record.id, reviewId: packet.reviewId, ...row, status: "open",
-    })));
-    files[FOLLOWUPS_DATA] = json(rows);
-    files[FOLLOWUPS_DOC] = renderFollowUps(rows);
+  const source = repo.read(main, path);
+  require(source && source.equals(repo.read(base, path)), "Record changed on main since Prepare; abandon this audit and prepare again");
+  require(equal(packet, makePacket(record, audit.auditId, base, receipts)), "Packet does not match canonical evidence and retained receipt data");
+  return { packet, path, source, findingsBytes: repo.read(audit.head, "findings.json"), reviewBytes: repo.read(audit.head, "review.json") };
+}
+
+function weekBranch(date) {
+  const thursday = new Date(date);
+  thursday.setUTCDate(thursday.getUTCDate() + 4 - (thursday.getUTCDay() || 7));
+  const year = thursday.getUTCFullYear();
+  const week = Math.ceil((1 + (thursday - Date.UTC(year, 0, 1)) / 86400000) / 7);
+  return `lpr/week-${year}-W${String(week).padStart(2, "0")}`;
+}
+
+export async function weeklyClose({ root = ROOT, records = ALL_RECORDS, deferrals = readLprDeferrals(records), date = dateNow() } = {}) {
+  require(dateValid(date), "Invalid closure date");
+  const repo = repository(root);
+  const main = repo.sync();
+  const refs = repo.remote();
+  const branch = weekBranch(date);
+  const oldHead = refs.find(ref => ref.branch === branch)?.head;
+  const audits = openAudits(refs, records);
+  const baseReceipts = readReceipts(root);
+  const followUps = readFollowUps(pathToFileURL(resolve(root) + "/"));
+  checkFollowUpList(followUps, repo.read(main, FOLLOWUPS_DOC)?.toString());
+  let current = records;
+  let receipts = baseReceipts;
+  const files = {};
+  const accepted = [];
+  const waiting = [];
+  for (const audit of audits) {
+    try {
+      const record = current.find(row => row.id === audit.recordId);
+      require(record, "Record missing on main");
+      require(!accepted.some(row => row.audit.recordId === record.id), "Another audit for this record is already in this batch");
+      require(repo.sha("refs/remotes/origin/" + audit.branch) === audit.head, "Audit advanced during fetch; rerun");
+      const data = auditData(repo, audit, main, record, baseReceipts);
+      const reviewId = "LPR-001-D" + nextReviewNumber(current, receipts);
+      const result = planClose({ ...data, reviewId, record, records: current, receipts, date });
+      if (result.waiting) {
+        waiting.push(`${audit.branch}: ${result.waiting.join("; ")}`);
+        continue;
+      }
+      const rendered = await renderRecord(data.source.toString("utf8"), record, result);
+      files[data.path] = rendered;
+      files[finalPath(result.receipt)] = json(result.receipt);
+      followUps.push(...result.followUps.map(row => ({ recordId: record.id, reviewId, ...row, status: "open" })));
+      current = result.records;
+      receipts = result.receipts;
+      accepted.push({ audit, receipt: result.receipt, description: describeClose(result) });
+    } catch (error) {
+      waiting.push(`${audit.branch}: ${error.message}`);
+    }
   }
-  // Main is the tree base, so unrelated main changes are preserved. The data
-  // branch remains a parent for auditability; the working files are absent.
-  require(WORK.every(p => !repo.read(main, p)), "Unexpected working file on main");
-  const parents = [head];
-  if (main !== base) parents.push(main);
-  const closed = repo.commit(main, parents, files, description + "\n");
+  if (!accepted.length) return { waiting: waiting.length ? waiting : ["No open audits"], accepted: [] };
+  const errors = [...validateRecordChanges(current, records), ...validateFinalReceipts(current, receipts, records, baseReceipts)];
+  require(!errors.length, errors.join("\n"));
+  require(WORK.every(path => !repo.read(main, path)), "Unexpected working file on main");
+  const description = [`LPR weekly close — ${branch}`, ...accepted.map(row => row.description),
+    "Audits left waiting:\n" + (waiting.length ? waiting.map(row => "- " + row).join("\n") : "- None")].join("\n\n");
+  Object.assign(files, {
+    "data/lpr-queue-manifest.json": json(buildLprQueueManifest(current, deferrals)),
+    [GAP_PATH]: renderGaps(receipts, current),
+    [FOLLOWUPS_DATA]: json(followUps),
+    [FOLLOWUPS_DOC]: renderFollowUps(followUps),
+  });
+  const head = repo.commit(main, [main, ...accepted.map(row => row.audit.head)], files, description + "\n");
   repo.assertCurrent(main);
-  repo.push(branch, closed, head);
-  return { branch, head: closed, description, receipt: result.receipt };
+  const latest = repo.remote();
+  require(accepted.every(({ audit }) => latest.some(ref => ref.branch === audit.branch && ref.head === audit.head)),
+    "An accepted audit advanced during Weekly Close; rerun");
+  repo.push(branch, head, oldHead);
+  return { branch, head, description, waiting, accepted };
+}
+
+export function auditStatus({ root = ROOT, records = ALL_RECORDS } = {}) {
+  const repo = repository(root);
+  const main = repo.sync();
+  const receipts = readReceipts(root);
+  return openAudits(repo.remote(), records).map(audit => {
+    try {
+      require(repo.sha("refs/remotes/origin/" + audit.branch) === audit.head, "Audit advanced during fetch; rerun");
+      const record = records.find(row => row.id === audit.recordId);
+      require(record, "Record missing on main");
+      const { packet, findingsBytes, reviewBytes } = auditData(repo, audit, main, record, receipts);
+      if (!findingsBytes) return { ...audit, status: "new" };
+      const review = reviewBytes && JSON.parse(reviewBytes);
+      if (review?.findingsSha256 === sha256(findingsBytes) && review.decision === "CHANGES REQUIRED") {
+        return { ...audit, status: "changes-required" };
+      }
+      const waiting = findingsState(packet, JSON.parse(findingsBytes));
+      return { ...audit, status: waiting.length ? "incomplete" :
+        review?.findingsSha256 === sha256(findingsBytes) && review.decision === "ACCEPT" ? "accepted" : "finished" };
+    } catch (error) {
+      return { ...audit, status: "blocked", reason: error.message };
+    }
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const [command, arg, existing] = process.argv.slice(2);
     if (command === "prepare") console.log(json(prepare({ recordId: arg ?? "" })));
-    else if (command === "close") {
-      const result = await close({ branch: arg });
-      console.log(result.waiting ? result.waiting.join("\n") : result.description + "\n\nClosed head: " + result.head);
+    else if (command === "status") console.log(json(auditStatus()));
+    else if (command === "weekly-close") {
+      const result = await weeklyClose();
+      console.log(result.description ? result.description + "\n\nClosed head: " + result.head : result.waiting.join("\n"));
       if (result.description && process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, result.description + "\n", { flag: "a" });
     } else if (command === "template") {
       console.log(json(resumeFindings(JSON.parse(readFileSync(arg, "utf8")), existing ? JSON.parse(readFileSync(existing, "utf8")) : null)).trimEnd());
@@ -224,7 +284,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
           if (prior) checkFollowUpHistory(JSON.parse(prior), rows);
         }
       } else writeFileSync(join(ROOT, FOLLOWUPS_DOC), renderFollowUps(rows));
-    } else throw new Error("Usage: lpr-r3.js prepare [recordId] | close <branch> | template <packet> [findings] | gaps [--check] | followups [--check]");
+    } else throw new Error("Usage: lpr-r3.js prepare [recordId] | weekly-close | status | template <packet> [findings] | gaps [--check] | followups [--check]");
   } catch (error) {
     console.error("LPR stopped:", error.message);
     process.exitCode = 1;
