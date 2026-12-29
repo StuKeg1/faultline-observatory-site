@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "LPR-FINAL-1",
+  "reviewId": "LPR-001-D119",
+  "recordId": "FR-BT-0003",
+  "reviewDate": "2026-12-29",
+  "provenanceOutcome": "pass_after_correction",
+  "provenanceRepairStatus": "completed",
+  "auditor": "ChatGPT",
+  "reviewer": "Claude",
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "description": "Steve Horvath (2013, Genome Biology) publishes a multi-tissue epigenetic clock, demonstrating that DNA methylation patterns predict chronological age with high accuracy (r = 0.96 across pooled test data; performance varies by tissue). Hannum's earlier 2013 blood-based clock likewise estimated chronological age. Later clocks — PhenoAge (2018) and GrimAge (2019) — improve prediction of outcomes such as mortality and incident disease, and relate to measures of physical functioning. Age-adjusted GrimAge in particular predicts mortality risk after adjustment for other known risk factors. These results establish that blood-based methylation measurements carry predictive information for biological outcomes at the cohort level. The clocks are not purely blood-based in all cases, but blood methylation profiles drive the named blood-based versions. This is positive longitudinal cohort evidence that the measurements predict subsequent clinical outcomes, not proof of calibrated individual prediction of specific functional decline.",
+      "claimFingerprint": "66dc17b69f8a2c59197119bd97145d967ec437362f513967dbcf6456c287b36c",
+      "disposition": "corrected",
+      "finding": "Hannum predates Horvath, and early chronological-age clocks are distinct from later outcome-trained clocks. Clarify pooled test correlation, distinguish physical-function association from prospective individual decline, and add direct citations for Hannum and PhenoAge.",
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Horvath, DNA methylation age of human tissues and cell types, Genome Biology 14:R115 (2013)",
+            "doi": "10.1186/gb-2013-14-10-r115",
+            "locator": "Abstract and Results — multi-tissue methylation age prediction; chronological-age performance, not independent prospective outcome validation"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML Results and Figs 1–2)",
+          "finding": "Opened cited DOI. Horvath trained a multi-tissue 353-CpG predictor across 51 tissues/cell types; pooled independent test-data correlation 0.96, median absolute error 3.6 years (training correlation 0.97). Individual tissue-specific performance varies. This is chronological-age estimation, not prospective outcome prediction."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lu et al., DNA methylation GrimAge strongly predicts lifespan and healthspan, Aging 11, 303–327 (2019)",
+            "doi": "10.18632/aging.101684",
+            "locator": "Abstract and Results — prospective time-to-death, coronary heart disease and cancer associations; age-adjusted GrimAge"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML, validation and multivariate Cox results)",
+          "finding": "Opened cited DOI at Aging. GrimAge combines methylation surrogates of smoking and plasma proteins with age and sex; age-adjusted AgeAccelGrim was associated with later mortality, incident CHD and cancer. Mean mortality follow-up 13.7 years; associations with mortality and CHD persisted after adjustment for traditional risk factors. Comparison with Horvath, Hannum and PhenoAge used the same validation datasets. Supports prospective risk associations, not certainty about individual decline or clinical utility."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Hannum et al., Genome-wide methylation profiles reveal quantitative views of human aging rates, Molecular Cell 49, 359–367 (2013)",
+            "doi": "10.1016/j.molcel.2012.10.016",
+            "locator": "Summary — blood methylation ageing model in 656 individuals"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML, summary and study design)",
+          "finding": "Opened https://www.sciencedirect.com/science/article/pii/S1097276512008933. January 2013 (online November 2012), predates Horvath October 2013; model trained from whole blood of 656 individuals aged 19–101, age prediction and molecular correlates, not the later mortality-trained clocks."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Levine et al., An epigenetic biomarker of aging for lifespan and healthspan, Aging 10, 573–591 (2018)",
+            "doi": "10.18632/aging.101414",
+            "locator": "Abstract and Results — DNAm PhenoAge associations with mortality and morbidity, physical functioning and disease-risk measures"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML, outcomes results)",
+          "finding": "Opened https://www.aging-us.com/article/101414/text. DNAm PhenoAge improved prediction of mortality and cancer compared with earlier clocks, associated with morbidity, physical-function problems and CHD risk. Physical-function associations do not by themselves establish prospective prediction of individual functional decline."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "description": "Lehallier et al. (2019, Nature Medicine) measured 2,925 plasma proteins in 4,263 people aged 18–95 and identified nonlinear, age-associated waves of protein change. The analysis linked these patterns to biological pathways and age-related disease traits, establishing that blood proteomics carries substantial age-related information. This study did not show that its protein panel prospectively predicted mortality, frailty or disease incidence, nor that it outperformed epigenetic clocks. Such outcome-prediction claims require separate longitudinal validation. Oh et al.'s later organ-specific analysis is recorded separately in IN-003.",
+      "claimFingerprint": "a7af8b526eb23ee3431974a04218bcf662f37b469b9a078d024eb32eb36231c0",
+      "disposition": "verified",
+      "finding": "Verified the study design, sample and assay counts, and the limits on interpreting disease-trait associations as prospective prediction.",
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lehallier et al., Undulating changes in human plasma proteome profiles across the lifespan, Nature Medicine 25, 1843–1850 (2019)",
+            "doi": "10.1038/s41591-019-0673-2",
+            "locator": "Abstract — 2,925 proteins, 4,263 people, nonlinear age-related proteome changes and disease-trait associations"
+          },
+          "status": "verified",
+          "depth": "full text (article PDF, cohort and proteome analyses)",
+          "finding": "DOI and PMC HTML did not render. The article PDF confirms 2,925 plasma proteins in 4,263 people aged 18–95 and nonlinear age-associated waves. The disease and trait links were comparisons with external disease-related genomic and proteomic signatures. The study did not prospectively validate mortality, frailty or incident disease prediction or benchmark against epigenetic clocks."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "description": "Ahadi et al. (2020) profiled 106 people using deep multiomics and identified differing molecular ageotypes involving metabolic, immune, liver and kidney pathways in a longitudinal subset of 43 participants with at least five healthy visits spanning at least 700 days. This is evidence of individual pathway heterogeneity, not a direct measure of each organ's biological age. Oh et al. (2023) then used organ-enriched plasma proteins to build age models for 11 organs across five cohorts; accelerated age in one organ was common, and organ-age estimates related to organ-specific disease and mortality risk. That result demonstrates that blood can carry organ-specific signals. The remaining question is how reliably a particular panel forecasts an asymptomatic individual's later, specific decline beyond existing clinical risk information. Heterogeneity alone does not establish that blood panels fail.",
+      "claimFingerprint": "6d610c09d4b3b7157190e38cbb0666c6642e51bce71bc3aea72ab8a020cc2f6d",
+      "disposition": "corrected",
+      "finding": "Ahadi et al. profiled 106 people overall but identified the four pathway ageotypes in the 43-person longitudinal subset with sufficient repeat sampling. Clarify the analysis denominator. The Oh et al. findings and the record's distinction between organ-associated signals and individual clinical forecasting are supported.",
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Ahadi et al., Personal aging markers and ageotypes revealed by deep longitudinal profiling, Nature Medicine 26, 83–90 (2020)",
+            "doi": "10.1038/s41591-019-0719-5",
+            "locator": "Abstract — longitudinal multiomics of 106 people and individualized molecular ageotypes"
+          },
+          "status": "verified",
+          "depth": "full text (Stanford-hosted article PDF, Results and Fig. 4)",
+          "finding": "DOI and PMC HTML did not expose the article body. The Stanford-hosted paper distinguishes the overall 106-person cohort from 43 participants with at least five healthy visits over at least 700 days, used to identify the four pathway-level ageotypes. These are patterns of molecular change, not direct estimates of organ biological age."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Oh et al., Organ aging signatures in the plasma proteome track health and disease, Nature 624, 164–172 (2023)",
+            "doi": "10.1038/s41586-023-06802-1",
+            "locator": "Abstract — organ-enriched plasma-protein models across 11 organs, cohort replication and associations with organ disease and mortality"
+          },
+          "status": "verified",
+          "depth": "full text (PubMed Central article PDF, abstract and Results)",
+          "finding": "DOI did not render. The PMC PDF confirms organ-enriched plasma-protein age models for 11 organs and estimation in five cohorts comprising 5,676 adults. Nearly 20% showed strongly accelerated age in one organ and 1.7% in multiple organs. Organ age gaps were associated with organ-specific disease and mortality. This supports organ-specific signals in blood and leaves the record's individual clinical prediction question open."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "description": "Belsky et al. (2022, eLife) derived DunedinPACE, a single-sample blood DNA-methylation measure trained on two decades of longitudinal change in multiple organ-system indicators. Across validation analyses it was associated with morbidity, disability and mortality; its effect sizes were similar to GrimAge and it added incremental prediction beyond GrimAge in analyses of incident outcomes. These are group-level validation results, not proof of an individually effective treatment selected from the score. The separate clinical-utility question is whether acting on a result improves a person's health outcome. That interpretation should not be attributed to the paper as a newly discovered empirical failure.",
+      "claimFingerprint": "a6ca52404b826dcdeee831955050d51623d1a2333e3e2823f302cd5cafccaa47",
+      "disposition": "verified",
+      "finding": "Verified the development target, cohort associations, comparison with GrimAge and scope of the clinical-utility caveat.",
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Belsky et al., DunedinPACE, a DNA methylation biomarker of the pace of aging, eLife 11:e73420 (2022)",
+            "doi": "10.7554/eLife.73420",
+            "locator": "Abstract and cohort analyses — morbidity, disability, mortality, comparison with GrimAge and incremental prediction"
+          },
+          "status": "verified",
+          "depth": "full text (published eLife PDF via PubMed Central, methods and Framingham results)",
+          "finding": "The DOI landing page did not expose the article body. Published PDF confirms a blood DNA methylation surrogate trained against 20 years of change in organ-system indicators. Framingham analyses associate the score with incident CVD, stroke/TIA, disability and mortality. Most associations attenuated after GrimAge adjustment and remained statistically distinguishable from zero. The study did not test choosing treatment from the score."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-005",
+      "description": "The named consumer products use different specimens and measurements: InsideTracker InnerAge uses blood biomarkers, Elysium Index profiles DNA methylation from saliva, and TallyAge profiles DNA methylation from a cheek swab. Their availability establishes commercial interest in biological-age testing, but the saliva and cheek-swab offerings are not blood-based panels and cannot be counted as deployments satisfying this record's blood-panel claim. Product marketing does not validate prospective, individual-level prediction of decline. The former seventh-occurrence classification as claim-specific anticipatory evidence is therefore withdrawn pending a stricter comparison of the actual assays and claims.",
+      "claimFingerprint": "74d707ae506ead6b4038547665840ec3ae4368d2b029c1e9b052ff5006082608",
+      "disposition": "verified",
+      "finding": "Official product pages confirm three distinct assay/specimen combinations. Only InnerAge uses blood; the product documentation establishes what is offered, without establishing prospective prediction of individual decline. The withdrawn classification is the record's interpretation.",
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "InsideTracker, InnerAge 2.0 blood-biomarker test",
+            "url": "https://info.insidetracker.com/innerage2.0",
+            "locator": "Product method — blood biomarkers"
+          },
+          "status": "verified",
+          "depth": "full text (official product or support page)",
+          "finding": "Official InnerAge 2.0 page describes its calculation from blood biomarkers and the blood collection workflow."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Elysium Health, Index epigenetic biological age test",
+            "url": "https://www.elysiumhealth.com/products/index",
+            "locator": "Product FAQ — saliva-derived DNA methylation"
+          },
+          "status": "verified",
+          "depth": "full text (official product or support page)",
+          "finding": "Official Index technology and FAQ sections describe profiling methylation in DNA extracted from saliva cells."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Tally Health, TallyAge test method",
+            "url": "https://support.tallyhealth.com/en-US/how-does-the-tallyage-test-work-186211",
+            "locator": "Product method — cheek-cell swab DNA methylation"
+          },
+          "status": "verified",
+          "depth": "full text (official product or support page)",
+          "finding": "Official support page directs customers to swab the inside of the cheek and identifies cheek-cell DNA methylation as the basis of the metric."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "description": "Oh et al. (Nature Medicine, 2025) estimated ages of 11 organs from 2,916 plasma proteins in 44,498 UK Biobank participants. Baseline organ age gaps were associated with incident age-related diseases and all-cause mortality over 2–17 years of follow-up. An especially aged brain was associated with later Alzheimer's disease (HR 3.11, adjusted for age, sex and APOE genotype); brain and immune-system age estimates also carried mortality information. Mortality associations persisted after adjustment for PhenoAge and cystatin C. This is substantial prospective cohort evidence for organ-specific signals in blood, extending the team's 2023 organ-age work with a larger cohort and explicit incident-disease analyses. It is an observational risk-association result: the study does not establish externally calibrated absolute risk for a particular asymptomatic patient, the effect of acting on a score, or a proven intervention that changes outcomes.",
+      "claimFingerprint": "406635eda68526a5c7a0a46e36a48fc44ead29bd4ace7a3c9acde8abbafcf479",
+      "disposition": "verified",
+      "finding": "Verified the prospective cohort evidence. Hazard ratios and marker-adjusted models do not establish externally calibrated absolute risk for an asymptomatic individual or benefit from score-guided intervention.",
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Oh et al., Plasma proteomics links brain and immune system aging with healthspan and longevity, Nature Medicine 31, 2703–2711 (2025)",
+            "doi": "10.1038/s41591-025-03798-1",
+            "locator": "Abstract, organ-age/incident-disease and mortality Results, Discussion — 44,498 UK Biobank participants, 2,916 proteins, 11 organs, prospective associations and validation limits"
+          },
+          "status": "verified",
+          "depth": "full text (Nature Medicine publisher PDF, Results and figures 2 and 4)",
+          "finding": "DOI did not render. Publisher PDF confirms 44,498 UK Biobank participants, 2,916 proteins and 11 organ models. Incident-disease and mortality analyses span 2–17 years. The extreme brain-age comparison gives Alzheimer’s HR 3.11 after adjustment for age, sex and APOE genotype. Brain and immune estimates carry mortality information. Mortality models retained associations after cystatin C and PhenoAge adjustment."
+        }
+      ]
+    }
+  ]
+}
