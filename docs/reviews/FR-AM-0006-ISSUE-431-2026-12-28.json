@@ -4,10 +4,10 @@
   "recordId": "FR-AM-0006",
   "baselineCommit": "c2957a37c1063a5445497da927bbe3355254b249",
   "classification": "Normal Record Review; revision of an existing instance",
-  "approval": "Operator approved the wording and sources in Claude on 2026-12-28. Merge is a separate decision.",
+  "approval": "Operator approved the wording and sources in Claude on 2026-12-28. Merge is a separate decision. On 2026-12-29 the operator approved the replacement opening sentence and the 2023–25 date range, with the vector unchanged.",
   "checkpoint": {
     "predecessorHash": "cad194913f3f24f391b6d821499a60b3c92e30cce16b0af528691fd96a3dcb71",
-    "currentRecordHash": "346ee2f12353fd02a0d216b212d9a73a858441f050d804343de1e13528594399",
+    "currentRecordHash": "4092ba25fe474176488e20a74e9a12c76ca5aac1d295d6a6b3bc0ce0ab789f72",
     "mutationIds": [
       "M-044"
     ],
@@ -15,10 +15,11 @@
       {
         "id": "IN-005",
         "previous": {
-          "description": "Chinese companies and suppliers have announced research and pilot initiatives involving semi-solid or all-solid-state battery technologies. The available source chain for this instance is not sufficient to assert 2023 production, a fully solid-state 2027 target, or comparative commercial leadership by CATL, BYD, or any national programme. It is therefore retained only as evidence of industrial activity around adjacent and all-solid-state technologies, not as evidence of commercial deployment or a ranked path to satisfying this claim."
+          "description": "Chinese companies and suppliers have announced research and pilot initiatives involving semi-solid or all-solid-state battery technologies. The available source chain for this instance is not sufficient to assert 2023 production, a fully solid-state 2027 target, or comparative commercial leadership by CATL, BYD, or any national programme. It is therefore retained only as evidence of industrial activity around adjacent and all-solid-state technologies, not as evidence of commercial deployment or a ranked path to satisfying this claim.",
+          "date": "2023–24"
         },
         "current": {
-          "description": "Chinese companies and suppliers have announced research and pilot initiatives involving semi-solid or all-solid-state battery technologies. CATL announced a condensed-electrolyte battery in April 2023. In April 2024 its chief scientist was reported as rating the company's all-solid-state technology at 4 on a 1–9 maturity scale, with small-scale production possible in 2027. In February 2025 BYD's battery CTO was reported as saying it had made 20 Ah and 60 Ah all-solid-state cells on a pilot line in 2024. The all-solid-state statements come from press reports of conference remarks. This is evidence of industrial activity, not of commercial deployment, comparative leadership or a verified path to satisfying this claim.",
+          "description": "CATL and BYD have announced or reported development and pilot work on condensed-electrolyte or all-solid-state battery technologies. CATL announced a condensed-electrolyte battery in April 2023. In April 2024 its chief scientist was reported as rating the company's all-solid-state technology at 4 on a 1–9 maturity scale, with small-scale production possible in 2027. In February 2025 BYD's battery CTO was reported as saying it had made 20 Ah and 60 Ah all-solid-state cells on a pilot line in 2024. The all-solid-state statements come from press reports of conference remarks. This is evidence of industrial activity, not of commercial deployment, comparative leadership or a verified path to satisfying this claim.",
           "sources": [
             {
               "citation": "CATL, CATL launches condensed battery with an energy density of up to 500 Wh/kg, enables electrification of passenger aircrafts, press release, 19 April 2023",
@@ -35,7 +36,8 @@
               "url": "https://www.electrive.com/2025/02/17/byd-has-already-produced-its-first-solid-state-cells",
               "locator": "Sun Huajun's reported remarks on 2024 pilot-line cells; second-hand, citing other media"
             }
-          ]
+          ],
+          "date": "2023–25"
         }
       }
     ]
@@ -52,7 +54,7 @@
       "locator": "Condensed-state electrolyte description; company claim",
       "inspectedMaterial": "Findings extracted from the page by a fetch tool",
       "verifiedFinding": "CATL launched a condensed battery using condensed-state electrolytes, claiming up to 500 Wh/kg.",
-      "claimFingerprint": "a69dfcca34e8a8bf4a2615bbdb3242d4fc0e376faab2d4e49c225d3e73e68746",
+      "claimFingerprint": "3ff8b7346a2960c381fad2a6db7449364a767423877bd4d79d245736aca00f97",
       "limitations": "Company claim with no test conditions. The release calls it neither semi-solid nor all-solid. Stored copy dated 26 November 2026.",
       "disposition": "fresh",
       "retrievalAttempts": [
@@ -83,7 +85,7 @@
       "locator": "Wu Kai's reported remarks on maturity level and 2027; second-hand, citing The Paper",
       "inspectedMaterial": "Findings extracted from the page by a fetch tool",
       "verifiedFinding": "CATL's chief scientist was reported as rating its all-solid-state batteries at 4 on a 1–9 scale and saying small-scale production is possible in 2027, but not mass production.",
-      "claimFingerprint": "a69dfcca34e8a8bf4a2615bbdb3242d4fc0e376faab2d4e49c225d3e73e68746",
+      "claimFingerprint": "3ff8b7346a2960c381fad2a6db7449364a767423877bd4d79d245736aca00f97",
       "limitations": "Second-hand: Yicai cites The Paper's report of conference remarks. Stored copy dated 24 December 2026.",
       "disposition": "fresh",
       "retrievalAttempts": [
@@ -114,7 +116,7 @@
       "locator": "Sun Huajun's reported remarks on 2024 pilot-line cells; second-hand, citing other media",
       "inspectedMaterial": "Findings extracted from the page by a fetch tool",
       "verifiedFinding": "BYD's battery CTO was reported as saying it made 20 Ah and 60 Ah all-solid-state cells on its pilot line in 2024.",
-      "claimFingerprint": "a69dfcca34e8a8bf4a2615bbdb3242d4fc0e376faab2d4e49c225d3e73e68746",
+      "claimFingerprint": "3ff8b7346a2960c381fad2a6db7449364a767423877bd4d79d245736aca00f97",
       "limitations": "Second-hand: electrive cites CN EV Post and Car News China. No cell count given; large-scale use possibly only after 2030. Stored copy dated 28 December 2026.",
       "disposition": "fresh",
       "retrievalAttempts": [
@@ -136,15 +138,23 @@
     }
   ],
   "openPoints": [
-    "The opening sentence, kept from the earlier text, mentions semi-solid technology. None of the three sources describes a CATL or BYD product as semi-solid.",
-    "The existing vector describes transitional production, while the sources show development and pilot activity. The vector is retained as documented legacy wording."
+    "The existing vector describes transitional production, while the sources show development and pilot activity. The vector is retained as documented legacy wording. The operator confirmed this on 2026-12-29; the mismatch is left for a later review."
   ],
   "unchanged": [
     "ESCALATING / VS-03",
     "AS-001 to AS-006",
-    "IN-005 vector and date",
+    "IN-005 vector",
     "All other instances",
     "LPR-001-D115 marker",
     "LPR queue manifest"
-  ]
+  ],
+  "preMergeRevision": {
+    "date": "2026-12-29",
+    "previousHead": "4d13499b0b7b5cdb6e3ede6dab9dfa94f67df980",
+    "changes": [
+      "Opening sentence: semi-solid reference removed; CATL and BYD named; condensed-electrolyte wording used",
+      "Date: 2023–24 to 2023–25, because the BYD source is dated February 2025"
+    ],
+    "sourcesReopened": false
+  }
 }
