@@ -185,8 +185,8 @@
     },
     {
       "instanceId": "IN-005",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Official product pages confirm three distinct assay/specimen combinations. Only InnerAge uses blood; the product documentation establishes what is offered, without establishing prospective prediction of individual decline. The withdrawn classification is the record's interpretation.",
       "corrections": {
         "description": null,
         "title": null,
@@ -200,9 +200,9 @@
             "url": "https://info.insidetracker.com/innerage2.0",
             "locator": "Product method — blood biomarkers"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (official product or support page)",
+          "finding": "Official InnerAge 2.0 page describes its calculation from blood biomarkers and the blood collection workflow."
         },
         {
           "kind": "structured",
@@ -211,9 +211,9 @@
             "url": "https://www.elysiumhealth.com/products/index",
             "locator": "Product FAQ — saliva-derived DNA methylation"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (official product or support page)",
+          "finding": "Official Index technology and FAQ sections describe profiling methylation in DNA extracted from saliva cells."
         },
         {
           "kind": "structured",
@@ -222,9 +222,9 @@
             "url": "https://support.tallyhealth.com/en-US/how-does-the-tallyage-test-work-186211",
             "locator": "Product method — cheek-cell swab DNA methylation"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (official product or support page)",
+          "finding": "Official support page directs customers to swab the inside of the cheek and identifies cheek-cell DNA methylation as the basis of the metric."
         }
       ]
     },
