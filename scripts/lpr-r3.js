@@ -1,3 +1,4 @@
+import { FOLLOWUPS_DATA, FOLLOWUPS_DOC, readFollowUps, renderFollowUps, checkFollowUpHistory, checkFollowUpList } from "./lpr-followups.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -180,6 +181,15 @@ export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = re
     "data/lpr-queue-manifest.json": json(buildLprQueueManifest(result.records, deferrals)),
     [GAP_PATH]: renderGaps(result.receipts, result.records),
   };
+  if (result.followUps.length) {
+    const rows = readFollowUps(pathToFileURL(resolve(root) + "/"));
+    checkFollowUpList(rows, repo.read(main, FOLLOWUPS_DOC)?.toString());
+    rows.push(...result.followUps.map(row => ({
+      recordId: record.id, reviewId: packet.reviewId, ...row, status: "open",
+    })));
+    files[FOLLOWUPS_DATA] = json(rows);
+    files[FOLLOWUPS_DOC] = renderFollowUps(rows);
+  }
   // Main is the tree base, so unrelated main changes are preserved. The data
   // branch remains a parent for auditability; the working files are absent.
   require(WORK.every(p => !repo.read(main, p)), "Unexpected working file on main");
@@ -205,7 +215,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       const expected = renderGaps(readReceipts(), ALL_RECORDS);
       if (arg === "--check") require(readFileSync(join(ROOT, GAP_PATH), "utf8") === expected, "Open source gaps list is stale");
       else writeFileSync(join(ROOT, GAP_PATH), expected);
-    } else throw new Error("Usage: lpr-r3.js prepare [recordId] | close <branch> | template <packet> [findings] | gaps [--check]");
+    } else if (command === "followups") {
+      const rows = readFollowUps(pathToFileURL(ROOT));
+      if (arg === "--check") {
+        checkFollowUpList(rows, readFileSync(join(ROOT, FOLLOWUPS_DOC), "utf8"));
+        if (process.env.R1_COMPARISON_SHA && !/^0+$/.test(process.env.R1_COMPARISON_SHA)) {
+          const prior = repository(ROOT).read(process.env.R1_COMPARISON_SHA, FOLLOWUPS_DATA);
+          if (prior) checkFollowUpHistory(JSON.parse(prior), rows);
+        }
+      } else writeFileSync(join(ROOT, FOLLOWUPS_DOC), renderFollowUps(rows));
+    } else throw new Error("Usage: lpr-r3.js prepare [recordId] | close <branch> | template <packet> [findings] | gaps [--check] | followups [--check]");
   } catch (error) {
     console.error("LPR stopped:", error.message);
     process.exitCode = 1;

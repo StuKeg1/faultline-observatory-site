@@ -51,6 +51,7 @@ jobs:
           node scripts/validate-r1-integrity.js
           node scripts/generate-lpr-queue-manifest.js --check
           node scripts/lpr-r3.js gaps --check
+          node scripts/lpr-r3.js followups --check
           npm run lint
           npm test
           npm run build

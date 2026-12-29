@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { ALL_RECORDS as frozen } from "../tests/frozen-r2/corpus.js";
 import { FR_AM_0007 as original } from "../tests/frozen-r2/records/FR-AM-0007.js";
 import { json, makePacket, planClose, resumeFindings, finalPath, renderGaps, describeClose } from "./lpr-r3-core.js";
+import { FOLLOWUPS_DATA, FOLLOWUPS_DOC, renderFollowUps, checkFollowUpHistory, checkFollowUpList } from "./lpr-followups.js";
 import { prepare, close, renderRecord } from "./lpr-r3.js";
 import { syntheticFindings, syntheticReview, sourceLists, syntheticSource, syntheticSources, syntheticAudit, scenarios } from "./lpr-r3-fixture.js";
 import { validateRecordChanges, validateFinalReceipts, citedSources } from "./validate-r1-integrity.js";
@@ -73,15 +74,28 @@ for (const scenario of ["title", "source-add", "source-replace", "source-remove"
     assert.equal(result.mutations.length, result.corrections.length + 1);
     const description = describeClose(result);
     for (const c of result.corrections) {
-      const expected = v => c.kind === "source" ? JSON.stringify(v) : v;
-      assert.ok(description.includes("Before: " + expected(c.oldValue)));
-      assert.ok(description.includes("After: " + expected(c.newValue)));
-      if (c.kind === "source") {
-        for (const added of c.added) assert.ok(description.includes("Added: " + JSON.stringify(added)));
-        for (const removed of c.removed) assert.ok(description.includes("Removed: " + JSON.stringify(removed)));
-      }
       const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "evidence_correction" : "provenance_correction";
-      assert.ok(result.mutations.some(m => m.field === field && m.note.includes(c.instanceId) && m.from === expected(c.oldValue) && m.to === expected(c.newValue)));
+      const mutation = result.mutations.find(m => m.field === field && m.note.includes(c.instanceId));
+      assert.ok(mutation);
+      if (c.kind === "source") {
+        assert.match(mutation.from, /^(Sources removed:|No sources removed)/);
+        assert.match(mutation.to, /^(Sources added:|No sources added)/);
+        assert.ok(description.includes(mutation.from));
+        assert.ok(description.includes(mutation.to));
+        for (const [rows, value] of [[c.removed, mutation.from], [c.added, mutation.to]]) {
+          for (const { reference } of rows) {
+            for (const part of typeof reference === "string" ? [reference] :
+              [reference.citation, reference.doi, reference.url, reference.locator].filter(Boolean)) {
+              assert.ok(value.includes(part));
+            }
+          }
+        }
+      } else {
+        assert.equal(mutation.from, c.oldValue);
+        assert.equal(mutation.to, c.newValue);
+        assert.ok(description.includes("Before: " + c.oldValue));
+        assert.ok(description.includes("After: " + c.newValue));
+      }
     }
     if (scenario === "title" || scenario === "mixed") {
       assert.notEqual(after.qualifiedEvent, before.qualifiedEvent);
@@ -292,7 +306,8 @@ async function withRepo(fn) {
     mkdirSync(join(root, "data"));
     writeFileSync(join(root, "src/data/records/FR-AM-0007.js"), readFileSync(recordSource));
     writeFileSync(join(root, "docs/reviews/.gitkeep"), "");
-    writeFileSync(join(root, "data/.gitkeep"), "");
+    writeFileSync(join(root, FOLLOWUPS_DATA), json([]));
+    writeFileSync(join(root, FOLLOWUPS_DOC), renderFollowUps([]));
     git(root, "add", "."); git(root, "commit", "-m", "Synthetic baseline");
     git(root, "remote", "add", "origin", remote); git(root, "push", "-u", "origin", "main");
     const options = { root, records: [original], deferrals: {}, date };
@@ -323,6 +338,7 @@ test("repeated Prepare and incomplete/repeated Close do not commit; real Git clo
     assert.match(closed.description, /Open gaps/);
     for (const path of ["packet.json", "findings.json", "review.json"]) assert.equal(git(remote, "ls-tree", closed.head, "--", path), "");
     assert.ok(git(remote, "ls-tree", closed.head, "--", finalPath(closed.receipt)));
+    assert.deepEqual(JSON.parse(git(remote, "show", closed.head + ":" + FOLLOWUPS_DATA)), []);
     assert.match((await close({ ...options, branch: prepared.branch })).waiting.join(" "), /Already closed/);
     assert.equal(remoteHead(), closed.head);
     assert.match(prepare(options).waiting.join(" "), /Open LPR branch/);
@@ -382,5 +398,139 @@ for (const revised of [true, false]) {
       assert.notEqual(closed.head, accepted);
       assert.equal(remoteHead(), closed.head);
     });
+  });
+}
+
+const resolution = (item, sources) => ({
+  instanceId: item.instanceId,
+  finding: "Reviewer resolved the specified source questions.",
+  sources: sources.map(({ kind, reference }) => ({ kind, reference, depth: "Full text", finding: "Reviewer verified the source." })),
+});
+
+test("current acceptance resolves source occurrences and preserves a remaining gap", () => {
+  const draft = syntheticFindings(fixture());
+  const item = draft.instances.find(row => row.sources.length >= 2);
+  const [first, second] = item.sources;
+  first.status = second.status = "unresolved";
+  item.disposition = "unresolved";
+  const review = gapResolutions => syntheticReview(draft, { gapResolutions });
+  const one = [resolution(item, [first])];
+  assert.equal(plan(draft, review(one)).receipt.provenanceOutcome, "reviewed_with_gaps");
+  const both = [resolution(item, [first, second])];
+  const result = plan(draft, review(both));
+  const audited = result.receipt.instances.find(row => row.instanceId === item.instanceId);
+  assert.equal(result.receipt.provenanceOutcome, "verified");
+  assert.equal(audited.finding, both[0].finding);
+  assert.match(audited.sources[0].depth, /^Read by reviewer .* not by the auditor: Full text$/);
+  assert.match(result.mutations[0].note, new RegExp(item.instanceId));
+  assert.throws(() => plan(draft, review([resolution(item, [{ ...first, reference: "Wrong" }])])), /no matching unresolved/);
+  assert.throws(() => plan(draft, review([resolution(item, [first, first])])), /no matching unresolved/);
+  assert.match(plan(draft, { ...review(one), findingsSha256: "0".repeat(64) }).waiting[0], /current findings/);
+  assert.match(plan(draft, { ...review(one), decision: "CHANGES REQUIRED" }).waiting[0], /CHANGES REQUIRED/);
+  first.status = second.status = "verified";
+  item.disposition = "verified";
+  assert.throws(() => plan(draft, review(one)), /no matching unresolved/);
+});
+
+test("reviewer matches duplicate newly added source occurrences one to one", () => {
+  const packet = fixture();
+  const draft = syntheticFindings(packet);
+  const row = packet.instances[0];
+  const item = draft.instances[0];
+  const source = sourceLists(row, row.sourceReference, [...row.structuredSources, syntheticSource, syntheticSource]);
+  item.corrections.source = source;
+  item.disposition = "corrected";
+  for (const audit of source.audits) audit.status = "unresolved";
+  const resolve = sources => plan(draft, syntheticReview(draft, { gapResolutions: [resolution(item, sources)] }));
+  assert.equal(resolve(source.audits.slice(0, 1)).receipt.provenanceOutcome, "reviewed_with_gaps");
+  assert.equal(resolve(source.audits).receipt.provenanceOutcome, "pass_after_correction");
+  assert.throws(() => resolve([...source.audits, source.audits[0]]), /no matching unresolved/);
+});
+
+test("a locator-only replacement is visible in the source mutation and closure text", () => {
+  const packet = fixture();
+  const draft = syntheticFindings(packet);
+  const index = packet.instances.findIndex(row => row.structuredSources.some(source => source.locator));
+  const row = packet.instances[index];
+  const replacement = row.structuredSources.map(source => ({ ...source, locator: "Replacement locator" }));
+  draft.instances[index].corrections.source = sourceLists(row, row.sourceReference, replacement);
+  draft.instances[index].disposition = "corrected";
+  const result = plan(draft);
+  const mutation = result.mutations.find(m => m.field === "provenance_correction");
+  assert.ok(mutation.from.includes(row.structuredSources.find(source => source.locator).locator));
+  assert.ok(mutation.to.includes("Replacement locator"));
+  assert.ok(describeClose(result).includes(mutation.from));
+  assert.ok(describeClose(result).includes(mutation.to));
+});
+
+test("accepted normal review follow-ups update both files and preserve history", async () => {
+  await withRepo(async ({ remote, options, prepared, pushData }) => {
+    const followUps = [{ location: "IN-001", issue: "Check wording at the next normal review." }];
+    pushData(false, { followUps });
+    const result = await close({ ...options, branch: prepared.branch });
+    const rows = JSON.parse(git(remote, "show", result.head + ":" + FOLLOWUPS_DATA));
+    assert.deepEqual(rows, [{
+      recordId: original.id, reviewId: prepared.packet.reviewId, ...followUps[0], status: "open",
+    }]);
+    assert.equal(git(remote, "show", result.head + ":" + FOLLOWUPS_DOC).trim(), renderFollowUps(rows).trim());
+    assert.throws(() => checkFollowUpList(rows, renderFollowUps([])), /list is stale/);
+    assert.throws(() => checkFollowUpHistory(rows, []), /preserved/);
+    checkFollowUpHistory(rows, [{ ...rows[0], status: "closed", reason: "Wording checked." }]);
+  });
+});
+
+// Freeze the actual pilot inputs by full commit ID. CI fetches complete
+// history, including the data branches preserved as parents of Close commits.
+for (const [day, first, resolved, edited, remaining] of [
+  [117, "f686e40ea5e181b5c9d3eca5120d61a8f748665b", "92bc9fdf019ace6057457d48c18e888c33857ec5", ["IN-003"], ["IN-002"]],
+  [118, "ea5b3d1727f2860c9591d0a1f8e09050977de8fb", "9aa9ac8acacfd2863b1c89c1d96a6e7295e9a634", ["IN-006", "IN-007"], []],
+  [120, "9b91fdc1dcd4b15d81f336203fe450aafc06fb09", "fee639e92c09a82f57500d0f636068c9095de6e8", [], []],
+]) {
+  test(`D${day} pilot replay binds reviewer fixes to the first complete findings`, async () => {
+    const root = new URL("../", import.meta.url);
+    const run = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" });
+    const read = (ref, path) => run("show", `${ref}:${path}`);
+    const packet = JSON.parse(read(first, "packet.json"));
+    const findingsBytes = read(first, "findings.json");
+    const draft = JSON.parse(findingsBytes);
+    const later = JSON.parse(read(resolved, "findings.json"));
+    const paths = prefix => run("ls-tree", "-r", "--name-only", packet.baseCommit, prefix).trim().split("\n");
+    const records = await Promise.all(paths("src/data/records").filter(path => /\/FR-[A-Z]{2}-\d{4}\.js$/.test(path)).map(async path => {
+      const module = await import("data:text/javascript;base64," + Buffer.from(read(packet.baseCommit, path)).toString("base64"));
+      return module[path.match(/FR-[A-Z]{2}-\d{4}/)[0].replaceAll("-", "_")];
+    }));
+    const receipts = Object.fromEntries(paths("docs/reviews").filter(path => path.endsWith(".json"))
+      .map(path => [path, JSON.parse(read(packet.baseCommit, path))]));
+    const allAudits = item => [...item.sources, ...item.corrections.source?.audits ?? []];
+    const gapResolutions = draft.instances.flatMap((item, index) => {
+      const next = later.instances[index];
+      const sources = allAudits(item).filter(source => source.status === "unresolved").flatMap(({ kind, reference }) => {
+        const checked = allAudits(next).find(source => source.status === "verified" && source.kind === kind &&
+          JSON.stringify(source.reference) === JSON.stringify(reference));
+        return checked ? [{ kind, reference, depth: checked.depth, finding: checked.finding }] : [];
+      });
+      return sources.length ? [{ instanceId: item.instanceId, finding: next.finding, sources }] : [];
+    });
+    assert.equal(gapResolutions.flatMap(row => row.sources).length, day === 120 ? 6 : 2);
+    const review = syntheticReview(draft, { reviewer: "Claude", gapResolutions });
+    const input = {
+      packet, record: records.find(record => record.id === packet.recordId), records, receipts, findingsBytes, date,
+    };
+    assert.deepEqual(draft.instances.filter((item, index) =>
+      JSON.stringify(item.corrections.description) !== JSON.stringify(later.instances[index].corrections.description) ||
+      JSON.stringify(item.corrections.title) !== JSON.stringify(later.instances[index].corrections.title)
+    ).map(item => item.instanceId), edited);
+    if (edited.length) {
+      assert.match(planClose({ ...input, reviewBytes: json({ ...review, decision: "CHANGES REQUIRED" }) }).waiting[0], /CHANGES REQUIRED/);
+      assert.match(planClose({ ...input, findingsBytes: json(later), reviewBytes: json(review) }).waiting[0], /current findings/);
+    }
+    // Exercise gap-only acceptance independently of the earlier wording objections.
+    const result = planClose({ ...input, reviewBytes: json(review) });
+    assert.deepEqual(result.receipt.instances.filter(item => item.disposition === "unresolved").map(item => item.instanceId), remaining);
+    if (day === 120) {
+      assert.equal(result.receipt.provenanceOutcome, "pass_after_correction");
+      const wordingRevision = read("0d2474df212cbf461976d96ad1724efb41f572fc", "findings.json");
+      assert.match(planClose({ ...input, findingsBytes: wordingRevision, reviewBytes: json(review) }).waiting[0], /current findings/);
+    }
   });
 }
