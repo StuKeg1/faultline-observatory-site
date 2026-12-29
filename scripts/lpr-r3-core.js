@@ -272,6 +272,10 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
   const waiting = findingsState(packet, draft);
   if (!review) waiting.push("review.json");
   if (waiting.length) return { waiting };
+  if (packet.schemaVersion === "LPR-PACKET-2") {
+    require([draft.auditor, review.reviewer].every(name => name === "ChatGPT" || name === "Claude"),
+      "Auditor and reviewer must each sign exactly ChatGPT or Claude");
+  }
   require(draft.auditor.trim().toLowerCase() !== review.reviewer.trim().toLowerCase(), "Auditor and reviewer must be distinct");
   require(record.id === packet.recordId, "Packet record mismatch");
   require(equal(packet.instances, makePacket(record, packet.auditId ?? reviewId, packet.baseCommit, receipts).instances), "Record or retained evidence changed since packet");

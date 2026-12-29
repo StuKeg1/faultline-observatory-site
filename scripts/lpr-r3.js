@@ -88,7 +88,7 @@ const openAudits = (refs, records) => refs.flatMap(ref => {
   const [, date, recordId] = match;
   const id = auditId(date, recordId);
   const record = records.find(row => row.id === recordId);
-  const closed = record?.mutationLog.some(row => row.note?.includes(id));
+  const closed = record?.mutationLog.some(row => row.field === "provenance_review" && row.note?.includes(id));
   return closed ? [] : [{ ...ref, date, recordId, auditId: id }];
 }).sort((a, b) => a.branch.localeCompare(b.branch));
 
@@ -215,12 +215,27 @@ export async function weeklyClose({ root = ROOT, records = ALL_RECORDS, deferral
       waiting.push(`${audit.branch}: ${error.message}`);
     }
   }
-  if (!accepted.length) return { waiting: waiting.length ? waiting : ["No open audits"], accepted: [] };
+  const openIds = new Set(audits.map(audit => audit.auditId));
+  const warnings = refs.filter(ref => ref.branch.startsWith("lpr/week-") &&
+    !(accepted.length && ref.branch === branch)).flatMap(ref => {
+    const parents = repo.git(["show", "-s", "--format=%P", ref.head]).trim().split(" ").slice(1);
+    const pending = parents.some(parent => {
+      const bytes = repo.read(parent, "packet.json");
+      if (!bytes) return false;
+      try {
+        return openIds.has(JSON.parse(bytes).auditId);
+      } catch {
+        return false;
+      }
+    });
+    return pending ? [`${ref.branch} is out of date; do not merge its PR`] : [];
+  }).sort();
+  if (!accepted.length) return { waiting: waiting.length ? waiting : ["No open audits"], accepted: [], warnings };
   const errors = [...validateRecordChanges(current, records), ...validateFinalReceipts(current, receipts, records, baseReceipts)];
   require(!errors.length, errors.join("\n"));
   require(WORK.every(path => !repo.read(main, path)), "Unexpected working file on main");
   const description = [`LPR weekly close — ${branch}`, ...accepted.map(row => row.description),
-    "Audits left waiting:\n" + (waiting.length ? waiting.map(row => "- " + row).join("\n") : "- None")].join("\n\n");
+    "Audits left waiting:\n" + (waiting.length ? waiting.map(row => "- " + row).join("\n") : "- None"), ...warnings].join("\n\n");
   Object.assign(files, {
     "data/lpr-queue-manifest.json": json(buildLprQueueManifest(current, deferrals)),
     [GAP_PATH]: renderGaps(receipts, current),
@@ -233,7 +248,7 @@ export async function weeklyClose({ root = ROOT, records = ALL_RECORDS, deferral
   require(accepted.every(({ audit }) => latest.some(ref => ref.branch === audit.branch && ref.head === audit.head)),
     "An accepted audit advanced during Weekly Close; rerun");
   repo.push(branch, head, oldHead);
-  return { branch, head, description, waiting, accepted };
+  return { branch, head, description, waiting, accepted, warnings };
 }
 
 export function auditStatus({ root = ROOT, records = ALL_RECORDS } = {}) {
@@ -267,8 +282,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     else if (command === "status") console.log(json(auditStatus()));
     else if (command === "weekly-close") {
       const result = await weeklyClose();
-      console.log(result.description ? result.description + "\n\nClosed head: " + result.head : result.waiting.join("\n"));
-      if (result.description && process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, result.description + "\n", { flag: "a" });
+      const summary = result.description ?? [...result.waiting, ...result.warnings].join("\n");
+      console.log(result.head ? summary + "\n\nClosed head: " + result.head : summary);
+      if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n", { flag: "a" });
     } else if (command === "template") {
       console.log(json(resumeFindings(JSON.parse(readFileSync(arg, "utf8")), existing ? JSON.parse(readFileSync(existing, "utf8")) : null)).trimEnd());
     } else if (command === "gaps") {

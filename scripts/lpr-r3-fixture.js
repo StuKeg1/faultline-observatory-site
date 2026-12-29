@@ -44,7 +44,7 @@ export const scenarios = {
 
 export function syntheticFindings(packet, scenario = "clean") {
   const draft = resumeFindings(packet);
-  draft.auditor = "Synthetic R3 auditor";
+  draft.auditor = packet.auditId ? "ChatGPT" : "Synthetic R3 auditor";
   for (const i of draft.instances) {
     i.disposition = i.sources.length ? "verified" : "unresolved";
     i.finding = "Synthetic acceptance fixture only.";
@@ -119,6 +119,6 @@ export function syntheticFindings(packet, scenario = "clean") {
 }
 
 export function syntheticReview(draft, overrides = {}) {
-  return { schemaVersion: "LPR-REVIEW-1", reviewer: "Synthetic R3 reviewer", decision: "ACCEPT", notes: "Synthetic acceptance only.",
+  return { schemaVersion: "LPR-REVIEW-1", reviewer: draft.auditId ? "Claude" : "Synthetic R3 reviewer", decision: "ACCEPT", notes: "Synthetic acceptance only.",
     findingsSha256: sha256(json(draft)), ...overrides };
 }

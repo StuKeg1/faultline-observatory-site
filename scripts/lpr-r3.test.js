@@ -614,7 +614,9 @@ for (const squash of [false, true]) {
       assert.equal(git(remote, "rev-parse", rebuilt.head + "^1"), main);
       assert.equal(git(remote, "show", rebuilt.head + ":unrelated.md"), "New main work.");
       const records = await mergeWeek(root, rebuilt, squash);
-      assert.deepEqual((await weeklyClose({ ...closeOptions, records })).waiting, ["No open audits"]);
+      const afterMerge = await weeklyClose({ ...closeOptions, records });
+      assert.deepEqual(afterMerge.waiting, ["No open audits"]);
+      assert.deepEqual(afterMerge.warnings, []);
       assert.equal(git(remote, "rev-parse", rebuilt.branch), rebuilt.head);
     }, batchRecords.slice(0, 5));
   });
@@ -674,4 +676,51 @@ test("scheduled Prepare is disabled without exact opt-in and the queue stops at 
     assert.match(prepare(options).waiting[0], /10 audit branches/);
     assert.equal(auditStatus({ ...options, root }).length, 10);
   }, batchRecords);
+});
+
+test("weekly Close requires exact names and leaves invalid audits waiting", async () => {
+  await withRepo(async ({ root, options, prepared }) => {
+    publishAudit(root, prepared);
+    for (const [index, name] of ["Claude Opus", "ChatGPT 5"].entries()) {
+      const audit = prepare({ ...options, recordId: batchRecords[index + 1].id });
+      const work = publishAudit(root, audit);
+      const draft = JSON.parse(readFileSync(join(work, "findings.json"), "utf8"));
+      draft.auditor = name;
+      writeFileSync(join(work, "findings.json"), json(draft));
+      writeFileSync(join(work, "review.json"), json(syntheticReview(draft, { reviewer: "Claude" })));
+      git(work, "add", "."); git(work, "commit", "-m", "Test invalid auditor identity"); git(work, "push");
+    }
+    const result = await weeklyClose(options);
+    assert.deepEqual(result.accepted.map(row => row.audit.branch), [prepared.branch]);
+    assert.equal(result.waiting.length, 2);
+    for (const reason of result.waiting) assert.match(reason, /must each sign exactly ChatGPT or Claude/);
+  }, batchRecords.slice(0, 3));
+});
+
+test("superseded Sunday branch and withdrawn acceptance warn without moving the old refs", async () => {
+  await withRepo(async ({ root, remote, options, prepared }) => {
+    const work = publishAudit(root, prepared);
+    const sunday = await weeklyClose({ ...options, date: "2027-01-03" });
+    const mondayOptions = { ...options, date: "2027-01-04" };
+    const monday = await weeklyClose(mondayOptions);
+    const warning = branch => branch + " is out of date; do not merge its PR";
+    assert.deepEqual(monday.warnings, [warning(sunday.branch)]);
+    assert.ok(monday.description.includes(warning(sunday.branch)));
+    const draft = JSON.parse(readFileSync(join(work, "findings.json"), "utf8"));
+    writeFileSync(join(work, "review.json"), json(syntheticReview(draft, { decision: "CHANGES REQUIRED" })));
+    git(work, "add", "."); git(work, "commit", "-m", "Withdraw acceptance"); git(work, "push");
+    const stopped = await weeklyClose(mondayOptions);
+    assert.equal(stopped.head, undefined);
+    assert.deepEqual(stopped.warnings, [warning(sunday.branch), warning(monday.branch)].sort());
+    for (const result of [sunday, monday]) assert.equal(git(remote, "rev-parse", result.branch), result.head);
+  });
+});
+
+test("an audit ID in an unrelated mutation note does not close the audit", async () => {
+  await withRepo(({ options, prepared }) => {
+    const record = structuredClone(original);
+    record.mutationLog[0].field = "provenance_correction";
+    record.mutationLog[0].note = prepared.packet.auditId;
+    assert.equal(auditStatus({ ...options, records: [record] })[0].status, "new");
+  });
 });

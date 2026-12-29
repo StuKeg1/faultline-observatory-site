@@ -1,5 +1,5 @@
 On weekdays at 05:00 UTC, Daily Prepare queues one audit when the schedule is enabled. ChatGPT audits the prepared record.
-On Sunday, send Claude the weekly independent review prompt.
+On Sunday, tell Claude "review this week".
 Approve the single weekly PR after reviewing its per-record results and passing CI.
 To pause Daily Prepare, leave the repository variable LPR_SCHEDULE unset or remove it.
 If an audit is stuck, resolve the reported issue on its branch or explicitly abandon it before preparing that record again.
@@ -25,7 +25,7 @@ contains its audit ID, whether the weekly PR was merged or squash-merged.
 
 Run `node scripts/lpr-r3.js status` from an up-to-date main checkout for the
 open audit queue. Audit current-hash CHANGES REQUIRED first, then the oldest
-incomplete audit, then the newest unstarted audit. Leave finished audits for
+incomplete audit, then the oldest unstarted audit. Leave finished audits for
 Claude.
 
 ## Findings — LPR-FINDINGS-2
@@ -201,6 +201,13 @@ accepted audit heads. The result contains no packet, findings or review files.
 If none qualify, nothing is written. Re-running before merge rebuilds the
 weekly branch from current main and updates it with a lease. Run again after
 main or an accepted audit advances.
+
+Close the PR for each weekly branch reported as out of date and name it in
+the review message. Preserve the branch. After a rebuild, start the waiting CI
+runs or close and reopen the current PR, then confirm CI passed on the exact
+head. If the description exceeds GitHub’s 65,536-character PR body limit,
+include outcomes and waiting audits in the PR and link the closure commit
+for the full text.
 
 Claude opens or updates one weekly PR using the closure commit message. It
 lists the outcome, corrections and open gaps for each record, followed by
