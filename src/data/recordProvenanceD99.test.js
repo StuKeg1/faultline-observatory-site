@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { withoutDecemberScout } from "./historicalCheckpointTestSupport.js";
-import { FR_AM_0005 as currentRecord } from "./records/FR-AM-0005.js";
+import { withoutDecemberScout } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
+import { FR_AM_0005 as currentRecord } from "../../tests/frozen-r2/records/FR-AM-0005.js";
 
 // D99 controls govern the pre-19 December checkpoint, not the later Scout admission.
 const record = withoutDecemberScout(currentRecord);

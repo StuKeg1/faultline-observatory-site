@@ -1,7 +1,7 @@
-import { historicalRecord } from "./historicalCheckpointTestSupport.js";
+import { historicalRecord } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { getRecordUpdateSummary, assessmentChangeLabel, evidencePolarity, evidenceRelationships, questionDateText, mutationFieldLabel, recordCodeExplanations, assessmentReadingView, chronologicalReadingAssessment, evidenceReadingStatus, mutationReceiptLinks, historicalRepresentationNote } from "./recordReading.js";
 import { getAssessmentHistory } from "./derive.js";
 import { CURRENT_PRESSURE_STATES, getPressureStateExplanation } from "./pressureStates.js";

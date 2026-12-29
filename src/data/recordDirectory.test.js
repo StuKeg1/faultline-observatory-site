@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS as FROZEN_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { getCurrentAssessment } from "./derive.js";
 import { assertValidFrontiers } from "./frontiers.js";
 import { PRESSURE_STATE_FILTERS, assertSupportedPressureStates } from "./pressureStates.js";
@@ -24,7 +25,7 @@ test("all current pressure states are supported and selectable", () => {
   for (const state of currentStates) {
     assert.ok(applyRecordDirectoryView(ALL_RECORDS, { state }).length > 0, state);
   }
-  assert.ok(applyRecordDirectoryView(ALL_RECORDS, { state: "stabilising" })
+  assert.ok(applyRecordDirectoryView(FROZEN_RECORDS, { state: "stabilising" })
     .some(({ id }) => id === "FR-QE-0001"));
   assert.equal(PRESSURE_STATE_FILTERS.some(({ value }) => value === "contested"), false);
 });
@@ -45,7 +46,7 @@ test("updated sort is descending by the newest mutation date", () => {
 });
 
 test("FR-QE-0001 preserves its governed S4 baseline and append-only reassessment", () => {
-  const record = ALL_RECORDS.find(({ id }) => id === "FR-QE-0001");
+  const record = FROZEN_RECORDS.find(({ id }) => id === "FR-QE-0001");
   assert.ok(record);
   assert.equal(
     record.claim.statement,

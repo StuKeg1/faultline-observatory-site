@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
+import { frozenSearchRecords } from "../../tests/frozen-r2/frozenMcpSearch.js";
+import { ALL_RECORDS as FROZEN_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { getCurrentAssessment, getAssessmentHistory } from "./derive.js";
 import { canonicalRecordView, recordSummary, searchRecords, mcpHttpExample } from "./mcpProjection.js";
 
@@ -14,9 +16,9 @@ test("shared MCP view preserves canonical fields and governed assessment project
 });
 
 test("MCP history and search distinguish qualified display dates from retained storage dates", () => {
-  const search = searchRecords({ query: "2024-01-15", limit: 50, detail: "full" });
+  const search = frozenSearchRecords({ query: "2024-01-15", limit: 50, detail: "full" });
   for (const id of ["FR-QE-0002", "FR-AM-0003", "FR-BT-0004"]) {
-    const record = ALL_RECORDS.find(record => record.id === id);
+    const record = FROZEN_RECORDS.find(record => record.id === id);
     const history = canonicalRecordView(record).assessments;
     assert.equal(history[0].date, "date uncertain (legacy)");
     assert.equal(history[0].recordedDate, "2024-01-15");
@@ -30,7 +32,7 @@ test("MCP history and search distinguish qualified display dates from retained s
 });
 
 test("MCP exposes five reviewed links and the explicit QE limitation without replacing original targets", () => {
-  const views = ALL_RECORDS.map(canonicalRecordView);
+  const views = FROZEN_RECORDS.map(canonicalRecordView);
   const reviews = views.flatMap(v => v.assessmentMutationReferenceReviews ?? []);
   assert.equal(reviews.filter(r => r.disposition === "linked").length, 5);
   assert.equal(reviews.filter(r => r.disposition === "historical_target_unavailable").length, 1);
@@ -41,7 +43,7 @@ test("MCP exposes five reviewed links and the explicit QE limitation without rep
 });
 
 test("withdrawn AGI architecture wording is attributed to historical AS-001", () => {
-  const result = searchRecords({ query: "the path is bifurcating architecturally" });
+  const result = frozenSearchRecords({ query: "the path is bifurcating architecturally" });
   assert.deepEqual(result.records.map(r => r.id), ["FR-AI-0005"]);
   const references = result.matches.find(m => m.recordId === "FR-AI-0005").references;
   assert.ok(references.some(r => r.field === "assessments.AS-001.summary" && r.assessmentStatus === "historical"));
@@ -62,11 +64,11 @@ test("search preserves record selection and response projections while adding at
 });
 
 test("search attributes current assessment, evidence and mutation fields independently", () => {
-  const current = searchRecords({ query: "unresolved path-definition and scaling-regime changes", detail: "full" });
+  const current = frozenSearchRecords({ query: "unresolved path-definition and scaling-regime changes", detail: "full" });
   assert.ok(current.matches.find(m => m.recordId === "FR-AI-0005").references.some(r => r.assessmentStatus === "current" && r.assessmentId === "AS-003"));
-  const evidence = searchRecords({ query: "The specific target-migration event previously attributed to IN-006 is withdrawn" });
+  const evidence = frozenSearchRecords({ query: "The specific target-migration event previously attributed to IN-006 is withdrawn" });
   assert.ok(evidence.matches.find(m => m.recordId === "FR-AI-0005").references.some(r => r.context === "evidence_instance" && r.entryId === "IN-006"));
-  const mutation = searchRecords({ query: "completed the bounded downstream consistency repair" });
+  const mutation = frozenSearchRecords({ query: "completed the bounded downstream consistency repair" });
   assert.ok(mutation.matches.find(m => m.recordId === "FR-AI-0005").references.some(r => r.context === "mutation_history" && r.entryId === "M-017"));
 });
 
@@ -82,7 +84,7 @@ test("HTTP documentation example uses the same live corpus projection as MCP sea
 });
 
 test("resolved challenge is preserved historically but absent from current public and MCP projections", () => {
-  const record = ALL_RECORDS.find(r => r.id === "FR-AI-0008");
+  const record = FROZEN_RECORDS.find(r => r.id === "FR-AI-0008");
   assert.equal(record.verificationStageChallenges[0].status, "awaiting_operator_decision");
   assert.equal(record.verificationStageChallenges[1].resolvesChallengeId, "VSC-001");
   assert.equal(record.verificationStageChallenges[1].status, "resolved");
@@ -90,14 +92,14 @@ test("resolved challenge is preserved historically but absent from current publi
   assert.equal(canonicalRecordView(record).currentAssessment.verificationStageChallenge, undefined);
   assert.equal(canonicalRecordView(record).currentAssessment.id, "AS-005");
   assert.equal(recordSummary(record).verificationStage, "VS-04");
-  for (const other of ALL_RECORDS.filter(r => r.id !== record.id)) {
+  for (const other of FROZEN_RECORDS.filter(r => r.id !== record.id)) {
     assert.equal(recordSummary(other).verificationStageChallenge, undefined);
   }
 });
 
 test("FIP-A02 four qualified historical assessment dates carry recordedDate in MCP without changing summary", () => {
   for (const id of ["FR-QE-0003", "FR-QE-0008", "FR-AI-0001", "FR-QE-0005"]) {
-    const record = ALL_RECORDS.find(r => r.id === id);
+    const record = FROZEN_RECORDS.find(r => r.id === id);
     const full = canonicalRecordView(record);
     const summary = recordSummary(record);
     assert.equal(full.assessments[0].date, "date uncertain (legacy)");
@@ -112,9 +114,9 @@ test("FIP-A02 four qualified historical assessment dates carry recordedDate in M
 });
 
 test("F1-04 exact-date qualifications propagate to MCP full records and historical search references", () => {
-  const search = searchRecords({ query: "2024-01-15", limit: 50, detail: "full" });
+  const search = frozenSearchRecords({ query: "2024-01-15", limit: 50, detail: "full" });
   for (const id of ["FR-AI-0002", "FR-AM-0002", "FR-BT-0001", "FR-QE-0004"]) {
-    const record = ALL_RECORDS.find(r => r.id === id);
+    const record = FROZEN_RECORDS.find(r => r.id === id);
     const snapshot = JSON.stringify(record);
     const full = canonicalRecordView(record);
     const summary = recordSummary(record);

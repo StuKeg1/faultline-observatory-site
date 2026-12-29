@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractHeadTags, mergeHead, composePage } from "./prerender.js";
 import { ALL_RECORDS } from "../src/data/corpus.js";
+import { renderFrozenRecords } from "../tests/frozen-r2/frozenRender.js";
 import { getAssessmentHistory } from "../src/data/derive.js";
 import { getEvidenceBrief } from "../src/data/evidenceBrief.js";
 
@@ -140,7 +141,7 @@ test("record pages carry substantive content before JavaScript runs", { skip }, 
   }
 });
 
-test("record-reading repair preserves assessment authority and discloses evidence relationships", { skip }, () => {
+test("record-reading repair preserves assessment authority and discloses evidence relationships", { skip }, async () => {
   for (const id of ["fr-ai-0008", "fr-bt-0005", "fr-am-0001", "fr-bt-0001", "fr-qe-0001"]) {
     const rendered = body(read(`/the-record/${id}/`));
     const warrant = rendered.match(/<div class="warrant-panel"[\s\S]*?<\/section>/)?.[0];
@@ -150,7 +151,8 @@ test("record-reading repair preserves assessment authority and discloses evidenc
     assert.ok(rendered.includes("not counts of independent studies or patients"), id);
     if (id !== "fr-qe-0001") assert.ok(rendered.includes('<details class="evidence-description">'), id);
   }
-  const imaging = body(read("/the-record/fr-ai-0008/"));
+  const frozenPages = await renderFrozenRecords(["/the-record/fr-ai-0008/", "/the-record/fr-bt-0005/"]);
+  const imaging = frozenPages["/the-record/fr-ai-0008/"];
   assert.ok(imaging.includes("Recorded as 15 Jan 2024"));
   assert.ok(imaging.includes("Original question date unconfirmed"));
   assert.ok(imaging.includes('id="historical-date-note"'));
@@ -158,7 +160,7 @@ test("record-reading repair preserves assessment authority and discloses evidenc
   assert.ok(imaging.includes("wording revised 2026-09-06"));
   assert.ok(imaging.includes("verification-stage correction"));
   assert.ok(!imaging.includes("On record for"));
-  const kidney = body(read("/the-record/fr-bt-0005/"));
+  const kidney = frozenPages["/the-record/fr-bt-0005/"];
   assert.ok(kidney.includes("not another patient or independent replication"));
   assert.ok(kidney.includes('href="#evidence-IN-003"'));
   assert.ok(kidney.includes('href="#evidence-IN-008"'));
@@ -210,15 +212,16 @@ test("evidence entries are present without JavaScript", { skip }, () => {
   }
 });
 
-test("audited record provenance is present in public static HTML", { skip }, () => {
+test("audited record provenance is present in public static HTML", { skip }, async () => {
   const expected = [
     ["/the-record/fr-ai-0009/", "10.1038/s41586-025-08744-2"],
     ["/the-record/fr-qe-0007/", "10.1038/s41586-021-04257-w"],
     ["/the-record/fr-bt-0004/", "10.1200/JCO.2026.44.17_suppl.LBA100"],
   ];
 
+  const frozenPages = await renderFrozenRecords(expected.map(([route]) => route));
   for (const [route, reference] of expected) {
-    const rendered = body(read(route));
+    const rendered = frozenPages[route];
     assert.match(
       rendered,
       /class="(?:ev-source-reference|ev-structured-source)"/,

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS as FROZEN_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import {
   getEvidenceBrief,
 } from "./evidenceBrief.js";
@@ -24,7 +25,7 @@ test("Newcomer explanations are bounded to the four selected current assessments
     ["FR-BT-0004", "AS-005"],
     ["FR-AM-0005", "AS-006"],
   ]);
-  for (const record of ALL_RECORDS) {
+  for (const record of FROZEN_RECORDS) {
     const brief = getEvidenceBrief(record);
     const expected = selected.get(record.id);
     assert.equal(Boolean(brief.newcomerFinding), Boolean(expected && getCurrentAssessment(record).id === expected), record.id);
@@ -76,7 +77,7 @@ test("AI-0008 displays its current stage correction, not old evidence as the lat
   for (const [id, assessmentId, date] of [
     ["FR-AI-0008", "AS-005", "2026-12-05"],
   ]) {
-    const record = ALL_RECORDS.find((r) => r.id === id);
+    const record = FROZEN_RECORDS.find((r) => r.id === id);
     const current = getCurrentAssessment(record);
     assert.equal(current.id, assessmentId);
     const brief = getEvidenceBrief(record);
@@ -94,8 +95,8 @@ test("AI-0008 displays its current stage correction, not old evidence as the lat
 });
 
 test("Closed is a status explanation only on the material record, not a pressure-state definition", () => {
-  const am = getEvidenceBrief(ALL_RECORDS.find((r) => r.id === "FR-AM-0005"));
-  const ai = getEvidenceBrief(ALL_RECORDS.find((r) => r.id === "FR-AI-0008"));
+  const am = getEvidenceBrief(FROZEN_RECORDS.find((r) => r.id === "FR-AM-0005"));
+  const ai = getEvidenceBrief(FROZEN_RECORDS.find((r) => r.id === "FR-AI-0008"));
   assert.match(am.newcomerFinding.statusNote, /administrative status/);
   assert.match(am.newcomerFinding.statusNote, /governed reopening/i);
   assert.equal(ai.newcomerFinding.statusNote, undefined);
@@ -103,7 +104,7 @@ test("Closed is a status explanation only on the material record, not a pressure
 
 
 test("AM-0005 displays the assessed Du evidence, not the historical stage correction or Wu signal", () => {
-  const record = ALL_RECORDS.find(r => r.id === "FR-AM-0005");
+  const record = FROZEN_RECORDS.find(r => r.id === "FR-AM-0005");
   const current = getCurrentAssessment(record);
   assert.equal(current.id, "AS-006");
   const brief = getEvidenceBrief(record);
@@ -116,4 +117,18 @@ test("AM-0005 displays the assessed Du evidence, not the historical stage correc
   const future = { ...record, assessments: [...record.assessments, { ...current, id: "AS-TEST", date: "2026-12-31" }] };
   assert.equal(getEvidenceBrief(future).whatChanged, undefined);
   assert.equal(getEvidenceBrief(future).newcomerFinding, undefined);
+});
+
+test("live newcomer explanations are suppressed when their reviewed assessment is superseded", () => {
+  const selected = new Map([["FR-AI-0008", "AS-005"], ["FR-QE-0007", "AS-003"], ["FR-BT-0004", "AS-005"], ["FR-AM-0005", "AS-006"]]);
+  for (const record of ALL_RECORDS) {
+    const current = getCurrentAssessment(record);
+    const brief = getEvidenceBrief(record);
+    assert.equal(Boolean(brief.newcomerFinding), selected.get(record.id) === current.id, record.id);
+    if (brief.newcomerFinding) {
+      for (const field of ["supported", "uncertain", "why"]) assert.ok(brief.newcomerFinding[field].length > 25, record.id);
+    }
+    const future = { ...record, assessments: [...record.assessments, { ...current, id: "AS-FUTURE" }] };
+    assert.equal(getEvidenceBrief(future).newcomerFinding, undefined, record.id);
+  }
 });

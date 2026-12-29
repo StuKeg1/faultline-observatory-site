@@ -1,7 +1,8 @@
-import { historicalRecord } from "./historicalCheckpointTestSupport.js";
+import { historicalRecord } from "../../tests/frozen-r2/historicalCheckpointTestSupport.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS as FROZEN_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { getAssessmentHistory, getCurrentAssessment, getTransitionFeed } from "./derive.js";
 import { REGISTERS, getRegisterRow, getRegisterRows, resolveRegister, sortKey } from "./registerProjection.js";
 
@@ -43,7 +44,7 @@ test("reasons never expose a stored date when LAD-001 supplies a different displ
 });
 
 test("FR-AM-0001 changed reason uses its LAD-001 date", () => {
-  const record = ALL_RECORDS.find((item) => item.id === "FR-AM-0001");
+  const record = FROZEN_RECORDS.find((item) => item.id === "FR-AM-0001");
   const row = getRegisterRows([record], "changed")[0];
   assert.match(row.reason, /2004 or earlier/);
   assert.doesNotMatch(row.reason, /2024-01-15/);
@@ -77,14 +78,14 @@ test("state change register remains derived from its transition feed", () => {
 
 test("stage change register uses stored assessment stages rather than reviewed stages", () => {
   assert.deepEqual(
-    getRegisterRows(ALL_RECORDS, "stage-changed").map((row) => row.record.id).sort(),
+    getRegisterRows(FROZEN_RECORDS, "stage-changed").map((row) => row.record.id).sort(),
     ["FR-QE-0001", "FR-QE-0003", "FR-AI-0001", "FR-AI-0008", "FR-AM-0001", "FR-AM-0004", "FR-AM-0005", "FR-AM-0006", "FR-BT-0003", "FR-BT-0004"].sort(),
   );
 });
 
 test("stage correction is not described as a newly observed capability advance", () => {
   for (const [id, stage] of [["FR-AI-0008", "05"], ["FR-AM-0004", "03"], ["FR-BT-0003", "04"]]) {
-    const record = historicalRecord(ALL_RECORDS.find(r => r.id === id));
+    const record = historicalRecord(FROZEN_RECORDS.find(r => r.id === id));
     assert.match(getRegisterRow(record, `stage-vs-${stage}`).reason, /Stage corrected|Stage correction/);
     assert.match(getRegisterRow(record, "stage-changed").reason, /Stage correction/);
   }

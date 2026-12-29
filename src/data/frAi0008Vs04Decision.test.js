@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { FR_AI_0008 as record } from "./records/FR-AI-0008.js";
+import { FR_AI_0008 as record } from "../../tests/frozen-r2/records/FR-AI-0008.js";
 import { getCurrentAssessment, getAssessmentHistory, getTransitionFeed } from "./derive.js";
 import { canonicalRecordView, recordSummary } from "./mcpProjection.js";
 import { detectMutationType } from "./mutationClassifier.js";

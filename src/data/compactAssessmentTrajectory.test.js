@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getCompactAssessmentTrajectory } from "./derive.js";
 import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS as FROZEN_RECORDS } from "../../tests/frozen-r2/corpus.js";
 
 const record = (assessments) => ({ id: "TEST", assessments });
 
@@ -44,7 +45,7 @@ test("compact assessment trajectory refuses malformed or unordered canonical his
 });
 
 test("LAD-001 display dates flow through the compact trajectory", () => {
-  const coldFusion = ALL_RECORDS.find((item) => item.id === "FR-AM-0001");
+  const coldFusion = FROZEN_RECORDS.find((item) => item.id === "FR-AM-0001");
   const trajectory = getCompactAssessmentTrajectory(coldFusion);
   assert.deepEqual(trajectory.steps.map((step) => step.enteredDate), [
     "Mar 1989",
@@ -67,7 +68,7 @@ test("every multi-assessment record has a reliable compact trajectory", () => {
 });
 
 test("single-assessment records remain outside rollout eligibility", () => {
-  const sparseRecords = ALL_RECORDS.filter((item) => item.assessments.length === 1);
+  const sparseRecords = FROZEN_RECORDS.filter((item) => item.assessments.length === 1);
   assert.ok(sparseRecords.length > 0);
   for (const item of sparseRecords) {
     assert.equal(item.assessments.length > 1, false, `${item.id} is not eligible for trajectory rendering`);

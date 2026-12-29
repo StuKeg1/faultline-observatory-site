@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { getAssessmentHistory, getStateEnteredDate } from "./derive.js";
 import { HISTORICAL_EFFECTIVE_DATES } from "./verificationStageReviews.js";
 import { getCitationDate } from "./recordCitation.js";

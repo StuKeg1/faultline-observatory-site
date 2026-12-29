@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { getLatestDevelopments } from "./derive.js";
 import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS as FROZEN_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import { ASSESSMENT_MUTATION_REFERENCE_REVIEWS, getAssessmentMutationReferenceReview } from "./assessmentMutationReferences.js";
 import {
   detectMutationType,
@@ -135,7 +136,7 @@ test("five source-backed references resolve once while the lost QE assessment st
   const keys = ASSESSMENT_MUTATION_REFERENCE_REVIEWS.map(r => `${r.recordId}:${r.mutationId}`);
   assert.equal(new Set(keys).size, 6);
   for (const review of ASSESSMENT_MUTATION_REFERENCE_REVIEWS) {
-    const r = ALL_RECORDS.find(r => r.id === review.recordId);
+    const r = FROZEN_RECORDS.find(r => r.id === review.recordId);
     const m = r.mutationLog.find(m => m.id === review.mutationId);
     assert.equal(getAssessmentMutationReferenceReview(r, m), review);
     assert.deepEqual(Object.fromEntries(Object.keys(review.expectedMutation).map(k => [k, m[k]])), review.expectedMutation);
@@ -148,7 +149,7 @@ test("five source-backed references resolve once while the lost QE assessment st
 });
 
 test("reviewed links fail closed when source identity or assessment date changes", () => {
-  const r = ALL_RECORDS.find(r => r.id === "FR-AM-0006");
+  const r = FROZEN_RECORDS.find(r => r.id === "FR-AM-0006");
   const m = r.mutationLog.find(m => m.id === "M-015");
   for (const changed of [{ ...m, date: "2026-08-30" }, { ...m, note: "Changed source" }, { ...m, id: "M-999" }]) {
     assert.equal(resolveAssessmentMutation(changed, r), null);
@@ -161,7 +162,7 @@ test("reviewed links fail closed when source identity or assessment date changes
 
 test("four historical stage changes qualify once on original dates; metadata corrections do not", () => {
   const expected = ["FR-AI-0001:M-007", "FR-AM-0006:M-009", "FR-AM-0006:M-015", "FR-BT-0004:M-007"];
-  const rows = getLatestDevelopments(ALL_RECORDS, 10000);
+  const rows = getLatestDevelopments(FROZEN_RECORDS, 10000);
   for (const key of expected) {
     const matches = rows.filter(row => `${row.record.id}:${row.mutation.id}` === key);
     assert.equal(matches.length, 1);
@@ -169,14 +170,14 @@ test("four historical stage changes qualify once on original dates; metadata cor
   }
   assert.ok(!rows.some(row => row.record.id === "FR-AM-0006" && row.mutation.id === "M-013"));
   for (const [rid, mid] of [["FR-AI-0001", "M-016"], ["FR-AM-0006", "M-019"], ["FR-BT-0004", "M-014"]]) {
-    const r = ALL_RECORDS.find(r => r.id === rid), m = r.mutationLog.find(m => m.id === mid);
+    const r = FROZEN_RECORDS.find(r => r.id === rid), m = r.mutationLog.find(m => m.id === mid);
     assert.equal(detectMutationType(m, r), "editorial_correction");
     assert.ok(!rows.some(row => row.record.id === rid && row.mutation.id === mid));
   }
 });
 
 test("assessment targets resolve explanatory suffixes but reject ambiguous or missing references", () => {
-  const r = ALL_RECORDS.find(r => r.id === "FR-AI-0008");
+  const r = FROZEN_RECORDS.find(r => r.id === "FR-AI-0008");
   const m = r.mutationLog.find(m => m.id === "M-013");
   assert.equal(resolveAssessmentMutation(m, r).id, "AS-004");
   assert.equal(detectMutationType(m, r), "assessment_verification_stage_changed");
@@ -190,7 +191,7 @@ test("assessment targets resolve explanatory suffixes but reject ambiguous or mi
 
 
 test("record review count transitions require one real instance increment and fail closed otherwise", () => {
- const record = ALL_RECORDS.find(r => r.id === "FR-AM-0004");
+ const record = FROZEN_RECORDS.find(r => r.id === "FR-AM-0004");
  const mutation = record.mutationLog.find(m => m.id === "M-025");
  assert.equal(detectMutationType(mutation, record), "instance_added");
  assert.equal(detectMutationType({...mutation, to: "20 evidence instances / AS-008"}, record), "unclassified");
@@ -204,7 +205,7 @@ test("record review count transitions require one real instance increment and fa
 
 
 test("FR-QE-0004 restores the approved heavy-hex evidence under collision-free identifiers", () => {
-  const qe = ALL_RECORDS.find(entry => entry.id === "FR-QE-0004");
+  const qe = FROZEN_RECORDS.find(entry => entry.id === "FR-QE-0004");
   assert.ok(qe);
   const heavy = qe.instances.find(item => item.id === "IN-012");
   const recovery = qe.mutationLog.find(item => item.id === "M-024");

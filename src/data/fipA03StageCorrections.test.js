@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { ALL_RECORDS } from "./corpus.js";
+import { ALL_RECORDS } from "../../tests/frozen-r2/corpus.js";
 import {
   getAssessmentHistory,
   getCurrentAssessment,

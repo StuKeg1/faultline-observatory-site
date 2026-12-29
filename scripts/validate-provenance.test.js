@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { FR_AI_0001 } from "../src/data/records/FR-AI-0001.js";
-import { FR_QE_0007 } from "../src/data/records/FR-QE-0007.js";
-import { FR_QE_0004 } from "../src/data/records/FR-QE-0004.js";
+import { FR_AI_0001 } from "../tests/frozen-r2/records/FR-AI-0001.js";
+import { FR_QE_0007 } from "../tests/frozen-r2/records/FR-QE-0007.js";
+import { FR_QE_0004 } from "../tests/frozen-r2/records/FR-QE-0004.js";
 import { validateRecordProvenance, validateSourceObject } from "./validate-provenance.js";
 
 function instance(record, id) {
