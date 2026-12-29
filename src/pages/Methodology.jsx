@@ -312,6 +312,7 @@ export default function Methodology() {
             <p>Evidence already admitted to a Frontier Record is subject to recurring provenance review. This is distinct from admitting new evidence or changing an assessment.</p>
             <p>Structured citations and source locators support inspection of the evidence. Their presence does not, by itself, establish independent verification. Legacy evidence may have incomplete or unverifiable provenance.</p>
             <p>Confirmed discrepancies are corrected through a governed process, and some corrections may remain pending. Where attribution cannot be established, the Observatory's practice is to state that limitation rather than infer a source. Earlier assessments remain preserved, with subsequent corrections recorded in the Mutation Log.</p>
+            <p>A review may be recorded as reviewed with gaps when source access or attribution remains unresolved. This is not a pass. Material discrepancies and unsupported claims require correction or an explicit operator decision, not classification as a provenance gap.</p>
           </div>
         </div>
       </div>

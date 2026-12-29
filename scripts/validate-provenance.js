@@ -16,8 +16,8 @@ const REVIEW_FIELDS = [
   "provenanceOutcome",
   "provenanceRepairStatus",
 ];
-const REVIEW_OUTCOMES = new Set(["verified", "discrepancies_found", "discrepancies_corrected", "pass_after_correction"]);
-const REPAIR_STATUSES = new Set(["not_required", "pending", "completed"]);
+const REVIEW_OUTCOMES = new Set(["verified", "discrepancies_found", "discrepancies_corrected", "pass_after_correction", "reviewed_with_gaps"]);
+const REPAIR_STATUSES = new Set(["not_required", "pending", "completed", "gaps_open"]);
 
 function nonEmpty(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -63,6 +63,9 @@ export function validateRecordProvenance(record) {
     }
     if (!REPAIR_STATUSES.has(record.provenanceRepairStatus)) {
       errors.push(`${record.id}.provenanceRepairStatus is not a governed value`);
+    }
+    if (record.provenanceOutcome === "reviewed_with_gaps" && record.provenanceRepairStatus !== "gaps_open") {
+      errors.push(`${record.id} reviewed_with_gaps outcome must use repair status gaps_open`);
     }
     if (record.provenanceOutcome === "verified" && record.provenanceRepairStatus !== "not_required") {
       errors.push(`${record.id} verified provenance outcome must use repair status not_required`);
