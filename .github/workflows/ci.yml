@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -34,6 +36,11 @@ jobs:
 
       - name: Canonical corpus validation
         run: npm run validate:all
+
+      - name: R1 final receipt and append-only history integrity
+        env:
+          R1_COMPARISON_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/validate-r1-integrity.js
 
       - name: Verify LPR queue manifest matches canonical corpus
         run: node scripts/generate-lpr-queue-manifest.js --check
