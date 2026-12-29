@@ -7,8 +7,8 @@
   "instances": [
     {
       "instanceId": "IN-001",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Both sources support the separated 2006 mouse iPSC basis and later human in-vitro clock observations. Day-20 estimate is a clock result, not a measured organismal age.",
       "corrections": {
         "description": null,
         "title": null,
@@ -33,18 +33,21 @@
             "doi": "10.1111/acel.12877",
             "locator": "Results — DNA-methylation-age time course in human fibroblasts and distinct kinetics of somatic identity loss"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (published paper PDF, Edinburgh repository, Results/Figure 1)",
+          "finding": "DOI, PMC and Europe PMC routes failed; inspected University of Edinburgh published PDF https://www.research.ed.ac.uk/files/77054246/Olova_et_al_2018_Aging_Cell.pdf. Analysis of human dermal fibroblast reprogramming time course: Horvath methylation-age estimate fell steadily from day 3 and reached zero at day 20; fully reprogrammed state was not reached before day 28. Other clocks reached their iPSC baselines at day 20, and fibroblast marker expression showed different kinetics. Molecular estimates and bulk cell data do not establish in-vivo functional rejuvenation."
         }
       ]
     },
     {
       "instanceId": "IN-002",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "Separate the optic-nerve regeneration and vision-function experiments; clarify Ocampo's absence of detected tumours/pluripotency is protocol-specific, not proof of no identity loss in every cell. Retain the preclinical evidence boundary.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "Ocampo et al. (Belmonte lab, Salk Institute, 2016, Cell) demonstrate that cyclic short-term induction of OSKM in a progeria mouse model (expressing a premature aging phenotype) extends lifespan by approximately 30% and reduces aging hallmarks without inducing tumours or loss of cellular identity. The key finding is that intermittent, limited OSKM expression reverses some epigenetic aging marks without completing dedifferentiation. The result is in a disease model (progeria) rather than normal aging, and in mice rather than humans. Lu et al. (Harvard, 2020, Nature) demonstrate partial reprogramming in retinal ganglion cells restores vision in aged mice with optic nerve damage, reducing epigenetic age of the cells and recovering visual function. Both results provide strong preclinical evidence for partial epigenetic reprogramming without identity loss. Both are in mice. Neither addresses the clinical translation question.",
+          "newValue": "Ocampo et al. (Belmonte lab, Salk Institute, 2016, Cell) demonstrate that cyclic short-term induction of OSKM in a progeria mouse model (expressing a premature aging phenotype) extends lifespan by approximately 30% and reduces aging hallmarks. Under the tested single-copy cyclic protocol, no signs of dysplasia, cancer or induction of pluripotency were detected in the organs analysed; higher expression in double-copy mice produced teratomas. The key finding is that intermittent, limited OSKM expression reverses some epigenetic aging marks without completing dedifferentiation under the tested conditions. The lifespan result is in a disease model (progeria) rather than normal aging, and in mice rather than humans. Lu et al. (Harvard, 2020, Nature) demonstrate partial OSK reprogramming in retinal ganglion cells, restoring youthful DNA-methylation patterns, promoting axon regeneration after optic nerve injury and improving visual function in separate mouse models of glaucoma and age-related vision loss. Both results provide preclinical evidence consistent with partial epigenetic reprogramming without complete dedifferentiation under the studied conditions. Both are in mice. Neither addresses the clinical translation question."
+        },
         "title": null,
         "source": null
       },
@@ -56,9 +59,9 @@
             "doi": "10.1016/j.cell.2016.11.052",
             "locator": "Abstract and results — cyclic OSKM in premature-ageing mice"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (publisher HTML Results and figure captions; institutional release for approximate magnitude)",
+          "finding": "Opened https://www.sciencedirect.com/science/article/pii/S0092867416316646. Cyclic OSKM improved age-associated hallmarks and median/maximal survival in LAKI progeroid mice (Fig. 4); the Salk release https://www.salk.edu/news-release/turning-back-time-salk-scientists-reverse-signs-aging/ reports approximately 30% lifespan increase. In single-copy 4F mice the cyclic protocol yielded no observed dysplasia, cancer or induction of pluripotency in examined organs even after 35 cycles; double-copy animals developed teratomas after 8 weeks, so the no-tumour finding is protocol-dependent and does not prove universal retention of cellular identity."
         },
         {
           "kind": "structured",
@@ -67,9 +70,9 @@
             "doi": "10.1038/s41586-020-2975-4",
             "locator": "Abstract — OSK, mouse retinal ganglion cells, methylation and visual-function findings"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (PMC author manuscript, abstract and relevant Results/Figs 1, 3, 4)",
+          "finding": "Inspected https://pmc.ncbi.nlm.nih.gov/articles/pmid/33268865/. OSK (no c-Myc) restored youthful methylation patterns, improved axon regeneration after optic nerve crush (including 12-month-old mice), and improved visual function in separate glaucoma and normal age-related vision-loss models. Vision restoration was not demonstrated as a single aged-optic-nerve-crush result; acuity was not restored in 18-month-old mice. RGC function/identity evidence is bounded to the studied cells."
         }
       ]
     },
