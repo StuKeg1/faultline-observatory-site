@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual as equal } from "node:util";
 import { claimFingerprint } from "./lpr-claim-fingerprint.js";
 import { citedSources, validateFinalReceipts, validateRecordChanges } from "./validate-r1-integrity.js";
+import { validateRecordProvenance, validateSourceObject } from "./validate-provenance.js";
 
 export const json = value => JSON.stringify(value, null, 2) + "\n";
 export const sha256 = value => createHash("sha256").update(value).digest("hex");
@@ -13,6 +14,11 @@ const require = (condition, message) => { if (!condition) throw new Error(messag
 const keys = (value, names) => value && typeof value === "object" && !Array.isArray(value) &&
   equal(Object.keys(value).sort(), names.split(" ").sort());
 const sourceIdentity = ({ kind, reference }) => ({ kind, reference });
+export const RESTART = "Operator must delete this lpr/ branch and run Prepare again from current main.";
+export const emptyCorrections = () => ({ description: null, title: null, source: null });
+const hasCorrections = item => Object.values(item.corrections).some(c => c !== null);
+const auditFields = ["status", "depth", "finding"];
+
 
 export function latestReceipts(receipts) {
   const latest = new Map();
@@ -47,7 +53,8 @@ export function makePacket(record, reviewId, baseCommit, receipts) {
       });
       const sameCoverage = old && equal(old.sources.map(sourceIdentity), sources);
       return {
-        instanceId: instance.id, description: instance.description, claimFingerprint: fingerprint,
+        instanceId: instance.id, description: instance.description, qualifiedEvent: instance.qualifiedEvent, claimFingerprint: fingerprint,
+        sourceReference: instance.sourceReference ?? null, structuredSources: instance.sources ?? [],
         retained: sameCoverage ? { reviewId: previous.reviewId, disposition: old.disposition, finding: old.finding } : null,
         sources: retainedSources,
       };
@@ -59,9 +66,9 @@ export function makePacket(record, reviewId, baseCommit, receipts) {
 // remain in the packet, but are left blank in the draft so they can be investigated.
 export function resumeFindings(packet, existing = null) {
   const draft = existing ? structuredClone(existing) : {
-    schemaVersion: "LPR-FINDINGS-1", reviewId: packet.reviewId, recordId: packet.recordId, auditor: "",
+    schemaVersion: "LPR-FINDINGS-1", reviewId: packet.reviewId, recordId: packet.recordId, auditor: "", operatorIssue: null,
     instances: packet.instances.map(i => ({
-      instanceId: i.instanceId, disposition: "", finding: "", correction: null,
+      instanceId: i.instanceId, disposition: "", finding: "", corrections: emptyCorrections(),
       sources: i.sources.map(s => ({ ...sourceIdentity(s), status: "", depth: "", finding: "" })),
     })),
   };
@@ -78,7 +85,7 @@ export function resumeFindings(packet, existing = null) {
     }
     const retained = sourceItem.retained;
     if (retained && ["verified", "corrected"].includes(retained.disposition) && item.sources.length &&
-      item.sources.every(s => s.status === "verified") && blank(item.disposition) && blank(item.finding) && !item.correction) {
+      item.sources.every(s => s.status === "verified") && blank(item.disposition) && blank(item.finding) && !hasCorrections(item)) {
       item.disposition = "verified";
       item.finding = retained.finding;
     }
@@ -86,35 +93,110 @@ export function resumeFindings(packet, existing = null) {
   return draft;
 }
 
+function checkAudit(source, label, waiting) {
+  require(blank(source.status) || ["verified", "unresolved"].includes(source.status), `${label}: invalid source status`);
+  for (const k of auditFields) {
+    require(blank(source[k]) || text(source[k]), `${label}: invalid source ${k}`);
+    if (!text(source[k])) waiting.push(`${label} ${k}`);
+  }
+}
+
+// Map an exact, indexed source edit to the corresponding final receipt row.
+// The original source audit rows remain in findings.json for reviewer inspection;
+// removed/replaced rows do not survive into the final receipt.
+function applySourceCorrection(actual, audited, c) {
+  const id = actual.id;
+  const finalAudit = [...audited];
+  const inserted = c.audit === null ? null : { kind: c.kind, reference: c.newValue, ...c.audit };
+  if (c.kind === "sourceReference") {
+    const present = Object.hasOwn(actual, "sourceReference");
+    require(c.operation === "add" ? !present : present && equal(actual.sourceReference, c.oldValue),
+      `${id}: old sourceReference mismatch or add target already exists`);
+    require(c.operation !== "replace" || !equal(c.oldValue, c.newValue), `${id}: source replacement has no change`);
+    const oldIndex = finalAudit.findIndex(s => s.kind === "sourceReference");
+    if (oldIndex >= 0) finalAudit.splice(oldIndex, 1);
+    if (c.operation === "remove") delete actual.sourceReference;
+    else {
+      actual.sourceReference = c.newValue;
+      finalAudit.unshift(inserted);
+    }
+  } else {
+    const entries = actual.sources ?? [];
+    const index = c.index;
+    require(c.operation === "add" ? index <= entries.length : index < entries.length && equal(entries[index], c.oldValue),
+      `${id}: old source mismatch or add index out of bounds`);
+    require(c.operation !== "replace" || !equal(c.oldValue, c.newValue), `${id}: source replacement has no change`);
+    const offset = finalAudit[0]?.kind === "sourceReference" ? 1 : 0;
+    if (c.operation === "add") {
+      entries.splice(index, 0, c.newValue);
+      finalAudit.splice(offset + index, 0, inserted);
+    } else if (c.operation === "replace") {
+      entries.splice(index, 1, c.newValue);
+      finalAudit.splice(offset + index, 1, inserted);
+    } else {
+      entries.splice(index, 1);
+      finalAudit.splice(offset + index, 1);
+    }
+    if (entries.length) actual.sources = entries;
+    else delete actual.sources;
+  }
+  require(equal(finalAudit.map(sourceIdentity), citedSources(actual)), `${id}: final source coverage mismatch`);
+  return finalAudit;
+}
+
 export function findingsState(packet, draft) {
-  require(keys(draft, "schemaVersion reviewId recordId auditor instances") && draft.schemaVersion === "LPR-FINDINGS-1" &&
+  require(keys(draft, "schemaVersion reviewId recordId auditor operatorIssue instances") && draft.schemaVersion === "LPR-FINDINGS-1" &&
     draft.reviewId === packet.reviewId && draft.recordId === packet.recordId, "Invalid findings identity or schema");
   require(Array.isArray(draft.instances) && draft.instances.length === packet.instances.length, "Findings must contain the packet's evidence rows");
   require(blank(draft.auditor) || text(draft.auditor), "Invalid auditor");
+  require(draft.operatorIssue === null || text(draft.operatorIssue), "Invalid operatorIssue");
+  if (text(draft.operatorIssue)) throw new Error("Operator decision required: " + draft.operatorIssue);
   const waiting = [];
   if (!text(draft.auditor)) waiting.push("auditor");
   for (const [i, item] of draft.instances.entries()) {
     const expected = packet.instances[i];
-    require(keys(item, "instanceId disposition finding correction sources") && item.instanceId === expected.instanceId &&
+    require(keys(item, "instanceId disposition finding corrections sources") && item.instanceId === expected.instanceId &&
       Array.isArray(item.sources) && item.sources.length === expected.sources.length, "Findings evidence/source coverage differs from packet");
     const id = item.instanceId;
     require(blank(item.disposition) || ["verified", "corrected", "unresolved", "material_discrepancy", "unsupported_claim"].includes(item.disposition), `${id}: invalid disposition`);
     require(blank(item.finding) || text(item.finding), `${id}: invalid finding`);
     for (const k of ["disposition", "finding"]) if (!text(item[k])) waiting.push(`${id} ${k}`);
-    if (item.correction !== null) {
-      require(keys(item.correction, "oldText newText"), `${id}: invalid correction`);
-      for (const k of ["oldText", "newText"]) {
-        require(blank(item.correction[k]) || text(item.correction[k]), `${id}: invalid correction text`);
-        if (!text(item.correction[k])) waiting.push(`${id} correction ${k}`);
+    require(keys(item.corrections, "description title source"), `${id}: only description, title or one source correction permitted; operator decision required for other changes`);
+    for (const field of ["description", "title"]) {
+      const c = item.corrections[field];
+      if (c === null) continue;
+      require(keys(c, "oldValue newValue"), `${id}: invalid ${field} correction`);
+      for (const k of ["oldValue", "newValue"]) {
+        require(blank(c[k]) || text(c[k]), `${id}: invalid ${field} correction value`);
+        if (!text(c[k])) waiting.push(`${id} ${field} correction ${k}`);
       }
-    } else if (item.disposition === "corrected") waiting.push(`${id} proposed correction`);
+    }
+    const sourceChange = item.corrections.source;
+    if (sourceChange !== null) {
+      require(keys(sourceChange, "operation kind index oldValue newValue audit"), `${id}: invalid source correction`);
+      const c = sourceChange;
+      require(["add", "replace", "remove"].includes(c.operation) &&
+        ["structured", "sourceReference"].includes(c.kind), `${id}: invalid source operation or kind`);
+      require(c.kind === "structured" ? Number.isInteger(c.index) && c.index >= 0 : c.index === null, `${id}: invalid source index`);
+      if (c.operation === "add") require(c.oldValue === null, `${id}: add oldValue must be null`);
+      else if (c.oldValue === null) waiting.push(`${id} source correction oldValue`);
+      if (c.operation === "remove") require(c.newValue === null && c.audit === null, `${id}: remove newValue and audit must be null`);
+      else {
+        if (c.newValue === null) waiting.push(`${id} source correction newValue`);
+        else {
+          const errors = c.kind === "structured" ? validateSourceObject(c.newValue, `${id}: new source`) :
+            citedSources({ sourceReference: c.newValue }).length === 1 ? [] : [`${id}: invalid new sourceReference`];
+          require(!errors.length, errors.join("\n"));
+        }
+        require(c.audit === null || keys(c.audit, "status depth finding"), `${id}: invalid new source audit`);
+        if (c.audit === null) waiting.push(`${id} new source audit`);
+        else checkAudit(c.audit, `${id} new source`, waiting);
+      }
+    }
+    if (item.disposition === "corrected" && !hasCorrections(item)) waiting.push(`${id} proposed correction`);
     for (const [j, source] of item.sources.entries()) {
       require(keys(source, "kind reference status depth finding") && equal(sourceIdentity(source), sourceIdentity(expected.sources[j])), `${id}: source order or identity differs`);
-      require(blank(source.status) || ["verified", "unresolved"].includes(source.status), `${id}: invalid source status`);
-      for (const k of ["status", "depth", "finding"]) {
-        require(blank(source[k]) || text(source[k]), `${id}: invalid source ${k}`);
-        if (!text(source[k])) waiting.push(`${id} source ${j + 1} ${k}`);
-      }
+      checkAudit(source, `${id} source ${j + 1}`, waiting);
     }
   }
   return waiting;
@@ -131,7 +213,7 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     text(review.reviewer) && text(review.notes) && ["ACCEPT", "CHANGES REQUIRED"].includes(review.decision) &&
     /^[a-f0-9]{64}$/.test(review.findingsSha256), "Invalid review schema");
   if (review.findingsSha256 !== sha256(findingsBytes)) return { waiting: ["review of current findings SHA-256"] };
-  if (review.decision !== "ACCEPT") return { waiting: ["reviewer acceptance: CHANGES REQUIRED"] };
+  require(review.decision === "ACCEPT", "Review rejected (CHANGES REQUIRED). " + RESTART);
   require(draft.auditor.trim().toLowerCase() !== review.reviewer.trim().toLowerCase(), "Auditor and reviewer must be distinct");
   require(record.id === packet.recordId, "Packet record mismatch");
   require(equal(packet.instances, makePacket(record, packet.reviewId, packet.baseCommit, receipts).instances), "Record or retained evidence changed since packet");
@@ -142,18 +224,24 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
   const instances = draft.instances.map((i, index) => {
     const actual = updated.instances[index];
     require(!["material_discrepancy", "unsupported_claim"].includes(i.disposition), `${i.instanceId}: unresolved discrepancy or unsupported claim; operator decision required`);
-    const gap = i.sources.length === 0 || i.sources.some(s => s.status === "unresolved");
-    require(gap ? i.disposition === "unresolved" || i.disposition === "corrected" : i.disposition !== "unresolved", `${i.instanceId}: disposition and source gaps disagree`);
-    if (i.correction !== null) {
-      require(["corrected", "unresolved"].includes(i.disposition), `${i.instanceId}: correction requires corrected or unresolved disposition`);
-      require(i.correction.oldText === actual.description && i.correction.oldText !== i.correction.newText, `${i.instanceId}: correction old text mismatch or no change`);
-      actual.description = i.correction.newText;
-      corrections.push({ instanceId: i.instanceId, ...i.correction, finding: i.finding });
+    const changed = hasCorrections(i);
+    if (changed) require(["corrected", "unresolved"].includes(i.disposition), `${i.instanceId}: correction requires corrected or unresolved disposition`);
+    for (const [kind, field] of [["description", "description"], ["title", "qualifiedEvent"]]) {
+      const c = i.corrections[kind];
+      if (c === null) continue;
+      require(c.oldValue === actual[field] && c.oldValue !== c.newValue, `${i.instanceId}: ${kind} correction old text mismatch or no change`);
+      actual[field] = c.newValue;
+      corrections.push({ instanceId: i.instanceId, kind, ...c, finding: i.finding });
     }
+    const c = i.corrections.source;
+    const finalSources = c === null ? i.sources : applySourceCorrection(actual, i.sources, c);
+    if (c !== null) corrections.push({ instanceId: i.instanceId, ...c, sourceKind: c.kind, kind: "source", finding: i.finding });
+    const gap = finalSources.length === 0 || finalSources.some(s => s.status === "unresolved");
+    require(gap ? i.disposition === "unresolved" || i.disposition === "corrected" : i.disposition !== "unresolved", `${i.instanceId}: disposition and final source gaps disagree`);
     return {
       instanceId: i.instanceId, description: actual.description, claimFingerprint: claimFingerprint(actual.description),
-      disposition: gap ? "unresolved" : i.correction ? "corrected" : "verified",
-      finding: i.finding, sources: i.sources,
+      disposition: gap ? "unresolved" : changed ? "corrected" : "verified",
+      finding: i.corrections.title === null ? i.finding : i.finding + " Title corrected from " + JSON.stringify(i.corrections.title.oldValue) + " to " + JSON.stringify(actual.qualifiedEvent) + ".", sources: finalSources,
     };
   });
   const gaps = instances.some(i => i.disposition === "unresolved");
@@ -165,7 +253,12 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     require(mid < 999, "Mutation sequence exhausted; operator decision required");
     mutations.unshift({ id: "M-" + String(++mid).padStart(3, "0"), date, field, from, to, note });
   };
-  for (const c of corrections) mutation("description_corrected", c.oldText, c.newText, `${packet.reviewId} ${c.instanceId}: ${c.finding}`);
+  for (const c of corrections) {
+    const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "qualified_event_corrected" : "source_corrected";
+    const detail = c.kind === "source" ? ` (${c.operation} ${c.sourceKind}${c.index === null ? "" : " index " + c.index})` : "";
+    const value = v => c.kind === "source" || typeof v !== "string" ? JSON.stringify(v) : v;
+    mutation(field, value(c.oldValue), value(c.newValue), `${packet.reviewId} ${c.instanceId}${detail}: ${c.finding}`);
+  }
   mutation("provenance_review", record.provenanceReviewId ?? "never reviewed", packet.reviewId, `${outcome} / ${repair}. Auditor: ${draft.auditor}; reviewer: ${review.reviewer}. Assessments, Pressure State, Verification Stage and vectors unchanged.`);
   updated.mutationLog.unshift(...mutations);
   Object.assign(updated, { provenanceReviewId: packet.reviewId, lastProvenanceReview: date, provenanceOutcome: outcome, provenanceRepairStatus: repair });
@@ -173,7 +266,7 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     provenanceOutcome: outcome, provenanceRepairStatus: repair, auditor: draft.auditor, reviewer: review.reviewer, instances };
   const newRecords = records.map(r => r.id === record.id ? updated : r);
   const newReceipts = { ...receipts, [finalPath(receipt)]: receipt };
-  const errors = [...validateRecordChanges(newRecords, records), ...validateFinalReceipts(newRecords, newReceipts, records, receipts)];
+  const errors = [...validateRecordProvenance(updated), ...validateRecordChanges(newRecords, records), ...validateFinalReceipts(newRecords, newReceipts, records, receipts)];
   require(!errors.length, errors.join("\n"));
   return { updated, mutations, receipt, corrections, records: newRecords, receipts: newReceipts };
 }
@@ -232,7 +325,11 @@ export function renderGaps(receipts, records = []) {
 export function describeClose({ receipt, corrections }) {
   const lines = [`${receipt.recordId} — ${receipt.reviewId}: ${receipt.provenanceOutcome} / ${receipt.provenanceRepairStatus}`, "", "Corrections:"];
   if (!corrections.length) lines.push("- None");
-  for (const c of corrections) lines.push(`- ${c.instanceId}\n  Before: ${c.oldText}\n  After: ${c.newText}`);
+  for (const c of corrections) {
+    const detail = c.kind === "source" ? `source ${c.operation} (${c.sourceKind}${c.index === null ? "" : ", index " + c.index})` : c.kind;
+    const value = v => c.kind === "source" || typeof v !== "string" ? JSON.stringify(v) : v;
+    lines.push(`- ${c.instanceId} — ${detail}\n  Before: ${value(c.oldValue)}\n  After: ${value(c.newValue)}`);
+  }
   lines.push("", "Open gaps:");
   const gaps = gapRows(receipt);
   if (!gaps.length) lines.push("- None");

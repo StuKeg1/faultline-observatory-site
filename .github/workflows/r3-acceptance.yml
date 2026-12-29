@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [clean, correction, gap, correction-gap]
+        scenario: [clean, correction, gap, correction-gap, title, source-add, source-replace, source-remove, last-source-remove, legacy-add, legacy-replace, legacy-remove, mixed]
     steps:
       - uses: actions/checkout@v4
         with:

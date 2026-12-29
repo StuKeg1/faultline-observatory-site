@@ -7,7 +7,9 @@ import { isDeepStrictEqual as equal } from "node:util";
 import { ALL_RECORDS } from "../src/data/corpus.js";
 import { buildLprQueueManifest, getNextProvenanceReviewRecord } from "../src/data/provenanceReviewQueue.js";
 import { readLprDeferrals } from "./lpr-deferrals.js";
-import { json, nextReviewNumber, makePacket, planClose, finalPath, renderGaps, describeClose, resumeFindings } from "./lpr-r3-core.js";
+import { json, nextReviewNumber, makePacket, planClose, finalPath, renderGaps, describeClose, resumeFindings, sha256, RESTART } from "./lpr-r3-core.js";
+
+import { editEvidence } from "./lpr-r3-render.js";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const GAP_PATH = "docs/reviews/OPEN-SOURCE-GAPS.md";
@@ -119,15 +121,7 @@ export async function renderRecord(source, original, result) {
     output = output.slice(0, match.index) + replacement(match) + output.slice(match.index + match[0].length);
   };
   const literal = '"(?:\\\\.|[^"\\\\])*"';
-  for (const c of result.corrections) {
-    const item = new RegExp(`((?:\\bid|"id")\\s*:\\s*"${c.instanceId}"[\\s\\S]*?(?:\\bdescription|"description")\\s*:\\s*)(${literal})`, "g");
-    replaceOne(item, m => {
-      require(JSON.parse(m[2]) === c.oldText, `${c.instanceId}: stored old text mismatch`);
-      return m[1] + JSON.stringify(c.newText);
-    }, c.instanceId, m => {
-      try { return JSON.parse(m[2]) === c.oldText; } catch { return false; }
-    });
-  }
+  for (const c of result.corrections) output = editEvidence(output, original.id, c);
   for (const field of ["lastProvenanceReview", "provenanceReviewId", "provenanceOutcome", "provenanceRepairStatus"]) {
     replaceOne(new RegExp(`((?:^[ \\t]*|[,{}]\\s*)(?:${field}|"${field}")\\s*:\\s*)(${literal})`, "gm"), m => {
       require(JSON.parse(m[2]) === original[field], `Unexpected prior marker: ${field}`);
@@ -166,6 +160,19 @@ export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = re
     require(repo.git(["show", "-s", "--format=%P", commit]).trim() === previous, "Unexpected branch history or merge");
     const names = repo.names(previous, commit);
     require(i === 0 ? equal(names, ["packet.json"]) : names.every(p => ["findings.json", "review.json"].includes(p)), "Unexpected branch change; only findings.json and review.json may change after Prepare");
+    // A hash-bound rejection is terminal for this prepared branch, even if a
+    // later push attempts to replace it with an ACCEPT. Only the operator can
+    // delete the branch and start a fresh review from main.
+    if (i > 0) {
+      const reviewBytes = repo.read(commit, "review.json");
+      const findingsBytes = repo.read(commit, "findings.json");
+      if (reviewBytes && findingsBytes) {
+        let review;
+        try { review = JSON.parse(reviewBytes); } catch { /* An incomplete historical review is not a rejection. */ }
+        require(!(review?.decision === "CHANGES REQUIRED" && review.findingsSha256 === sha256(findingsBytes)),
+          "Review rejected (CHANGES REQUIRED). " + RESTART);
+      }
+    }
     previous = commit;
   }
   require(packetBytes.equals(repo.read(chain[0], "packet.json")), "Packet changed after Prepare");
@@ -173,10 +180,10 @@ export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = re
   require(record, "Record missing on main");
   const path = `src/data/records/${record.id}.js`;
   const mainSource = repo.read(main, path);
-  require(mainSource && mainSource.equals(repo.read(base, path)), "Record changed on main since packet; prepare a new review after operator decision");
+  require(mainSource && mainSource.equals(repo.read(base, path)), "Record changed on main since packet. " + RESTART);
   const receipts = readReceipts(root);
   // A prior receipt for this record cannot change while the record is unchanged.
-  require(equal(packet, makePacket(record, packet.reviewId, base, receipts)), "Packet does not match canonical evidence and retained receipt data");
+  require(equal(packet, makePacket(record, packet.reviewId, base, receipts)), "Packet does not match canonical evidence and retained receipt data. " + RESTART);
   const result = planClose({ packet, record, records, receipts, findingsBytes: repo.read(head, "findings.json"), reviewBytes: repo.read(head, "review.json"), date });
   if (result.waiting) return { waiting: result.waiting, head };
   const description = describeClose(result);
