@@ -1,0 +1,386 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { ALL_RECORDS as frozen } from "../tests/frozen-r2/corpus.js";
+import { FR_AM_0007 as original } from "../tests/frozen-r2/records/FR-AM-0007.js";
+import { json, makePacket, planClose, resumeFindings, finalPath, renderGaps, describeClose } from "./lpr-r3-core.js";
+import { prepare, close, renderRecord } from "./lpr-r3.js";
+import { syntheticFindings, syntheticReview, sourceLists, syntheticSource, syntheticSources, syntheticAudit, scenarios } from "./lpr-r3-fixture.js";
+import { validateRecordChanges, validateFinalReceipts, citedSources } from "./validate-r1-integrity.js";
+
+const date = "2026-12-29";
+const recordSource = new URL("../tests/frozen-r2/records/FR-AM-0007.js", import.meta.url);
+const fixture = () => makePacket(original, "LPR-001-D116", "a".repeat(40), {});
+const plan = (draft, review = syntheticReview(draft), packet = fixture()) => planClose({
+  packet, record: original, records: [original], receipts: {}, findingsBytes: json(draft), reviewBytes: json(review), date,
+});
+for (const [scenario, outcome, status] of [
+  ["clean", "verified", "not_required"], ["correction", "pass_after_correction", "completed"],
+  ["gap", "reviewed_with_gaps", "gaps_open"], ["correction-gap", "reviewed_with_gaps", "gaps_open"],
+]) {
+  test(`R3 ${scenario} closes and passes R1 without changing assessments/vectors`, async () => {
+    const draft = syntheticFindings(fixture(), scenario);
+    const result = plan(draft);
+    assert.equal(result.receipt.provenanceOutcome, outcome);
+    assert.equal(result.receipt.provenanceRepairStatus, status);
+    assert.equal(result.corrections.length, scenario.includes("correction") ? 1 : 0);
+    assert.deepEqual(result.updated.assessments, original.assessments);
+    assert.deepEqual(result.updated.instances.map(i => i.vectors), original.instances.map(i => i.vectors));
+    assert.deepEqual(validateRecordChanges(result.records, [original]), []);
+    assert.deepEqual(validateFinalReceipts(result.records, result.receipts, [original], {}), []);
+    const rendered = await renderRecord(readFileSync(recordSource, "utf8"), original, result);
+    assert.ok(rendered.includes(result.receipt.reviewId));
+    if (scenario.includes("gap")) assert.match(renderGaps(result.receipts), /Retrieve the synthetic unavailable source/);
+    else assert.match(renderGaps(result.receipts), /No open gaps/);
+  });
+}
+test("all three exact correction kinds render across every evidence row of 32 frozen source layouts", async () => {
+  for (const record of frozen) {
+    const packet = makePacket(record, "LPR-001-D116", "a".repeat(40), {});
+    const draft = syntheticFindings(packet);
+    for (const [index, item] of draft.instances.entries()) {
+      const oldText = packet.instances[index].description;
+      const evidence = packet.instances[index];
+      item.corrections.description = { oldValue: oldText, newValue: oldText + " Synthetic layout check." };
+      item.corrections.title = { oldValue: evidence.qualifiedEvent, newValue: evidence.qualifiedEvent + " Synthetic title." };
+      item.corrections.source = sourceLists(evidence, evidence.sourceReference, [syntheticSource, ...evidence.structuredSources.slice(1)]);
+      item.disposition = "corrected";
+    }
+    const result = planClose({ packet, record, records: frozen, receipts: {}, findingsBytes: json(draft), reviewBytes: json(syntheticReview(draft)), date });
+    assert.equal(result.corrections.length, 3 * record.instances.length, record.id);
+    await renderRecord(readFileSync(new URL("../tests/frozen-r2/records/" + record.id + ".js", import.meta.url), "utf8"), record, result);
+  }
+});
+for (const scenario of ["title", "source-add", "source-replace", "source-remove", "last-source-remove", "legacy-add", "legacy-replace", "legacy-remove", "mixed", "three-source-add", "multi-replace-remove", "legacy-to-structured"]) {
+  test(`R3 ${scenario}: final record, receipt, exact mutation and PR description agree`, async () => {
+    const record = frozen.find(r => r.id === scenarios[scenario].recordId);
+    const packet = makePacket(record, "LPR-001-D116", "a".repeat(40), {});
+    const draft = syntheticFindings(packet, scenario);
+    const result = planClose({ packet, record, records: frozen, receipts: {}, findingsBytes: json(draft), reviewBytes: json(syntheticReview(draft)), date });
+    assert.equal(result.receipt.provenanceOutcome, scenarios[scenario].outcome);
+    assert.deepEqual(result.updated.assessments, record.assessments);
+    assert.deepEqual(result.updated.instances.map(i => i.vectors), record.instances.map(i => i.vectors));
+    assert.deepEqual(result.updated.lineage, record.lineage);
+    const item = result.corrections[0];
+    const before = record.instances.find(i => i.id === item.instanceId);
+    const after = result.updated.instances.find(i => i.id === item.instanceId);
+    const receiptItem = result.receipt.instances.find(i => i.instanceId === item.instanceId);
+    assert.deepEqual(receiptItem.sources.map(({ kind, reference }) => ({ kind, reference })), citedSources(after));
+    assert.equal(result.corrections.length, scenario === "mixed" ? 3 : 1);
+    assert.equal(result.mutations.length, result.corrections.length + 1);
+    const description = describeClose(result);
+    for (const c of result.corrections) {
+      const expected = v => c.kind === "source" ? JSON.stringify(v) : v;
+      assert.ok(description.includes("Before: " + expected(c.oldValue)));
+      assert.ok(description.includes("After: " + expected(c.newValue)));
+      if (c.kind === "source") {
+        for (const added of c.added) assert.ok(description.includes("Added: " + JSON.stringify(added)));
+        for (const removed of c.removed) assert.ok(description.includes("Removed: " + JSON.stringify(removed)));
+      }
+      const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "evidence_correction" : "provenance_correction";
+      assert.ok(result.mutations.some(m => m.field === field && m.note.includes(c.instanceId) && m.from === expected(c.oldValue) && m.to === expected(c.newValue)));
+    }
+    if (scenario === "title" || scenario === "mixed") {
+      assert.notEqual(after.qualifiedEvent, before.qualifiedEvent);
+      assert.ok(receiptItem.finding.includes(after.qualifiedEvent));
+    }
+    if (scenario === "source-add" || scenario === "legacy-add") {
+      assert.equal(citedSources(before).length, 0);
+      assert.equal(receiptItem.sources.length, 1);
+      assert.equal(receiptItem.sources[0].status, "verified");
+      assert.equal(receiptItem.disposition, "corrected");
+    }
+    if (scenario === "source-replace" || scenario === "mixed") {
+      assert.deepEqual(after.sources[0], syntheticSource);
+      assert.deepEqual(receiptItem.sources.find(s => s.kind === "structured").reference, syntheticSource);
+      assert.deepEqual(receiptItem.sources.find(s => s.kind === "structured").finding, syntheticAudit.finding);
+    }
+    if (scenario === "source-remove" || scenario === "legacy-remove") assert.equal(citedSources(after).length, citedSources(before).length - 1);
+    if (scenario === "last-source-remove") {
+      assert.equal(receiptItem.sources.length, 0);
+      assert.equal(receiptItem.disposition, "unresolved");
+      assert.equal(Object.hasOwn(after, "sources"), false);
+      assert.match(renderGaps(result.receipts), /No source cited/);
+    }
+    if (scenario === "three-source-add") {
+      assert.equal(citedSources(before).length, 0);
+      assert.deepEqual(after.sources, syntheticSources);
+      assert.equal(receiptItem.sources.length, 3);
+      assert.ok(receiptItem.sources.every(s => s.status === "verified"));
+      assert.equal(item.added.length, 3);
+      assert.equal(item.removed.length, 0);
+    }
+    if (scenario === "multi-replace-remove") {
+      assert.equal(item.removed.length, 3);
+      assert.equal(item.added.length, 2);
+      assert.deepEqual(after.sources, [...syntheticSources.slice(0, 2), ...before.sources.slice(3)]);
+      assert.equal(receiptItem.sources.find(s => s.finding === "Retained fourth original source audit.").reference.citation, before.sources[3].citation);
+    }
+    if (scenario === "legacy-to-structured") {
+      assert.ok(before.sourceReference);
+      assert.equal(Object.hasOwn(after, "sourceReference"), false);
+      assert.deepEqual(after.sources, [...before.sources, ...syntheticSources]);
+      assert.equal(item.removed.length, 1);
+      assert.equal(item.removed[0].kind, "sourceReference");
+      assert.equal(item.added.length, 3);
+    }
+    assert.deepEqual(validateRecordChanges(result.records, frozen), []);
+    assert.deepEqual(validateFinalReceipts(result.records, result.receipts, frozen, {}), []);
+    await renderRecord(readFileSync(new URL("../tests/frozen-r2/records/" + record.id + ".js", import.meta.url), "utf8"), record, result);
+  });
+}
+test("wrong exact old structured source list and wrong sourceReference rejected", () => {
+  for (const scenario of ["source-replace", "legacy-replace"]) {
+    const draft = syntheticFindings(fixture(), scenario);
+    const edit = draft.instances.find(i => i.corrections.source).corrections.source;
+    if (scenario === "legacy-replace") edit.oldSourceReference += " wrong";
+    else edit.oldSources[0] = { ...edit.oldSources[0], citation: "Wrong citation" };
+    assert.throws(() => plan(draft), /old source list mismatch/);
+  }
+});
+test("invalid new structured source rejected by the existing provenance validator", () => {
+  const draft = syntheticFindings(fixture(), "source-replace");
+  const edit = draft.instances.find(i => i.corrections.source).corrections.source;
+  edit.newSources[0] = { citation: "Synthetic invalid", url: "file:///tmp/no" };
+  assert.throws(() => plan(draft), /url must use http or https/);
+  edit.newSources[0] = { citation: "Synthetic invalid", extraField: "not admitted" };
+  assert.throws(() => plan(draft), /not admitted by PA-002/);
+});
+test("new source must have its own audit; unresolved additions keep a gap", () => {
+  const draft = syntheticFindings(fixture(), "source-replace");
+  const edit = draft.instances.find(i => i.corrections.source).corrections.source;
+  const audit = edit.audits.pop();
+  assert.match(plan(draft).waiting.join(" "), /new source audit/);
+  edit.audits.push({ ...audit, status: "unresolved" });
+  const closed = plan(draft);
+  assert.equal(closed.receipt.provenanceOutcome, "reviewed_with_gaps");
+});
+test("unsupported field corrections or explicit operator issues cannot close", () => {
+  const draft = syntheticFindings(fixture(), "mixed");
+  draft.operatorIssue = "Lineage correction required";
+  assert.throws(() => plan(draft), /Operator decision required: Lineage/);
+  draft.operatorIssue = null;
+  draft.instances[0].corrections.vectors = { oldValue: [], newValue: ["synthetic"] };
+  assert.throws(() => plan(draft), /operator decision required/);
+});
+test("CHANGES REQUIRED waits without a closure, and later ACCEPT can withdraw the objection", () => {
+  const draft = syntheticFindings(fixture());
+  assert.match(plan(draft, syntheticReview(draft, { decision: "CHANGES REQUIRED" })).waiting.join(" "), /CHANGES REQUIRED/);
+  assert.equal(plan(draft).receipt.provenanceOutcome, "verified");
+  // A reviewer may reject a malformed proposal rather than accept it.
+  const invalid = syntheticFindings(fixture(), "source-replace");
+  invalid.instances.find(i => i.corrections.source).corrections.source.oldSources = [];
+  assert.match(plan(invalid, syntheticReview(invalid, { decision: "CHANGES REQUIRED" })).waiting.join(" "), /CHANGES REQUIRED/);
+});
+test("missing middle new audit waits and duplicate occurrences cannot reuse one audit", () => {
+  const record = frozen.find(r => r.id === "FR-AI-0001");
+  const packet = makePacket(record, "LPR-001-D116", "a".repeat(40), {});
+  const draft = syntheticFindings(packet, "three-source-add");
+  const item = draft.instances.find(i => i.corrections.source);
+  const edit = item.corrections.source;
+  const middle = edit.audits.splice(1, 1)[0];
+  const finish = () => planClose({ packet, record, records: frozen, receipts: {}, findingsBytes: json(draft), reviewBytes: json(syntheticReview(draft)), date });
+  assert.match(finish().waiting.join(" "), /second source/);
+  edit.audits.push(middle);
+  edit.newSources.push(structuredClone(syntheticSources[0]));
+  assert.match(finish().waiting.join(" "), /new source audit/);
+  edit.audits.push({ ...edit.audits[0], finding: "Independent duplicate occurrence audit." });
+  const result = finish();
+  const receipt = result.receipt.instances.find(i => i.instanceId === item.instanceId);
+  assert.equal(receipt.sources.length, 4);
+  assert.equal(receipt.sources[3].finding, "Independent duplicate occurrence audit.");
+});
+test("reordered exact unchanged sources retain their original audited results; extra new audit is rejected", () => {
+  const packet = fixture();
+  const draft = syntheticFindings(packet);
+  const row = packet.instances.find(i => i.structuredSources.length >= 2);
+  const item = draft.instances.find(i => i.instanceId === row.instanceId);
+  item.sources.forEach((s, i) => { s.finding = "Original audit " + i; });
+  item.corrections.source = sourceLists(row, row.sourceReference, [...row.structuredSources].reverse());
+  item.disposition = "corrected";
+  assert.equal(item.corrections.source.audits.length, 0);
+  const result = plan(draft);
+  const receipt = result.receipt.instances.find(i => i.instanceId === item.instanceId);
+  for (const source of receipt.sources) assert.equal(source.finding, item.sources.find(s => JSON.stringify(s.reference) === JSON.stringify(source.reference)).finding);
+  assert.match(describeClose(result), /Sources reordered only/);
+  item.corrections.source.audits.push({ ...item.sources[0] });
+  assert.throws(() => plan(draft), /audit does not match a new or changed source/);
+});
+test("unsupported claim and unresolved material discrepancy stop for operator", () => {
+  for (const disposition of ["unsupported_claim", "material_discrepancy"]) {
+    const draft = syntheticFindings(fixture());
+    draft.instances[0].disposition = disposition;
+    assert.throws(() => plan(draft), /operator decision required/);
+  }
+});
+test("partial findings resume without overwriting fields, retained verification and unsourced gaps", () => {
+  const packet = fixture();
+  const partial = resumeFindings(packet);
+  partial.auditor = "Existing auditor";
+  partial.instances[0].finding = "Existing finding";
+  const resumed = resumeFindings(packet, partial);
+  assert.deepEqual(resumed, partial);
+  assert.ok(plan(partial).waiting.length);
+  const closed = plan(syntheticFindings(packet));
+  const next = makePacket(closed.updated, "LPR-001-D117", "b".repeat(40), closed.receipts);
+  assert.ok(next.instances[0].sources[0].retained);
+  const retained = resumeFindings(next);
+  assert.equal(retained.instances[0].sources[0].status, "verified");
+  const changed = structuredClone(closed.updated);
+  changed.instances[0].description += " Changed.";
+  assert.equal(makePacket(changed, "LPR-001-D117", "b".repeat(40), closed.receipts).instances[0].sources[0].retained, null);
+  const noSource = structuredClone(original);
+  delete noSource.instances[0].sourceReference;
+  delete noSource.instances[0].sources;
+  const unsourced = makePacket(noSource, "LPR-001-D116", "a".repeat(40), {});
+  const draft = syntheticFindings(unsourced);
+  const result = planClose({ packet: unsourced, record: noSource, records: [noSource], receipts: {}, findingsBytes: json(draft), reviewBytes: json(syntheticReview(draft)), date });
+  assert.equal(result.receipt.provenanceOutcome, "reviewed_with_gaps");
+  assert.match(renderGaps(result.receipts), /No source cited/);
+});
+test("legacy amendment gaps are listed without changing the historical outcome, then superseded by a new final", () => {
+  const legacy = { recordId: original.id, reviewId: original.provenanceReviewId, provenanceOutcome: "verified", amendments: [
+    { remainingGaps: ["IN-001: earlier question"] },
+    { remainingGaps: ["IN-002: latest question"], sourceChecks: [{ instanceId: "IN-002", sourceUrl: "https://example.invalid/source" }] },
+  ] };
+  const receipts = { "legacy.json": legacy };
+  const before = renderGaps(receipts, [original]);
+  assert.match(before, /Historical follow-up/);
+  assert.match(before, /latest question/);
+  assert.match(before, /https:\/\/example.invalid\/source/);
+  assert.doesNotMatch(before, /earlier question/);
+  const closed = plan(syntheticFindings(fixture()));
+  assert.match(renderGaps({ ...receipts, ...closed.receipts }, closed.records), /No open gaps/);
+});
+test("findings edited after review require a new review, even whitespace changes", () => {
+  const draft = syntheticFindings(fixture());
+  const review = syntheticReview(draft);
+  draft.instances[0].finding += " Revised.";
+  assert.match(plan(draft, review).waiting.join(" "), /SHA-256/);
+  const bytes = json(draft);
+  assert.match(planClose({ packet: fixture(), record: original, records: [original], receipts: {}, findingsBytes: bytes + " ", reviewBytes: json(syntheticReview(draft)), date }).waiting.join(" "), /SHA-256/);
+});
+test("same auditor and reviewer rejected", () => {
+  const draft = syntheticFindings(fixture());
+  assert.throws(() => plan(draft, syntheticReview(draft, { reviewer: "  " + draft.auditor.toUpperCase() })), /distinct/);
+});
+test("wrong exact old text rejected", () => {
+  const draft = syntheticFindings(fixture(), "correction");
+  draft.instances.find(i => i.corrections.description).corrections.description.oldValue += " ";
+  assert.throws(() => plan(draft), /old text mismatch/);
+});
+
+function git(root, ...args) {
+  return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+}
+function author(root) {
+  git(root, "config", "user.name", "Synthetic R3");
+  git(root, "config", "user.email", "r3@example.invalid");
+}
+async function withRepo(fn) {
+  const dir = mkdtempSync(join(tmpdir(), "faultline-r3-test-"));
+  try {
+    const remote = join(dir, "origin.git"), root = join(dir, "main"), audit = join(dir, "audit");
+    mkdirSync(remote); mkdirSync(root);
+    git(remote, "init", "--bare", "--initial-branch=main");
+    git(root, "init", "--initial-branch=main"); author(root);
+    mkdirSync(join(root, "src/data/records"), { recursive: true });
+    mkdirSync(join(root, "docs/reviews"), { recursive: true });
+    mkdirSync(join(root, "data"));
+    writeFileSync(join(root, "src/data/records/FR-AM-0007.js"), readFileSync(recordSource));
+    writeFileSync(join(root, "docs/reviews/.gitkeep"), "");
+    writeFileSync(join(root, "data/.gitkeep"), "");
+    git(root, "add", "."); git(root, "commit", "-m", "Synthetic baseline");
+    git(root, "remote", "add", "origin", remote); git(root, "push", "-u", "origin", "main");
+    const options = { root, records: [original], deferrals: {}, date };
+    const prepared = prepare(options);
+    git(dir, "clone", "--branch", prepared.branch, remote, audit); author(audit);
+    const draft = syntheticFindings(prepared.packet, "correction-gap");
+    const pushData = (extra = false, overrides = {}) => {
+      writeFileSync(join(audit, "findings.json"), json(draft));
+      writeFileSync(join(audit, "review.json"), json(syntheticReview(draft, overrides)));
+      if (extra) writeFileSync(join(audit, "unexpected.txt"), "not permitted");
+      git(audit, "add", "."); git(audit, "commit", "-m", "Synthetic audit data"); git(audit, "push");
+    };
+    const remoteHead = () => git(remote, "rev-parse", "refs/heads/" + prepared.branch);
+    await fn({ root, remote, audit, options, prepared, draft, pushData, remoteHead });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+test("repeated Prepare and incomplete/repeated Close do not commit; real Git closure removes work files", async () => {
+  await withRepo(async ({ remote, options, prepared, pushData, remoteHead }) => {
+    assert.match(prepare(options).waiting.join(" "), /Open LPR branch/);
+    assert.equal(remoteHead(), prepared.head);
+    assert.match((await close({ ...options, branch: prepared.branch })).waiting.join(" "), /findings.json/);
+    assert.equal(remoteHead(), prepared.head);
+    pushData();
+    const closed = await close({ ...options, branch: prepared.branch });
+    assert.equal(closed.head, remoteHead());
+    assert.match(closed.description, /Before:.*\n {2}After:/);
+    assert.match(closed.description, /Open gaps/);
+    for (const path of ["packet.json", "findings.json", "review.json"]) assert.equal(git(remote, "ls-tree", closed.head, "--", path), "");
+    assert.ok(git(remote, "ls-tree", closed.head, "--", finalPath(closed.receipt)));
+    assert.match((await close({ ...options, branch: prepared.branch })).waiting.join(" "), /Already closed/);
+    assert.equal(remoteHead(), closed.head);
+    assert.match(prepare(options).waiting.join(" "), /Open LPR branch/);
+  });
+});
+
+test("record changed on main since packet stops without a commit", async () => {
+  await withRepo(async ({ root, options, prepared, pushData, remoteHead }) => {
+    pushData();
+    const head = remoteHead();
+    const path = join(root, "src/data/records/FR-AM-0007.js");
+    writeFileSync(path, readFileSync(path, "utf8") + "\n// Synthetic main change\n");
+    git(root, "add", "."); git(root, "commit", "-m", "Main changed"); git(root, "push");
+    await assert.rejects(close({ ...options, branch: prepared.branch }), /Record changed on main.*delete this lpr\/ branch and run Prepare again/);
+    assert.equal(remoteHead(), head);
+  });
+});
+test("extra branch file stops without a commit", async () => {
+  await withRepo(async ({ options, prepared, pushData, remoteHead }) => {
+    pushData(true);
+    const head = remoteHead();
+    await assert.rejects(close({ ...options, branch: prepared.branch }), /Unexpected branch change/);
+    assert.equal(remoteHead(), head);
+  });
+});
+
+for (const revised of [true, false]) {
+  test(`CHANGES REQUIRED then ACCEPT on the same branch (${revised ? "revised findings" : "unchanged findings"})`, async () => {
+    await withRepo(async ({ options, prepared, draft, pushData, remoteHead, audit }) => {
+      pushData(false, { decision: "CHANGES REQUIRED" });
+      const rejected = remoteHead();
+      let result = await close({ ...options, branch: prepared.branch });
+      assert.match(result.waiting.join(" "), /CHANGES REQUIRED/);
+      assert.equal(remoteHead(), rejected);
+      if (revised) {
+        const oldReview = syntheticReview(draft);
+        draft.instances[0].finding += " Revised following reviewer feedback.";
+        // Push revised findings without touching the old review.
+        writeFileSync(join(audit, "findings.json"), json(draft));
+        git(audit, "add", "findings.json"); git(audit, "commit", "-m", "Revised findings"); git(audit, "push");
+        const changed = remoteHead();
+        result = await close({ ...options, branch: prepared.branch });
+        assert.match(result.waiting.join(" "), /SHA-256/);
+        assert.equal(remoteHead(), changed);
+        // An ACCEPT for the older version must also wait.
+        writeFileSync(join(audit, "review.json"), json(oldReview));
+        git(audit, "add", "review.json"); git(audit, "commit", "-m", "Old acceptance"); git(audit, "push");
+        const stale = remoteHead();
+        result = await close({ ...options, branch: prepared.branch });
+        assert.match(result.waiting.join(" "), /SHA-256/);
+        assert.equal(remoteHead(), stale);
+      }
+      pushData(false, { decision: "ACCEPT" });
+      const accepted = remoteHead();
+      const closed = await close({ ...options, branch: prepared.branch });
+      assert.ok(closed.receipt);
+      assert.notEqual(closed.head, accepted);
+      assert.equal(remoteHead(), closed.head);
+    });
+  });
+}

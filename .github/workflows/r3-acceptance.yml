@@ -1,0 +1,58 @@
+name: R3 synthetic closure acceptance
+on:
+  pull_request:
+    paths:
+      - 'scripts/lpr-r3*.js'
+      - '.github/workflows/lpr-*.yml'
+      - '.github/workflows/r3-acceptance.yml'
+      - 'src/data/evidenceBrief*'
+      - 'tests/fixtures/r3-evidenceBrief-at-r2.js'
+permissions:
+  contents: read
+jobs:
+  synthetic-closure:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [clean, correction, gap, correction-gap, title, source-add, source-replace, source-remove, last-source-remove, legacy-add, legacy-replace, legacy-remove, mixed, three-source-add, multi-replace-remove, legacy-to-structured, review-revise, review-withdraw]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - name: Isolate synthetic repository and close
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          set -euo pipefail
+          sandbox=$(mktemp -d "$RUNNER_TEMP/r3-acceptance.XXXXXX")
+          git clone --bare --no-hardlinks . "$sandbox/origin.git"
+          git --git-dir="$sandbox/origin.git" update-ref refs/heads/main "$(git rev-parse HEAD)"
+          git clone --branch main "$sandbox/origin.git" "$sandbox/work"
+          cd "$sandbox/work"
+          git config user.name "R3 synthetic acceptance"
+          git config user.email "r3@example.invalid"
+          echo "R3_ACCEPTANCE_ROOT=$sandbox" >> "$GITHUB_ENV"
+          echo "R1_COMPARISON_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          R3_ACCEPTANCE_ROOT="$sandbox" node scripts/lpr-r3-acceptance.js "$SCENARIO"
+      - name: Full CI on the closed result
+        run: |
+          set -euo pipefail
+          cd "$R3_ACCEPTANCE_ROOT/work"
+          npm run verify:dependencies
+          npm ci
+          npm ci --prefix faultline-mcp
+          npm run validate:all
+          node scripts/validate-r1-integrity.js
+          node scripts/generate-lpr-queue-manifest.js --check
+          node scripts/lpr-r3.js gaps --check
+          npm run lint
+          npm test
+          npm run build
+          npm test
+          npm run typecheck:mcp
