@@ -31,3 +31,11 @@ Claim: Cho et al. report sulfur-interface treatment enabling about 15 mAh/cm² a
 Link: https://doi.org/10.1038/s41563-026-02813-1
 
 Question: Can this recorded gap be resolved: Fig. 3–4 source-data descriptions and full methods?
+
+## FR-BT-0001 · IN-002 · LPR-001-D117
+
+Claim: Two distinct 2019 D+Q pilot studies supply early human evidence. Justice et al. reported feasibility and exploratory physical-function signals in an open-label idiopathic-pulmonary-fibrosis study. Hickson et al. separately reported changes in senescence-associated tissue markers in a small diabetic-kidney-disease study; a 2020 corrigendum reanalysed the data and changed some conclusions. The original reported epidermal reductions are not treated here as verified. Neither was a randomised healthspan trial, and the studies should not be combined into one tissue-marker and functional-outcome result. They support exploratory target-engagement and feasibility evidence, not meaningful human healthspan extension.
+
+Link: https://doi.org/10.1016/j.ebiom.2019.12.004
+
+Question: Can Hickson et al., Corrigendum to Senolytics decrease senescent cells in humans, EBioMedicine 52, 102595 (2020) be retrieved and does it support this exact claim? Opened https://www.sciencedirect.com/science/article/pii/S2352396419308102. Notice explicitly states re-analysis changed some conclusions. Publisher Word appendix, PMC/Europe PMC and public PMC Open Access S3 appendix routes failed; Crossref/institutional metadata did not supply the revised results. An independently opened secondary review (https://pmc.ncbi.nlm.nih.gov/articles/PMC13870096/, cardiac aging review, paragraph on D+Q) states adipose p16 and composite blood SASP signals remained, skin markers not significant after re-analysis, but this is not primary appendix verification. Exact question: in Appendix 1, which adipose, epidermal and circulating markers retain statistical significance, with what analysis and sample sizes, and does the original reported skin reduction remain supported? Public appendix link: https://pmc-oa-opendata.s3.amazonaws.com/PMC6994619.1/mmc1.docx.
