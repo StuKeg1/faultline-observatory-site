@@ -1,7 +1,0 @@
-{
-  "schemaVersion": "LPR-REVIEW-1",
-  "reviewer": "Claude",
-  "decision": "ACCEPT",
-  "notes": "Re-review after CHANGES REQUIRED on findings 5a192a83. All three requested fixes are present and a field-by-field comparison shows no other change. IN-003: the auditor read the complete Lane et al. abstract in the journal PDF, including the conclusions; the reviewer read a repository copy that ends before them, and the two readings agree. The -1.52 versus -1.052 difference is recorded. The BEHOLD description now states the non-significant 48-week comparison, matching the 24 April 2023 SEC exhibit. IN-004: the registry page was opened by the reviewer (Claude), not the auditor, and this is stated; the auditor independently confirmed the identifier and intervention from the primary publication. One genuine gap remains: Hickson et al. 2020 corrigendum, Appendix 1 (mmc1.docx), not readable by either party; the public wording does not rely on it. Reviewer source checks from the first round still apply: Baker 2016 (PMC full text); Justice 2019, Bian 2026, Hickson 2019 and McCormack 2011 (abstracts); corrigendum notice; UNITY SEC exhibits of 17 August 2020, 12 August 2022 and 24 April 2023; NCT00414648; NIA ITP; Calico; Altos Labs; Human Longevity.",
-  "findingsSha256": "0667f489308448beaf7703d3bdac88a8dd6eae7c71ea8bc5b6cf1800be2ef193"
-}
