@@ -128,10 +128,13 @@
     },
     {
       "instanceId": "IN-003",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "Ahadi et al. profiled 106 people overall but identified the four pathway ageotypes in the 43-person longitudinal subset with sufficient repeat sampling. Clarify the analysis denominator. The Oh et al. findings and the record's distinction between organ-associated signals and individual clinical forecasting are supported.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "Ahadi et al. (2020) followed 106 people with deep longitudinal multiomics measurements and identified differing molecular ageotypes involving metabolic, immune, liver and kidney pathways. This is evidence of individual pathway heterogeneity, not a direct measure of each organ's biological age. Oh et al. (2023) then used organ-enriched plasma proteins to build age models for 11 organs across five cohorts; accelerated age in one organ was common, and organ-age estimates related to organ-specific disease and mortality risk. That result demonstrates that blood can carry organ-specific signals. The remaining question is how reliably a particular panel forecasts an asymptomatic individual's later, specific decline beyond existing clinical risk information. Heterogeneity alone does not establish that blood panels fail.",
+          "newValue": "Ahadi et al. (2020) profiled 106 people using deep multiomics and identified differing molecular ageotypes involving metabolic, immune, liver and kidney pathways in a longitudinal subset of 43 participants with at least five healthy visits spanning at least 700 days. This is evidence of individual pathway heterogeneity, not a direct measure of each organ's biological age. Oh et al. (2023) then used organ-enriched plasma proteins to build age models for 11 organs across five cohorts; accelerated age in one organ was common, and organ-age estimates related to organ-specific disease and mortality risk. That result demonstrates that blood can carry organ-specific signals. The remaining question is how reliably a particular panel forecasts an asymptomatic individual's later, specific decline beyond existing clinical risk information. Heterogeneity alone does not establish that blood panels fail."
+        },
         "title": null,
         "source": null
       },
@@ -143,9 +146,9 @@
             "doi": "10.1038/s41591-019-0719-5",
             "locator": "Abstract — longitudinal multiomics of 106 people and individualized molecular ageotypes"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (Stanford-hosted article PDF, Results and Fig. 4)",
+          "finding": "DOI and PMC HTML did not expose the article body. The Stanford-hosted paper distinguishes the overall 106-person cohort from 43 participants with at least five healthy visits over at least 700 days, used to identify the four pathway-level ageotypes. These are patterns of molecular change, not direct estimates of organ biological age."
         },
         {
           "kind": "structured",
@@ -154,9 +157,9 @@
             "doi": "10.1038/s41586-023-06802-1",
             "locator": "Abstract — organ-enriched plasma-protein models across 11 organs, cohort replication and associations with organ disease and mortality"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (PubMed Central article PDF, abstract and Results)",
+          "finding": "DOI did not render. The PMC PDF confirms organ-enriched plasma-protein age models for 11 organs and estimation in five cohorts comprising 5,676 adults. Nearly 20% showed strongly accelerated age in one organ and 1.7% in multiple organs. Organ age gaps were associated with organ-specific disease and mortality. This supports organ-specific signals in blood and leaves the record's individual clinical prediction question open."
         }
       ]
     },
