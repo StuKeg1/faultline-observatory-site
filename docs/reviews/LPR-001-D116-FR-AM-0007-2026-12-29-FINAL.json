@@ -1,22 +1,19 @@
 {
-  "schemaVersion": "LPR-FINDINGS-1",
+  "schemaVersion": "LPR-FINAL-1",
   "reviewId": "LPR-001-D116",
   "recordId": "FR-AM-0007",
+  "reviewDate": "2026-12-29",
+  "provenanceOutcome": "pass_after_correction",
+  "provenanceRepairStatus": "completed",
   "auditor": "ChatGPT",
-  "operatorIssue": null,
+  "reviewer": "Claude",
   "instances": [
     {
       "instanceId": "IN-001",
+      "description": "A sequence of experiments led by the University of Houston programme reports that superconducting states created or enhanced under high pressure can persist after pressure is released when decompression is performed under controlled low-temperature conditions. Early demonstrations in Sb and FeSe (the latter with residual pressure below 0.2 GPa at room temperature to maintain electrical contact) establish the core pressure-quench proposition: the superconducting state need not vanish immediately when the pressure that created or enhanced it is removed. These originating results are supportive but remain concentrated within one research programme and do not by themselves establish broad material generality.",
+      "claimFingerprint": "5a55fe98116e20990de1f09f9c297b296c2d15f1b7edc588fe46f56644400b36",
       "disposition": "corrected",
       "finding": "Sb abstract supports early retention and FeSe published paper supports the same pressure-quench proposition. Shared authors and Houston programme limit independence. FeSe methods report a small residual pressure (<0.2 GPa at room temperature) for electrical contact, so qualify the otherwise broad pressure-release wording without changing the core proposition.",
-      "corrections": {
-        "description": {
-          "oldValue": "A sequence of experiments led by the University of Houston programme reports that superconducting states created or enhanced under high pressure can persist after pressure is released when decompression is performed under controlled low-temperature conditions. Early demonstrations in Sb and FeSe establish the core pressure-quench proposition: the superconducting state need not vanish immediately when the pressure that created or enhanced it is removed. These originating results are supportive but remain concentrated within one research programme and do not by themselves establish broad material generality.",
-          "newValue": "A sequence of experiments led by the University of Houston programme reports that superconducting states created or enhanced under high pressure can persist after pressure is released when decompression is performed under controlled low-temperature conditions. Early demonstrations in Sb and FeSe (the latter with residual pressure below 0.2 GPa at room temperature to maintain electrical contact) establish the core pressure-quench proposition: the superconducting state need not vanish immediately when the pressure that created or enhanced it is removed. These originating results are supportive but remain concentrated within one research programme and do not by themselves establish broad material generality."
-        },
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "sourceReference",
@@ -51,16 +48,10 @@
     },
     {
       "instanceId": "IN-002",
+      "description": "The 2021 PNAS pressure-quench study reports retention after pressure quenching in both pure FeSe and Cu-doped FeSe, described as ambient pressure by the authors, who report a residual pressure below 0.2 GPa measured at room temperature to maintain electrical contact. The Cu-doped result supplies a composition-level comparison within the FeSe material family; it is not a later 2022–24 extension or evidence of a separate material family. It modestly weakens a single-specimen interpretation, but the evidence remains concentrated within the originating research programme and does not constitute independent institutional replication.",
+      "claimFingerprint": "feec030e6041579547eee3e6258d5d9502b89a93ef3b2dda8c3f2b1bcff5e81a",
       "disposition": "corrected",
       "finding": "The same 2021 peer-reviewed paper reports both pure and Cu-doped FeSe, including two Cu-doped specimens, with high-Tc retention after pressure quenching. The Cu-doped result is a composition comparison, not unaffiliated replication. Qualify authors' ambient-pressure description using the explicit residual-pressure detail in Methods. Pure FeSe evidence is in Figs. 2–3 and Cu-doped FeSe in Figs. 4–5; abstract covers both.",
-      "corrections": {
-        "description": {
-          "oldValue": "The 2021 PNAS pressure-quench study reports retention at ambient pressure in both pure FeSe and Cu-doped FeSe. The Cu-doped result supplies a composition-level comparison within the FeSe material family; it is not a later 2022–24 extension or evidence of a separate material family. It modestly weakens a single-specimen interpretation, but the evidence remains concentrated within the originating research programme and does not constitute independent institutional replication.",
-          "newValue": "The 2021 PNAS pressure-quench study reports retention after pressure quenching in both pure FeSe and Cu-doped FeSe, described as ambient pressure by the authors, who report a residual pressure below 0.2 GPa measured at room temperature to maintain electrical contact. The Cu-doped result supplies a composition-level comparison within the FeSe material family; it is not a later 2022–24 extension or evidence of a separate material family. It modestly weakens a single-specimen interpretation, but the evidence remains concentrated within the originating research programme and does not constitute independent institutional replication."
-        },
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "sourceReference",
@@ -84,13 +75,10 @@
     },
     {
       "instanceId": "IN-003",
+      "description": "A peer-reviewed PNAS study reports that a pressure-induced superconducting state in Bi0.5Sb1.5Te3 can be retained at ambient pressure using pressure quenching, including recovery of the quenched material from the diamond-anvil-cell environment while preserving the metastable state. This materially strengthens the claim because the method is demonstrated in another material family and because retention survives physical recovery from the pressure apparatus. The result remains subject to the same institutional-concentration limitation: it extends the protocol's material range but does not yet provide unaffiliated replication.",
+      "claimFingerprint": "5d52db161cf3462515e8593a582247dbd8e9a84bd7d9c2a257918598dbfbf629",
       "disposition": "verified",
       "finding": "The published paper's recovery demonstration supports the existing bounded claim: a lower-temperature superconducting state survives removal from the DAC; the higher roughly 10 K transition did not survive handling. New material family but shared research leadership; no assertion of unaffiliated replication or ambient-temperature superconductivity. No correction required.",
-      "corrections": {
-        "description": null,
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "sourceReference",
@@ -114,16 +102,10 @@
     },
     {
       "instanceId": "IN-004",
+      "description": "A March 2026 PNAS study applies pressure quenching to HgBa2Ca2Cu3O8+δ (Hg1223), whose ordinary ambient-pressure superconducting transition is approximately 133 K. Across multiple samples, the researchers report retained ambient-pressure resistive onset transition temperatures of approximately 147–151 K after high-pressure quenching at 4.2 K (139 K after a 77 K quench), establishing a new ambient-pressure superconducting temperature record. Resistance, magnetic, synchrotron X-ray, and supporting calculations are used to characterise the retained state. The result is strongly supportive of the admitted claim because the pressure-enhanced superconducting state persists after decompression. It does not establish technological ambient-condition usability: the retained state is metastable, degrades with warming above roughly 200 K; one sample's onset decreased from 147 K to 143 K after cycling to room temperature.",
+      "claimFingerprint": "c1c876200258b2fe4b3b4e6202dc5ea983d4499ded8b1304652daf74b4c734e8",
       "disposition": "corrected",
       "finding": "PNAS publisher main article (https://www.pnas.org/doi/10.1073/pnas.2536178123), Results and Discussion, Fig. 2 and Conclusion: the 147–151 K interval is for 4.2 K quenches; a 77 K quench produced 139 K. Reported values are resistive onset temperatures, not zero-resistance temperatures. The original 133 K baseline and record 151 K onset are supported. Thermal cycling to room temperature reduced one 147 K onset to 143 K; the authors report degradation above 200 K, not a general loss of much of the enhancement. Separate recovered sample magnetic measurements support bulk superconductivity (around 78% at a reduced Tc near 140 K). The 172 K feature was not reproduced. Wording should specify onset, preparation conditions and the actual thermal-cycling observation.",
-      "corrections": {
-        "description": {
-          "oldValue": "A March 2026 PNAS study applies pressure quenching to HgBa2Ca2Cu3O8+δ (Hg1223), whose ordinary ambient-pressure superconducting transition is approximately 133 K. Across multiple samples, the researchers report retained ambient-pressure transition temperatures of approximately 147–151 K after preparation at high pressure, establishing a new ambient-pressure superconducting temperature record. Resistance, magnetic, synchrotron X-ray, and supporting calculations are used to characterise the retained state. The result is strongly supportive of the admitted claim because the pressure-enhanced superconducting state persists after decompression. It does not establish technological ambient-condition usability: the retained state is metastable, degrades with warming, and can lose much of the enhancement after thermal cycling above roughly 200 K.",
-          "newValue": "A March 2026 PNAS study applies pressure quenching to HgBa2Ca2Cu3O8+δ (Hg1223), whose ordinary ambient-pressure superconducting transition is approximately 133 K. Across multiple samples, the researchers report retained ambient-pressure resistive onset transition temperatures of approximately 147–151 K after high-pressure quenching at 4.2 K (139 K after a 77 K quench), establishing a new ambient-pressure superconducting temperature record. Resistance, magnetic, synchrotron X-ray, and supporting calculations are used to characterise the retained state. The result is strongly supportive of the admitted claim because the pressure-enhanced superconducting state persists after decompression. It does not establish technological ambient-condition usability: the retained state is metastable, degrades with warming above roughly 200 K; one sample's onset decreased from 147 K to 143 K after cycling to room temperature."
-        },
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "sourceReference",
