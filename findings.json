@@ -78,8 +78,8 @@
     },
     {
       "instanceId": "IN-003",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Both launch and university announcements support the exact bounded institutional event and distinguish funding from evidence of therapeutic benefit.",
       "corrections": {
         "description": null,
         "title": null,
@@ -93,9 +93,9 @@
             "url": "https://www.prnewswire.com/news-releases/altos-labs-launches-with-the-goal-to-transform-medicine-through-cellular-rejuvenation-programming-301463541.html",
             "locator": "Launch funding, mission, board leadership and Yamanaka's senior scientific adviser role"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (company launch announcement)",
+          "finding": "Direct cited PRNewswire release dated 19 January 2022 confirms $3B fully committed at launch and cellular rejuvenation programming mission; board co-chairs were Rick Klausner, Hans Bishop and Hal Barron (incoming). Yamanaka is explicitly unpaid senior scientific adviser overseeing Japan research, not board chairman. Funding commitment is not clinical evidence."
         },
         {
           "kind": "structured",
@@ -104,16 +104,16 @@
             "url": "https://www.cira.kyoto-u.ac.jp/e/pressrelease/other/220119-160000.html",
             "locator": "Unpaid adviser role and supervision of Japan research"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (Kyoto University CiRA announcement)",
+          "finding": "Direct cited CiRA announcement of 19 January 2022 confirms Yamanaka would serve as unpaid senior scientific adviser to Altos and oversee Japanese research activities. No claim of proven rejuvenation."
         }
       ]
     },
     {
       "instanceId": "IN-004",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The two studies support limited interpretation of clock movement, with no demonstration of durable functional rejuvenation. Borrus's 2024 preprint is correctly dated; subsequent publication does not invalidate the historical event.",
       "corrections": {
         "description": null,
         "title": null,
@@ -127,9 +127,9 @@
             "doi": "10.1111/acel.14283",
             "locator": "Abstract and reprogramming-dataset analyses — model uncertainty changes interpretation of clock trajectories"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (publisher HTML, reprogramming results sections 2.3–2.5)",
+          "finding": "Opened cited DOI. Published clocks predict inconsistent trajectories; inter-dataset transfer analysis finds in-vitro reprogramming data cannot predict ordinary ageing in skin. Gaussian process credible intervals are wide, especially late in reprogramming; significance before day 20 is uncertain. Supports caution about clock selection and model uncertainty, not any specific intervention's organismal benefit."
         },
         {
           "kind": "structured",
@@ -138,9 +138,9 @@
             "doi": "10.1101/2024.10.22.619720",
             "locator": "Abstract — clock disagreement, reliability and multiple-testing analysis; preprint, not peer reviewed at the time"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (PMC-hosted PDF of 25 October 2024 bioRxiv preprint, Results and discussion)",
+          "finding": "DOI and HTML blocked, opened https://pmc.ncbi.nlm.nih.gov/articles/PMC11526921/pdf/#page=8 and #page=15. Of six longitudinal intervention datasets, five showed isolated significant non-PC chronological-clock changes; four of those five lost significance after multiple-testing correction; reliability-enhanced clocks and positive-control datasets were compared. The 2024 preprint supports the bounded claim. A peer-reviewed successor was published in Aging Cell in October 2026 (10.1111/acel.70756); opened publisher text, which uses multiple-clock criteria. No change required to the historical 2024 attribution."
         }
       ]
     },
