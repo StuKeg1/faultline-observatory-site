@@ -1,7 +1,0 @@
-{
-  "schemaVersion": "LPR-REVIEW-1",
-  "reviewer": "Claude",
-  "decision": "ACCEPT",
-  "notes": "Third round. The IN-004 fix is present exactly as requested: the Microsoft technical post is added as a source with its own audit row, 'Bell-state' is changed to 'entangled-state', and the finding for the 3 April announcement now claims only what that page says. A field-by-field comparison shows no other change. No open gaps. Sources checked by this reviewer across the three rounds: Google 2023 (arXiv 2207.06431) and Willow (arXiv 2408.13687) for IN-002, IN-003 and IN-005; both Microsoft announcements and the technical post for IN-004; Sivak 2026 (PMC) for IN-006; arXiv v1 abstracts for IN-007, IN-009 and IN-012; arXiv v1 texts for IN-010, IN-011, IN-013, IN-015 and IN-016. Not reopened by this reviewer: sources for IN-001, IN-008, IN-014 and IN-017, and the IN-006 Zenodo record.",
-  "findingsSha256": "96d73efc3359644f8384626c6ebe109b36809ce3c246927eb60b946d3079ee9c"
-}
