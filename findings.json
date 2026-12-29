@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "LPR-FINDINGS-1",
+  "reviewId": "LPR-001-D117",
+  "recordId": "FR-BT-0001",
+  "auditor": "ChatGPT",
+  "operatorIssue": null,
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Baker et al., Naturally occurring p16(Ink4a)-positive cells shorten healthy lifespan, Nature 530, 184–189 (2016)",
+            "doi": "10.1038/nature16932",
+            "locator": "Abstract — median lifespan and age-associated pathology results in two genetic backgrounds"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Justice et al., Senolytics in idiopathic pulmonary fibrosis: Results from a first-in-human, open-label pilot study, EBioMedicine 40, 554–563 (2019)",
+            "doi": "10.1016/j.ebiom.2018.12.052",
+            "locator": "Abstract — open-label IPF pilot and physical-function feasibility signal"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML main article)",
+          "finding": "Opened https://www.sciencedirect.com/science/article/pii/S2352396418306297 after DOI and PMC failed. Fourteen IPF participants, uncontrolled feasibility pilot, 100% retention and 13/14 completed assessments; walking and chair-rise measures improved, pulmonary function and reported health did not, circulating SASP results inconclusive. The findings cannot establish effectiveness or healthspan improvement."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Hickson et al., Senolytics decrease senescent cells in humans: Preliminary report from a clinical trial of Dasatinib plus Quercetin in individuals with diabetic kidney disease, EBioMedicine 47, 446–456 (2019)",
+            "doi": "10.1016/j.ebiom.2019.08.069",
+            "locator": "Abstract — adipose and epidermal senescent-cell measures after D+Q"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Hickson et al., Corrigendum to Senolytics decrease senescent cells in humans, EBioMedicine 52, 102595 (2020)",
+            "doi": "10.1016/j.ebiom.2019.12.004",
+            "locator": "Corrigendum — re-analysis of raw data and revised conclusions attached to the 2019 DKD pilot"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lane et al., A phase 2, randomized, double-blind, placebo-controlled study of senolytic molecule UBX0101 in the treatment of painful knee osteoarthritis, Osteoarthritis and Cartilage 29, Supplement 1, S52–S53 (April 2021), conference abstract",
+            "url": "https://www.oarsijournal.com/article/S1063-4584(21)00114-X/fulltext",
+            "doi": "10.1016/j.joca.2021.02.077",
+            "locator": "Abstract — single intra-articular dose failed to demonstrate efficacy"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "UNITY Biotechnology, Phase 2 BEHOLD UBX1325 results (2022)",
+            "url": "https://www.sec.gov/Archives/edgar/data/1463361/000119312522219278/d379677dex991.htm",
+            "locator": "Company-reported Phase 2 diabetic-macular-edema data"
+          },
+          "status": "verified",
+          "depth": "full text (SEC-hosted company release)",
+          "finding": "Opened cited SEC exhibit, 12 August 2022. Randomized sham-controlled phase 2 BEHOLD local eye indication; at 18 weeks BCVA difference was five letters versus sham, p=0.0368; company used alpha=0.15 proof-of-concept threshold. Supports positive company-reported 2022 data, not general healthspan. The cited exhibit does not itself document 2023 results, which require separate contemporaneous evidence."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "MILES trial, sirolimus for lymphangioleiomyomatosis",
+            "url": "https://clinicaltrials.gov/study/NCT00414648",
+            "locator": "Intervention and condition — sirolimus in lymphangioleiomyomatosis"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-005",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "National Institute on Aging, Interventions Testing Program (ITP)",
+            "url": "https://www.nia.nih.gov/research/dab/interventions-testing-program-itp",
+            "locator": "Programme description — lifespan and healthspan interventions tested in genetically heterogeneous mice"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "disposition": "verified",
+      "finding": "All core statements match the 2026 study; bounded preclinical interpretation appropriate.",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Bian et al., Senolytics, dasatanib plus quercetin, reduce kidney inflammation, senescent cell abundance, and injury while restoring geroprotective factors in murine diabetic kidney disease, EBioMedicine 124, 106124 (2026)",
+            "doi": "10.1016/j.ebiom.2026.106124",
+            "locator": "Abstract — STZ-induced male C57BL/6J mouse model, five-day D+Q regimen, kidney-function and molecular-marker findings"
+          },
+          "status": "verified",
+          "depth": "full text (publisher HTML main article; summary and methods/results)",
+          "finding": "Opened https://www.sciencedirect.com/science/article/pii/S2352396426000058 after DOI and PMC access failed. Summary and main article report male C57BL/6J mice with STZ-induced diabetes, five-day D+Q intervention vs vehicle, renal function/injury/fibrosis/senescence and inflammation measures, increased alpha-Klotho and Sirtuin-1, and supporting in vitro experiments. Blood glucose was not reduced. This is a disease-specific preclinical study, not a human intervention or healthspan result."
+        }
+      ]
+    }
+  ]
+}
