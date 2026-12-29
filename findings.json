@@ -112,12 +112,60 @@
     },
     {
       "instanceId": "IN-004",
-      "disposition": "verified",
-      "finding": "The two first-party reports support circuit-specific comparisons on the H-Series platform.",
+      "disposition": "corrected",
+      "finding": "The April Azure Quantum technical post supports the 30-physical-qubit count and the entangled-state circuit comparison underlying the 800× result. The April announcement separately reports the four logical qubits, active syndrome extraction and over 14,000 experiments without an observed error. The September announcement supports the 12-logical-qubit result and 22× circuit comparison.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "Microsoft and Quantinuum report logical-qubit experiments that apply Microsoft's qubit-virtualization and error-correction protocols to Quantinuum's trapped-ion H-Series hardware. In the April 2024 demonstration, four logical qubits were created from 30 physical qubits; the strongest reported Bell-state circuit comparison showed an approximately 800× reduction in logical circuit error relative to the corresponding physical circuit baseline, alongside active syndrome extraction and more than 14,000 circuit instances without an observed error. Later work expanded to 12 logical qubits and reported a 22× circuit-error improvement for an entangled logical state. This provides evidence from a distinct hardware architecture that encoding and error correction can improve logical reliability on trapped-ion hardware. The cited results are first-party reports from the collaborating developers, not independent replication. They are not evidence from Microsoft's separate topological-qubit hardware programme, and the reported improvements should not be converted into generic 10⁻³ or 10⁻⁴ per-gate logical error rates.",
+          "newValue": "Microsoft and Quantinuum report logical-qubit experiments that apply Microsoft's qubit-virtualization and error-correction protocols to Quantinuum's trapped-ion H-Series hardware. In the April 2024 demonstration, four logical qubits were created from 30 physical qubits; the strongest reported entangled-state circuit comparison showed an approximately 800× reduction in logical circuit error relative to the corresponding physical circuit baseline, alongside active syndrome extraction and more than 14,000 circuit instances without an observed error. Later work expanded to 12 logical qubits and reported a 22× circuit-error improvement for an entangled logical state. This provides evidence from a distinct hardware architecture that encoding and error correction can improve logical reliability on trapped-ion hardware. The cited results are first-party reports from the collaborating developers, not independent replication. They are not evidence from Microsoft's separate topological-qubit hardware programme, and the reported improvements should not be converted into generic 10⁻³ or 10⁻⁴ per-gate logical error rates."
+        },
         "title": null,
-        "source": null
+        "source": {
+          "oldSourceReference": "Microsoft and Quantinuum logical-qubit demonstrations, 2024",
+          "oldSources": [
+            {
+              "citation": "Microsoft, ‘Advancing science: Microsoft and Quantinuum demonstrate the most reliable logical qubits on record with an error rate 800x better than physical qubits’ (3 Apr 2024)",
+              "url": "https://blogs.microsoft.com/blog/2024/04/03/advancing-science-microsoft-and-quantinuum-demonstrate-the-most-reliable-logical-qubits-on-record-with-an-error-rate-800x-better-than-physical-qubits/",
+              "locator": "Four logical qubits; 800× comparison; active syndrome extraction"
+            },
+            {
+              "citation": "Microsoft, ‘Microsoft announces the best performing logical qubits on record…’ (10 Sep 2024)",
+              "url": "https://blogs.microsoft.com/blog/2024/09/10/microsoft-announces-the-best-performing-logical-qubits-on-record-and-will-provide-priority-access-to-reliable-quantum-hardware-in-azure-quantum/",
+              "locator": "Twelve logical qubits and 22× circuit-error improvement"
+            }
+          ],
+          "newSourceReference": "Microsoft and Quantinuum logical-qubit demonstrations, 2024",
+          "newSources": [
+            {
+              "citation": "Microsoft, ‘Advancing science: Microsoft and Quantinuum demonstrate the most reliable logical qubits on record with an error rate 800x better than physical qubits’ (3 Apr 2024)",
+              "url": "https://blogs.microsoft.com/blog/2024/04/03/advancing-science-microsoft-and-quantinuum-demonstrate-the-most-reliable-logical-qubits-on-record-with-an-error-rate-800x-better-than-physical-qubits/",
+              "locator": "Four logical qubits; 800× comparison; active syndrome extraction"
+            },
+            {
+              "citation": "Microsoft, ‘Microsoft announces the best performing logical qubits on record…’ (10 Sep 2024)",
+              "url": "https://blogs.microsoft.com/blog/2024/09/10/microsoft-announces-the-best-performing-logical-qubits-on-record-and-will-provide-priority-access-to-reliable-quantum-hardware-in-azure-quantum/",
+              "locator": "Twelve logical qubits and 22× circuit-error improvement"
+            },
+            {
+              "citation": "Microsoft Azure Quantum, ‘How Microsoft and Quantinuum achieved reliable quantum computing’ (3 Apr 2024)",
+              "url": "https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/",
+              "locator": "Four logical qubits from 30 physical qubits; entangled-qubit circuit error rates of 10⁻⁵ and 8×10⁻³; 14,000 runs"
+            }
+          ],
+          "audits": [
+            {
+              "kind": "structured",
+              "reference": {
+                "citation": "Microsoft Azure Quantum, ‘How Microsoft and Quantinuum achieved reliable quantum computing’ (3 Apr 2024)",
+                "url": "https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/",
+                "locator": "Four logical qubits from 30 physical qubits; entangled-qubit circuit error rates of 10⁻⁵ and 8×10⁻³; 14,000 runs"
+              },
+              "status": "verified",
+              "depth": "full text",
+              "finding": "The April Azure Quantum technical post reports four logical qubits from 30 physical qubits. It gives circuit error rates of 10⁻⁵ for entangled logical qubits and 8×10⁻³ for entangled physical qubits, a ratio of 800, and reports 14,000 runs without an observed error."
+            }
+          ]
+        }
       },
       "sources": [
         {
@@ -136,7 +184,7 @@
           },
           "status": "verified",
           "depth": "full text",
-          "finding": "April Microsoft announcement reports the four-logical-qubit demonstration, its Bell-state comparison, syndrome extraction and over 14,000 runs without an observed error."
+          "finding": "The April Microsoft announcement reports four logical qubits, the 800-fold comparison, active syndrome extraction and more than 14,000 experiments without an observed error."
         },
         {
           "kind": "structured",
