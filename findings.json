@@ -196,8 +196,8 @@
     },
     {
       "instanceId": "IN-006",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The publisher PDF confirms continuous syndrome-based control, drift results, calibrated error rates and the simulation scope.",
       "corrections": {
         "description": null,
         "title": null,
@@ -207,9 +207,9 @@
         {
           "kind": "sourceReference",
           "reference": "Sivak et al., Nature 655 (2026), doi:10.1038/s41586-026-10759-2",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text",
+          "finding": "Nature PDF mirrored at PMC13391382 confirms 2.4-fold stability, 3.5-fold with decoder steering, 20% suppression after fine-tuning, the two reported error rates and distance-15 simulations."
         },
         {
           "kind": "structured",
@@ -219,9 +219,9 @@
             "doi": "10.1038/s41586-026-10759-2",
             "locator": "Abstract, main results and Methods"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text",
+          "finding": "Nature PDF at PMC13391382, including Methods, supports the claim and distinguishes hardware demonstrations from numerical scaling."
         },
         {
           "kind": "structured",
@@ -231,16 +231,16 @@
             "doi": "10.5281/zenodo.18896801",
             "locator": "Experimental dataset; surface-code data collected 2026"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "metadata only",
+          "finding": "Zenodo record 18896801 v2 describes Willow QEC data and separately dates surface-code data to 2026 and colour-code data to 2025. The ZIP was not inspected."
         }
       ]
     },
     {
       "instanceId": "IN-007",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The author abstract supports all benchmark figures, uncertainty intervals, baselines and the distinction between experiment and simulation.",
       "corrections": {
         "description": null,
         "title": null,
@@ -250,9 +250,9 @@
         {
           "kind": "sourceReference",
           "reference": "Berthusen et al., arXiv:2609.03194v1 (2026), primary preprint",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "Paperity reproduces the author abstract for arXiv:2609.03194: 98-qubit Helios, repeated correction, two-qubit logical Clifford benchmark and heterogeneous GHZ lower bound; all encoded comparisons are reported without postselection."
         },
         {
           "kind": "structured",
@@ -261,16 +261,16 @@
             "url": "https://arxiv.org/abs/2609.03194v1",
             "locator": "Abstract; repeated QEC, logical-Clifford benchmark and chain-map interface"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "Author abstract via Paperity confirms the exact three benchmark values and identifies lower future logical errors as circuit-level projections."
         }
       ]
     },
     {
       "instanceId": "IN-008",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The author abstract supports the precise model thresholds and interface-distance comparisons.",
       "corrections": {
         "description": null,
         "title": null,
@@ -280,9 +280,9 @@
         {
           "kind": "sourceReference",
           "reference": "Burt et al., arXiv:2610.01923v1 (2026), primary preprint",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "The complete author abstract returned by the arXiv index for 2610.01923 states 50% interface erasure without local noise, both interface-distance comparisons and the contrast between 10⁻³ and 10⁻⁴ local-noise regimes. Stored v1 link and PDF/HTML alternatives did not open."
         },
         {
           "kind": "structured",
@@ -291,16 +291,16 @@
             "url": "https://arxiv.org/abs/2610.01923v1",
             "locator": "Abstract; hybrid protocols, interface-erasure thresholds and local-noise simulations"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "The complete author abstract returned by the arXiv index for 2610.01923 states 50% interface erasure without local noise, both interface-distance comparisons and the contrast between 10⁻³ and 10⁻⁴ local-noise regimes. Stored v1 link and PDF/HTML alternatives did not open."
         }
       ]
     },
     {
       "instanceId": "IN-009",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The results are author-reported trapped-ion memory and logical-Clifford distance scaling within the stated experimental range.",
       "corrections": {
         "description": null,
         "title": null,
@@ -310,9 +310,9 @@
         {
           "kind": "sourceReference",
           "reference": "Lavasani et al., arXiv:2610.24077v1 (2026), primary preprint",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "The QIP conference page reproduces the author abstract, supporting d=3/5/7 memory scaling, the 5 (+4/−2)×10⁻⁶ result and Λ=12 (+3/−2), and d=3/5 two-qubit Clifford scaling with 7 (+3/−3)×10⁻⁵ and Λ=9 (+8/−3). Stored arXiv link did not open."
         },
         {
           "kind": "structured",
@@ -321,9 +321,9 @@
             "url": "https://arxiv.org/abs/2610.24077v1",
             "locator": "Abstract; colour-code memory scaling at d=3,5,7 and logical two-qubit Clifford scaling at d=3,5"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "The QIP conference page reproduces the author abstract, supporting d=3/5/7 memory scaling, the 5 (+4/−2)×10⁻⁶ result and Λ=12 (+3/−2), and d=3/5 two-qubit Clifford scaling with 7 (+3/−3)×10⁻⁵ and Λ=9 (+8/−3). Stored arXiv link did not open."
         }
       ]
     },
