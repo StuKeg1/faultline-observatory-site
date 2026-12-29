@@ -112,27 +112,29 @@ export function prepare({ root = ROOT, records = ALL_RECORDS, deferrals = readLp
 // source bytes; then import the transformed trusted module and compare every field.
 export async function renderRecord(source, original, result) {
   let output = source;
-  const replaceOne = (pattern, replacement, label) => {
-    const matches = [...output.matchAll(pattern)];
+  const replaceOne = (pattern, replacement, label, predicate = () => true) => {
+    const matches = [...output.matchAll(pattern)].filter(predicate);
     require(matches.length === 1, `Cannot safely locate ${label} in record source`);
     const match = matches[0];
     output = output.slice(0, match.index) + replacement(match) + output.slice(match.index + match[0].length);
   };
   const literal = '"(?:\\\\.|[^"\\\\])*"';
   for (const c of result.corrections) {
-    const item = new RegExp(`(\\bid:\\s*"${c.instanceId}"[\\s\\S]*?\\bdescription:\\s*)(${literal})`, "g");
+    const item = new RegExp(`((?:\\bid|"id")\\s*:\\s*"${c.instanceId}"[\\s\\S]*?(?:\\bdescription|"description")\\s*:\\s*)(${literal})`, "g");
     replaceOne(item, m => {
       require(JSON.parse(m[2]) === c.oldText, `${c.instanceId}: stored old text mismatch`);
       return m[1] + JSON.stringify(c.newText);
-    }, c.instanceId);
+    }, c.instanceId, m => {
+      try { return JSON.parse(m[2]) === c.oldText; } catch { return false; }
+    });
   }
   for (const field of ["lastProvenanceReview", "provenanceReviewId", "provenanceOutcome", "provenanceRepairStatus"]) {
-    replaceOne(new RegExp(`(^[ \\t]*${field}:\\s*)(${literal})`, "gm"), m => {
+    replaceOne(new RegExp(`((?:^[ \\t]*|[,{}]\\s*)(?:${field}|"${field}")\\s*:\\s*)(${literal})`, "gm"), m => {
       require(JSON.parse(m[2]) === original[field], `Unexpected prior marker: ${field}`);
       return m[1] + JSON.stringify(result.updated[field]);
     }, field);
   }
-  replaceOne(/^[ \t]*mutationLog:\s*\[/gm, m => m[0] + "\n" + result.mutations.map(item => "    " + JSON.stringify(item) + ",").join("\n"), "mutation log");
+  replaceOne(/(?:^[ \t]*|[,{}]\s*)(?:mutationLog|"mutationLog")\s*:\s*\[/gm, m => m[0] + "\n" + result.mutations.map(item => "    " + JSON.stringify(item) + ",").join("\n"), "mutation log");
   const imported = await import("data:text/javascript;base64," + Buffer.from(output).toString("base64"));
   require(equal(imported[original.id.replaceAll("-", "_")], result.updated), "Rendered record differs from intended closure");
   return output;

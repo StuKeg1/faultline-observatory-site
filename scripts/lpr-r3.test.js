@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { ALL_RECORDS as frozen } from "../tests/frozen-r2/corpus.js";
 import { FR_AM_0007 as original } from "../tests/frozen-r2/records/FR-AM-0007.js";
 import { json, makePacket, planClose, resumeFindings, finalPath, renderGaps } from "./lpr-r3-core.js";
 import { prepare, close, renderRecord } from "./lpr-r3.js";
@@ -36,6 +37,20 @@ for (const [scenario, outcome, status] of [
     else assert.match(renderGaps(result.receipts), /No open gaps/);
   });
 }
+test("exact correction rendering supports all 32 frozen source layouts, including duplicate mechanism IDs", async () => {
+  for (const record of frozen) {
+    const packet = makePacket(record, "LPR-001-D116", "a".repeat(40), {});
+    const draft = syntheticFindings(packet);
+    for (const [index, item] of draft.instances.entries()) {
+      const oldText = packet.instances[index].description;
+      item.correction = { oldText, newText: oldText + " Synthetic layout check." };
+      if (item.disposition === "verified") item.disposition = "corrected";
+    }
+    const result = planClose({ packet, record, records: frozen, receipts: {}, findingsBytes: json(draft), reviewBytes: json(syntheticReview(draft)), date });
+    assert.equal(result.corrections.length, record.instances.length, record.id);
+    await renderRecord(readFileSync(new URL("../tests/frozen-r2/records/" + record.id + ".js", import.meta.url), "utf8"), record, result);
+  }
+});
 test("unsupported claim and unresolved material discrepancy stop for operator", () => {
   for (const disposition of ["unsupported_claim", "material_discrepancy"]) {
     const draft = syntheticFindings(fixture());
@@ -132,7 +147,7 @@ test("repeated Prepare and incomplete/repeated Close do not commit; real Git clo
     pushData();
     const closed = await close({ ...options, branch: prepared.branch });
     assert.equal(closed.head, remoteHead());
-    assert.match(closed.description, /Before:.*\n  After:/);
+    assert.match(closed.description, /Before:.*\n {2}After:/);
     assert.match(closed.description, /Open gaps/);
     for (const path of ["packet.json", "findings.json", "review.json"]) assert.equal(git(remote, "ls-tree", closed.head, "--", path), "");
     assert.ok(git(remote, "ls-tree", closed.head, "--", finalPath(closed.receipt)));
