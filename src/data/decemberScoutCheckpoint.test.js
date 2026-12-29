@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RECORDS } from "./corpus.js";
-import { withoutD115FollowUp, withoutChangesAfterIssue427, withoutIssue427, withoutD115, withoutDecember26Scout, withoutDecemberScout, withoutF313Pilot } from "./historicalCheckpointTestSupport.js";
+import { withoutIssue431, withoutD115FollowUp, withoutChangesAfterIssue427, withoutIssue427, withoutD115, withoutDecember26Scout, withoutDecemberScout, withoutF313Pilot } from "./historicalCheckpointTestSupport.js";
 
 const expected = [
   ["FR-QE-0008", ["IN-016"], [], ["M-027"]],
@@ -75,7 +75,7 @@ test("Issue #427 admission is an exact append that keeps the D115 marker", () =>
 });
 
 test("D115 follow-up corrects only the IN-009 preprint date", () => {
-  const record = ALL_RECORDS.find(item => item.id === "FR-AM-0006");
+  const record = withoutIssue431(ALL_RECORDS.find(item => item.id === "FR-AM-0006"));
   const previous = withoutD115FollowUp(record);
   assert.deepEqual(record.instances.filter((item, i) => JSON.stringify(item) !== JSON.stringify(previous.instances[i])).map(item => item.id), ["IN-009"]);
   assert.deepEqual(record.assessments, previous.assessments);
@@ -84,4 +84,19 @@ test("D115 follow-up corrects only the IN-009 preprint date", () => {
   const altered = structuredClone(record);
   altered.instances[8].description += " altered";
   assert.throws(() => withoutD115FollowUp(altered), /revision current record mismatch/);
+});
+
+test("Issue #431 revises only IN-005 and keeps its vector", () => {
+  const record = ALL_RECORDS.find(item => item.id === "FR-AM-0006");
+  const previous = withoutIssue431(record);
+  assert.deepEqual(record.instances.filter((item, i) => JSON.stringify(item) !== JSON.stringify(previous.instances[i])).map(item => item.id), ["IN-005"]);
+  assert.deepEqual(record.instances[4].vectors, previous.instances[4].vectors);
+  assert.equal(record.instances[4].sources.length, 3);
+  assert.equal("sources" in previous.instances[4], false);
+  assert.deepEqual(record.assessments, previous.assessments);
+  assert.equal(record.provenanceReviewId, "LPR-001-D115");
+  assert.equal(previous.mutationLog[0].id, "M-043");
+  const altered = structuredClone(record);
+  altered.instances[4].description += " altered";
+  assert.throws(() => withoutIssue431(altered), /revision current record mismatch/);
 });

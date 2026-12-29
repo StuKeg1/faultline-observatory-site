@@ -79,9 +79,14 @@ export const FR_AM_0006 = {
     {
       id: "IN-005",
       qualifiedEvent: "Chinese manufacturers — CATL, BYD solid-state programmes",
-      description: "Chinese companies and suppliers have announced research and pilot initiatives involving semi-solid or all-solid-state battery technologies. The available source chain for this instance is not sufficient to assert 2023 production, a fully solid-state 2027 target, or comparative commercial leadership by CATL, BYD, or any national programme. It is therefore retained only as evidence of industrial activity around adjacent and all-solid-state technologies, not as evidence of commercial deployment or a ranked path to satisfying this claim.",
+      description: "CATL and BYD have announced or reported development and pilot work on condensed-electrolyte or all-solid-state battery technologies. CATL announced a condensed-electrolyte battery in April 2023. In April 2024 its chief scientist was reported as rating the company's all-solid-state technology at 4 on a 1–9 maturity scale, with small-scale production possible in 2027. In February 2025 BYD's battery CTO was reported as saying it had made 20 Ah and 60 Ah all-solid-state cells on a pilot line in 2024. The all-solid-state statements come from press reports of conference remarks. This is evidence of industrial activity, not of commercial deployment, comparative leadership or a verified path to satisfying this claim.",
       vectors: ["partial--transitional-production-full-solid-state-commercial-threshold-not-yet-met"],
-      date: "2023–24",
+      date: "2023–25",
+      sources: [
+        { citation: "CATL, CATL launches condensed battery with an energy density of up to 500 Wh/kg, enables electrification of passenger aircrafts, press release, 19 April 2023", url: "https://www.prnewswire.com/in/news-releases/catl-launches-condensed-battery-with-an-energy-density-of-up-to-500-whkg-enables-electrification-of-passenger-aircrafts-301801628.html", locator: "Condensed-state electrolyte description; company claim" },
+        { citation: "Yicai Global, CATL Aims to Start Small-Scale Production of All-Solid-State Batteries in 2027, Report Says, 29 April 2024", url: "https://yicaiglobal.com/news/catl-aims-to-start-small-scale-production-of-all-solid-state-batteries-in-2027-report-says", locator: "Wu Kai's reported remarks on maturity level and 2027; second-hand, citing The Paper" },
+        { citation: "electrive, BYD has already produced its first solid-state cells, 17 February 2025", url: "https://www.electrive.com/2025/02/17/byd-has-already-produced-its-first-solid-state-cells", locator: "Sun Huajun's reported remarks on 2024 pilot-line cells; second-hand, citing other media" },
+      ],
     },
     {
       id: "IN-006",
@@ -322,6 +327,7 @@ export const FR_AM_0006 = {
   ],
 
   mutationLog: [
+    {"id":"M-044","date":"2026-12-28","field":"evidence_correction","from":"IN-005: no cited source; 2027 all-solid-state target not supported","to":"IN-005: three cited sources; reported CATL and BYD all-solid-state activity; date range 2023–25","note":"Normal Record Review #431. Operator-approved wording, sources and date range. The unsupported semi-solid reference is removed. The all-solid-state statements are second-hand press reports. No assessment, vector, state or stage change; ESCALATING / VS-03 and the LPR-001-D115 marker retained. Receipt: docs/reviews/FR-AM-0006-ISSUE-431-2026-12-28.json."},
     {"id":"M-043","date":"2026-12-28","field":"reference_corrected","from":"IN-009: November 2025 preprint","to":"IN-009: September 2025 preprint","note":"Operator-approved D115 follow-up. The Crossref record gives a posting date of 17 September 2025. Follow-up checks also confirmed the preprint statements in IN-008 and IN-009 and the IN-010 patent disclosure. No assessment, vector, state or stage change; ESCALATING / VS-03 and the LPR-001-D115 marker retained. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
     {"id":"M-042","date":"2026-12-28","field":"instance_appended","from":"IN-015","to":"IN-016","note":"Normal Record Review #427. Operator-approved instance-only admission of a company progress report. No assessment, state or stage change. Receipt: docs/reviews/FR-AM-0006-ISSUE-427-2026-12-28.json."},
     {"id":"M-041","date":"2026-12-28","field":"provenance_review","from":"LPR-001-D83","to":"LPR-001-D115","note":"Legacy provenance review of IN-001–IN-015 passed after operator-approved bounded corrections. IN-005 remains without a source; IN-010 and IN-015 verified at abstract level; earlier-version preprints cited in IN-008 and IN-009 not reached. No new evidence admitted. ESCALATING / VS-03 unchanged. Receipt: docs/reviews/LPR-001-D115-FR-AM-0006-2026-12-28.json."},
