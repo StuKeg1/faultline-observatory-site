@@ -90,3 +90,13 @@ test("LPR completion marker requires a complete and internally consistent state"
   });
   assert.match(incompletePassAfterCorrection.join("\n"), /pass_after_correction outcome must use repair status completed/);
 });
+
+test("reviewed_with_gaps is a governed non-PASS marker paired only with gaps_open", () => {
+  const record = {
+    id: "FR-TEST-0006", instances: [], lastProvenanceReview: "2026-12-29",
+    provenanceReviewId: "LPR-001-D116", provenanceOutcome: "reviewed_with_gaps", provenanceRepairStatus: "gaps_open",
+  };
+  assert.deepEqual(validateRecordProvenance(record), []);
+  assert.match(validateRecordProvenance({ ...record, provenanceRepairStatus: "not_required" }).join("\n"), /reviewed_with_gaps outcome must use repair status gaps_open/);
+  assert.match(validateRecordProvenance({ ...record, provenanceOutcome: "verified" }).join("\n"), /verified provenance outcome must use repair status not_required/);
+});
