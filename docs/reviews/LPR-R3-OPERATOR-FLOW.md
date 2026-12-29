@@ -1,27 +1,34 @@
-# LPR R3 — Prepare, findings, independent review, Close
+On weekdays at 05:00 UTC, Daily Prepare queues one audit when the schedule is enabled. ChatGPT audits the prepared record.
+On Sunday, tell Claude "review this week".
+Approve the single weekly PR after reviewing its per-record results and passing CI.
+To pause Daily Prepare, leave the repository variable LPR_SCHEDULE unset or remove it.
+If an audit is stuck, resolve the reported issue on its branch or explicitly abandon it before preparing that record again.
 
-Manual Prepare only. The existing LPR queue and daily automation are unchanged.
-No schedule is added. Only an operator may dispatch Prepare from main, with an
-optional exact Record ID for a source-gap follow-up. By default the existing
-selector (including existing deferrals) chooses the record. Any open `lpr/`
-branch blocks another Prepare; a historically squash-merged branch is considered
-closed only if its final receipt is identical on main. Neither script deletes branches. The operator deletes an abandoned branch only via the recovery procedure below.
+# LPR R7 — Daily audits and weekly close
 
-## Prepare
+## Daily Prepare
 
-Actions → **LPR Prepare (manual)** → Run workflow (main). Alternatively, the
-same command from a clean current-main checkout is
-`node scripts/lpr-r3.js prepare [recordId]`. It creates
-`lpr/D<number>-<recordId>` and commits exactly one root `packet.json`.
-The number is greater than the existing corpus, final receipt and branch review
-numbers (minimum D116). The packet records the exact main commit, record ID,
-review ID, description, exact title (qualifiedEvent), SHA-256 fingerprints of UTF-8 claim descriptions, and sources in R1 receipt order. It also records the raw legacy sourceReference (null if absent) and ordered structuredSources array so the auditor can identify an exact old source value even if a legacy placeholder is not a cited source. It retains prior results from the latest governed final
-receipt only where the exact claim and source still match. Unresolved retained
-results remain visible, not pre-filled as completed. A changed claim cannot
-retain earlier source findings. A retained instance finding needs unchanged
-complete source coverage.
+Run **LPR Daily Prepare** on main, optionally specifying a Record ID. The
+scheduled trigger runs weekdays at 05:00 UTC only if `LPR_SCHEDULE` is exactly
+`on`. Manual Prepare is available while scheduling is paused. Prepare respects
+deferrals and skips records with open audits. At ten open audits it writes
+nothing. An operator can remove an abandoned audit branch after preserving its
+findings.
 
-## Findings — LPR-FINDINGS-1
+Prepare creates `lpr-audit/YYYY-MM-DD-<recordId>` containing only the immutable
+`packet.json` on top of main. The packet uses `LPR-PACKET-2`, carries
+`auditId: AUD-YYYYMMDD-<recordId>` and the base commit, and records exact claim
+text and fingerprints, titles, sources and applicable retained findings.
+D-numbers are assigned only at close. Old `lpr/` audit branches are ignored.
+An audit is closed once the corresponding provenance review mutation on main
+contains its audit ID, whether the weekly PR was merged or squash-merged.
+
+Run `node scripts/lpr-r3.js status` from an up-to-date main checkout for the
+open audit queue. Audit current-hash CHANGES REQUIRED first, then the oldest
+incomplete audit, then the oldest unstarted audit. Leave finished audits for
+Claude.
+
+## Findings — LPR-FINDINGS-2
 
 The auditor writes root `findings.json` on that branch. Use the template
 command from **main**, with downloaded packet and optional existing findings
@@ -35,8 +42,8 @@ the sources. Do not claim a source was accessible if it was not. A revision of f
 
 ```json
 {
-  "schemaVersion": "LPR-FINDINGS-1",
-  "reviewId": "LPR-001-D116",
+  "schemaVersion": "LPR-FINDINGS-2",
+  "auditId": "AUD-20261229-FR-AM-0007",
   "recordId": "FR-AM-0007",
   "auditor": "Named auditor",
   "operatorIssue": null,
@@ -175,47 +182,39 @@ and running `node scripts/lpr-r3.js followups`. Preserve entries. CI checks
 the generated list and existing entry history. A point that makes accepted
 text wrong requires operator attention before Close.
 
-## Close and PR
+## Weekly Close and PR
 
-A push of findings or review to an LPR branch triggers the read-only LPR data
-signal. The default-branch `workflow_run` Close workflow checks out **main**,
-never the LPR branch. It reads branch blobs as data and examines every commit
-from Prepare. Only findings and review may change after the packet; packet
-contents are reconstructed from canonical main. The exact record blob must
-be unchanged since Prepare. A missing/partial finding or missing/stale review reports what is outstanding; nothing is written. A hash-bound CHANGES REQUIRED reports waiting and makes no changes. The auditor can revise findings and obtain a fresh review on the same branch. Invalid
-data, unexpected files, changed record or sequence, same actors and wrong old
-text fail closed. Concurrent workflow writes are serialized; a remote-head
-lease refuses a stale branch write. Close creates a single commit based on
-current main with the data branch as a parent (and current main as second
-parent if it advanced). The packet/findings/review files are absent from the
-final tree. No branch code is executed.
+Claude reviews all finished audits without a current decision and commits each
+decision on its own audit branch. Then run **LPR Weekly Close** manually from
+main. The script executes trusted main code and reads audit branches as data.
+It checks the whole audit commit chain and immutable packet, compares the exact
+record blob with its Prepare base, and requires independent ACCEPT bound to the
+current findings. Invalid, incomplete, rejected and stale audits are listed
+with reasons and skipped independently.
 
-The script sets the UTC date, applies only the exact accepted description, title and complete source-list corrections,
-prepends mutation entries, sets markers, generates a canonical LPR-FINAL-1
-receipt, refreshes the queue manifest and open-source-gap list, and validates
-R1 and the existing provenance validator before making the commit. It never writes lineage, assessments, Pressure State, Verification Stage, vectors or deferrals. Outcomes: verified/not_required;
-pass_after_correction/completed; reviewed_with_gaps/gaps_open, including
-accepted corrections where a gap remains. Gaps are not PASS. A second Close
-does not make a commit.
+Eligible audits close in audit-date and record-ID order. Each receives the next
+free D-number. The existing R1 receipt format applies and the provenance review
+note includes the audit ID. All resulting record edits, receipts, the queue
+manifest, source-gap list and follow-up register and list go into one commit on
+`lpr/week-<ISO year>-W<week>`. The first parent is current main, followed by the
+accepted audit heads. The result contains no packet, findings or review files.
+If none qualify, nothing is written. Re-running before merge rebuilds the
+weekly branch from current main and updates it with a lease. Run again after
+main or an accepted audit advances.
 
-The Close job summary and commit message carry the outcome, each before/after
-and each gap. **An AI**, not the workflow, opens the PR against main with this
-description. CI must pass on the PR head, then independent review/operator merge
-applies. Do not bypass CI or run a real review until operator approval.
+Close the PR for each weekly branch reported as out of date and name it in
+the review message. Preserve the branch. After a rebuild, start the waiting CI
+runs or close and reopen the current PR, then confirm CI passed on the exact
+head. If the description exceeds GitHub’s 65,536-character PR body limit,
+include outcomes and waiting audits in the PR and link the closure commit
+for the full text.
 
-## Review revisions and recovery
-
-CHANGES REQUIRED is not final. Keep the same prepared branch, revise findings
-as needed, and submit a new review of the current findings SHA-256. A reviewer
-may also withdraw an objection and ACCEPT the same findings hash. An ACCEPT
-for an older version does not count: Close waits for a current review.
-
-Only if the operator abandons the review, or the record blob changes on main
-after Prepare, should the operator delete the affected **lpr/** branch (not
-main or an unrelated branch) and run manual Prepare again from current main.
-Preserve any findings needed for the next audit first. Neither script deletes
-branches. For a changed record, Close reports this recovery path; the new
-packet must be audited and independently reviewed against its fresh hash.
+Claude opens or updates one weekly PR using the closure commit message. It
+lists the outcome, corrections and open gaps for each record, followed by
+waiting audits and their reasons. Ask for one operator approval after CI passes.
+An audit whose record changed on main must be abandoned and prepared again.
+For a wording objection, revise the findings and obtain a fresh hash-bound
+decision on the same audit branch.
 
 ## Laptop follow-up
 
@@ -227,7 +226,7 @@ Waiting sources are not failed attempts and do not trigger deferral.
 ## Tests
 
 `npm test` includes R3 unit and isolated local-Git tests. The R3 acceptance
-workflow runs eighteen synthetic closures in separate disposable local remotes (including title, structured and legacy source add/replace/remove, last-source removal, mixed corrections, combined source-list edits, legacy-to-structured migration and same-branch review revision/withdrawal) and runs the full CI sequence before/after build on each resulting checkout. All 32 frozen source layouts are exercised by the correction rendering test. It
+workflow runs synthetic weekly closures in separate disposable local remotes (including title, structured and legacy source add/replace/remove, last-source removal, mixed corrections, combined source-list edits, legacy-to-structured migration and same-branch review revision/withdrawal) and runs the full CI sequence before/after build on each resulting checkout. All 32 frozen source layouts are exercised by the correction rendering test. It
 does not contact the real repository for review writes. Historical explainer
 assertions use a test-only R2 explainer snapshot; general live tests read
 the actual explainer data and assert that superseded explainers are hidden.

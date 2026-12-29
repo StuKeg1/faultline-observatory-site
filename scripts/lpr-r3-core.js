@@ -14,7 +14,6 @@ const require = (condition, message) => { if (!condition) throw new Error(messag
 const keys = (value, names) => value && typeof value === "object" && !Array.isArray(value) &&
   equal(Object.keys(value).sort(), names.split(" ").sort());
 const sourceIdentity = ({ kind, reference }) => ({ kind, reference });
-export const RESTART = "Operator must delete this lpr/ branch and run Prepare again from current main.";
 export const emptyCorrections = () => ({ description: null, title: null, source: null });
 const hasCorrections = item => Object.values(item.corrections).some(c => c !== null);
 const auditFields = ["status", "depth", "finding"];
@@ -34,10 +33,16 @@ export function nextReviewNumber(records, receipts, branchNumbers = []) {
     ...Object.values(receipts).map(r => reviewNumber(r?.reviewId)), ...branchNumbers) + 1;
 }
 
-export function makePacket(record, reviewId, baseCommit, receipts) {
+const findingsIdentity = packet => packet.schemaVersion === "LPR-PACKET-2" ?
+  { schemaVersion: "LPR-FINDINGS-2", auditId: packet.auditId } :
+  { schemaVersion: "LPR-FINDINGS-1", reviewId: packet.reviewId };
+
+export function makePacket(record, id, baseCommit, receipts) {
+  const audit = id.startsWith("AUD-");
   const previous = latestReceipts(receipts).get(record.id);
   return {
-    schemaVersion: "LPR-PACKET-1", recordId: record.id, reviewId, baseCommit,
+    ...(audit ? { schemaVersion: "LPR-PACKET-2", auditId: id } : { schemaVersion: "LPR-PACKET-1", reviewId: id }),
+    recordId: record.id, baseCommit,
     instances: record.instances.map(instance => {
       const fingerprint = claimFingerprint(instance.description);
       const old = previous?.instances.find(i => i.instanceId === instance.id && i.claimFingerprint === fingerprint && i.description === instance.description);
@@ -49,13 +54,13 @@ export function makePacket(record, reviewId, baseCommit, receipts) {
         if (index < 0) return { ...source, retained: null };
         used.add(index);
         const { status, depth, finding } = old.sources[index];
-        return { ...source, retained: { reviewId: previous.reviewId, status, depth, finding } };
+        return { ...source, retained: { ...(!audit && { reviewId: previous.reviewId }), status, depth, finding } };
       });
       const sameCoverage = old && equal(old.sources.map(sourceIdentity), sources);
       return {
         instanceId: instance.id, description: instance.description, qualifiedEvent: instance.qualifiedEvent, claimFingerprint: fingerprint,
         sourceReference: instance.sourceReference ?? null, structuredSources: instance.sources ?? [],
-        retained: sameCoverage ? { reviewId: previous.reviewId, disposition: old.disposition, finding: old.finding } : null,
+        retained: sameCoverage ? { ...(!audit && { reviewId: previous.reviewId }), disposition: old.disposition, finding: old.finding } : null,
         sources: retainedSources,
       };
     }),
@@ -66,7 +71,7 @@ export function makePacket(record, reviewId, baseCommit, receipts) {
 // remain in the packet, but are left blank in the draft so they can be investigated.
 export function resumeFindings(packet, existing = null) {
   const draft = existing ? structuredClone(existing) : {
-    schemaVersion: "LPR-FINDINGS-1", reviewId: packet.reviewId, recordId: packet.recordId, auditor: "", operatorIssue: null,
+    ...findingsIdentity(packet), recordId: packet.recordId, auditor: "", operatorIssue: null,
     instances: packet.instances.map(i => ({
       instanceId: i.instanceId, disposition: "", finding: "", corrections: emptyCorrections(),
       sources: i.sources.map(s => ({ ...sourceIdentity(s), status: "", depth: "", finding: "" })),
@@ -178,8 +183,9 @@ function applySourceCorrection(actual, audited, c, packetItem) {
 }
 
 export function findingsState(packet, draft) {
-  require(keys(draft, "schemaVersion reviewId recordId auditor operatorIssue instances") && draft.schemaVersion === "LPR-FINDINGS-1" &&
-    draft.reviewId === packet.reviewId && draft.recordId === packet.recordId, "Invalid findings identity or schema");
+  const identity = findingsIdentity(packet);
+  require(keys(draft, `${Object.keys(identity).join(" ")} recordId auditor operatorIssue instances`) &&
+    Object.entries(identity).every(([key, value]) => draft[key] === value) && draft.recordId === packet.recordId, "Invalid findings identity or schema");
   require(Array.isArray(draft.instances) && draft.instances.length === packet.instances.length, "Findings must contain the packet's evidence rows");
   require(blank(draft.auditor) || text(draft.auditor), "Invalid auditor");
   require(draft.operatorIssue === null || text(draft.operatorIssue), "Invalid operatorIssue");
@@ -248,7 +254,7 @@ function sourceChangeText(c) {
   ];
 }
 
-export function planClose({ packet, record, records, receipts, findingsBytes, reviewBytes, date }) {
+export function planClose({ packet, record, records, receipts, findingsBytes, reviewBytes, date, reviewId = packet.reviewId }) {
   if (!findingsBytes) return { waiting: ["findings.json"] };
   let review;
   if (reviewBytes) {
@@ -266,10 +272,14 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
   const waiting = findingsState(packet, draft);
   if (!review) waiting.push("review.json");
   if (waiting.length) return { waiting };
+  if (packet.schemaVersion === "LPR-PACKET-2") {
+    require([draft.auditor, review.reviewer].every(name => name === "ChatGPT" || name === "Claude"),
+      "Auditor and reviewer must each sign exactly ChatGPT or Claude");
+  }
   require(draft.auditor.trim().toLowerCase() !== review.reviewer.trim().toLowerCase(), "Auditor and reviewer must be distinct");
   require(record.id === packet.recordId, "Packet record mismatch");
-  require(equal(packet.instances, makePacket(record, packet.reviewId, packet.baseCommit, receipts).instances), "Record or retained evidence changed since packet");
-  require(reviewNumber(packet.reviewId) === nextReviewNumber(records, receipts), "Review number is no longer next free on main");
+  require(equal(packet.instances, makePacket(record, packet.auditId ?? reviewId, packet.baseCommit, receipts).instances), "Record or retained evidence changed since packet");
+  require(reviewNumber(reviewId) === nextReviewNumber(records, receipts), "Review number is no longer next free on main");
   require(/^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().slice(0, 10) === date, "Invalid closure date");
   const resolutions = reviewRows(review, "gapResolutions", row =>
     keys(row, "instanceId finding sources") && text(row.finding) &&
@@ -332,13 +342,14 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "evidence_correction" : "provenance_correction";
     const detail = c.kind === "source" ? " (complete source list)" : c.kind === "title" ? " (title / qualifiedEvent)" : " (description)";
     const [from, to] = c.kind === "source" ? sourceChangeText(c) : [c.oldValue, c.newValue];
-    mutation(field, from, to, `${packet.reviewId} ${c.instanceId}${detail}: ${c.finding}`);
+    mutation(field, from, to, `${reviewId} ${c.instanceId}${detail}: ${c.finding}`);
   }
+  const auditNote = packet.auditId ? ` Audit ${packet.auditId}.` : "";
   const resolvedNote = resolvedCounts.length ? ` Source gaps closed by reviewer: ${resolvedCounts.join(", ")}.` : "";
-  mutation("provenance_review", record.provenanceReviewId ?? "never reviewed", packet.reviewId, `${outcome} / ${repair}. Auditor: ${draft.auditor}; reviewer: ${review.reviewer}. Assessments, Pressure State, Verification Stage and vectors unchanged.${resolvedNote}`);
+  mutation("provenance_review", record.provenanceReviewId ?? "never reviewed", reviewId, `${outcome} / ${repair}. Auditor: ${draft.auditor}; reviewer: ${review.reviewer}. Assessments, Pressure State, Verification Stage and vectors unchanged.${auditNote}${resolvedNote}`);
   updated.mutationLog.unshift(...mutations);
-  Object.assign(updated, { provenanceReviewId: packet.reviewId, lastProvenanceReview: date, provenanceOutcome: outcome, provenanceRepairStatus: repair });
-  const receipt = { schemaVersion: "LPR-FINAL-1", reviewId: packet.reviewId, recordId: record.id, reviewDate: date,
+  Object.assign(updated, { provenanceReviewId: reviewId, lastProvenanceReview: date, provenanceOutcome: outcome, provenanceRepairStatus: repair });
+  const receipt = { schemaVersion: "LPR-FINAL-1", reviewId, recordId: record.id, reviewDate: date,
     provenanceOutcome: outcome, provenanceRepairStatus: repair, auditor: draft.auditor, reviewer: review.reviewer, instances };
   const newRecords = records.map(r => r.id === record.id ? updated : r);
   const newReceipts = { ...receipts, [finalPath(receipt)]: receipt };
