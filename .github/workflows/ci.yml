@@ -48,6 +48,11 @@ jobs:
       - name: Verify open LPR gaps list matches latest final receipts
         run: node scripts/lpr-r3.js gaps --check
 
+      - name: Check normal review follow-ups
+        env:
+          R1_COMPARISON_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/lpr-r3.js followups --check
+
       - name: Lint
         run: npm run lint
 

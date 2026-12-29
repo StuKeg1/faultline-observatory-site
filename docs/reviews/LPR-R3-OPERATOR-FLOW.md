@@ -121,11 +121,12 @@ using the retained original results and new audits. Both old values must match
 the packet and record exactly. New structured entries and the resulting record
 must pass the existing provenance validator. An empty final structured list
 removes the array property; no remaining cited sources means a gap, subject
-to the existing provenance requirements. The PR description shows the complete
-before/after values and each source added and removed.
+to the existing provenance requirements. The PR description shows each source added and removed.
 
 Every accepted correction obtains a separate mutation naming the evidence ID
-and exact before/after values, using the existing classified mutation types description_corrected, evidence_correction and provenance_correction respectively. The R1 receipt schema is unchanged: the
+and before/after values, using the existing classified mutation types description_corrected, evidence_correction and provenance_correction respectively. Source mutations and the closure description list removed and added sources
+in plain text, including citation, link or DOI, and locator. Reorder-only
+changes are labeled. The R1 receipt schema is unchanged: the
 description and fingerprint reflect corrected text, the sources are final,
 and the exact title change is recorded in the evidence finding as well as the
 mutation and PR description.
@@ -156,6 +157,23 @@ reviewer must differ. Hash the raw file bytes, not a parsed or reserialized
 object. A changed byte invalidates acceptance. A current-hash CHANGES REQUIRED
 reports waiting; a current-hash ACCEPT permits closure even after a previous
 rejection, including when the reviewer withdraws an objection without edits.
+
+On a current-hash ACCEPT, optional `gapResolutions` contains entries with
+`instanceId`, replacement evidence `finding`, and `sources`. Each source
+has exact `kind` and `reference` plus reviewer `depth` and `finding`.
+Close matches one unresolved final occurrence per row, including newly added
+sources, credits reviewer access in the receipt, and recalculates remaining
+gaps. It rejects verified or unmatched targets and never changes claim wording
+through this field. Open every main-claim source before the first decision.
+Wording changes still require CHANGES REQUIRED.
+
+Optional `followUps` contains `{ "location", "issue" }` entries for small
+normal-review points. Current-hash ACCEPT appends those entries as open to
+`data/lpr-followups.json` and regenerates `NORMAL-REVIEW-FOLLOWUPS.md`.
+Close an entry in a normal PR by setting status to closed, giving a reason,
+and running `node scripts/lpr-r3.js followups`. Preserve entries. CI checks
+the generated list and existing entry history. A point that makes accepted
+text wrong requires operator attention before Close.
 
 ## Close and PR
 

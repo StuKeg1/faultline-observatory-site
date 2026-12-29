@@ -1,0 +1,37 @@
+[
+  {
+    "recordId": "FR-AM-0007",
+    "reviewId": "LPR-001-D116",
+    "location": "IN-003",
+    "issue": "The text does not say that the transition near 10 K was lost when the sample left the pressure cell.",
+    "status": "open"
+  },
+  {
+    "recordId": "FR-AM-0007",
+    "reviewId": "LPR-001-D116",
+    "location": "IN-004",
+    "issue": "“and” is missing before “degrades”.",
+    "status": "open"
+  },
+  {
+    "recordId": "FR-AM-0007",
+    "reviewId": "LPR-001-D116",
+    "location": "RM-001",
+    "issue": "“can lose much” is less precise than the corrected IN-004.",
+    "status": "open"
+  },
+  {
+    "recordId": "FR-BT-0002",
+    "reviewId": "LPR-001-D118",
+    "location": "IN-002 vector",
+    "issue": "“without identity loss” is broader than the corrected text.",
+    "status": "open"
+  },
+  {
+    "recordId": "FR-BT-0003",
+    "reviewId": "LPR-001-D119",
+    "location": "2013 lineage entry",
+    "issue": "“early mortality prediction signals emerge” has no source.",
+    "status": "open"
+  }
+]
