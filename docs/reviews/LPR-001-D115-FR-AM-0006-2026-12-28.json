@@ -1713,6 +1713,189 @@
         }
       ],
       "reviewQuestion": "The control amendment says PASS requires all bounded claims to be adequately supported. D115 closed as pass_after_correction with the two preprint statements in IN-008 and IN-009 unverified, IN-005 without a cited source, and some IN-010 details beyond the abstract not re-verified. These limits were disclosed at closure. Independent review should decide whether the outcome stands."
+    },
+    {
+      "date": "2026-12-28",
+      "scope": "Dated follow-up checks for IN-008, IN-009 and IN-010, and one IN-009 date correction (M-043). Earlier receipt entries are kept as written; these checks supersede the matching unresolved or abstract-only entries.",
+      "authority": "Operator approved the wording in Claude on 2026-12-28. Merge requires separate approval.",
+      "operatorDecision": "Before this follow-up, the operator decided on 2026-12-28 that the D115 outcome pass_after_correction stands, answering the review question above.",
+      "sourceChecks": [
+        {
+          "instanceId": "IN-008",
+          "sourceId": "10.26434/chemrxiv.15004316/v1",
+          "sourceUrl": "https://doi.org/10.26434/chemrxiv.15004316/v1",
+          "reviewer": "Claude",
+          "verificationDate": "2026-12-28",
+          "sourceVersion": "ChemRxiv v1, posted 4 June 2026",
+          "verificationDepth": "abstract",
+          "locator": "Abstract as deposited with Crossref",
+          "inspectedMaterial": "Extracted findings from the Crossref record, including its deposited abstract",
+          "verifiedFinding": "The preprint reports the voiding threshold rising from 0.2 to 2 mA/cm² at 2 MPa and 30 °C.",
+          "claimFingerprint": "dcbf44bc467a36a341af23133928684be67cf9730a2b16602e02494f4d4be529",
+          "metadataCheck": {
+            "date": "2026-12-28",
+            "status": "partial",
+            "observedMetadata": "Same title and nine authors as the journal article; preprint of 10.1038/s41560-026-02172-w; posted 4 June 2026",
+            "correctionRetractionCheck": "No notice seen in the extracted record. Not an exhaustive correction or retraction check.",
+            "limitations": "The preprint itself was not opened. The tool served a stored Crossref copy dated 25 November 2026. The first appearance of the full-cell comparison remains unverified."
+          },
+          "accessibility": "ChemRxiv blocked by a security check; abstract available from Crossref.",
+          "disposition": "fresh",
+          "limitations": "The preprint itself was not opened. The tool served a stored Crossref copy dated 25 November 2026. The first appearance of the full-cell comparison remains unverified.",
+          "retrievalAttempts": [
+            {
+              "date": "2026-12-28",
+              "route": "browser",
+              "url": "https://doi.org/10.26434/chemrxiv.15004316/v1",
+              "outcome": "Failed",
+              "error": "ChemRxiv security check not passed"
+            },
+            {
+              "date": "2026-12-28",
+              "route": "alternate_open",
+              "url": "https://api.crossref.org/works/10.26434/chemrxiv.15004316/v1",
+              "outcome": "Metadata and abstract extracted",
+              "error": null
+            }
+          ]
+        },
+        {
+          "instanceId": "IN-009",
+          "sourceId": "10.26434/chemrxiv-2025-0fvvk",
+          "sourceUrl": "https://doi.org/10.26434/chemrxiv-2025-0fvvk",
+          "reviewer": "Claude",
+          "verificationDate": "2026-12-28",
+          "sourceVersion": "ChemRxiv preprint, posted 17 September 2025",
+          "verificationDepth": "abstract",
+          "locator": "Abstract as deposited with Crossref",
+          "inspectedMaterial": "Crossref record and deposited abstract read directly",
+          "verifiedFinding": "The preprint reports 80.3% capacity retention after 100 cycles at 1 MPa. It was posted in September 2025, not November 2025.",
+          "claimFingerprint": "af1ac30284449053127d4c91e9cb6c74d0c0b0f0b52fc58a96dd1719c403dd01",
+          "metadataCheck": {
+            "date": "2026-12-28",
+            "status": "partial",
+            "observedMetadata": "Low-Pressure Operation of All-Solid-State Batteries Enabled by Low-Hardness Creep-Prone Electrodes; Chen et al.; posted 17 September 2025",
+            "correctionRetractionCheck": "No notice or related-version link in the record. Not an exhaustive correction or retraction check.",
+            "limitations": "The preprint itself was not opened. The abstract does not state the C-rate for the 100-cycle result."
+          },
+          "accessibility": "ChemRxiv not opened; abstract available from Crossref.",
+          "disposition": "fresh",
+          "limitations": "The preprint itself was not opened. The abstract does not state the C-rate for the 100-cycle result.",
+          "retrievalAttempts": [
+            {
+              "date": "2026-12-28",
+              "route": "alternate_open",
+              "url": "https://api.crossref.org/works/10.26434/chemrxiv-2025-0fvvk",
+              "outcome": "Failed",
+              "error": "Rate-limited by the fetch service"
+            },
+            {
+              "date": "2026-12-28",
+              "route": "browser",
+              "url": "https://api.crossref.org/works/10.26434/chemrxiv-2025-0fvvk",
+              "outcome": "Metadata and abstract read",
+              "error": null
+            }
+          ]
+        },
+        {
+          "instanceId": "IN-010",
+          "sourceId": "10.1038/s41563-026-02813-1",
+          "sourceUrl": "https://doi.org/10.1038/s41563-026-02813-1",
+          "reviewer": "Claude",
+          "verificationDate": "2026-12-28",
+          "sourceVersion": "Nature Materials, published online 20 November 2026",
+          "verificationDepth": "partial_text",
+          "locator": "Competing interests",
+          "inspectedMaterial": "Competing-interests text from a search index of the publisher page; Stanford Report article of 1 December 2026",
+          "verifiedFinding": "Cho and Nanda declare US provisional patent application 64/054,242, filed on this work. The Stanford article confirms the filing and gives 500 Wh/kg as a projection.",
+          "claimFingerprint": "f2b7cba8b587dd94c9d343f65473b138cb534d16fec4af9ab452072d318e5274",
+          "metadataCheck": {
+            "date": "2026-12-28",
+            "status": "partial",
+            "observedMetadata": "DOI 10.1038/s41563-026-02813-1; Nature Materials (2026)",
+            "correctionRetractionCheck": "No notice seen in the indexed text. Not an exhaustive correction or retraction check.",
+            "limitations": "The publisher page returned an error, so its text was seen only through a search index. The Fig. 3–4 source-data descriptions and full methods remain unverified."
+          },
+          "accessibility": "Publisher page unavailable; indexed text and a university article used.",
+          "disposition": "fresh",
+          "limitations": "The publisher page returned an error, so its text was seen only through a search index. The Fig. 3–4 source-data descriptions and full methods remain unverified.",
+          "retrievalAttempts": [
+            {
+              "date": "2026-12-28",
+              "route": "browser",
+              "url": "https://www.nature.com/articles/s41563-026-02813-1",
+              "outcome": "Failed",
+              "error": "HTTP 503 from Springer Nature"
+            },
+            {
+              "date": "2026-12-28",
+              "route": "title_search",
+              "url": "Cho et al. provisional patent",
+              "outcome": "Competing-interests text returned in search extracts",
+              "error": null
+            },
+            {
+              "date": "2026-12-28",
+              "route": "alternate_open",
+              "url": "https://news.stanford.edu/stories/2026/12/cheaper-lighter-ev-batteries",
+              "outcome": "Findings extracted from a stored copy dated 27 December 2026",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "remainingGaps": [
+        "IN-005: no cited source; handled in a separate Normal Record Review",
+        "IN-008: first appearance of the full-cell comparison",
+        "IN-010: Fig. 3–4 source-data descriptions and full methods"
+      ],
+      "checkpoint": {
+        "predecessorHash": "10a6afd36ead0a046c8695449579adcac11144bd2196fd6476c1e25df8c53501",
+        "currentRecordHash": "cad194913f3f24f391b6d821499a60b3c92e30cce16b0af528691fd96a3dcb71",
+        "mutationIds": [
+          "M-043"
+        ],
+        "instanceChanges": [
+          {
+            "id": "IN-009",
+            "previous": {
+              "description": "A laboratory solid-state cell using a TAQ organic cathode retained 80.3% of its capacity after 100 cycles at 0.5C and 1 MPa operating stack pressure. The deformable cathode helps maintain contact during cycling. The active loading was 1.8 mg/cm² and fabrication used 375 MPa cold pressing. The November 2025 preprint already reported the headline low-pressure cycling result. Practical loading, cell-level energy density, service life and commercial manufacture remain open.",
+              "sources": [
+                {
+                  "citation": "Chen, Z. et al. (2026), Low-pressure operation of all-solid-state batteries enabled by an organic electrode, Nature Communications 17, 11793.",
+                  "url": "https://www.nature.com/articles/s41467-026-79379-8",
+                  "doi": "10.1038/s41467-026-79379-8",
+                  "locator": "Fig. 4 for pressure-specific cycling and Methods for active loading and cold pressing. Journal version published 25 November 2026."
+                },
+                {
+                  "citation": "Chen, Z. et al. (November 2025), Low-Pressure Operation of All-Solid-State Batteries Enabled by Low-Hardness Creep-Prone Electrodes, ChemRxiv.",
+                  "url": "https://doi.org/10.26434/chemrxiv-2025-0fvvk",
+                  "doi": "10.26434/chemrxiv-2025-0fvvk",
+                  "locator": "Earlier version of the same study. Abstract reports the 1 MPa cycling and 80.3% capacity retention result."
+                }
+              ]
+            },
+            "current": {
+              "description": "A laboratory solid-state cell using a TAQ organic cathode retained 80.3% of its capacity after 100 cycles at 0.5C and 1 MPa operating stack pressure. The deformable cathode helps maintain contact during cycling. The active loading was 1.8 mg/cm² and fabrication used 375 MPa cold pressing. The September 2025 preprint already reported the headline low-pressure cycling result. Practical loading, cell-level energy density, service life and commercial manufacture remain open.",
+              "sources": [
+                {
+                  "citation": "Chen, Z. et al. (2026), Low-pressure operation of all-solid-state batteries enabled by an organic electrode, Nature Communications 17, 11793.",
+                  "url": "https://www.nature.com/articles/s41467-026-79379-8",
+                  "doi": "10.1038/s41467-026-79379-8",
+                  "locator": "Fig. 4 for pressure-specific cycling and Methods for active loading and cold pressing. Journal version published 25 November 2026."
+                },
+                {
+                  "citation": "Chen, Z. et al. (September 2025), Low-Pressure Operation of All-Solid-State Batteries Enabled by Low-Hardness Creep-Prone Electrodes, ChemRxiv.",
+                  "url": "https://doi.org/10.26434/chemrxiv-2025-0fvvk",
+                  "doi": "10.26434/chemrxiv-2025-0fvvk",
+                  "locator": "Earlier version of the same study. Abstract reports the 1 MPa cycling and 80.3% capacity retention result."
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ]
 }

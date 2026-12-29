@@ -868,7 +868,34 @@ const issue427 = JSON.parse(readFileSync(new URL('../../docs/reviews/FR-AM-0006-
 export function withoutIssue427(record) {
   return record.id === issue427.recordId ? withoutScoutAdmissions(record, issue427.checkpoint) : record;
 }
+// Reverse one exact operator-approved revision of existing instances.
+function withoutRevision(record, checkpoint) {
+  if (!record.mutationLog.some(m => checkpoint.mutationIds.includes(m.id))) return record;
+  assert.equal(hash(record), checkpoint.currentRecordHash, record.id + ": revision current record mismatch");
+  const restored = structuredClone(record);
+  const mutations = restored.mutationLog.splice(0, checkpoint.mutationIds.length);
+  assert.deepEqual(mutations.map(m => m.id), checkpoint.mutationIds);
+  for (const { id, previous, current } of checkpoint.instanceChanges) {
+    const instance = restored.instances.find(i => i.id === id);
+    for (const field of Object.keys(current)) {
+      assert.deepEqual(instance[field], current[field]);
+      if (field in previous) instance[field] = previous[field];
+      else delete instance[field];
+    }
+  }
+  assert.equal(hash(restored), checkpoint.predecessorHash, record.id + ": revision predecessor mismatch");
+  return restored;
+}
+const d115FollowUp = d115.amendments.find(a => a.checkpoint).checkpoint;
+export function withoutD115FollowUp(record) {
+  return record.id === d115.recordId ? withoutRevision(record, d115FollowUp) : record;
+}
+// Every FR-AM-0006 change made after IN-016, newest first.
+export function withoutChangesAfterIssue427(record) {
+  return withoutD115FollowUp(record);
+}
 function atReceipt(record) {
+  record = withoutChangesAfterIssue427(record);
   record = withoutIssue427(record);
   record = withoutD115(record);
   record = withoutDecember26Scout(record);
