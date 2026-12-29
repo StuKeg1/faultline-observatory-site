@@ -25,12 +25,39 @@ if (!prepared.packet) throw new Error("Fixture Prepare did not create a packet")
 git("fetch", "origin", prepared.branch);
 git("switch", "--detach", prepared.head);
 const draft = syntheticFindings(prepared.packet, scenario);
-writeFileSync("findings.json", json(draft));
-writeFileSync("review.json", json(syntheticReview(draft)));
-git("add", "findings.json", "review.json");
-git("commit", "-m", "Synthetic acceptance data; never real evidence");
-git("push", "origin", "HEAD:refs/heads/" + prepared.branch);
-git("switch", "--detach", main);
+const push = (findings, review, message) => {
+  writeFileSync("findings.json", json(findings));
+  writeFileSync("review.json", json(review));
+  git("add", "findings.json", "review.json");
+  git("commit", "-m", message);
+  const head = git("rev-parse", "HEAD");
+  git("push", "origin", "HEAD:refs/heads/" + prepared.branch);
+  git("switch", "--detach", main);
+  return head;
+};
+const waitUnchanged = async (head, pattern) => {
+  const stopped = await close({ branch: prepared.branch });
+  if (!stopped.waiting?.some(s => pattern.test(s))) throw new Error("Expected Close to wait: " + pattern);
+  const remoteHead = git("ls-remote", "--heads", "origin", "refs/heads/" + prepared.branch).split(/\s+/)[0];
+  if (remoteHead !== head) throw new Error("Waiting changed the branch head");
+  git("switch", "--detach", head);
+};
+if (scenario.startsWith("review-")) {
+  const initial = syntheticReview(draft, { decision: "CHANGES REQUIRED" });
+  let head = push(draft, initial, "Synthetic reviewer requests changes");
+  await waitUnchanged(head, /CHANGES REQUIRED/);
+  if (scenario === "review-revise") {
+    const olderAccept = syntheticReview(draft);
+    draft.instances[0].finding += " Synthetic revision addressing objection.";
+    head = push(draft, initial, "Synthetic auditor revises findings");
+    await waitUnchanged(head, /SHA-256/);
+    head = push(draft, olderAccept, "Synthetic stale acceptance");
+    await waitUnchanged(head, /SHA-256/);
+  }
+  push(draft, syntheticReview(draft), "Synthetic review accepts current findings");
+} else {
+  push(draft, syntheticReview(draft), "Synthetic acceptance data; never real evidence");
+}
 const closed = await close({ branch: prepared.branch });
 if (!closed.receipt) throw new Error("Fixture Close did not complete");
 const expected = scenarios[scenario].outcome;

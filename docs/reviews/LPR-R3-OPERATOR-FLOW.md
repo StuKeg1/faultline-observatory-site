@@ -31,7 +31,7 @@ All evidence and sources have fixed rows matching the packet exactly; empty
 strings or null mean waiting, not failure. A retry preserves filled values and
 fills only blanks. Retained verified results can prefill entirely blank source
 rows; a correction requires the auditor to confirm the proposed wording against
-the sources. Do not claim a source was accessible if it was not. Before a rejection, a revision of findings requires a fresh review of the entire new byte hash. A hash-bound rejection ends the prepared branch; use the recovery procedure, not a later ACCEPT on the same branch. Example (one instance and source; actual file must include all):
+the sources. Do not claim a source was accessible if it was not. A revision of findings requires a fresh review of the entire new byte hash. CHANGES REQUIRED leaves the branch open: the auditor may revise findings on that same branch, then the reviewer reviews the revised version. Example (one instance and source; actual file must include all):
 
 ```json
 {
@@ -74,7 +74,7 @@ gap can use corrected or unresolved; the final receipt records unresolved.
 ### Exact corrections
 
 Each item has exactly three correction slots; leave unused slots null. One
-description, one title (the record's `qualifiedEvent`) and one source edit may
+description, one title (the record's `qualifiedEvent`) and one complete source-list correction may
 be accepted together. Description and title use complete exact string values:
 
 ```json
@@ -82,40 +82,47 @@ be accepted together. Description and title use complete exact string values:
   "description": { "oldValue": "Exact original description", "newValue": "Exact corrected description" },
   "title": { "oldValue": "Exact original title", "newValue": "Exact corrected title" },
   "source": {
-    "operation": "replace",
-    "kind": "structured",
-    "index": 0,
-    "oldValue": { "citation": "Exact old citation", "url": "https://example.invalid/old" },
-    "newValue": { "citation": "Exact new citation", "url": "https://example.invalid/new" },
-    "audit": {
-      "status": "verified",
-      "depth": "Actual access depth",
-      "finding": "Specific finding from the newly inspected source"
-    }
+    "oldSourceReference": null,
+    "oldSources": [
+      { "citation": "Exact old citation", "url": "https://example.invalid/old" }
+    ],
+    "newSourceReference": null,
+    "newSources": [
+      { "citation": "Exact new citation", "url": "https://example.invalid/new" }
+    ],
+    "audits": [
+      {
+        "kind": "structured",
+        "reference": { "citation": "Exact new citation", "url": "https://example.invalid/new" },
+        "status": "verified",
+        "depth": "Actual access depth",
+        "finding": "Specific finding from the newly inspected source"
+      }
+    ]
   }
 }
 ```
 
-Source operation is exactly `add`, `replace` or `remove`. For structured
-sources the index is zero-based in the packet's original structuredSources
-array; an add inserts at that index (length appends). Use the exact complete
-old object for replace/remove. With add, oldValue is null; with remove,
-newValue and audit are null. Added or replaced sources require their own
-status, depth and finding; even replacing a source that was retained needs
-a fresh audit entry. The existing provenance validator checks the resulting
-record and the new source object before closure. Removing the last structured
-source removes the array property; a mandated PA-002 structured source cannot
-be removed if that would violate the validator.
-
-For legacy sourceReference, set kind to `sourceReference`, index to null,
-and use the exact raw old/new strings (null for an absent/add or removed/new
-value). Add requires the property to be absent; replace a non-citation
-placeholder explicitly instead of treating it as absent. The new value must
-be an actual cited reference, not a placeholder. Original source audit rows
-remain in findings in packet order, including any removed/replaced source.
-Close constructs the final receipt source rows in canonical order from the
-unchanged original rows and the new source's own audit, omitting removed and
-replaced rows.
+Source corrections specify the exact raw old sourceReference and complete
+ordered old structured sources list from the packet, and the complete desired
+new sourceReference and structured sources list. Use null for an absent
+sourceReference and [] for no structured sources. Do not omit unchanged entries.
+Any number of additions, replacements, removals and reorderings may be expressed
+together. A changed non-null sourceReference must be an actual cited reference,
+not a placeholder. Each added or changed cited entry needs its own audit row
+with kind (`sourceReference` or `structured`), exact reference, status, depth
+and finding. Exact unchanged occurrences retain the corresponding original
+audit in findings.sources, even if reordered; duplicate occurrences are matched
+one-to-one. Do not add a new audit for an unchanged occurrence. Missing audit
+results report waiting; extraneous or mismatched audit rows are rejected.
+Original audit rows remain in findings in packet order, including any removed
+or replaced source. Close writes final receipt source rows in canonical order,
+using the retained original results and new audits. Both old values must match
+the packet and record exactly. New structured entries and the resulting record
+must pass the existing provenance validator. An empty final structured list
+removes the array property; no remaining cited sources means a gap, subject
+to the existing provenance requirements. The PR description shows the complete
+before/after values and each source added and removed.
 
 Every accepted correction obtains a separate mutation naming the evidence ID
 and exact before/after values, using the existing classified mutation types description_corrected, evidence_correction and provenance_correction respectively. The R1 receipt schema is unchanged: the
@@ -146,7 +153,9 @@ wording. It writes root `review.json`:
 
 Decision is exactly `ACCEPT` or `CHANGES REQUIRED`; named auditor and
 reviewer must differ. Hash the raw file bytes, not a parsed or reserialized
-object. A changed byte invalidates acceptance.
+object. A changed byte invalidates acceptance. A current-hash CHANGES REQUIRED
+reports waiting; a current-hash ACCEPT permits closure even after a previous
+rejection, including when the reviewer withdraws an objection without edits.
 
 ## Close and PR
 
@@ -155,7 +164,7 @@ signal. The default-branch `workflow_run` Close workflow checks out **main**,
 never the LPR branch. It reads branch blobs as data and examines every commit
 from Prepare. Only findings and review may change after the packet; packet
 contents are reconstructed from canonical main. The exact record blob must
-be unchanged since Prepare. A missing/partial finding or missing/stale review reports what is outstanding; nothing is written. A hash-bound CHANGES REQUIRED is a terminal stop. Invalid
+be unchanged since Prepare. A missing/partial finding or missing/stale review reports what is outstanding; nothing is written. A hash-bound CHANGES REQUIRED reports waiting and makes no changes. The auditor can revise findings and obtain a fresh review on the same branch. Invalid
 data, unexpected files, changed record or sequence, same actors and wrong old
 text fail closed. Concurrent workflow writes are serialized; a remote-head
 lease refuses a stale branch write. Close creates a single commit based on
@@ -163,7 +172,7 @@ current main with the data branch as a parent (and current main as second
 parent if it advanced). The packet/findings/review files are absent from the
 final tree. No branch code is executed.
 
-The script sets the UTC date, applies only the exact accepted description, title and single-source corrections,
+The script sets the UTC date, applies only the exact accepted description, title and complete source-list corrections,
 prepends mutation entries, sets markers, generates a canonical LPR-FINAL-1
 receipt, refreshes the queue manifest and open-source-gap list, and validates
 R1 and the existing provenance validator before making the commit. It never writes lineage, assessments, Pressure State, Verification Stage, vectors or deferrals. Outcomes: verified/not_required;
@@ -176,16 +185,19 @@ and each gap. **An AI**, not the workflow, opens the PR against main with this
 description. CI must pass on the PR head, then independent review/operator merge
 applies. Do not bypass CI or run a real review until operator approval.
 
-## Recovery after a rejection or changed record
+## Review revisions and recovery
 
-A hash-bound `CHANGES REQUIRED` ends the prepared branch; Close refuses even a
-later ACCEPT on that branch. If the record blob changes on main after Prepare,
-Close also stops. Neither script makes a recovery commit or deletes a branch.
-The stopped message instructs the operator to delete the affected **lpr/** branch
-(not main or an unrelated branch), after preserving any findings needed for the
-next audit, and run manual Prepare again from current main. The new packet must
-be audited and independently reviewed against its fresh hash. Do not retarget
-or reuse the rejected packet or approval.
+CHANGES REQUIRED is not final. Keep the same prepared branch, revise findings
+as needed, and submit a new review of the current findings SHA-256. A reviewer
+may also withdraw an objection and ACCEPT the same findings hash. An ACCEPT
+for an older version does not count: Close waits for a current review.
+
+Only if the operator abandons the review, or the record blob changes on main
+after Prepare, should the operator delete the affected **lpr/** branch (not
+main or an unrelated branch) and run manual Prepare again from current main.
+Preserve any findings needed for the next audit first. Neither script deletes
+branches. For a changed record, Close reports this recovery path; the new
+packet must be audited and independently reviewed against its fresh hash.
 
 ## Laptop follow-up
 
@@ -197,7 +209,7 @@ Waiting sources are not failed attempts and do not trigger deferral.
 ## Tests
 
 `npm test` includes R3 unit and isolated local-Git tests. The R3 acceptance
-workflow runs thirteen synthetic closures in separate disposable local remotes (including title, structured and legacy source add/replace/remove, last-source removal and mixed corrections) and runs the full CI sequence before/after build on each resulting checkout. All 32 frozen source layouts are exercised by the correction rendering test. It
+workflow runs eighteen synthetic closures in separate disposable local remotes (including title, structured and legacy source add/replace/remove, last-source removal, mixed corrections, combined source-list edits, legacy-to-structured migration and same-branch review revision/withdrawal) and runs the full CI sequence before/after build on each resulting checkout. All 32 frozen source layouts are exercised by the correction rendering test. It
 does not contact the real repository for review writes. Historical explainer
 assertions use a test-only R2 explainer snapshot; general live tests read
 the actual explainer data and assert that superseded explainers are hidden.

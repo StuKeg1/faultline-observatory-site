@@ -7,7 +7,7 @@ import { isDeepStrictEqual as equal } from "node:util";
 import { ALL_RECORDS } from "../src/data/corpus.js";
 import { buildLprQueueManifest, getNextProvenanceReviewRecord } from "../src/data/provenanceReviewQueue.js";
 import { readLprDeferrals } from "./lpr-deferrals.js";
-import { json, nextReviewNumber, makePacket, planClose, finalPath, renderGaps, describeClose, resumeFindings, sha256, RESTART } from "./lpr-r3-core.js";
+import { json, nextReviewNumber, makePacket, planClose, finalPath, renderGaps, describeClose, resumeFindings, RESTART } from "./lpr-r3-core.js";
 
 import { editEvidence } from "./lpr-r3-render.js";
 
@@ -160,19 +160,6 @@ export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = re
     require(repo.git(["show", "-s", "--format=%P", commit]).trim() === previous, "Unexpected branch history or merge");
     const names = repo.names(previous, commit);
     require(i === 0 ? equal(names, ["packet.json"]) : names.every(p => ["findings.json", "review.json"].includes(p)), "Unexpected branch change; only findings.json and review.json may change after Prepare");
-    // A hash-bound rejection is terminal for this prepared branch, even if a
-    // later push attempts to replace it with an ACCEPT. Only the operator can
-    // delete the branch and start a fresh review from main.
-    if (i > 0) {
-      const reviewBytes = repo.read(commit, "review.json");
-      const findingsBytes = repo.read(commit, "findings.json");
-      if (reviewBytes && findingsBytes) {
-        let review;
-        try { review = JSON.parse(reviewBytes); } catch { /* An incomplete historical review is not a rejection. */ }
-        require(!(review?.decision === "CHANGES REQUIRED" && review.findingsSha256 === sha256(findingsBytes)),
-          "Review rejected (CHANGES REQUIRED). " + RESTART);
-      }
-    }
     previous = commit;
   }
   require(packetBytes.equals(repo.read(chain[0], "packet.json")), "Packet changed after Prepare");
@@ -183,7 +170,7 @@ export async function close({ root = ROOT, records = ALL_RECORDS, deferrals = re
   require(mainSource && mainSource.equals(repo.read(base, path)), "Record changed on main since packet. " + RESTART);
   const receipts = readReceipts(root);
   // A prior receipt for this record cannot change while the record is unchanged.
-  require(equal(packet, makePacket(record, packet.reviewId, base, receipts)), "Packet does not match canonical evidence and retained receipt data. " + RESTART);
+  require(equal(packet, makePacket(record, packet.reviewId, base, receipts)), "Packet does not match canonical evidence and retained receipt data; operator inspection required");
   const result = planClose({ packet, record, records, receipts, findingsBytes: repo.read(head, "findings.json"), reviewBytes: repo.read(head, "review.json"), date });
   if (result.waiting) return { waiting: result.waiting, head };
   const description = describeClose(result);

@@ -1,3 +1,5 @@
+import { isDeepStrictEqual as equal } from "node:util";
+
 // Source edits are confined to the trusted main module's literal record object.
 // This small locator handles the corpus's quoted/unquoted keys, comments,
 // compact layouts and nested arrays/objects; unfamiliar syntax stops safely.
@@ -138,15 +140,11 @@ function removeEntry(source, tokens, container, index) {
   return splice(source, tokens[e.begin].start, tokens[e.valueLast].end, "");
 }
 
-export function editEvidence(source, recordId, correction) {
-  const { tokens, obj } = locate(source, recordId, correction.instanceId);
-  const c = correction;
-  if (c.kind !== "source") {
-    const field = c.kind === "description" ? "description" : "qualifiedEvent";
-    const e = property(obj, field);
-    require(e, "Missing " + field);
-    return replaceValue(source, tokens, e, c.newValue);
-  }
+// Internal literal edits are derived from the accepted complete source lists;
+// they are not proposals or audit identities. Unchanged neighbouring entries
+// keep their original syntax whenever their relative order permits.
+function editSourceEntry(source, recordId, c) {
+  const { tokens, obj } = locate(source, recordId, c.instanceId);
   const field = c.sourceKind === "structured" ? "sources" : "sourceReference";
   const e = property(obj, field);
   if (!e) {
@@ -164,4 +162,43 @@ export function editEvidence(source, recordId, correction) {
   if (c.operation === "replace") return replaceValue(source, tokens, array.entries[c.index], c.newValue);
   if (array.entries.length === 1) return removeEntry(source, tokens, obj, obj.entries.indexOf(e));
   return removeEntry(source, tokens, array, c.index);
+}
+
+
+export function editEvidence(source, recordId, c) {
+  if (c.kind !== "source") {
+    const { tokens, obj } = locate(source, recordId, c.instanceId);
+    const field = c.kind === "description" ? "description" : "qualifiedEvent";
+    const e = property(obj, field);
+    require(e, "Missing " + field);
+    return replaceValue(source, tokens, e, c.newValue);
+  }
+  let output = source;
+  const before = c.oldValue;
+  const after = c.newValue;
+  const edit = (operation, sourceKind, index, newValue) => {
+    output = editSourceEntry(output, recordId, { instanceId: c.instanceId, operation, sourceKind, index, newValue });
+  };
+  if (before.sourceReference !== after.sourceReference) {
+    edit(before.sourceReference === null ? "add" : after.sourceReference === null ? "remove" : "replace",
+      "sourceReference", null, after.sourceReference);
+  }
+  const work = [...before.sources];
+  for (const [index, desired] of after.sources.entries()) {
+    if (equal(work[index], desired)) continue;
+    // Replace a current entry only if no remaining target needs it.
+    if (index < work.length && !after.sources.slice(index).some(v => equal(v, work[index]))) {
+      edit("replace", "structured", index, desired);
+      work[index] = desired;
+    } else {
+      edit("add", "structured", index, desired);
+      work.splice(index, 0, desired);
+    }
+  }
+  while (work.length > after.sources.length) {
+    edit("remove", "structured", work.length - 1, null);
+    work.pop();
+  }
+  require(equal(work, after.sources), "Complete source list rendering mismatch");
+  return output;
 }

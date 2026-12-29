@@ -1,10 +1,25 @@
 // Synthetic acceptance data only. No scientific verification is represented.
+import { isDeepStrictEqual as equal } from "node:util";
+import { citedSources } from "./validate-r1-integrity.js";
 import { json, resumeFindings, sha256 } from "./lpr-r3-core.js";
 
 export const syntheticSource = { citation: "Synthetic R3 acceptance source", url: "https://example.invalid/r3" };
 export const syntheticAudit = { status: "verified", depth: "synthetic fixture", finding: "Synthetic source finding." };
-export function sourceEdit(operation, kind, index, oldValue, newValue) {
-  return { operation, kind, index, oldValue, newValue, audit: operation === "remove" ? null : { ...syntheticAudit } };
+export const syntheticSources = [syntheticSource,
+  { citation: "Synthetic R3 second source", url: "https://example.invalid/r3-2" },
+  { citation: "Synthetic R3 third source", url: "https://example.invalid/r3-3" }];
+
+export function sourceLists(row, newSourceReference, newSources) {
+  const prior = row.sources.map(({ kind, reference }) => ({ kind, reference }));
+  const used = new Set();
+  const audits = [];
+  for (const source of citedSources({ sourceReference: newSourceReference, sources: newSources })) {
+    const index = prior.findIndex((s, i) => !used.has(i) && equal(s, source));
+    if (index >= 0) used.add(index);
+    else audits.push({ ...source, ...syntheticAudit });
+  }
+  return { oldSourceReference: row.sourceReference, oldSources: structuredClone(row.structuredSources),
+    newSourceReference, newSources: structuredClone(newSources), audits };
 }
 export const scenarios = {
   clean: { recordId: "FR-AM-0007", outcome: "verified" },
@@ -19,6 +34,11 @@ export const scenarios = {
   "legacy-add": { recordId: "FR-AI-0001", outcome: "pass_after_correction" },
   "legacy-remove": { recordId: "FR-AM-0007", outcome: "pass_after_correction" },
   "legacy-replace": { recordId: "FR-AM-0007", outcome: "pass_after_correction" },
+  "three-source-add": { recordId: "FR-AI-0001", outcome: "pass_after_correction" },
+  "multi-replace-remove": { recordId: "FR-AM-0006", outcome: "pass_after_correction" },
+  "legacy-to-structured": { recordId: "FR-AM-0007", outcome: "pass_after_correction" },
+  "review-revise": { recordId: "FR-AM-0007", outcome: "verified" },
+  "review-withdraw": { recordId: "FR-AM-0007", outcome: "verified" },
   mixed: { recordId: "FR-AM-0007", outcome: "pass_after_correction" },
 };
 
@@ -53,30 +73,46 @@ export function syntheticFindings(packet, scenario = "clean") {
     item.disposition = "corrected";
     if (scenario === "mixed") {
       item.corrections.description = { oldValue: row.description, newValue: row.description + " Synthetic correction." };
-      item.corrections.source = sourceEdit("replace", "structured", 0, row.structuredSources[0], syntheticSource);
+      item.corrections.source = sourceLists(row, row.sourceReference, [syntheticSource, ...row.structuredSources.slice(1)]);
     }
   }
   if (scenario === "source-add") {
-    const [, item] = pick(i => i.sources.length === 0);
-    item.corrections.source = sourceEdit("add", "structured", 0, null, syntheticSource);
+    const [row, item] = pick(i => i.sources.length === 0);
+    item.corrections.source = sourceLists(row, row.sourceReference, [syntheticSource]);
     item.disposition = "corrected";
   }
   if (scenario === "source-replace") {
     const [row, item] = pick(i => i.structuredSources.length > 0);
-    item.corrections.source = sourceEdit("replace", "structured", 0, row.structuredSources[0], syntheticSource);
+    item.corrections.source = sourceLists(row, row.sourceReference, [syntheticSource, ...row.structuredSources.slice(1)]);
     item.disposition = "corrected";
   }
   if (scenario === "source-remove" || scenario === "last-source-remove") {
     const [row, item] = pick(i => i.structuredSources.length > 0 && (scenario === "source-remove" ? i.sources.length > 1 : i.sources.length === 1));
-    item.corrections.source = sourceEdit("remove", "structured", 0, row.structuredSources[0], null);
+    item.corrections.source = sourceLists(row, row.sourceReference, row.structuredSources.slice(1));
     item.disposition = scenario === "last-source-remove" ? "unresolved" : "corrected";
   }
-  if (scenario.startsWith("legacy-")) {
+  if (["legacy-add", "legacy-replace", "legacy-remove"].includes(scenario)) {
     const operation = scenario.slice("legacy-".length);
     const [row, item] = pick(i => operation === "add" ? i.sources.length === 0 && i.sourceReference === null :
       i.sources.some(s => s.kind === "sourceReference") && (operation !== "remove" || i.sources.length > 1));
-    item.corrections.source = sourceEdit(operation, "sourceReference", null, row.sourceReference,
-      operation === "remove" ? null : "Synthetic R3 legacy citation");
+    item.corrections.source = sourceLists(row, operation === "remove" ? null : "Synthetic R3 legacy citation", row.structuredSources);
+    item.disposition = "corrected";
+  }
+  if (scenario === "three-source-add") {
+    const [row, item] = pick(i => i.sources.length === 0);
+    item.corrections.source = sourceLists(row, row.sourceReference, syntheticSources);
+    item.disposition = "corrected";
+  }
+  if (scenario === "multi-replace-remove") {
+    const [row, item] = pick(i => i.structuredSources.length >= 4);
+    item.corrections.source = sourceLists(row, row.sourceReference, [...syntheticSources.slice(0, 2), ...row.structuredSources.slice(3)]);
+    // Prove the final receipt reuses the unchanged fourth source audit.
+    item.sources.find(s => equal(s.reference, row.structuredSources[3])).finding = "Retained fourth original source audit.";
+    item.disposition = "corrected";
+  }
+  if (scenario === "legacy-to-structured") {
+    const [row, item] = pick(i => i.sources.some(s => s.kind === "sourceReference"));
+    item.corrections.source = sourceLists(row, null, [...row.structuredSources, ...syntheticSources]);
     item.disposition = "corrected";
   }
   return draft;

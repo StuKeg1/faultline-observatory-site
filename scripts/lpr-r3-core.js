@@ -101,45 +101,78 @@ function checkAudit(source, label, waiting) {
   }
 }
 
-// Map an exact, indexed source edit to the corresponding final receipt row.
-// The original source audit rows remain in findings.json for reviewer inspection;
-// removed/replaced rows do not survive into the final receipt.
-function applySourceCorrection(actual, audited, c) {
-  const id = actual.id;
-  const finalAudit = [...audited];
-  const inserted = c.audit === null ? null : { kind: c.kind, reference: c.newValue, ...c.audit };
-  if (c.kind === "sourceReference") {
-    const present = Object.hasOwn(actual, "sourceReference");
-    require(c.operation === "add" ? !present : present && equal(actual.sourceReference, c.oldValue),
-      `${id}: old sourceReference mismatch or add target already exists`);
-    require(c.operation !== "replace" || !equal(c.oldValue, c.newValue), `${id}: source replacement has no change`);
-    const oldIndex = finalAudit.findIndex(s => s.kind === "sourceReference");
-    if (oldIndex >= 0) finalAudit.splice(oldIndex, 1);
-    if (c.operation === "remove") delete actual.sourceReference;
-    else {
-      actual.sourceReference = c.newValue;
-      finalAudit.unshift(inserted);
-    }
-  } else {
-    const entries = actual.sources ?? [];
-    const index = c.index;
-    require(c.operation === "add" ? index <= entries.length : index < entries.length && equal(entries[index], c.oldValue),
-      `${id}: old source mismatch or add index out of bounds`);
-    require(c.operation !== "replace" || !equal(c.oldValue, c.newValue), `${id}: source replacement has no change`);
-    const offset = finalAudit[0]?.kind === "sourceReference" ? 1 : 0;
-    if (c.operation === "add") {
-      entries.splice(index, 0, c.newValue);
-      finalAudit.splice(offset + index, 0, inserted);
-    } else if (c.operation === "replace") {
-      entries.splice(index, 1, c.newValue);
-      finalAudit.splice(offset + index, 1, inserted);
-    } else {
-      entries.splice(index, 1);
-      finalAudit.splice(offset + index, 1);
-    }
-    if (entries.length) actual.sources = entries;
-    else delete actual.sources;
+// Match exact source identities occurrence-by-occurrence, regardless of order.
+// Duplicate citations are separate occurrences: one original audit can only
+// support one unchanged final occurrence.
+function matchOccurrences(before, after) {
+  const used = new Set();
+  const matches = after.map(source => {
+    const index = before.findIndex((old, i) => !used.has(i) && equal(sourceIdentity(old), sourceIdentity(source)));
+    if (index >= 0) used.add(index);
+    return index;
+  });
+  return { matches, removed: before.filter((_, i) => !used.has(i)), added: after.filter((_, i) => matches[i] < 0) };
+}
+
+const sourceValues = (reference, sources) => ({ sourceReference: reference, sources });
+const sourceRecord = (reference, sources) => ({ ...(reference === null ? {} : { sourceReference: reference }), sources });
+const actualSourceValues = item => sourceValues(item.sourceReference ?? null, item.sources ?? []);
+const oldSourceValues = c => sourceValues(c.oldSourceReference, c.oldSources);
+const newSourceValues = c => sourceValues(c.newSourceReference, c.newSources);
+const rawSourceRows = value => [
+  ...(value.sourceReference === null ? [] : [{ kind: "sourceReference", reference: value.sourceReference }]),
+  ...value.sources.map(reference => ({ kind: "structured", reference })),
+];
+
+function inspectSourceCorrection(packetItem, audited, c, id, waiting) {
+  require(keys(c, "oldSourceReference oldSources newSourceReference newSources audits"), `${id}: invalid complete source correction`);
+  require(c.oldSourceReference === null || typeof c.oldSourceReference === "string", `${id}: invalid old sourceReference`);
+  require(c.newSourceReference === null || typeof c.newSourceReference === "string", `${id}: invalid new sourceReference`);
+  // The old list must reproduce the packet exactly, including order, duplicates,
+  // and a raw legacy placeholder which may not itself be a cited source.
+  require(equal(oldSourceValues(c), sourceValues(packetItem.sourceReference, packetItem.structuredSources)), `${id}: old source list mismatch`);
+  require(Array.isArray(c.newSources) && Array.isArray(c.audits), `${id}: new sources and audits must be arrays`);
+  require(!equal(oldSourceValues(c), newSourceValues(c)), `${id}: source correction has no change`);
+  if (c.newSourceReference !== null && c.newSourceReference !== c.oldSourceReference) {
+    require(citedSources({ sourceReference: c.newSourceReference }).length === 1, `${id}: invalid new sourceReference`);
   }
+  for (const [j, source] of c.newSources.entries()) {
+    const errors = validateSourceObject(source, `${id}: new source ${j + 1}`);
+    require(!errors.length, errors.join("\n"));
+  }
+  const finalIdentities = citedSources(sourceRecord(c.newSourceReference, c.newSources));
+  const { matches, added } = matchOccurrences(audited, finalIdentities);
+  for (const row of c.audits) {
+    require(keys(row, "kind reference status depth finding"), `${id}: invalid new source audit`);
+    checkAudit(row, `${id} new source audit`, waiting);
+  }
+  // Audits apply ONLY to additions/changes, not unchanged occurrences. Match
+  // identities explicitly so a missing middle row cannot shift the next audit.
+  const auditMatch = matchOccurrences(c.audits, added);
+  require(auditMatch.removed.length === 0, `${id}: audit does not match a new or changed source occurrence`);
+  for (const [index, source] of added.entries()) {
+    if (auditMatch.matches[index] < 0) waiting.push(`${id} new source audit: ${JSON.stringify(source)}`);
+  }
+  let nextNew = 0;
+  return finalIdentities.map((source, i) => {
+    if (matches[i] >= 0) return audited[matches[i]];
+    const index = auditMatch.matches[nextNew++];
+    return index < 0 ? null : c.audits[index];
+  });
+}
+
+function applySourceCorrection(actual, audited, c, packetItem) {
+  const id = actual.id;
+  require(equal(actualSourceValues(actual), oldSourceValues(c)), `${id}: old source list mismatch`);
+  const waiting = [];
+  const finalAudit = inspectSourceCorrection(packetItem, audited, c, id, waiting);
+  require(waiting.length === 0, `${id}: missing new source audit`);
+  if (c.newSourceReference !== c.oldSourceReference) {
+    if (c.newSourceReference === null) delete actual.sourceReference;
+    else actual.sourceReference = c.newSourceReference;
+  }
+  if (c.newSources.length === 0) delete actual.sources;
+  else actual.sources = structuredClone(c.newSources);
   require(equal(finalAudit.map(sourceIdentity), citedSources(actual)), `${id}: final source coverage mismatch`);
   return finalAudit;
 }
@@ -161,7 +194,7 @@ export function findingsState(packet, draft) {
     require(blank(item.disposition) || ["verified", "corrected", "unresolved", "material_discrepancy", "unsupported_claim"].includes(item.disposition), `${id}: invalid disposition`);
     require(blank(item.finding) || text(item.finding), `${id}: invalid finding`);
     for (const k of ["disposition", "finding"]) if (!text(item[k])) waiting.push(`${id} ${k}`);
-    require(keys(item.corrections, "description title source"), `${id}: only description, title or one source correction permitted; operator decision required for other changes`);
+    require(keys(item.corrections, "description title source"), `${id}: only description, title or complete source-list correction permitted; operator decision required for other changes`);
     for (const field of ["description", "title"]) {
       const c = item.corrections[field];
       if (c === null) continue;
@@ -172,48 +205,34 @@ export function findingsState(packet, draft) {
       }
     }
     const sourceChange = item.corrections.source;
-    if (sourceChange !== null) {
-      require(keys(sourceChange, "operation kind index oldValue newValue audit"), `${id}: invalid source correction`);
-      const c = sourceChange;
-      require(["add", "replace", "remove"].includes(c.operation) &&
-        ["structured", "sourceReference"].includes(c.kind), `${id}: invalid source operation or kind`);
-      require(c.kind === "structured" ? Number.isInteger(c.index) && c.index >= 0 : c.index === null, `${id}: invalid source index`);
-      if (c.operation === "add") require(c.oldValue === null, `${id}: add oldValue must be null`);
-      else if (c.oldValue === null) waiting.push(`${id} source correction oldValue`);
-      if (c.operation === "remove") require(c.newValue === null && c.audit === null, `${id}: remove newValue and audit must be null`);
-      else {
-        if (c.newValue === null) waiting.push(`${id} source correction newValue`);
-        else {
-          const errors = c.kind === "structured" ? validateSourceObject(c.newValue, `${id}: new source`) :
-            citedSources({ sourceReference: c.newValue }).length === 1 ? [] : [`${id}: invalid new sourceReference`];
-          require(!errors.length, errors.join("\n"));
-        }
-        require(c.audit === null || keys(c.audit, "status depth finding"), `${id}: invalid new source audit`);
-        if (c.audit === null) waiting.push(`${id} new source audit`);
-        else checkAudit(c.audit, `${id} new source`, waiting);
-      }
-    }
     if (item.disposition === "corrected" && !hasCorrections(item)) waiting.push(`${id} proposed correction`);
     for (const [j, source] of item.sources.entries()) {
       require(keys(source, "kind reference status depth finding") && equal(sourceIdentity(source), sourceIdentity(expected.sources[j])), `${id}: source order or identity differs`);
       checkAudit(source, `${id} source ${j + 1}`, waiting);
     }
+    if (sourceChange !== null) inspectSourceCorrection(expected, item.sources, sourceChange, id, waiting);
   }
   return waiting;
 }
 
 export function planClose({ packet, record, records, receipts, findingsBytes, reviewBytes, date }) {
   if (!findingsBytes) return { waiting: ["findings.json"] };
+  let review;
+  if (reviewBytes) {
+    review = JSON.parse(reviewBytes);
+    require(keys(review, "schemaVersion reviewer decision notes findingsSha256") && review.schemaVersion === "LPR-REVIEW-1" &&
+      text(review.reviewer) && text(review.notes) && ["ACCEPT", "CHANGES REQUIRED"].includes(review.decision) &&
+      /^[a-f0-9]{64}$/.test(review.findingsSha256), "Invalid review schema");
+    if (review.findingsSha256 !== sha256(findingsBytes)) return { waiting: ["review of current findings SHA-256"] };
+    // A reviewer can reject a draft precisely because it is invalid. The
+    // rejection is a waiting state; only ACCEPT authorizes validating/applying
+    // the proposal. A later current-hash ACCEPT may withdraw the objection.
+    if (review.decision === "CHANGES REQUIRED") return { waiting: ["CHANGES REQUIRED: waiting for revised findings and/or reviewer ACCEPT on this same branch"] };
+  }
   const draft = JSON.parse(findingsBytes);
   const waiting = findingsState(packet, draft);
-  if (!reviewBytes) waiting.push("review.json");
+  if (!review) waiting.push("review.json");
   if (waiting.length) return { waiting };
-  const review = JSON.parse(reviewBytes);
-  require(keys(review, "schemaVersion reviewer decision notes findingsSha256") && review.schemaVersion === "LPR-REVIEW-1" &&
-    text(review.reviewer) && text(review.notes) && ["ACCEPT", "CHANGES REQUIRED"].includes(review.decision) &&
-    /^[a-f0-9]{64}$/.test(review.findingsSha256), "Invalid review schema");
-  if (review.findingsSha256 !== sha256(findingsBytes)) return { waiting: ["review of current findings SHA-256"] };
-  require(review.decision === "ACCEPT", "Review rejected (CHANGES REQUIRED). " + RESTART);
   require(draft.auditor.trim().toLowerCase() !== review.reviewer.trim().toLowerCase(), "Auditor and reviewer must be distinct");
   require(record.id === packet.recordId, "Packet record mismatch");
   require(equal(packet.instances, makePacket(record, packet.reviewId, packet.baseCommit, receipts).instances), "Record or retained evidence changed since packet");
@@ -234,8 +253,13 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
       corrections.push({ instanceId: i.instanceId, kind, ...c, finding: i.finding });
     }
     const c = i.corrections.source;
-    const finalSources = c === null ? i.sources : applySourceCorrection(actual, i.sources, c);
-    if (c !== null) corrections.push({ instanceId: i.instanceId, ...c, sourceKind: c.kind, kind: "source", finding: i.finding });
+    const finalSources = c === null ? i.sources : applySourceCorrection(actual, i.sources, c, packet.instances[index]);
+    if (c !== null) {
+      const oldValue = oldSourceValues(c);
+      const newValue = newSourceValues(c);
+      const { added, removed } = matchOccurrences(rawSourceRows(oldValue), rawSourceRows(newValue));
+      corrections.push({ instanceId: i.instanceId, kind: "source", oldValue, newValue, added, removed, finding: i.finding });
+    }
     const gap = finalSources.length === 0 || finalSources.some(s => s.status === "unresolved");
     require(gap ? i.disposition === "unresolved" || i.disposition === "corrected" : i.disposition !== "unresolved", `${i.instanceId}: disposition and final source gaps disagree`);
     return {
@@ -255,7 +279,7 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
   };
   for (const c of corrections) {
     const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "evidence_correction" : "provenance_correction";
-    const detail = c.kind === "source" ? ` (${c.operation} ${c.sourceKind}${c.index === null ? "" : " index " + c.index})` : c.kind === "title" ? " (title / qualifiedEvent)" : " (description)";
+    const detail = c.kind === "source" ? " (complete source list)" : c.kind === "title" ? " (title / qualifiedEvent)" : " (description)";
     const value = v => c.kind === "source" || typeof v !== "string" ? JSON.stringify(v) : v;
     mutation(field, value(c.oldValue), value(c.newValue), `${packet.reviewId} ${c.instanceId}${detail}: ${c.finding}`);
   }
@@ -326,9 +350,14 @@ export function describeClose({ receipt, corrections }) {
   const lines = [`${receipt.recordId} — ${receipt.reviewId}: ${receipt.provenanceOutcome} / ${receipt.provenanceRepairStatus}`, "", "Corrections:"];
   if (!corrections.length) lines.push("- None");
   for (const c of corrections) {
-    const detail = c.kind === "source" ? `source ${c.operation} (${c.sourceKind}${c.index === null ? "" : ", index " + c.index})` : c.kind;
+    const detail = c.kind === "source" ? "complete source list" : c.kind;
     const value = v => c.kind === "source" || typeof v !== "string" ? JSON.stringify(v) : v;
     lines.push(`- ${c.instanceId} — ${detail}\n  Before: ${value(c.oldValue)}\n  After: ${value(c.newValue)}`);
+    if (c.kind === "source") {
+      for (const s of c.removed) lines.push("  Removed: " + JSON.stringify(s));
+      for (const s of c.added) lines.push("  Added: " + JSON.stringify(s));
+      if (!c.removed.length && !c.added.length) lines.push("  Sources reordered only.");
+    }
   }
   lines.push("", "Open gaps:");
   const gaps = gapRows(receipt);
