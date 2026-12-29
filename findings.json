@@ -329,8 +329,8 @@
     },
     {
       "instanceId": "IN-010",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "The author abstract confirms the 20% code rate and largest code parameters, the simulated threshold and timing, and the 10⁻¹⁴ extrapolation with its stated fidelity assumptions. After trying arXiv v1 abstract/HTML/PDF and mirrors, Sections III–VI and the author affiliation were unavailable for inspection. Do the methods support the exact linkage of the sub-50 μs cycle time to the stated circuit-level noise model, and does v1 list Quantum Motion?",
       "corrections": {
         "description": null,
         "title": null,
@@ -345,16 +345,16 @@
             "doi": "10.48550/arXiv.2610.28538",
             "locator": "Sections III–VI; circuit-level noise simulations and extrapolation assumptions; submitted 20 October 2026. Primary preprint by architecture proposer, Quantum Motion."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "abstract",
+          "finding": "The author abstract confirms the 20% code rate and largest code parameters, the simulated threshold and timing, and the 10⁻¹⁴ extrapolation with its stated fidelity assumptions. After trying arXiv v1 abstract/HTML/PDF and mirrors, Sections III–VI and the author affiliation were unavailable for inspection. Do the methods support the exact linkage of the sub-50 μs cycle time to the stated circuit-level noise model, and does v1 list Quantum Motion?"
         }
       ]
     },
     {
       "instanceId": "IN-011",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "The author abstract reproduced by the arXiv index and SciRate confirms opposite gains with identical one- and two-qubit reduced states, the role of separation and addressed phases, and the retained-output threshold. The v1 text remained unavailable via HTML/PDF and mirrors. Where do Sections II–VI quantify the delivered-rate dependence on extraction, storage and readout, and the comparable-quality condition under which direct preparation uses fewer atoms? Can the author affiliation be confirmed in v1?",
       "corrections": {
         "description": null,
         "title": null,
@@ -368,16 +368,16 @@
             "url": "https://arxiv.org/abs/2610.36963v1",
             "locator": "Sections II–VI; higher-moment map, fixed-local-state comparison, source/readout/storage models and domain of application; submitted 27 October 2026."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "abstract",
+          "finding": "The author abstract reproduced by the arXiv index and SciRate confirms opposite gains with identical one- and two-qubit reduced states, the role of separation and addressed phases, and the retained-output threshold. The v1 text remained unavailable via HTML/PDF and mirrors. Where do Sections II–VI quantify the delivered-rate dependence on extraction, storage and readout, and the comparable-quality condition under which direct preparation uses fewer atoms? Can the author affiliation be confirmed in v1?"
         }
       ]
     },
     {
       "instanceId": "IN-012",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The author abstract reproduced by the arXiv index and papers.cool confirms matching lower bounds and explicit logical faults, distance 16 versus assumed 18 for the standard IBM schedule, distance 18 at one noisy cycle for redesigns with one extra timestep, and 10 of 26 papers with a maximum discrepancy of at least eight. The v1 HTML/PDF and mirrors did not provide the body. The record's interpretation is appropriately bounded to circuit-distance modelling.",
       "corrections": {
         "description": null,
         "title": null,
@@ -392,16 +392,16 @@
             "doi": "10.48550/arXiv.2611.08247",
             "locator": "Sections 7 and 9.1–9.8; audited bounds, circuit noise and timing assumptions, certified distances, redesigned schedules and scope. Submitted 5 November, publicly listed 6 November 2026. Primary preprint by method developers affiliated with NUS and SUTD."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "The author abstract reproduced by the arXiv index and papers.cool confirms matching lower bounds and explicit logical faults, distance 16 versus assumed 18 for the standard IBM schedule, distance 18 at one noisy cycle for redesigns with one extra timestep, and 10 of 26 papers with a maximum discrepancy of at least eight. The v1 HTML/PDF and mirrors did not provide the body. The record's interpretation is appropriately bounded to circuit-distance modelling."
         }
       ]
     },
     {
       "instanceId": "IN-013",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "The author abstract at alphaXiv confirms the 105-qubit device, patch sweep, suppression factor, 60-cycle bound, leakage mechanism, radiation floor and offline stopping. The adjacent secondary summary gives the subsample count and short-cycle comparison, but arXiv v1 HTML/PDF and accessible mirrors did not yield the source body. Can the paper's results directly confirm the roughly tenfold ten-cycle penalty and the one failure in 3.2×10⁸ nonoverlapping subsamples underlying the stated upper bound?",
       "corrections": {
         "description": null,
         "title": null,
@@ -416,16 +416,16 @@
             "doi": "10.48550/arXiv.2611.21578",
             "locator": "Stability patch sweep, walking circuit, 60-cycle likelihood bound, radiation-limited floor and offline adaptive stopping."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "abstract",
+          "finding": "The author abstract at alphaXiv confirms the 105-qubit device, patch sweep, suppression factor, 60-cycle bound, leakage mechanism, radiation floor and offline stopping. The adjacent secondary summary gives the subsample count and short-cycle comparison, but arXiv v1 HTML/PDF and accessible mirrors did not yield the source body. Can the paper's results directly confirm the roughly tenfold ten-cycle penalty and the one failure in 3.2×10⁸ nonoverlapping subsamples underlying the stated upper bound?"
         }
       ]
     },
     {
       "instanceId": "IN-014",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The arXiv v1 HTML confirms the d=19 single-FPGA place-and-route result, over one million rounds/s and 20.36 μs decision latency. Figure 1 and the results text confirm the SI1000 comparisons at p=0.15%, suppression factors and model-derived 62% qubit saving. The stored abstract URL did not open, but the v1 HTML did.",
       "corrections": {
         "description": null,
         "title": null,
@@ -440,16 +440,16 @@
             "doi": "10.48550/arXiv.2611.26447",
             "locator": "Surface-code simulations, hardware place-and-route results, decision latency and projected qubit savings."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text",
+          "finding": "The arXiv v1 HTML confirms the d=19 single-FPGA place-and-route result, over one million rounds/s and 20.36 μs decision latency. Figure 1 and the results text confirm the SI1000 comparisons at p=0.15%, suppression factors and model-derived 62% qubit saving. The stored abstract URL did not open, but the v1 HTML did."
         }
       ]
     },
     {
       "instanceId": "IN-015",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "The author abstract reproduced at papers.cool confirms 41 physical qubits, two distance-three logical qubits, repeated stabilizer measurements after merging and improvement with optimization. The v1 HTML/PDF and other mirrors did not yield the body. Do Figures 3–4 and Appendices C/E give the exact Z/X probability pairs 0.57/0.65 and 0.65/0.73 under leakage rejection and post-processed matching/Pauli-frame updates?",
       "corrections": {
         "description": null,
         "title": null,
@@ -464,18 +464,21 @@
             "doi": "10.48550/arXiv.2611.23165",
             "locator": "Sections III–VI, Figs. 3–4, Appendices C and E; leakage rejection, post-processing and protocol fault tolerance."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "abstract",
+          "finding": "The author abstract reproduced at papers.cool confirms 41 physical qubits, two distance-three logical qubits, repeated stabilizer measurements after merging and improvement with optimization. The v1 HTML/PDF and other mirrors did not yield the body. Do Figures 3–4 and Appendices C/E give the exact Z/X probability pairs 0.57/0.65 and 0.65/0.73 under leakage rejection and post-processed matching/Pauli-frame updates?"
         }
       ]
     },
     {
       "instanceId": "IN-016",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "The complete author abstract returned by the arXiv index explicitly says the authors prove existence of a positive sustainable threshold, so the description should say 'Below this threshold' rather than 'Below an assumed positive threshold.' The v1 HTML/PDF and mirrors did not yield Theorems 1–2. Do those sections state the suppression exponent in the minimum of confinement scale and distance with the claimed prefactors, and require independent channels across locations/cycles, noiseless instantaneous decoding and ideal terminal recovery?",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below an assumed positive threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001.",
+          "newValue": "Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below this threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001."
+        },
         "title": null,
         "source": null
       },
@@ -483,9 +486,9 @@
         {
           "kind": "sourceReference",
           "reference": "Zhao, Han and Liu (2026), arXiv:2612.22323v1",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "abstract",
+          "finding": "The complete author abstract returned by the arXiv index explicitly says the authors prove existence of a positive sustainable threshold, so the description should say 'Below this threshold' rather than 'Below an assumed positive threshold.' The v1 HTML/PDF and mirrors did not yield Theorems 1–2. Do those sections state the suppression exponent in the minimum of confinement scale and distance with the claimed prefactors, and require independent channels across locations/cycles, noiseless instantaneous decoding and ideal terminal recovery?"
         },
         {
           "kind": "structured",
@@ -495,16 +498,16 @@
             "locator": "Sections II–IV, Theorems 1–2 and Discussion; v1 submitted 14 December 2026, primary preprint by theorem authors.",
             "doi": "10.48550/arXiv.2612.22323"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "abstract",
+          "finding": "The complete author abstract returned by the arXiv index explicitly says the authors prove existence of a positive sustainable threshold, so the description should say 'Below this threshold' rather than 'Below an assumed positive threshold.' The v1 HTML/PDF and mirrors did not yield Theorems 1–2. Do those sections state the suppression exponent in the minimum of confinement scale and distance with the claimed prefactors, and require independent channels across locations/cycles, noiseless instantaneous decoding and ideal terminal recovery?"
         }
       ]
     },
     {
       "instanceId": "IN-017",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The stored arXiv v1 HTML confirms the 35–44% per-gate threshold improvement in erasure-aware model comparisons. The abstract and Sections IV–VI support the lack of clear intrinsic logical advantage for the studied pulses and the dependencies on gate quality, circuit architecture, auxiliary faults and timing. The evidence is modelled memory performance.",
       "corrections": {
         "description": null,
         "title": null,
@@ -519,9 +522,9 @@
             "doi": "10.48550/arXiv.2612.40682",
             "locator": "Abstract; Sections IV–VI, per-gate thresholds, subthreshold comparisons and cycle-time caveat."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text",
+          "finding": "The stored arXiv v1 HTML confirms the 35–44% per-gate threshold improvement in erasure-aware model comparisons. The abstract and Sections IV–VI support the lack of clear intrinsic logical advantage for the studied pulses and the dependencies on gate quality, circuit architecture, auxiliary faults and timing. The evidence is modelled memory performance."
         }
       ]
     }
