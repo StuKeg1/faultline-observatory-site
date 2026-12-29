@@ -118,7 +118,7 @@ unchanged original rows and the new source's own audit, omitting removed and
 replaced rows.
 
 Every accepted correction obtains a separate mutation naming the evidence ID
-and exact before/after values. The R1 receipt schema is unchanged: the
+and exact before/after values, using the existing classified mutation types description_corrected, evidence_correction and provenance_correction respectively. The R1 receipt schema is unchanged: the
 description and fingerprint reflect corrected text, the sources are final,
 and the exact title change is recorded in the evidence finding as well as the
 mutation and PR description.

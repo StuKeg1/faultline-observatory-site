@@ -78,7 +78,8 @@ for (const scenario of ["title", "source-add", "source-replace", "source-remove"
       const expected = v => c.kind === "source" ? JSON.stringify(v) : v;
       assert.ok(description.includes("Before: " + expected(c.oldValue)));
       assert.ok(description.includes("After: " + expected(c.newValue)));
-      assert.ok(result.mutations.some(m => m.note.includes(c.instanceId) && m.from === expected(c.oldValue) && m.to === expected(c.newValue)));
+      const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "evidence_correction" : "provenance_correction";
+      assert.ok(result.mutations.some(m => m.field === field && m.note.includes(c.instanceId) && m.from === expected(c.oldValue) && m.to === expected(c.newValue)));
     }
     if (scenario === "title" || scenario === "mixed") {
       assert.notEqual(after.qualifiedEvent, before.qualifiedEvent);

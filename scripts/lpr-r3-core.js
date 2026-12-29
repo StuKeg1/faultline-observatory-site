@@ -254,8 +254,8 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     mutations.unshift({ id: "M-" + String(++mid).padStart(3, "0"), date, field, from, to, note });
   };
   for (const c of corrections) {
-    const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "qualified_event_corrected" : "source_corrected";
-    const detail = c.kind === "source" ? ` (${c.operation} ${c.sourceKind}${c.index === null ? "" : " index " + c.index})` : "";
+    const field = c.kind === "description" ? "description_corrected" : c.kind === "title" ? "evidence_correction" : "provenance_correction";
+    const detail = c.kind === "source" ? ` (${c.operation} ${c.sourceKind}${c.index === null ? "" : " index " + c.index})` : c.kind === "title" ? " (title / qualifiedEvent)" : " (description)";
     const value = v => c.kind === "source" || typeof v !== "string" ? JSON.stringify(v) : v;
     mutation(field, value(c.oldValue), value(c.newValue), `${packet.reviewId} ${c.instanceId}${detail}: ${c.finding}`);
   }
