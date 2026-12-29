@@ -7,10 +7,13 @@
   "instances": [
     {
       "instanceId": "IN-001",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "Sb abstract supports early retention and FeSe published paper supports the same pressure-quench proposition. Shared authors and Houston programme limit independence. FeSe methods report a small residual pressure (<0.2 GPa at room temperature) for electrical contact, so qualify the otherwise broad pressure-release wording without changing the core proposition.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "A sequence of experiments led by the University of Houston programme reports that superconducting states created or enhanced under high pressure can persist after pressure is released when decompression is performed under controlled low-temperature conditions. Early demonstrations in Sb and FeSe establish the core pressure-quench proposition: the superconducting state need not vanish immediately when the pressure that created or enhanced it is removed. These originating results are supportive but remain concentrated within one research programme and do not by themselves establish broad material generality.",
+          "newValue": "A sequence of experiments led by the University of Houston programme reports that superconducting states created or enhanced under high pressure can persist after pressure is released when decompression is performed under controlled low-temperature conditions. Early demonstrations in Sb and FeSe (the latter with residual pressure below 0.2 GPa at room temperature to maintain electrical contact) establish the core pressure-quench proposition: the superconducting state need not vanish immediately when the pressure that created or enhanced it is removed. These originating results are supportive but remain concentrated within one research programme and do not by themselves establish broad material generality."
+        },
         "title": null,
         "source": null
       },
@@ -18,9 +21,9 @@
         {
           "kind": "sourceReference",
           "reference": "University of Houston pressure-quench superconductivity programme; peer-reviewed reports in Sb and FeSe",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract (Sb institutional copy) and full text (FeSe publisher main article)",
+          "finding": "Opened institutional record with full published abstract at https://researchoutput.ncku.edu.tw/en/publications/the-retention-at-ambient-of-the-high-pressure-induced-metastable-/ (DOI 10.1016/j.mtphys.2020.100291). Publisher DOI and ScienceDirect full article failed to open; alternate institutional abstract supports the bounded claim: resistive evidence of 3.4 K and 4.0 K Sb phases retained after rapid complete pressure release at 77 K. Retention of the phases up to 135 K and 110 K does not mean superconductivity at those temperatures. Full figures/methods not inspected. Publisher article https://www.pnas.org/doi/10.1073/pnas.2108938118 opened after initial DOI/PMC/Europe PMC access failures. Abstract, Results and Discussion (Figs. 2–5 captions and text), and Electrical Transport Measurements support FeSe up to 37 K and Cu-doped FeSe around 26 K after quenching; methods explicitly report residual pressure under 0.2 GPa measured at room temperature to preserve electrical contacts. The author preprint https://arxiv.org/pdf/2104.05662 also describes the two compositions; published version controls. Both are same research programme, not unaffiliated replication. No claim of zero residual pressure or room-temperature superconductivity is warranted."
         },
         {
           "kind": "structured",
@@ -29,9 +32,9 @@
             "doi": "10.1016/j.mtphys.2020.100291",
             "locator": "Abstract — pressure-quenched metastable superconducting phases retained at ambient pressure"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "abstract",
+          "finding": "Opened institutional record with full published abstract at https://researchoutput.ncku.edu.tw/en/publications/the-retention-at-ambient-of-the-high-pressure-induced-metastable-/ (DOI 10.1016/j.mtphys.2020.100291). Publisher DOI and ScienceDirect full article failed to open; alternate institutional abstract supports the bounded claim: resistive evidence of 3.4 K and 4.0 K Sb phases retained after rapid complete pressure release at 77 K. Retention of the phases up to 135 K and 110 K does not mean superconductivity at those temperatures. Full figures/methods not inspected."
         },
         {
           "kind": "structured",
@@ -40,18 +43,21 @@
             "doi": "10.1073/pnas.2108938118",
             "locator": "Abstract — FeSe and Cu-doped FeSe retained at ambient pressure by pressure quenching"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (publisher HTML main article; supplement not independently opened)",
+          "finding": "Publisher article https://www.pnas.org/doi/10.1073/pnas.2108938118 opened after initial DOI/PMC/Europe PMC access failures. Abstract, Results and Discussion (Figs. 2–5 captions and text), and Electrical Transport Measurements support FeSe up to 37 K and Cu-doped FeSe around 26 K after quenching; methods explicitly report residual pressure under 0.2 GPa measured at room temperature to preserve electrical contacts. The author preprint https://arxiv.org/pdf/2104.05662 also describes the two compositions; published version controls. Both are same research programme, not unaffiliated replication. No claim of zero residual pressure or room-temperature superconductivity is warranted."
         }
       ]
     },
     {
       "instanceId": "IN-002",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "The same 2021 peer-reviewed paper reports both pure and Cu-doped FeSe, including two Cu-doped specimens, with high-Tc retention after pressure quenching. The Cu-doped result is a composition comparison, not unaffiliated replication. Qualify authors' ambient-pressure description using the explicit residual-pressure detail in Methods. Pure FeSe evidence is in Figs. 2–3 and Cu-doped FeSe in Figs. 4–5; abstract covers both.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "The 2021 PNAS pressure-quench study reports retention at ambient pressure in both pure FeSe and Cu-doped FeSe. The Cu-doped result supplies a composition-level comparison within the FeSe material family; it is not a later 2022–24 extension or evidence of a separate material family. It modestly weakens a single-specimen interpretation, but the evidence remains concentrated within the originating research programme and does not constitute independent institutional replication.",
+          "newValue": "The 2021 PNAS pressure-quench study reports retention after pressure quenching in both pure FeSe and Cu-doped FeSe, described as ambient pressure by the authors, who report a residual pressure below 0.2 GPa measured at room temperature to maintain electrical contact. The Cu-doped result supplies a composition-level comparison within the FeSe material family; it is not a later 2022–24 extension or evidence of a separate material family. It modestly weakens a single-specimen interpretation, but the evidence remains concentrated within the originating research programme and does not constitute independent institutional replication."
+        },
         "title": null,
         "source": null
       },
@@ -59,9 +65,9 @@
         {
           "kind": "sourceReference",
           "reference": "Deng et al., PNAS 2021 — pure and Cu-doped FeSe pressure-quench retention",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (publisher HTML main article; supplement not independently opened)",
+          "finding": "Publisher article https://www.pnas.org/doi/10.1073/pnas.2108938118 opened after initial DOI/PMC/Europe PMC access failures. Abstract, Results and Discussion (Figs. 2–5 captions and text), and Electrical Transport Measurements support FeSe up to 37 K and Cu-doped FeSe around 26 K after quenching; methods explicitly report residual pressure under 0.2 GPa measured at room temperature to preserve electrical contacts. The author preprint https://arxiv.org/pdf/2104.05662 also describes the two compositions; published version controls. Both are same research programme, not unaffiliated replication. No claim of zero residual pressure or room-temperature superconductivity is warranted."
         },
         {
           "kind": "structured",
@@ -70,16 +76,16 @@
             "doi": "10.1073/pnas.2108938118",
             "locator": "Abstract and Figures 4–5 — pure and Cu-doped FeSe retained at ambient pressure after pressure quenching"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (publisher HTML main article; supplement not independently opened)",
+          "finding": "Publisher article https://www.pnas.org/doi/10.1073/pnas.2108938118 opened after initial DOI/PMC/Europe PMC access failures. Abstract, Results and Discussion (Figs. 2–5 captions and text), and Electrical Transport Measurements support FeSe up to 37 K and Cu-doped FeSe around 26 K after quenching; methods explicitly report residual pressure under 0.2 GPa measured at room temperature to preserve electrical contacts. The author preprint https://arxiv.org/pdf/2104.05662 also describes the two compositions; published version controls. Both are same research programme, not unaffiliated replication. No claim of zero residual pressure or room-temperature superconductivity is warranted."
         }
       ]
     },
     {
       "instanceId": "IN-003",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The published paper's recovery demonstration supports the existing bounded claim: a lower-temperature superconducting state survives removal from the DAC; the higher roughly 10 K transition did not survive handling. New material family but shared research leadership; no assertion of unaffiliated replication or ambient-temperature superconductivity. No correction required.",
       "corrections": {
         "description": null,
         "title": null,
@@ -89,9 +95,9 @@
         {
           "kind": "sourceReference",
           "reference": "PNAS — pressure-quench retention in Bi0.5Sb1.5Te3",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (published main article reproduced on ResearchGate; supplement not independently opened)",
+          "finding": "Opened published article text reproduced at https://www.researchgate.net/publication/388688233_Creation_stabilization_and_investigation_at_ambient_pressure_of_pressure-induced_superconductivity_in_Bi_05_Sb_15_Te_3 (matching DOI 10.1073/pnas.2423102122); publisher DOI, PMC and Europe PMC access blocked. Fig. 5E/F captions and recovery discussion describe sample quenched from 33.3 GPa at 77 K, removed from DAC at room temperature, then characterized by resistance and magnetic susceptibility. Retained 4–6 K superconducting transition survives handling; higher ~10 K transition did not. The authors report a substantial diamagnetic response supporting bulk superconductivity. Houston-led collaborative study extends material range, not unaffiliated replication. No claim of superconductivity at room temperature."
         },
         {
           "kind": "structured",
@@ -100,9 +106,9 @@
             "doi": "10.1073/pnas.2423102122",
             "locator": "Abstract — retained superconducting phase and recovery from diamond-anvil cell at ambient pressure"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (published main article reproduced on ResearchGate; supplement not independently opened)",
+          "finding": "Opened published article text reproduced at https://www.researchgate.net/publication/388688233_Creation_stabilization_and_investigation_at_ambient_pressure_of_pressure-induced_superconductivity_in_Bi_05_Sb_15_Te_3 (matching DOI 10.1073/pnas.2423102122); publisher DOI, PMC and Europe PMC access blocked. Fig. 5E/F captions and recovery discussion describe sample quenched from 33.3 GPa at 77 K, removed from DAC at room temperature, then characterized by resistance and magnetic susceptibility. Retained 4–6 K superconducting transition survives handling; higher ~10 K transition did not. The authors report a substantial diamagnetic response supporting bulk superconductivity. Houston-led collaborative study extends material range, not unaffiliated replication. No claim of superconductivity at room temperature."
         }
       ]
     },
