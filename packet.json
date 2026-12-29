@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "LPR-PACKET-1",
+  "recordId": "FR-AM-0007",
+  "reviewId": "LPR-001-D116",
+  "baseCommit": "bbfda85ea50c45171a92d91c0bc75839456d99a2",
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "description": "A sequence of experiments led by the University of Houston programme reports that superconducting states created or enhanced under high pressure can persist after pressure is released when decompression is performed under controlled low-temperature conditions. Early demonstrations in Sb and FeSe establish the core pressure-quench proposition: the superconducting state need not vanish immediately when the pressure that created or enhanced it is removed. These originating results are supportive but remain concentrated within one research programme and do not by themselves establish broad material generality.",
+      "qualifiedEvent": "Early pressure-quench demonstrations — superconducting states retained after decompression",
+      "claimFingerprint": "b161570e49687c8d6b713e1b280107fc9a733e8822b4ac2ba9392b91dd4fa255",
+      "sourceReference": "University of Houston pressure-quench superconductivity programme; peer-reviewed reports in Sb and FeSe",
+      "structuredSources": [
+        {
+          "citation": "Wu et al., The retention at ambient of the high-pressure-induced metastable superconducting phases in antimony single crystals, Materials Today Physics 15, 100291 (2020)",
+          "doi": "10.1016/j.mtphys.2020.100291",
+          "locator": "Abstract — pressure-quenched metastable superconducting phases retained at ambient pressure"
+        },
+        {
+          "citation": "Deng et al., Pressure-induced high-temperature superconductivity retained without pressure in FeSe single crystals, PNAS 118, e2108938118 (2021)",
+          "doi": "10.1073/pnas.2108938118",
+          "locator": "Abstract — FeSe and Cu-doped FeSe retained at ambient pressure by pressure quenching"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "University of Houston pressure-quench superconductivity programme; peer-reviewed reports in Sb and FeSe",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Wu et al., The retention at ambient of the high-pressure-induced metastable superconducting phases in antimony single crystals, Materials Today Physics 15, 100291 (2020)",
+            "doi": "10.1016/j.mtphys.2020.100291",
+            "locator": "Abstract — pressure-quenched metastable superconducting phases retained at ambient pressure"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Deng et al., Pressure-induced high-temperature superconductivity retained without pressure in FeSe single crystals, PNAS 118, e2108938118 (2021)",
+            "doi": "10.1073/pnas.2108938118",
+            "locator": "Abstract — FeSe and Cu-doped FeSe retained at ambient pressure by pressure quenching"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "description": "The 2021 PNAS pressure-quench study reports retention at ambient pressure in both pure FeSe and Cu-doped FeSe. The Cu-doped result supplies a composition-level comparison within the FeSe material family; it is not a later 2022–24 extension or evidence of a separate material family. It modestly weakens a single-specimen interpretation, but the evidence remains concentrated within the originating research programme and does not constitute independent institutional replication.",
+      "qualifiedEvent": "FeSe and Cu-doped FeSe — same-study composition comparison",
+      "claimFingerprint": "240d514de3463599c5edc41eee64b3f49e7dde1fe1cdd6324aa28081d3193e04",
+      "sourceReference": "Deng et al., PNAS 2021 — pure and Cu-doped FeSe pressure-quench retention",
+      "structuredSources": [
+        {
+          "citation": "Deng et al., Pressure-induced high-temperature superconductivity retained without pressure in FeSe single crystals, PNAS 118, e2108938118 (2021)",
+          "doi": "10.1073/pnas.2108938118",
+          "locator": "Abstract and Figures 4–5 — pure and Cu-doped FeSe retained at ambient pressure after pressure quenching"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Deng et al., PNAS 2021 — pure and Cu-doped FeSe pressure-quench retention",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Deng et al., Pressure-induced high-temperature superconductivity retained without pressure in FeSe single crystals, PNAS 118, e2108938118 (2021)",
+            "doi": "10.1073/pnas.2108938118",
+            "locator": "Abstract and Figures 4–5 — pure and Cu-doped FeSe retained at ambient pressure after pressure quenching"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "description": "A peer-reviewed PNAS study reports that a pressure-induced superconducting state in Bi0.5Sb1.5Te3 can be retained at ambient pressure using pressure quenching, including recovery of the quenched material from the diamond-anvil-cell environment while preserving the metastable state. This materially strengthens the claim because the method is demonstrated in another material family and because retention survives physical recovery from the pressure apparatus. The result remains subject to the same institutional-concentration limitation: it extends the protocol's material range but does not yet provide unaffiliated replication.",
+      "qualifiedEvent": "Bi0.5Sb1.5Te3 — pressure-induced superconducting phase retained and recovered at ambient pressure",
+      "claimFingerprint": "5d52db161cf3462515e8593a582247dbd8e9a84bd7d9c2a257918598dbfbf629",
+      "sourceReference": "PNAS — pressure-quench retention in Bi0.5Sb1.5Te3",
+      "structuredSources": [
+        {
+          "citation": "Deng et al., Creation, stabilization, and investigation at ambient pressure of pressure-induced superconductivity in Bi0.5Sb1.5Te3, PNAS 122, e2423102122 (2025)",
+          "doi": "10.1073/pnas.2423102122",
+          "locator": "Abstract — retained superconducting phase and recovery from diamond-anvil cell at ambient pressure"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "PNAS — pressure-quench retention in Bi0.5Sb1.5Te3",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Deng et al., Creation, stabilization, and investigation at ambient pressure of pressure-induced superconductivity in Bi0.5Sb1.5Te3, PNAS 122, e2423102122 (2025)",
+            "doi": "10.1073/pnas.2423102122",
+            "locator": "Abstract — retained superconducting phase and recovery from diamond-anvil cell at ambient pressure"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "description": "A March 2026 PNAS study applies pressure quenching to HgBa2Ca2Cu3O8+δ (Hg1223), whose ordinary ambient-pressure superconducting transition is approximately 133 K. Across multiple samples, the researchers report retained ambient-pressure transition temperatures of approximately 147–151 K after preparation at high pressure, establishing a new ambient-pressure superconducting temperature record. Resistance, magnetic, synchrotron X-ray, and supporting calculations are used to characterise the retained state. The result is strongly supportive of the admitted claim because the pressure-enhanced superconducting state persists after decompression. It does not establish technological ambient-condition usability: the retained state is metastable, degrades with warming, and can lose much of the enhancement after thermal cycling above roughly 200 K.",
+      "qualifiedEvent": "Hg1223 — ambient-pressure superconducting transition retained up to 151 K after pressure quench",
+      "claimFingerprint": "aac12c0371583b2f960d39818e97337217bbb83a2628174756c06815b686ecb5",
+      "sourceReference": "PNAS 2026 — Hg1223 pressure-quench superconductivity, ambient-pressure Tc up to 151 K",
+      "structuredSources": [
+        {
+          "citation": "Deng et al., Ambient-pressure 151-K superconductivity in HgBa2Ca2Cu3O8+δ via pressure quench, PNAS 123, e2536178123 (2026)",
+          "doi": "10.1073/pnas.2536178123",
+          "locator": "Abstract and experimental figures — ambient-pressure Tc up to 151 K after pressure quench"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "PNAS 2026 — Hg1223 pressure-quench superconductivity, ambient-pressure Tc up to 151 K",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Deng et al., Ambient-pressure 151-K superconductivity in HgBa2Ca2Cu3O8+δ via pressure quench, PNAS 123, e2536178123 (2026)",
+            "doi": "10.1073/pnas.2536178123",
+            "locator": "Abstract and experimental figures — ambient-pressure Tc up to 151 K after pressure quench"
+          },
+          "retained": null
+        }
+      ]
+    }
+  ]
+}
