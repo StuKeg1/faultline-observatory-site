@@ -105,8 +105,8 @@
     },
     {
       "instanceId": "IN-002",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Verified the study design, sample and assay counts, and the limits on interpreting disease-trait associations as prospective prediction.",
       "corrections": {
         "description": null,
         "title": null,
@@ -120,9 +120,9 @@
             "doi": "10.1038/s41591-019-0673-2",
             "locator": "Abstract — 2,925 proteins, 4,263 people, nonlinear age-related proteome changes and disease-trait associations"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (article PDF, cohort and proteome analyses)",
+          "finding": "DOI and PMC HTML did not render. The article PDF confirms 2,925 plasma proteins in 4,263 people aged 18–95 and nonlinear age-associated waves. The disease and trait links were comparisons with external disease-related genomic and proteomic signatures. The study did not prospectively validate mortality, frailty or incident disease prediction or benchmark against epigenetic clocks."
         }
       ]
     },
@@ -162,8 +162,8 @@
     },
     {
       "instanceId": "IN-004",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Verified the development target, cohort associations, comparison with GrimAge and scope of the clinical-utility caveat.",
       "corrections": {
         "description": null,
         "title": null,
@@ -177,9 +177,9 @@
             "doi": "10.7554/eLife.73420",
             "locator": "Abstract and cohort analyses — morbidity, disability, mortality, comparison with GrimAge and incremental prediction"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (published eLife PDF via PubMed Central, methods and Framingham results)",
+          "finding": "The DOI landing page did not expose the article body. Published PDF confirms a blood DNA methylation surrogate trained against 20 years of change in organ-system indicators. Framingham analyses associate the score with incident CVD, stroke/TIA, disability and mortality. Most associations attenuated after GrimAge adjustment and remained statistically distinguishable from zero. The study did not test choosing treatment from the score."
         }
       ]
     },
@@ -230,8 +230,8 @@
     },
     {
       "instanceId": "IN-006",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Verified the prospective cohort evidence. Hazard ratios and marker-adjusted models do not establish externally calibrated absolute risk for an asymptomatic individual or benefit from score-guided intervention.",
       "corrections": {
         "description": null,
         "title": null,
@@ -245,9 +245,9 @@
             "doi": "10.1038/s41591-025-03798-1",
             "locator": "Abstract, organ-age/incident-disease and mortality Results, Discussion — 44,498 UK Biobank participants, 2,916 proteins, 11 organs, prospective associations and validation limits"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "full text (Nature Medicine publisher PDF, Results and figures 2 and 4)",
+          "finding": "DOI did not render. Publisher PDF confirms 44,498 UK Biobank participants, 2,916 proteins and 11 organ models. Incident-disease and mortality analyses span 2–17 years. The extreme brain-age comparison gives Alzheimer’s HR 3.11 after adjustment for age, sex and APOE genotype. Brain and immune estimates carry mortality information. Mortality models retained associations after cystatin C and PhenoAge adjustment."
         }
       ]
     }
