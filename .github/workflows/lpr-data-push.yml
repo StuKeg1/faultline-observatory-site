@@ -1,0 +1,15 @@
+name: LPR data push
+on:
+  push:
+    branches:
+      - 'lpr/**'
+    paths:
+      - findings.json
+      - review.json
+permissions:
+  contents: read
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "LPR data changed; trusted main workflow will inspect the remote branch."

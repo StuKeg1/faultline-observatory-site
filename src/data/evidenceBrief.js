@@ -6,7 +6,7 @@
  */
 import { getCurrentAssessment } from "./derive.js";
 
-const EVIDENCE_BRIEF_LEADS = {
+export const EVIDENCE_BRIEF_LEADS = {
   "FR-AI-0001": {
     assessmentId: "AS-003",
     evidenceId: "IN-007",
@@ -108,7 +108,7 @@ const EVIDENCE_BRIEF_LEADS = {
 };
 
 // Assessment-only corrections use the assessment date, not an earlier evidence date.
-const ASSESSMENT_CHANGE_LEADS = {
+export const ASSESSMENT_CHANGE_LEADS = {
   "FR-AI-0008": {
     assessmentId: "AS-005",
     finding: "The 5 December assessment corrected the Verification Stage from VS-05 (Operation) to VS-04 (Replication), while retaining the Fragmenting Pressure State.",
@@ -123,7 +123,7 @@ const ASSESSMENT_CHANGE_LEADS = {
 
 // Editorial orientation only. These are bounded readings of the identified
 // current assessment, not additional evidence, assessments or claim revisions.
-const NEWCOMER_FINDINGS = {
+export const NEWCOMER_FINDINGS = {
   "FR-QE-0007": {
     assessmentId: "AS-003",
     supported: "Quantum computers have demonstrated strong performance on certain benchmark tasks, and separate work has explored scientifically useful applications.",

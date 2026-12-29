@@ -45,6 +45,9 @@ jobs:
       - name: Verify LPR queue manifest matches canonical corpus
         run: node scripts/generate-lpr-queue-manifest.js --check
 
+      - name: Verify open LPR gaps list matches latest final receipts
+        run: node scripts/lpr-r3.js gaps --check
+
       - name: Lint
         run: npm run lint
 
