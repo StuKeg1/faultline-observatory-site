@@ -82,9 +82,12 @@
     {
       "instanceId": "IN-003",
       "disposition": "corrected",
-      "finding": "Title erroneously named NaviFate; corrected to match the two distinct programmes. Added contemporaneous SEC exhibits for 2020 and 2023; existing 2022 exhibit remains. Company reports do not establish healthspan; the 2021 conference abstract itself remains inaccessible.",
+      "finding": "Title erroneously named NaviFate; corrected to match the two distinct programmes. Added contemporaneous SEC exhibits for 2020 and 2023; existing 2022 exhibit remains. Published 2021 conference abstract independently inspected, confirming no demonstrated efficacy of a single intra-articular UBX0101 dose. The 2.0 mg WOMAC-A numerical discrepancy with the SEC exhibit is recorded in the source finding. Description now explicitly qualifies the 48-week UBX1325 visual-acuity comparison versus sham (+5.6 letters, p=0.1198) as not statistically significant and specifies the April 2023 cutoff. Company reports do not establish healthspan.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "Unity's UBX0101 Phase II knee-osteoarthritis programme reported no efficacy for a single intra-articular dose in 2020; the published Phase II conference abstract followed in 2021. This is an indication-specific randomised clinical setback, not a general test of whether senolytics extend human healthspan. UBX1325 is a separate BCL-xL inhibitor programme in diabetic macular edema: Unity reported positive Phase II BEHOLD results in 2022–23, but those company-reported local eye-disease results do not establish healthspan extension. The record does not use later UBX1325 results in this legacy correction.",
+          "newValue": "Unity's UBX0101 Phase II knee-osteoarthritis programme reported no efficacy for a single intra-articular dose in 2020; the published Phase II conference abstract followed in 2021. This is an indication-specific randomised clinical setback, not a general test of whether senolytics extend human healthspan. UBX1325 is a separate BCL-xL inhibitor programme in diabetic macular edema: Unity reported positive Phase II BEHOLD results in 2022–23, although the 48-week visual-acuity difference versus sham was not statistically significant (+5.6 letters, p=0.1198). Those company-reported local eye-disease results do not establish healthspan extension. The record does not use UBX1325 results reported after April 2023."
+        },
         "title": {
           "oldValue": "Unity Biotechnology Phase II failures and NaviFate trial results",
           "newValue": "UNITY Biotechnology — UBX0101 Phase II setback and UBX1325 BEHOLD results"
@@ -163,9 +166,9 @@
             "doi": "10.1016/j.joca.2021.02.077",
             "locator": "Abstract — single intra-articular dose failed to demonstrate efficacy"
           },
-          "status": "unresolved",
-          "depth": "metadata only (journal citation; conference abstract not opened)",
-          "finding": "Journal URL, DOI and ScienceDirect alternative did not open. Search result is a lead only. The independently opened 17 August 2020 SEC exhibit confirms no significant WOMAC-A difference versus placebo, but does not independently verify the 2021 conference abstract itself. Exact question: does Lane et al., Osteoarthritis and Cartilage 29 Suppl 1 S52–S53 (2021), confirm a single intra-articular dose, randomised design and no efficacy versus placebo, and what endpoints and caveats does it report?"
+          "status": "verified",
+          "depth": "abstract (complete published conference abstract, S52–S53, including conclusions)",
+          "finding": "The reviewer supplied the University of Nottingham repository copy (https://nottingham-repository.worktribe.com/OutputFile/12620177); that link did not open for the auditor after retry. Instead the auditor directly opened the published OARSI supplement PDF at https://www.oarsijournal.com/article/S1063-4584%2821%2900114-X/pdf#page=1, pages S52–S53, including the conclusion. Phase 2 randomised, double-blind, placebo-controlled parallel study, 183 patients, single intra-articular dose of 0.5, 2.0 or 4.0 mg or placebo. WOMAC-A change at week 12 was the primary endpoint; changes were similar across groups, secondary endpoints were not met, and the conclusion reports no demonstrated efficacy. The abstract prints −1.52 for the 2.0 mg group's week-12 change; the directly opened 17 August 2020 SEC exhibit prints −1.052 (placebo-adjusted difference −0.035, p=0.8069). The numerical discrepancy is retained explicitly; neither figure is asserted in the record and the trial-level no-efficacy conclusion agrees."
         },
         {
           "kind": "structured",
@@ -183,7 +186,7 @@
     {
       "instanceId": "IN-004",
       "disposition": "corrected",
-      "finding": "Existing description correctly withdraws unsupported trial bundle; title previously implied positive surrogate findings and is corrected. Added direct MILES primary paper. Exact registry entry remains inaccessible; no evidence admitted for AFFIRM-NASH or Müller D+Q.",
+      "finding": "Existing description correctly withdraws unsupported trial bundle; title previously implied positive surrogate findings and is corrected. Added direct MILES primary paper. Exact registry intervention and condition independently verified by Claude, with auditor access limitation disclosed in the source finding; no evidence admitted for AFFIRM-NASH or Müller D+Q.",
       "corrections": {
         "description": null,
         "title": {
@@ -237,9 +240,9 @@
             "url": "https://clinicaltrials.gov/study/NCT00414648",
             "locator": "Intervention and condition — sirolimus in lymphangioleiomyomatosis"
           },
-          "status": "unresolved",
-          "depth": "metadata only (registry link and trial identifier; registry data not opened)",
-          "finding": "Stored registry and alternate API/old URL unavailable or bot challenge. The primary MILES publication (https://www.nejm.org/doi/full/10.1056/NEJMoa1100391) directly confirms the same NCT00414648 and sirolimus in LAM, not D+Q. Exact remaining question: does the registry intervention and condition listing identify sirolimus versus placebo in lymphangioleiomyomatosis, and no D+Q intervention? The primary publication independently confirms this boundary."
+          "status": "verified",
+          "depth": "full registry entry opened by independent reviewer Claude (not by auditor); auditor saw page shell only",
+          "finding": "Claude independently opened https://clinicaltrials.gov/study/NCT00414648 on 2026-12-29 and reported condition lymphangioleiomyomatosis; interventions sirolimus and placebo only; randomised, 89 enrolled, phase 3, last update posted 2023-11-02. This answers the original registry question. Auditor retried the stored page, study-tab URL and API; only the page shell was accessible, API unavailable. The registry verification is attributed to Claude, not to the auditor. Auditor independently confirmed the exact identifier and sirolimus-versus-placebo intervention from the primary MILES publication (https://www.nejm.org/doi/full/10.1056/NEJMoa1100391). No D+Q intervention."
         }
       ]
     },
