@@ -415,14 +415,16 @@ test("current acceptance resolves source occurrences and preserves a remaining g
   item.disposition = "unresolved";
   const review = gapResolutions => syntheticReview(draft, { gapResolutions });
   const one = [resolution(item, [first])];
-  assert.equal(plan(draft, review(one)).receipt.provenanceOutcome, "reviewed_with_gaps");
+  const partial = plan(draft, review(one));
+  assert.equal(partial.receipt.provenanceOutcome, "reviewed_with_gaps");
+  assert.ok(partial.mutations[0].note.includes(`Source gaps closed by reviewer: ${item.instanceId} (1 of 2)`));
   const both = [resolution(item, [first, second])];
   const result = plan(draft, review(both));
   const audited = result.receipt.instances.find(row => row.instanceId === item.instanceId);
   assert.equal(result.receipt.provenanceOutcome, "verified");
   assert.equal(audited.finding, both[0].finding);
   assert.match(audited.sources[0].depth, /^Read by reviewer .* not by the auditor: Full text$/);
-  assert.match(result.mutations[0].note, new RegExp(item.instanceId));
+  assert.ok(result.mutations[0].note.includes(`Source gaps closed by reviewer: ${item.instanceId} (2 of 2)`));
   assert.throws(() => plan(draft, review([resolution(item, [{ ...first, reference: "Wrong" }])])), /no matching unresolved/);
   assert.throws(() => plan(draft, review([resolution(item, [first, first])])), /no matching unresolved/);
   assert.match(plan(draft, { ...review(one), findingsSha256: "0".repeat(64) }).waiting[0], /current findings/);
@@ -527,6 +529,20 @@ for (const [day, first, resolved, edited, remaining] of [
     // Exercise gap-only acceptance independently of the earlier wording objections.
     const result = planClose({ ...input, reviewBytes: json(review) });
     assert.deepEqual(result.receipt.instances.filter(item => item.disposition === "unresolved").map(item => item.instanceId), remaining);
+    if (day === 117) {
+      const mutation = result.mutations.find(row => row.field === "provenance_correction" && row.note.includes("IN-005"));
+      assert.match(mutation.to, /^Sources added: \(1\) [^\n]+; \(2\) [^\n]+; \(3\) [^\n]+$/);
+      assert.ok(describeClose(result).includes(mutation.to));
+    }
+    if (day === 118) {
+      const notes = result.mutations.filter(row => row.field !== "provenance_review" && row.note.includes("IN-006"));
+      assert.ok(notes.length > 0);
+      const replacement = gapResolutions.find(row => row.instanceId === "IN-006").finding;
+      for (const { note } of notes) {
+        assert.ok(note.endsWith(replacement));
+        assert.doesNotMatch(note, /source gap/i);
+      }
+    }
     if (day === 120) {
       assert.equal(result.receipt.provenanceOutcome, "pass_after_correction");
       const wordingRevision = read("0d2474df212cbf461976d96ad1724efb41f572fc", "findings.json");

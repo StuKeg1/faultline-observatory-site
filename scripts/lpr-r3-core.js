@@ -239,10 +239,12 @@ function sourceChangeText(c) {
   const format = ({ reference }) => typeof reference === "string" ? reference :
     [reference.citation, reference.doi && `DOI: ${reference.doi}`, reference.url,
       reference.locator && `Locator: ${reference.locator}`, reference.quote && `Quote: ${reference.quote}`].filter(Boolean).join(" | ");
+  const list = rows => rows.length === 1 ? format(rows[0]) :
+    rows.map((row, index) => `(${index + 1}) ${format(row)}`).join("; ");
   const reordered = !c.removed.length && !c.added.length ? " Sources reordered only." : "";
   return [
-    (c.removed.length ? "Sources removed: " + c.removed.map(format).join("\n") : "No sources removed.") + reordered,
-    (c.added.length ? "Sources added: " + c.added.map(format).join("\n") : "No sources added.") + reordered,
+    (c.removed.length ? "Sources removed: " + list(c.removed) : "No sources removed.") + reordered,
+    (c.added.length ? "Sources added: " + list(c.added) : "No sources added.") + reordered,
   ];
 }
 
@@ -280,8 +282,11 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     keys(row, "location issue") && text(row.location) && text(row.issue));
   const updated = structuredClone(record);
   const corrections = [];
+  const resolvedCounts = [];
   const instances = draft.instances.map((i, index) => {
     const actual = updated.instances[index];
+    const resolution = byInstance.get(i.instanceId);
+    const finding = resolution?.finding ?? i.finding;
     require(!["material_discrepancy", "unsupported_claim"].includes(i.disposition), `${i.instanceId}: unresolved discrepancy or unsupported claim; operator decision required`);
     const changed = hasCorrections(i);
     if (changed) require(["corrected", "unresolved"].includes(i.disposition), `${i.instanceId}: correction requires corrected or unresolved disposition`);
@@ -290,7 +295,7 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
       if (c === null) continue;
       require(c.oldValue === actual[field] && c.oldValue !== c.newValue, `${i.instanceId}: ${kind} correction old text mismatch or no change`);
       actual[field] = c.newValue;
-      corrections.push({ instanceId: i.instanceId, kind, ...c, finding: i.finding });
+      corrections.push({ instanceId: i.instanceId, kind, ...c, finding });
     }
     const c = i.corrections.source;
     let finalSources = c === null ? i.sources : applySourceCorrection(actual, i.sources, c, packet.instances[index]);
@@ -298,16 +303,16 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
       const oldValue = oldSourceValues(c);
       const newValue = newSourceValues(c);
       const { added, removed } = matchOccurrences(rawSourceRows(oldValue), rawSourceRows(newValue));
-      corrections.push({ instanceId: i.instanceId, kind: "source", oldValue, newValue, added, removed, finding: i.finding });
+      corrections.push({ instanceId: i.instanceId, kind: "source", oldValue, newValue, added, removed, finding });
     }
     let gap = finalSources.length === 0 || finalSources.some(s => s.status === "unresolved");
     require(gap ? i.disposition === "unresolved" || i.disposition === "corrected" : i.disposition !== "unresolved", `${i.instanceId}: disposition and final source gaps disagree`);
-    const resolution = byInstance.get(i.instanceId);
     if (resolution) {
+      const total = finalSources.filter(source => source.status === "unresolved").length;
       finalSources = resolveSources(finalSources, resolution, review.reviewer);
+      resolvedCounts.push(`${i.instanceId} (${resolution.sources.length} of ${total})`);
       gap = finalSources.some(source => source.status === "unresolved");
     }
-    const finding = resolution?.finding ?? i.finding;
     return {
       instanceId: i.instanceId, description: actual.description, claimFingerprint: claimFingerprint(actual.description),
       disposition: gap ? "unresolved" : changed ? "corrected" : "verified",
@@ -329,7 +334,7 @@ export function planClose({ packet, record, records, receipts, findingsBytes, re
     const [from, to] = c.kind === "source" ? sourceChangeText(c) : [c.oldValue, c.newValue];
     mutation(field, from, to, `${packet.reviewId} ${c.instanceId}${detail}: ${c.finding}`);
   }
-  const resolvedNote = resolutions.length ? ` Source gaps resolved by reviewer: ${[...byInstance.keys()].join(", ")}.` : "";
+  const resolvedNote = resolvedCounts.length ? ` Source gaps closed by reviewer: ${resolvedCounts.join(", ")}.` : "";
   mutation("provenance_review", record.provenanceReviewId ?? "never reviewed", packet.reviewId, `${outcome} / ${repair}. Auditor: ${draft.auditor}; reviewer: ${review.reviewer}. Assessments, Pressure State, Verification Stage and vectors unchanged.${resolvedNote}`);
   updated.mutationLog.unshift(...mutations);
   Object.assign(updated, { provenanceReviewId: packet.reviewId, lastProvenanceReview: date, provenanceOutcome: outcome, provenanceRepairStatus: repair });
