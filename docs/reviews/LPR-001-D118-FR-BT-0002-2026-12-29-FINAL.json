@@ -1,19 +1,19 @@
 {
-  "schemaVersion": "LPR-FINDINGS-1",
+  "schemaVersion": "LPR-FINAL-1",
   "reviewId": "LPR-001-D118",
   "recordId": "FR-BT-0002",
+  "reviewDate": "2026-12-29",
+  "provenanceOutcome": "pass_after_correction",
+  "provenanceRepairStatus": "completed",
   "auditor": "ChatGPT",
-  "operatorIssue": null,
+  "reviewer": "Claude",
   "instances": [
     {
       "instanceId": "IN-001",
+      "description": "Takahashi and Yamanaka (2006, Cell) induced pluripotent stem cells from mouse fibroblasts using Oct3/4, Sox2, Klf4 and c-Myc. That experiment established a route from differentiated cells to pluripotency; it did not measure an epigenetic ageing clock. Later in-vitro work by Olova et al. measured a decline in DNA-methylation age during human fibroblast reprogramming, reaching approximately zero by day 20 in that time course. Full pluripotency entails loss of the original somatic cell identity. The 2006 result supplies the reprogramming basis, and the later clock result supplies a distinct molecular-age observation; neither establishes reversal of biological age in a living organism while preserving cellular identity.",
+      "claimFingerprint": "0e570376342cdedf08df5f6bf18af951e4d7f937375a7008c45e2dc3410e4f4d",
       "disposition": "verified",
       "finding": "Both sources support the separated 2006 mouse iPSC basis and later human in-vitro clock observations. Day-20 estimate is a clock result, not a measured organismal age.",
-      "corrections": {
-        "description": null,
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",
@@ -41,16 +41,10 @@
     },
     {
       "instanceId": "IN-002",
+      "description": "Ocampo et al. (Belmonte lab, Salk Institute, 2016, Cell) demonstrate that cyclic short-term induction of OSKM in a progeria mouse model (expressing a premature aging phenotype) extends lifespan by approximately 30% and reduces aging hallmarks. Under the tested single-copy cyclic protocol, no signs of dysplasia, cancer or induction of pluripotency were detected in the organs analysed; higher expression in double-copy mice produced teratomas. The key finding is that intermittent, limited OSKM expression reverses some epigenetic aging marks without completing dedifferentiation under the tested conditions. The lifespan result is in a disease model (progeria) rather than normal aging, and in mice rather than humans. Lu et al. (Harvard, 2020, Nature) demonstrate partial OSK reprogramming in retinal ganglion cells, restoring youthful DNA-methylation patterns, promoting axon regeneration after optic nerve injury and improving visual function in separate mouse models of glaucoma and age-related vision loss. Both results provide preclinical evidence consistent with partial epigenetic reprogramming without complete dedifferentiation under the studied conditions. Both are in mice. Neither addresses the clinical translation question.",
+      "claimFingerprint": "e6765b1f991a1e1851e61aaa92806ebc9c5c1d8cdd5cfd54145f4ba1e5cd1a95",
       "disposition": "corrected",
       "finding": "Separate the optic-nerve regeneration and vision-function experiments; clarify Ocampo's absence of detected tumours/pluripotency is protocol-specific, not proof of no identity loss in every cell. Retain the preclinical evidence boundary.",
-      "corrections": {
-        "description": {
-          "oldValue": "Ocampo et al. (Belmonte lab, Salk Institute, 2016, Cell) demonstrate that cyclic short-term induction of OSKM in a progeria mouse model (expressing a premature aging phenotype) extends lifespan by approximately 30% and reduces aging hallmarks without inducing tumours or loss of cellular identity. The key finding is that intermittent, limited OSKM expression reverses some epigenetic aging marks without completing dedifferentiation. The result is in a disease model (progeria) rather than normal aging, and in mice rather than humans. Lu et al. (Harvard, 2020, Nature) demonstrate partial reprogramming in retinal ganglion cells restores vision in aged mice with optic nerve damage, reducing epigenetic age of the cells and recovering visual function. Both results provide strong preclinical evidence for partial epigenetic reprogramming without identity loss. Both are in mice. Neither addresses the clinical translation question.",
-          "newValue": "Ocampo et al. (Belmonte lab, Salk Institute, 2016, Cell) demonstrate that cyclic short-term induction of OSKM in a progeria mouse model (expressing a premature aging phenotype) extends lifespan by approximately 30% and reduces aging hallmarks. Under the tested single-copy cyclic protocol, no signs of dysplasia, cancer or induction of pluripotency were detected in the organs analysed; higher expression in double-copy mice produced teratomas. The key finding is that intermittent, limited OSKM expression reverses some epigenetic aging marks without completing dedifferentiation under the tested conditions. The lifespan result is in a disease model (progeria) rather than normal aging, and in mice rather than humans. Lu et al. (Harvard, 2020, Nature) demonstrate partial OSK reprogramming in retinal ganglion cells, restoring youthful DNA-methylation patterns, promoting axon regeneration after optic nerve injury and improving visual function in separate mouse models of glaucoma and age-related vision loss. Both results provide preclinical evidence consistent with partial epigenetic reprogramming without complete dedifferentiation under the studied conditions. Both are in mice. Neither addresses the clinical translation question."
-        },
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",
@@ -78,13 +72,10 @@
     },
     {
       "instanceId": "IN-003",
+      "description": "Altos Labs launched in January 2022 with $3 billion committed to research on cellular rejuvenation programming. Its launch materials identify Shinya Yamanaka as an unpaid senior scientific adviser overseeing research activities in Japan, not as chairman. This is evidence of substantial institutional commitment to studying the field, not evidence that partial reprogramming reverses biological age without identity loss. Funding amounts and investor identities for other companies are not needed to establish this bounded event.",
+      "claimFingerprint": "51d1556f5afb5ab510edf1b84b87f3d05e7158ba030b1da87756c1363deaff1a",
       "disposition": "verified",
       "finding": "Both launch and university announcements support the exact bounded institutional event and distinguish funding from evidence of therapeutic benefit.",
-      "corrections": {
-        "description": null,
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",
@@ -112,13 +103,10 @@
     },
     {
       "instanceId": "IN-004",
+      "description": "Epigenetic-clock change requires careful interpretation. Kriukov et al. (2024) applied uncertainty-aware models to reprogramming datasets and found that some apparent rejuvenation signals depend on the clock and its prediction uncertainty. Separately, Borrus et al. (2024 preprint) compared intervention datasets across clocks and reported that some chronological-age-clock changes were sporadic and did not persist with more reliable clock versions or multiple-testing correction. Neither study establishes that caloric restriction or a named drug resets clocks without organismal benefit. Together they support the narrower measurement question in BN-001: clock movement alone has not validated durable, functional rejuvenation in a living organism.",
+      "claimFingerprint": "14ee60647fb91eb924a03c1c593ce93fa71ad7db43bcc2023c1cd11ae7ebb582",
       "disposition": "verified",
       "finding": "The two studies support limited interpretation of clock movement, with no demonstration of durable functional rejuvenation. Borrus's 2024 preprint is correctly dated; subsequent publication does not invalidate the historical event.",
-      "corrections": {
-        "description": null,
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",
@@ -146,13 +134,10 @@
     },
     {
       "instanceId": "IN-005",
+      "description": "Life Biosciences reported at the October 2024 AAO meeting that its locally delivered OSK therapy ER-100 improved retinal-function and axon-density measures in a non-human-primate model of optic-nerve injury. The reported experiment used a single intravitreal injection with daily systemic doxycycline. This is company-reported conference evidence in one disease model, not a peer-reviewed demonstration by multiple groups of reduced epigenetic age across primate blood and tissues. The announcement does not establish long-term safety, retained cellular identity across tissues, or organism-wide age reversal. It offers a limited preclinical bridge toward the later ER-100 clinical programme.",
+      "claimFingerprint": "de258185f75b9b7c668892e5f9978c69b28cafb6b0a981de60d4fea604bdf811",
       "disposition": "verified",
       "finding": "The description matches the sponsor-reported model, endpoints, administration and evidentiary limits.",
-      "corrections": {
-        "description": null,
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",
@@ -169,19 +154,10 @@
     },
     {
       "instanceId": "IN-006",
+      "description": "Life Biosciences reports on January 28, 2026 that the FDA cleared its Investigational New Drug (IND) application for ER-100, a partial OSK (Oct4/Sox2/Klf4, omitting c-Myc) reprogramming therapy targeting optic neuropathies. The company describes this as the first cellular rejuvenation therapy using partial epigenetic reprogramming to receive FDA clearance to enter human clinical trials. The Phase 1 study (NCT07290244) was authorised to assess safety, tolerability, immune responses and visual outcomes; the company reports trial initiation in the first quarter of 2026. The preclinical pathway cited (rodent optic-nerve-injury recovery, followed by non-human-primate work) extends directly from the IN-002 and IN-005 evidence already in this record. This is a step towards AT-001, which names first human safety data as the resolution attractor. At the IND-clearance milestone no human results were reported: regulatory clearance and trial initiation are not efficacy or safety data. The claim's central uncertainty (does partial reprogramming work, safely, in humans) remained unanswered, but was moving towards direct human testing rather than only extrapolation from animal models.",
+      "claimFingerprint": "0797a59fdac92b6074ba85560d532b7ca07595331ae6b425df50628f6ab92b21",
       "disposition": "corrected",
-      "finding": "Remove unsupported founding attribution, attribute priority to sponsor, separate clearance, study initiation and human safety results; neutral title does not assert independent priority. Primary registry details verified by Claude, with auditor access limitation disclosed.",
-      "corrections": {
-        "description": {
-          "oldValue": "Life Biosciences, founded on Harvard researcher David Sinclair's partial-reprogramming work, receives Investigational New Drug (IND) clearance from the FDA for ER-100, a partial OSK (Oct4/Sox2/Klf4, omitting c-Myc) reprogramming therapy targeting optic neuropathies. The company states the trial — the first-ever human trial of a partial epigenetic reprogramming therapy — will begin in Q1 2026. The preclinical pathway cited (rodent optic-nerve-injury recovery, followed by non-human-primate work) extends directly from the IN-002 and IN-005 evidence already in this record. This is the precise development AT-001 names as the resolution attractor: \"first human safety data\" at partial-reprogramming doses. The trial has not yet reported results as of this assessment — IND clearance and trial initiation are regulatory and operational milestones, not efficacy or safety data — so the human clinical evidence gap that AS-001 identified as complete is now closing rather than closed. The claim's central uncertainty (does partial reprogramming work, safely, in humans) remains unanswered, but for the first time it is being asked directly rather than only by extrapolation from animal models.",
-          "newValue": "Life Biosciences reports on January 28, 2026 that the FDA cleared its Investigational New Drug (IND) application for ER-100, a partial OSK (Oct4/Sox2/Klf4, omitting c-Myc) reprogramming therapy targeting optic neuropathies. The company describes this as the first cellular rejuvenation therapy using partial epigenetic reprogramming to receive FDA clearance to enter human clinical trials. The Phase 1 study (NCT07290244) was authorised to assess safety, tolerability, immune responses and visual outcomes; the company reports trial initiation in the first quarter of 2026. The preclinical pathway cited (rodent optic-nerve-injury recovery, followed by non-human-primate work) extends directly from the IN-002 and IN-005 evidence already in this record. This is a step towards AT-001, which names first human safety data as the resolution attractor. At the IND-clearance milestone no human results were reported: regulatory clearance and trial initiation are not efficacy or safety data. The claim's central uncertainty (does partial reprogramming work, safely, in humans) remained unanswered, but was moving towards direct human testing rather than only extrapolation from animal models."
-        },
-        "title": {
-          "oldValue": "Life Biosciences (ER-100) — FDA IND clearance, first human partial-reprogramming trial",
-          "newValue": "Life Biosciences (ER-100) — FDA IND clearance for a human partial-reprogramming trial"
-        },
-        "source": null
-      },
+      "finding": "Remove unsupported founding attribution, attribute priority to sponsor, separate clearance, study initiation and human safety results; neutral title does not assert independent priority. Primary registry details verified by Claude, with auditor access limitation disclosed. Title corrected from \"Life Biosciences (ER-100) — FDA IND clearance, first human partial-reprogramming trial\" to \"Life Biosciences (ER-100) — FDA IND clearance for a human partial-reprogramming trial\".",
       "sources": [
         {
           "kind": "structured",
@@ -209,16 +185,10 @@
     },
     {
       "instanceId": "IN-007",
+      "description": "On June 9, 2026, Life Biosciences announced that the first participant had been dosed in the Phase 1 ER-100 trial for open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy. ClinicalTrials.gov lists NCT07290244 as a recruiting first-in-human Phase 1 study sponsored by Life Biosciences. This converts the prior IND-clearance milestone into actual human exposure to partial OSK epigenetic reprogramming. It is materially closer to AT-001, but the June dosing announcement reported no trial results: dosing establishes operation of the clinical test, not safety, efficacy, biological-age reversal, identity preservation, or validated functional rejuvenation. The central evidentiary boundary therefore remained unresolved at that milestone.",
+      "claimFingerprint": "ffef91c69959ae6f79d06725d00d179f303e02ea396d66617691617125cf9560",
       "disposition": "corrected",
       "finding": "Correct attribution of June 9 to announcement date (source does not specify actual administration date), bound the no-results statement to the June milestone, and retain ClinicalTrials.gov attribution following Claude's direct registry inspection; auditor access limitation is disclosed.",
-      "corrections": {
-        "description": {
-          "oldValue": "Life Biosciences reports that the first participant was dosed on June 9, 2026 in the Phase 1 ER-100 trial for open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy. ClinicalTrials.gov lists NCT07290244 as a recruiting first-in-human Phase 1 study sponsored by Life Biosciences. This converts the prior IND-clearance milestone into actual human exposure to partial OSK epigenetic reprogramming. It is materially closer to AT-001, but no trial results have been posted: dosing establishes operation of the clinical test, not safety, efficacy, biological-age reversal, identity preservation, or validated functional rejuvenation. The central evidentiary boundary therefore remains unresolved.",
-          "newValue": "On June 9, 2026, Life Biosciences announced that the first participant had been dosed in the Phase 1 ER-100 trial for open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy. ClinicalTrials.gov lists NCT07290244 as a recruiting first-in-human Phase 1 study sponsored by Life Biosciences. This converts the prior IND-clearance milestone into actual human exposure to partial OSK epigenetic reprogramming. It is materially closer to AT-001, but the June dosing announcement reported no trial results: dosing establishes operation of the clinical test, not safety, efficacy, biological-age reversal, identity preservation, or validated functional rejuvenation. The central evidentiary boundary therefore remained unresolved at that milestone."
-        },
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",
@@ -246,13 +216,10 @@
     },
     {
       "instanceId": "IN-008",
+      "description": "Life Biosciences reports interim observations in three open-angle glaucoma participants through day 56 of an open-label Phase 1 trial. No serious adverse events or dose-limiting toxicities were reported; other events were attributed to procedure, steroids or pre-existing conditions. Two participants showed exploratory visual-field improvements. These sponsor-reported, uncontrolled observations provide initial human tolerability information, not established efficacy, durable safety, biological-age reversal or preserved cellular identity. The announcement supplies no human epigenetic-clock result. Small sample size, short follow-up and visual-field variability limit interpretation; independent confirmation and longer follow-up remain necessary.",
+      "claimFingerprint": "799c5dd7aa39685e2fb8752598abd0ac781cf1e95fd361704e5ff27b212751fb",
       "disposition": "verified",
       "finding": "Description accurately reflects bounded short-follow-up sponsor observations, not established efficacy or organismal rejuvenation.",
-      "corrections": {
-        "description": null,
-        "title": null,
-        "source": null
-      },
       "sources": [
         {
           "kind": "structured",

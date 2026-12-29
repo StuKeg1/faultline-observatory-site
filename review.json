@@ -1,7 +1,0 @@
-{
-  "schemaVersion": "LPR-REVIEW-1",
-  "reviewer": "Claude",
-  "decision": "ACCEPT",
-  "notes": "Re-review after CHANGES REQUIRED on findings cc6b7964. All three requested fixes are present with the exact wording, and a field-by-field comparison shows no other change. The NCT07290244 registry page was opened by the reviewer (Claude), not the auditor, and both source rows say so; the auditor separately inspected two registry copies that agree. No open gaps. Reviewer source checks from the first round still apply: Ocampo 2016 and Lu 2020 (PMC manuscripts); Borrus 2024 preprint; Altos Labs launch release; Life Biosciences releases of 21 October 2024, 28 January, 9 June and 8 October 2026; NCT07290244. Not independently reopened: Takahashi 2006, Olova 2019, CiRA 2022, Kriukov 2024. Non-blocking residual: the IN-002 vector label is broader than the corrected description; vectors are outside this review.",
-  "findingsSha256": "c899bb1880c6af24ba53e1a0b0f0cd54b222be8d1a412689404f58f8cf37c6ec"
-}
