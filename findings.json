@@ -170,13 +170,16 @@
     {
       "instanceId": "IN-006",
       "disposition": "corrected",
-      "finding": "Remove unsupported founding attribution, attribute priority to sponsor, separate clearance, study initiation and human safety results; the primary registry remains a source gap.",
+      "finding": "Remove unsupported founding attribution, attribute priority to sponsor, separate clearance, study initiation and human safety results; neutral title does not assert independent priority. Primary registry details verified by Claude, with auditor access limitation disclosed.",
       "corrections": {
         "description": {
           "oldValue": "Life Biosciences, founded on Harvard researcher David Sinclair's partial-reprogramming work, receives Investigational New Drug (IND) clearance from the FDA for ER-100, a partial OSK (Oct4/Sox2/Klf4, omitting c-Myc) reprogramming therapy targeting optic neuropathies. The company states the trial — the first-ever human trial of a partial epigenetic reprogramming therapy — will begin in Q1 2026. The preclinical pathway cited (rodent optic-nerve-injury recovery, followed by non-human-primate work) extends directly from the IN-002 and IN-005 evidence already in this record. This is the precise development AT-001 names as the resolution attractor: \"first human safety data\" at partial-reprogramming doses. The trial has not yet reported results as of this assessment — IND clearance and trial initiation are regulatory and operational milestones, not efficacy or safety data — so the human clinical evidence gap that AS-001 identified as complete is now closing rather than closed. The claim's central uncertainty (does partial reprogramming work, safely, in humans) remains unanswered, but for the first time it is being asked directly rather than only by extrapolation from animal models.",
           "newValue": "Life Biosciences reports on January 28, 2026 that the FDA cleared its Investigational New Drug (IND) application for ER-100, a partial OSK (Oct4/Sox2/Klf4, omitting c-Myc) reprogramming therapy targeting optic neuropathies. The company describes this as the first cellular rejuvenation therapy using partial epigenetic reprogramming to receive FDA clearance to enter human clinical trials. The Phase 1 study (NCT07290244) was authorised to assess safety, tolerability, immune responses and visual outcomes; the company reports trial initiation in the first quarter of 2026. The preclinical pathway cited (rodent optic-nerve-injury recovery, followed by non-human-primate work) extends directly from the IN-002 and IN-005 evidence already in this record. This is a step towards AT-001, which names first human safety data as the resolution attractor. At the IND-clearance milestone no human results were reported: regulatory clearance and trial initiation are not efficacy or safety data. The claim's central uncertainty (does partial reprogramming work, safely, in humans) remained unanswered, but was moving towards direct human testing rather than only extrapolation from animal models."
         },
-        "title": null,
+        "title": {
+          "oldValue": "Life Biosciences (ER-100) — FDA IND clearance, first human partial-reprogramming trial",
+          "newValue": "Life Biosciences (ER-100) — FDA IND clearance for a human partial-reprogramming trial"
+        },
         "source": null
       },
       "sources": [
@@ -198,20 +201,20 @@
             "url": "https://clinicaltrials.gov/study/NCT07290244",
             "locator": "Study overview and registration dates"
           },
-          "status": "unresolved",
-          "depth": "metadata only (primary registry page shell; registry mirror copies inspected)",
-          "finding": "Direct registry and alternate study-tab URL displayed a shell; alternate query route encountered reCAPTCHA and API was inaccessible. Opened https://clinicaltrials.gg/study/NCT07290244, which identifies sponsor and registry dates (first posted December 18, 2025; actual start March 2, 2026; last update May 19, 2026), and https://pharmaobservatory.com/trials/NCT07290244, which reproduces the same start, Phase 1 and recruiting status from ClinicalTrials.gov as of December 29, 2026. Both support the Q1 start but are mirrors, not direct registry inspection. Exact question: can the primary NCT07290244 record/history confirm Phase 1, Life Biosciences sponsorship, first posting December 18, 2025 and actual study start March 2, 2026 (enrolment, not dosing)?"
+          "status": "verified",
+          "depth": "full registry study-details page opened by independent reviewer Claude (not by auditor; auditor saw page shell and inspected registry mirrors)",
+          "finding": "Claude independently opened https://clinicaltrials.gov/study/NCT07290244 in a full browser on 2026-12-29 and reported sponsor Life Biosciences Inc.; first-in-human Phase 1; recruiting; actual study start March 2, 2026; first posted December 18, 2025; last update posted May 19, 2026; estimated enrolment 18; conditions open-angle glaucoma and NAION; No Results Posted. Record history tab not inspected and not needed for this claim. Auditor's retry of direct registry displayed only a page shell and API remained inaccessible; verification of the primary record is attributed to Claude. Auditor previously inspected https://clinicaltrials.gg/study/NCT07290244 and https://pharmaobservatory.com/trials/NCT07290244 as corroborating registry copies. The recorded March 2 start is study enrolment, not the first dosing date; it corroborates initiation in Q1."
         }
       ]
     },
     {
       "instanceId": "IN-007",
       "disposition": "corrected",
-      "finding": "Correct attribution of June 9 to announcement date (source does not specify actual administration date), bound the no-results statement to the June milestone, and disclose indirect registry access rather than claiming direct registry check.",
+      "finding": "Correct attribution of June 9 to announcement date (source does not specify actual administration date), bound the no-results statement to the June milestone, and retain ClinicalTrials.gov attribution following Claude's direct registry inspection; auditor access limitation is disclosed.",
       "corrections": {
         "description": {
           "oldValue": "Life Biosciences reports that the first participant was dosed on June 9, 2026 in the Phase 1 ER-100 trial for open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy. ClinicalTrials.gov lists NCT07290244 as a recruiting first-in-human Phase 1 study sponsored by Life Biosciences. This converts the prior IND-clearance milestone into actual human exposure to partial OSK epigenetic reprogramming. It is materially closer to AT-001, but no trial results have been posted: dosing establishes operation of the clinical test, not safety, efficacy, biological-age reversal, identity preservation, or validated functional rejuvenation. The central evidentiary boundary therefore remains unresolved.",
-          "newValue": "On June 9, 2026, Life Biosciences announced that the first participant had been dosed in the Phase 1 ER-100 trial for open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy. Registry copies identify NCT07290244 as a recruiting first-in-human Phase 1 study sponsored by Life Biosciences. This converts the prior IND-clearance milestone into actual human exposure to partial OSK epigenetic reprogramming. It is materially closer to AT-001, but the June dosing announcement reported no trial results: dosing establishes operation of the clinical test, not safety, efficacy, biological-age reversal, identity preservation, or validated functional rejuvenation. The central evidentiary boundary therefore remained unresolved at that milestone."
+          "newValue": "On June 9, 2026, Life Biosciences announced that the first participant had been dosed in the Phase 1 ER-100 trial for open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy. ClinicalTrials.gov lists NCT07290244 as a recruiting first-in-human Phase 1 study sponsored by Life Biosciences. This converts the prior IND-clearance milestone into actual human exposure to partial OSK epigenetic reprogramming. It is materially closer to AT-001, but the June dosing announcement reported no trial results: dosing establishes operation of the clinical test, not safety, efficacy, biological-age reversal, identity preservation, or validated functional rejuvenation. The central evidentiary boundary therefore remained unresolved at that milestone."
         },
         "title": null,
         "source": null
@@ -235,9 +238,9 @@
             "url": "https://clinicaltrials.gov/study/NCT07290244",
             "locator": "Recruiting status; Phase 1; sponsor and study overview"
           },
-          "status": "unresolved",
-          "depth": "metadata only (primary registry page shell; registry mirror copies inspected)",
-          "finding": "Stored registry and alternate URL/API inaccessible (page shell or reCAPTCHA). Opened https://pharmaobservatory.com/trials/NCT07290244 dated December 29, 2026, reproducing ClinicalTrials.gov registered recruiting status, Phase 1 and Life Biosciences Inc. sponsorship. Also opened https://clinicaltrials.gg/study/NCT07290244, which reports actual start March 2, 2026, last update May 19, 2026. Primary record itself not inspected; mirrors do not independently establish no results posted. Exact question: does the primary NCT07290244 record show recruiting, Phase 1, Life Biosciences sponsorship and no registry results posted, including its history at the June 2026 milestone?"
+          "status": "verified",
+          "depth": "full registry study-details page opened by independent reviewer Claude (not by auditor; auditor saw page shell and inspected registry mirrors)",
+          "finding": "Claude independently opened https://clinicaltrials.gov/study/NCT07290244 in a full browser on 2026-12-29 and reported sponsor Life Biosciences Inc.; first-in-human Phase 1; recruiting; actual study start March 2, 2026; first posted December 18, 2025; last update posted May 19, 2026; estimated enrolment 18; conditions open-angle glaucoma and NAION; No Results Posted. Record history tab not inspected and not needed for this claim. Auditor's retry of direct registry displayed only a page shell and API remained inaccessible; verification of the primary record is attributed to Claude. Auditor previously inspected https://clinicaltrials.gg/study/NCT07290244 and https://pharmaobservatory.com/trials/NCT07290244 as corroborating registry copies. Recruiting status, phase, sponsor and absence of posted registry results were confirmed as of the independent check; the June announcement itself establishes dosing without reporting actual results."
         }
       ]
     },
