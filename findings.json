@@ -329,8 +329,8 @@
     },
     {
       "instanceId": "IN-010",
-      "disposition": "unresolved",
-      "finding": "The author abstract confirms the 20% code rate and largest code parameters, the simulated threshold and timing, and the 10⁻¹⁴ extrapolation with its stated fidelity assumptions. After trying arXiv v1 abstract/HTML/PDF and mirrors, Sections III–VI and the author affiliation were unavailable for inspection. Do the methods support the exact linkage of the sub-50 μs cycle time to the stated circuit-level noise model, and does v1 list Quantum Motion?",
+      "disposition": "verified",
+      "finding": "Claude confirmed that Siegel is affiliated with Quantum Motion, London. The simulations combine circuit-level depolarising noise and shuttling dephasing. Smaller codes have 16.4–30.1 µs cycles. The roughly 42 µs cycle for [[1400,280,≤28]] is an unrouted estimate. The 10⁻¹⁴ figure extrapolates to p=0.1% and assumes a tenfold improvement over early shuttling demonstrations.",
       "corrections": {
         "description": null,
         "title": null,
@@ -345,16 +345,16 @@
             "doi": "10.48550/arXiv.2610.28538",
             "locator": "Sections III–VI; circuit-level noise simulations and extrapolation assumptions; submitted 20 October 2026. Primary preprint by architecture proposer, Quantum Motion."
           },
-          "status": "unresolved",
-          "depth": "abstract",
-          "finding": "The author abstract confirms the 20% code rate and largest code parameters, the simulated threshold and timing, and the 10⁻¹⁴ extrapolation with its stated fidelity assumptions. After trying arXiv v1 abstract/HTML/PDF and mirrors, Sections III–VI and the author affiliation were unavailable for inspection. Do the methods support the exact linkage of the sub-50 μs cycle time to the stated circuit-level noise model, and does v1 list Quantum Motion?"
+          "status": "verified",
+          "depth": "Full arXiv v1 paper text opened by independent reviewer Claude on 2026-12-29. Auditor access was limited to the abstract.",
+          "finding": "Independent review of arXiv:2610.28538v1 resolved the source question. Claude confirmed that Siegel is affiliated with Quantum Motion, London. The simulations combine circuit-level depolarising noise and shuttling dephasing. Smaller codes have 16.4–30.1 µs cycles. The roughly 42 µs cycle for [[1400,280,≤28]] is an unrouted estimate. The 10⁻¹⁴ figure extrapolates to p=0.1% and assumes a tenfold improvement over early shuttling demonstrations."
         }
       ]
     },
     {
       "instanceId": "IN-011",
-      "disposition": "unresolved",
-      "finding": "The author abstract reproduced by the arXiv index and SciRate confirms opposite gains with identical one- and two-qubit reduced states, the role of separation and addressed phases, and the retained-output threshold. The v1 text remained unavailable via HTML/PDF and mirrors. Where do Sections II–VI quantify the delivered-rate dependence on extraction, storage and readout, and the comparable-quality condition under which direct preparation uses fewer atoms? Can the author affiliation be confirmed in v1?",
+      "disposition": "verified",
+      "finding": "Claude confirmed that all authors are at Shanxi University. Section V links cost and stored fidelity to extraction and readout confusion and storage loss. Section VI.A gives the dependence on delivered rate and storage deadline. Section VI.C shows that direct preparation uses fewer loaded atoms when it already provides the required source quality.",
       "corrections": {
         "description": null,
         "title": null,
@@ -368,9 +368,9 @@
             "url": "https://arxiv.org/abs/2610.36963v1",
             "locator": "Sections II–VI; higher-moment map, fixed-local-state comparison, source/readout/storage models and domain of application; submitted 27 October 2026."
           },
-          "status": "unresolved",
-          "depth": "abstract",
-          "finding": "The author abstract reproduced by the arXiv index and SciRate confirms opposite gains with identical one- and two-qubit reduced states, the role of separation and addressed phases, and the retained-output threshold. The v1 text remained unavailable via HTML/PDF and mirrors. Where do Sections II–VI quantify the delivered-rate dependence on extraction, storage and readout, and the comparable-quality condition under which direct preparation uses fewer atoms? Can the author affiliation be confirmed in v1?"
+          "status": "verified",
+          "depth": "Full arXiv v1 paper text opened by independent reviewer Claude on 2026-12-29. Auditor access was limited to the abstract.",
+          "finding": "Independent review of arXiv:2610.36963v1 resolved the source question. Claude confirmed that all authors are at Shanxi University. Section V links cost and stored fidelity to extraction and readout confusion and storage loss. Section VI.A gives the dependence on delivered rate and storage deadline. Section VI.C shows that direct preparation uses fewer loaded atoms when it already provides the required source quality."
         }
       ]
     },
@@ -400,8 +400,8 @@
     },
     {
       "instanceId": "IN-013",
-      "disposition": "unresolved",
-      "finding": "The author abstract at alphaXiv confirms the 105-qubit device, patch sweep, suppression factor, 60-cycle bound, leakage mechanism, radiation floor and offline stopping. The adjacent secondary summary gives the subsample count and short-cycle comparison, but arXiv v1 HTML/PDF and accessible mirrors did not yield the source body. Can the paper's results directly confirm the roughly tenfold ten-cycle penalty and the one failure in 3.2×10⁸ nonoverlapping subsamples underlying the stated upper bound?",
+      "disposition": "verified",
+      "finding": "Claude confirmed a timelike suppression factor of 1.47 ± 0.25 and that the walking circuit performed about tenfold worse at ten cycles. At 60 cycles there was one logical failure in 3.2×10⁸ nonoverlapping subsamples, giving a point estimate of 3.1×10⁻⁹. The paper's factor-of-1,000 likelihood range yields the reported 3.20×10⁻⁸ upper bound.",
       "corrections": {
         "description": null,
         "title": null,
@@ -416,9 +416,9 @@
             "doi": "10.48550/arXiv.2611.21578",
             "locator": "Stability patch sweep, walking circuit, 60-cycle likelihood bound, radiation-limited floor and offline adaptive stopping."
           },
-          "status": "unresolved",
-          "depth": "abstract",
-          "finding": "The author abstract at alphaXiv confirms the 105-qubit device, patch sweep, suppression factor, 60-cycle bound, leakage mechanism, radiation floor and offline stopping. The adjacent secondary summary gives the subsample count and short-cycle comparison, but arXiv v1 HTML/PDF and accessible mirrors did not yield the source body. Can the paper's results directly confirm the roughly tenfold ten-cycle penalty and the one failure in 3.2×10⁸ nonoverlapping subsamples underlying the stated upper bound?"
+          "status": "verified",
+          "depth": "Full arXiv v1 paper text opened by independent reviewer Claude on 2026-12-29. Auditor access was limited to the abstract.",
+          "finding": "Independent review of arXiv:2611.21578v1 resolved the source question. Claude confirmed a timelike suppression factor of 1.47 ± 0.25 and that the walking circuit performed about tenfold worse at ten cycles. At 60 cycles there was one logical failure in 3.2×10⁸ nonoverlapping subsamples, giving a point estimate of 3.1×10⁻⁹. The paper's factor-of-1,000 likelihood range yields the reported 3.20×10⁻⁸ upper bound."
         }
       ]
     },
@@ -448,8 +448,8 @@
     },
     {
       "instanceId": "IN-015",
-      "disposition": "unresolved",
-      "finding": "The author abstract reproduced at papers.cool confirms 41 physical qubits, two distance-three logical qubits, repeated stabilizer measurements after merging and improvement with optimization. The v1 HTML/PDF and other mirrors did not yield the body. Do Figures 3–4 and Appendices C/E give the exact Z/X probability pairs 0.57/0.65 and 0.65/0.73 under leakage rejection and post-processed matching/Pauli-frame updates?",
+      "disposition": "verified",
+      "finding": "Claude confirmed Z/X success probabilities of 0.57/0.65 for the modular circuit and 0.65/0.73 for the optimised circuit. The analysis used minimum-weight perfect matching and post-processed Pauli-frame updates, and discarded runs with detected leakage.",
       "corrections": {
         "description": null,
         "title": null,
@@ -464,16 +464,16 @@
             "doi": "10.48550/arXiv.2611.23165",
             "locator": "Sections III–VI, Figs. 3–4, Appendices C and E; leakage rejection, post-processing and protocol fault tolerance."
           },
-          "status": "unresolved",
-          "depth": "abstract",
-          "finding": "The author abstract reproduced at papers.cool confirms 41 physical qubits, two distance-three logical qubits, repeated stabilizer measurements after merging and improvement with optimization. The v1 HTML/PDF and other mirrors did not yield the body. Do Figures 3–4 and Appendices C/E give the exact Z/X probability pairs 0.57/0.65 and 0.65/0.73 under leakage rejection and post-processed matching/Pauli-frame updates?"
+          "status": "verified",
+          "depth": "Full arXiv v1 paper text opened by independent reviewer Claude on 2026-12-29. Auditor access was limited to the abstract.",
+          "finding": "Independent review of arXiv:2611.23165v1 resolved the source question. Claude confirmed Z/X success probabilities of 0.57/0.65 for the modular circuit and 0.65/0.73 for the optimised circuit. The analysis used minimum-weight perfect matching and post-processed Pauli-frame updates, and discarded runs with detected leakage."
         }
       ]
     },
     {
       "instanceId": "IN-016",
       "disposition": "corrected",
-      "finding": "The complete author abstract returned by the arXiv index explicitly says the authors prove existence of a positive sustainable threshold, so the description should say 'Below this threshold' rather than 'Below an assumed positive threshold.' The v1 HTML/PDF and mirrors did not yield Theorems 1–2. Do those sections state the suppression exponent in the minimum of confinement scale and distance with the claimed prefactors, and require independent channels across locations/cycles, noiseless instantaneous decoding and ideal terminal recovery?",
+      "finding": "Claude confirmed that the authors prove a positive sustainable threshold, supporting the existing description correction. Below threshold the bound has the form nT exp(−Ω(min(t,d))). Decoding is treated as noiseless and instantaneous, terminal recovery is ideal, and local channels act independently across locations and cycles. Non-Markovian noise is left for future work.",
       "corrections": {
         "description": {
           "oldValue": "Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below an assumed positive threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001.",
@@ -486,9 +486,9 @@
         {
           "kind": "sourceReference",
           "reference": "Zhao, Han and Liu (2026), arXiv:2612.22323v1",
-          "status": "unresolved",
-          "depth": "abstract",
-          "finding": "The complete author abstract returned by the arXiv index explicitly says the authors prove existence of a positive sustainable threshold, so the description should say 'Below this threshold' rather than 'Below an assumed positive threshold.' The v1 HTML/PDF and mirrors did not yield Theorems 1–2. Do those sections state the suppression exponent in the minimum of confinement scale and distance with the claimed prefactors, and require independent channels across locations/cycles, noiseless instantaneous decoding and ideal terminal recovery?"
+          "status": "verified",
+          "depth": "Full arXiv v1 paper text opened by independent reviewer Claude on 2026-12-29. Auditor access was limited to the abstract.",
+          "finding": "Independent review of arXiv:2612.22323v1 resolved the source question. Claude confirmed that the authors prove a positive sustainable threshold, supporting the existing description correction. Below threshold the bound has the form nT exp(−Ω(min(t,d))). Decoding is treated as noiseless and instantaneous, terminal recovery is ideal, and local channels act independently across locations and cycles. Non-Markovian noise is left for future work."
         },
         {
           "kind": "structured",
@@ -498,9 +498,9 @@
             "locator": "Sections II–IV, Theorems 1–2 and Discussion; v1 submitted 14 December 2026, primary preprint by theorem authors.",
             "doi": "10.48550/arXiv.2612.22323"
           },
-          "status": "unresolved",
-          "depth": "abstract",
-          "finding": "The complete author abstract returned by the arXiv index explicitly says the authors prove existence of a positive sustainable threshold, so the description should say 'Below this threshold' rather than 'Below an assumed positive threshold.' The v1 HTML/PDF and mirrors did not yield Theorems 1–2. Do those sections state the suppression exponent in the minimum of confinement scale and distance with the claimed prefactors, and require independent channels across locations/cycles, noiseless instantaneous decoding and ideal terminal recovery?"
+          "status": "verified",
+          "depth": "Full arXiv v1 paper text opened by independent reviewer Claude on 2026-12-29. Auditor access was limited to the abstract.",
+          "finding": "Independent review of arXiv:2612.22323v1 resolved the source question. Claude confirmed that the authors prove a positive sustainable threshold, supporting the existing description correction. Below threshold the bound has the form nT exp(−Ω(min(t,d))). Decoding is treated as noiseless and instantaneous, terminal recovery is ideal, and local channels act independently across locations and cycles. Non-Markovian noise is left for future work."
         }
       ]
     },
