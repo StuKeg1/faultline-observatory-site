@@ -7,8 +7,8 @@
   "instances": [
     {
       "instanceId": "IN-001",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The two short decedent protocols establish early graft function without hyperacute rejection, with renal clearance varying by protocol. Neither tests durable living-recipient replacement.",
       "corrections": {
         "description": null,
         "title": null,
@@ -22,9 +22,9 @@
             "doi": "10.1056/NEJMoa2120238",
             "locator": "Results — immediate urine production, improved renal-function measures and no hyperacute or antibody-mediated rejection during the 54-hour decedent study"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "PubMed abstract, Results and Conclusions",
+          "finding": "The two grafts remained perfused and produced urine; creatinine fell and biopsies through 54 hours showed neither hyperacute nor antibody-mediated rejection. DOI resolver unavailable; https://pubmed.ncbi.nlm.nih.gov/35584156/"
         },
         {
           "kind": "structured",
@@ -33,18 +33,21 @@
             "doi": "10.1111/ajt.16930",
             "locator": "Abstract — viable xenografts through 74 hours without hyperacute rejection; variable urine output and incomplete creatinine-clearance recovery"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Institutional repository abstract",
+          "finding": "Porrett reports reperfusion, two viable grafts through 74 hours, no hyperacute rejection, variable urine output and no creatinine-clearance recovery. DOI resolver unavailable; exact-title and PMID search recovered the abstract (PMID 35049121)."
         }
       ]
     },
     {
       "instanceId": "IN-002",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "The cited summary dates rejection to day 8. Its observed renal endpoints support immediate graft function, falling creatinine and dialysis independence. The summary does not establish all four specific physiological measurements listed in the original.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "A 62-year-old man with end-stage kidney disease received a 69-edit porcine kidney in March 2024. The graft provided essential renal functions including solute clearance, electrolyte homeostasis, urine concentration and blood-pressure regulation. A T-cell-mediated rejection episode occurred within the first week and was reversed with intensified immunosuppression. The recipient died from cardiac causes on day 52; autopsy found no evidence that graft rejection caused death. This is direct supportive evidence that a gene-edited porcine kidney can provide life-sustaining renal replacement in a living human for weeks, while also demonstrating that rejection control remains an active requirement.",
+          "newValue": "A 62-year-old man with end-stage kidney disease received a 69-edit porcine kidney in March 2024. The graft provided essential renal functions with prompt decreases in creatinine and dialysis independence. A T-cell-mediated rejection episode occurred on day 8 and was reversed with intensified immunosuppression. The recipient died from cardiac causes on day 52; autopsy found no evidence that graft rejection caused death. This is direct supportive evidence that a gene-edited porcine kidney can provide life-sustaining renal replacement in a living human for weeks, while also demonstrating that rejection control remains an active requirement."
+        },
         "title": null,
         "source": null
       },
@@ -56,18 +59,21 @@
             "doi": "10.1056/NEJMoa2412747",
             "locator": "Summary — 62-year-old recipient, 69 genomic edits, dialysis independence, reversible day-8 T-cell-mediated rejection, cardiac death on day 52 without evident xenograft rejection"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "NEJM publisher summary",
+          "finding": "The summary reports an immediate functional graft, dialysis independence, day-8 T-cell-mediated rejection reversed with intensified immunosuppression, and sudden cardiac death on day 52 without evident graft rejection at autopsy. DOI resolver unavailable; recovered by exact title and DOI search."
         }
       ]
     },
     {
       "instanceId": "IN-003",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "AP supports the October 2025 course through return to dialysis. The later human graft is independently documented in Riella et al. under IN-008 and is outside the contemporaneous AP source.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "A subsequent living recipient maintained a gene-edited porcine kidney for 271 days before the graft was removed because of declining renal function and the patient returned to dialysis; the patient later received a human kidney transplant. This materially extends demonstrated durability from weeks to months, but it also shows that prolonged xenograft function does not yet equal durable clinical replacement. The case therefore exerts two-sided pressure on the claim.",
+          "newValue": "A subsequent living recipient maintained a gene-edited porcine kidney for 271 days before the graft was removed because of declining renal function and the patient returned to dialysis. This materially extends demonstrated durability from weeks to months, but it also shows that prolonged xenograft function does not yet equal durable clinical replacement. The case therefore exerts two-sided pressure on the claim."
+        },
         "title": null,
         "source": null
       },
@@ -79,9 +85,9 @@
             "url": "https://apnews.com/article/7bb8dcc1a2e02bc16a9a27ef8071ee64",
             "locator": "Contemporaneous case update — graft removed after 271 days because of declining function and recipient returned to dialysis"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full Associated Press syndication",
+          "finding": "The stored AP URL was inaccessible. Bay News 9 carries the AP dispatch confirming 271 days, declining function, explantation and resumption of dialysis. https://baynews9.com/fl/tampa/ap-top-news/2025/10/27/new-hampshire-man-resumes-dialysis-after-record-271-days-living-with-a-pig-kidney"
         }
       ]
     },
@@ -110,10 +116,13 @@
     },
     {
       "instanceId": "IN-005",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "Narrow the trial design to what the cited November 2025 sponsor disclosure substantiates. Registry copies indicate 50 estimated participants, but that estimate is outside the cited disclosure.",
       "corrections": {
-        "description": null,
+        "description": {
+          "oldValue": "United Therapeutics' EXPAND study is a prospective multicentre interventional trial of a 10-gene-edited porcine kidney in patients with end-stage renal disease. The study began in 2025, has an estimated enrollment of 50 participants, and evaluates participant survival, graft survival and function, glomerular filtration rate, quality of life, rejection, proteinuria and infectious complications at 24 weeks, followed by long-term surveillance. The first transplant in the study was announced in November 2025. This does not itself prove efficacy, but it creates a governed prospective replication pathway for the class-level claim.",
+          "newValue": "United Therapeutics' EXPAND study is a prospective multicentre interventional trial of a 10-gene-edited porcine kidney in patients with end-stage renal disease. The study began in 2025, initially planned six transplants at two centres before a possible expansion, and evaluates participant and graft survival, measured glomerular filtration rate, quality of life, proteinuria and infectious complications at 24 weeks, followed by lifetime surveillance. The first transplant in the study was announced in November 2025. This does not itself prove efficacy, but it creates a governed prospective replication pathway for the class-level claim."
+        },
         "title": null,
         "source": null
       },
@@ -125,16 +134,16 @@
             "url": "https://ir.unither.com/press-releases/2025/11-03-2025-120022270",
             "locator": "Trial disclosure — first transplant, 10-gene-edited UKidney, 24-week efficacy/safety endpoints, lifetime follow-up and cohort-based expansion design"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full sponsor announcement, Study Design and endpoints",
+          "finding": "The November 3 announcement confirms the first study transplant, design, 24-week survival, measured filtration, quality-of-life and safety assessments, and lifetime follow-up. It describes an initial six transplants and conditional expansion, without an estimated enrollment of 50 or a separately listed rejection endpoint. The official linked ClinicalTrials.gov interface and API did not expose usable registry content in this run."
         }
       ]
     },
     {
       "instanceId": "IN-006",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "The broad interpretation is consistent with the abstract. Full review text is needed to substantiate the decedent scope and the kidney-specific mechanisms and case details.",
       "corrections": {
         "description": null,
         "title": null,
@@ -148,19 +157,25 @@
             "doi": "10.1016/j.ajt.2026.02.039",
             "locator": "Review — early living-recipient experience, rejection, infection and physiological incompatibility remain active clinical barriers"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "Indexed article abstract only",
+          "finding": "DOI resolver and publisher full-text route were unavailable; exact-title search recovered the indexed abstract (PMID 41935634). It covers living cardiac, renal and hepatic recipients and confirms broad humoral, infection and compatibility challenges and treatable renal rejection. Whether the full review substantiates the decedent evidence, kidney-specific complement injury, proteinuria and infection-driven immunosuppression reductions remains unresolved."
         }
       ]
     },
     {
       "instanceId": "IN-007",
-      "disposition": "",
-      "finding": "",
+      "disposition": "corrected",
+      "finding": "Retain the surveillance finding and distinguish the regulatory guidance recommendation from a binding obligation.",
       "corrections": {
-        "description": null,
-        "title": null,
+        "description": {
+          "oldValue": "FDA xenotransplantation guidance requires sponsors using porcine xenotransplantation products to maintain plans for detection, confirmation and response to porcine endogenous retroviruses and other xenogeneic infectious agents, including recipient follow-up and public-health contingency planning. No clinical PERV transmission signal is established here; the evidence instead shows that infectious risk remains an explicit long-horizon condition of routine clinical deployment.",
+          "newValue": "FDA xenotransplantation guidance recommends that sponsors using porcine xenotransplantation products maintain plans for detection, confirmation and response to porcine endogenous retroviruses and other xenogeneic infectious agents, including recipient follow-up and public-health contingency planning. No clinical PERV transmission signal is established here; the evidence instead shows that infectious risk remains an explicit long-horizon condition of routine clinical deployment."
+        },
+        "title": {
+          "oldValue": "FDA xenotransplantation guidance — PERV and zoonotic-risk surveillance remains a standing clinical obligation",
+          "newValue": "FDA xenotransplantation guidance — PERV and zoonotic-risk surveillance recommendations"
+        },
         "source": null
       },
       "sources": [
@@ -171,16 +186,16 @@
             "url": "https://www.fda.gov/media/102126/download",
             "locator": "Section on identification of xenogeneic retroviruses in recipients — PERV detection, confirmation, notification, contingency and follow-up requirements"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "FDA full guidance PDF, introduction and clinical surveillance/contingency provisions",
+          "finding": "The guidance labels its recommendations nonbinding and describes longitudinal surveillance and contingency planning for xenogeneic infection. https://www.fda.gov/media/102126/download"
         }
       ]
     },
     {
       "instanceId": "IN-008",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The Lancet report substantiates prolonged support, the bridge to a human graft and observed late injury. The durability implication remains bounded to a single case.",
       "corrections": {
         "description": null,
         "title": null,
@@ -190,9 +205,9 @@
         {
           "kind": "sourceReference",
           "reference": "Riella et al., The Lancet 408 (2026), 1029–1040, doi:10.1016/S0140-6736(26)01295-X",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Lancet article, Summary Findings and Interpretation",
+          "finding": "The publisher article confirms 271 days of dialysis independence, reversible early cellular rejection, late microvascular injury progressing to thrombotic microangiopathy, no detected porcine transmission, unchanged anti-HLA antibodies, and human allotransplantation 82 days after explant with no evidence of sensitisation during 231 days of follow-up. DOI resolver failed; exact-title search retrieved the Lancet article."
         },
         {
           "kind": "structured",
@@ -201,9 +216,9 @@
             "doi": "10.1016/S0140-6736(26)01295-X",
             "locator": "Findings and Interpretation — immediate function, 271 days dialysis independence, reversible early T-cell rejection, later microvascular injury/TMA, no porcine pathogen transmission, unchanged anti-HLA antibodies, and successful subsequent human allotransplantation"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Lancet article, Summary Findings and Interpretation",
+          "finding": "The publisher article confirms 271 days of dialysis independence, reversible early cellular rejection, late microvascular injury progressing to thrombotic microangiopathy, no detected porcine transmission, unchanged anti-HLA antibodies, and human allotransplantation 82 days after explant with no evidence of sensitisation during 231 days of follow-up. DOI resolver failed; exact-title search retrieved the Lancet article."
         }
       ]
     }
