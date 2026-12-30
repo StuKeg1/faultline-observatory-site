@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "LPR-PACKET-2",
+  "auditId": "AUD-20261230-FR-BT-0006",
+  "recordId": "FR-BT-0006",
+  "baseCommit": "e718c0974109b7054163b5dfa9a5bb726d55130a",
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "description": "Bottom-up synthetic-cell research has reconstructed individual cellular functions in artificial compartments, including cell-free gene expression, DNA replication, membrane synthesis, energy regeneration, transport and division-related processes. This cumulative trajectory establishes that important constituents of cellular operation can be engineered from molecular components. It also defines the central evidential boundary: demonstrations of separate modules do not show that one system can coordinate them, replenish its own machinery and repeat a complete reproductive cycle.",
+      "qualifiedEvent": "Modular reconstruction — essential cellular functions demonstrated without autonomous integration",
+      "claimFingerprint": "c04e5a6c3d8bcb6578745edd232fad27e7e589624c2128b0bac69c5ea4115854",
+      "sourceReference": "Fletcher, Diggines and Elani, Nature Chemistry 18 (2026), 'Molecular systems engineering of synthetic cells'",
+      "structuredSources": [
+        {
+          "citation": "Fletcher, M., Diggines, B. and Elani, Y. (2026), Molecular systems engineering of synthetic cells, Nature Chemistry 18, 14–22.",
+          "url": "https://www.nature.com/articles/s41557-025-02019-z",
+          "doi": "10.1038/s41557-025-02019-z",
+          "locator": "Field synthesis; modular construction approaches; systems-integration constraint"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Fletcher, Diggines and Elani, Nature Chemistry 18 (2026), 'Molecular systems engineering of synthetic cells'",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Fletcher, M., Diggines, B. and Elani, Y. (2026), Molecular systems engineering of synthetic cells, Nature Chemistry 18, 14–22.",
+            "url": "https://www.nature.com/articles/s41557-025-02019-z",
+            "doi": "10.1038/s41557-025-02019-z",
+            "locator": "Field synthesis; modular construction approaches; systems-integration constraint"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "description": "Restrepo Sierra et al. engineered phospholipid vesicles in which a synthetic DNA programme directs transcription and translation, self-replicates and produces enzymes for phospholipid synthesis. Across biological replicates, a subset of liposomes displayed simultaneous DNA-replication and membrane-synthesis activity. This is peer-reviewed supportive evidence that genetically encoded modules from different biological sources can operate together inside one bottom-up compartment. The vesicles did not physically grow through the reported lipid synthesis, divide or repeat a complete reproductive cycle, so the governing claim remains unresolved.",
+      "qualifiedEvent": "Integrated DNA self-replication and lipid biosynthesis in synthetic liposomes",
+      "claimFingerprint": "a334993f5c48e5ca01fc7c913efe479d261d01e851c0e58168a29247f9abccc0",
+      "sourceReference": "Restrepo Sierra et al., Nature Communications 17, 2727 (2026), doi:10.1038/s41467-026-69531-9",
+      "structuredSources": [
+        {
+          "citation": "Restrepo Sierra, A. M. et al. (2026), A synthetic cell with integrated DNA self-replication and lipid biosynthesis, Nature Communications 17, 2727.",
+          "url": "https://www.nature.com/articles/s41467-026-69531-9",
+          "doi": "10.1038/s41467-026-69531-9",
+          "locator": "Abstract; Introduction; Results, integration of DNArep and PLsyn modules; liposome-growth limitation"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Restrepo Sierra et al., Nature Communications 17, 2727 (2026), doi:10.1038/s41467-026-69531-9",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Restrepo Sierra, A. M. et al. (2026), A synthetic cell with integrated DNA self-replication and lipid biosynthesis, Nature Communications 17, 2727.",
+            "url": "https://www.nature.com/articles/s41467-026-69531-9",
+            "doi": "10.1038/s41467-026-69531-9",
+            "locator": "Abstract; Introduction; Results, integration of DNArep and PLsyn modules; liposome-growth limitation"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "description": "Gaut et al. report a chemically defined synthetic-cell architecture encoded by a 90-kb genome, with resource acquisition, transcription, translation, genome replication, growth and genetically encoded division. The preprint also reports selection across multiple generations. This materially strengthens the proposition that the required functions can be brought into one engineered system. It does not resolve the claim: the work has not yet completed peer review or independent replication, and its multi-generation selection workflow uses externally imposed mechanical division while genetically encoded division is demonstrated separately. Autonomous repeated reproduction without serial experimental intervention therefore remains unestablished.",
+      "qualifiedEvent": "Chemically defined synthetic-cell system — complete-cycle claim remains preprint evidence",
+      "claimFingerprint": "5c4cf8f5fab85adfada8a8d26de17f065cf5ed342979e01a11456cb978264ec0",
+      "sourceReference": "Gaut et al., bioRxiv preprint 2026.07.01.735724, doi:10.64898/2026.07.01.735724",
+      "structuredSources": [
+        {
+          "citation": "Gaut, N. J. et al. (2026), A Chemically Defined Synthetic Cell Capable Of Growth And Replication, bioRxiv preprint 2026.07.01.735724.",
+          "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735724v1",
+          "doi": "10.64898/2026.07.01.735724",
+          "locator": "Abstract; system architecture; growth and division experiments; multi-generation selection protocol; stated limitations"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Gaut et al., bioRxiv preprint 2026.07.01.735724, doi:10.64898/2026.07.01.735724",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Gaut, N. J. et al. (2026), A Chemically Defined Synthetic Cell Capable Of Growth And Replication, bioRxiv preprint 2026.07.01.735724.",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735724v1",
+            "doi": "10.64898/2026.07.01.735724",
+            "locator": "Abstract; system architecture; growth and division experiments; multi-generation selection protocol; stated limitations"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "description": "Contemporary field analysis identifies molecular integration, module compatibility, resource competition, physicochemical stability and increasing system complexity as active barriers to bottom-up synthetic-cell construction. Adding individually functional modules can change the operating conditions and performance of the modules already present; rational assembly therefore becomes more restrictive as a system approaches cellular complexity. This is contesting evidence against a simple additive path from demonstrated parts to a self-sustaining reproductive system, while preserving the possibility that systems-engineering and evolutionary approaches can overcome the constraint.",
+      "qualifiedEvent": "Systems-engineering analysis — complexity and module coupling resist autonomous operation",
+      "claimFingerprint": "45fdec5ed5d74dc08bae33d0a5374787591642a468478d813fbfd48d885203ba",
+      "sourceReference": "Fletcher, Diggines and Elani, Nature Chemistry 18 (2026), 'Molecular systems engineering of synthetic cells'",
+      "structuredSources": [
+        {
+          "citation": "Fletcher, M., Diggines, B. and Elani, Y. (2026), Molecular systems engineering of synthetic cells, Nature Chemistry 18, 14–22.",
+          "url": "https://www.nature.com/articles/s41557-025-02019-z",
+          "doi": "10.1038/s41557-025-02019-z",
+          "locator": "Systems-engineering framework; module integration; complexity and compatibility constraints"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Fletcher, Diggines and Elani, Nature Chemistry 18 (2026), 'Molecular systems engineering of synthetic cells'",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Fletcher, M., Diggines, B. and Elani, Y. (2026), Molecular systems engineering of synthetic cells, Nature Chemistry 18, 14–22.",
+            "url": "https://www.nature.com/articles/s41557-025-02019-z",
+            "doi": "10.1038/s41557-025-02019-z",
+            "locator": "Systems-engineering framework; module integration; complexity and compatibility constraints"
+          },
+          "retained": null
+        }
+      ]
+    }
+  ]
+}
