@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "LPR-PACKET-2",
+  "auditId": "AUD-20261230-FR-BT-0007",
+  "recordId": "FR-BT-0007",
+  "baseCommit": "e718c0974109b7054163b5dfa9a5bb726d55130a",
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "description": "Moses et al. used a chronically implanted electrocorticography array to decode attempted speech from a participant with anarthria caused by brainstem stroke. The system converted cortical activity into words and sentences from a 50-word vocabulary in real time. This established direct speech-decoding feasibility in a person unable to speak, while the restricted vocabulary, participant-specific model and supervised experimental setting left naturalistic and independent communication unresolved.",
+      "qualifiedEvent": "First sentence-decoding speech neuroprosthesis — closed-vocabulary communication in one participant",
+      "claimFingerprint": "7ace4a05ede98e1f125be0c6e91598e7292560ff944ad4bccc1579420e522716",
+      "sourceReference": "Moses et al., New England Journal of Medicine 385 (2021), doi:10.1056/NEJMoa2027540",
+      "structuredSources": [
+        {
+          "citation": "Moses, D. A. et al. (2021), Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria, New England Journal of Medicine 385, 217–227.",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2027540",
+          "doi": "10.1056/NEJMoa2027540",
+          "locator": "Abstract; real-time decoding results; 50-word vocabulary; study limitations"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Moses et al., New England Journal of Medicine 385 (2021), doi:10.1056/NEJMoa2027540",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Moses, D. A. et al. (2021), Neuroprosthesis for Decoding Speech in a Paralyzed Person with Anarthria, New England Journal of Medicine 385, 217–227.",
+            "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2027540",
+            "doi": "10.1056/NEJMoa2027540",
+            "locator": "Abstract; real-time decoding results; 50-word vocabulary; study limitations"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "description": "Two independent research programmes reported major performance gains in 2023. Willett et al. decoded attempted speech from an intracortical implant in a participant with ALS at 62 words per minute, with a 23.8% word-error rate on a 125,000-word vocabulary. Metzger et al. separately used a high-density electrocorticography implant in a participant with severe paralysis to decode speech and control a personalised speaking avatar. Together the studies moved implanted communication beyond closed-vocabulary feasibility and established convergence across different participants, recording technologies and institutions. Both remained participant-specific research demonstrations rather than sustained independent everyday use.",
+      "qualifiedEvent": "Independent high-performance speech neuroprostheses — large-vocabulary text and avatar control",
+      "claimFingerprint": "45c77a4825bd2abbb3a78df5ec8872ae1b0c6d894b71980a478ade651d438d7c",
+      "sourceReference": "Willett et al. and Metzger et al., Nature 620 (2023)",
+      "structuredSources": [
+        {
+          "citation": "Willett, F. R. et al. (2023), A high-performance speech neuroprosthesis, Nature 620, 1031–1036.",
+          "url": "https://www.nature.com/articles/s41586-023-06377-x",
+          "doi": "10.1038/s41586-023-06377-x",
+          "locator": "Abstract; large-vocabulary decoding; communication rate; single-participant boundary"
+        },
+        {
+          "citation": "Metzger, S. L. et al. (2023), A high-performance neuroprosthesis for speech decoding and avatar control, Nature 620, 1037–1046.",
+          "url": "https://www.nature.com/articles/s41586-023-06443-4",
+          "doi": "10.1038/s41586-023-06443-4",
+          "locator": "Abstract; online decoding; speech synthesis and avatar-control results; study limitations"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Willett et al. and Metzger et al., Nature 620 (2023)",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Willett, F. R. et al. (2023), A high-performance speech neuroprosthesis, Nature 620, 1031–1036.",
+            "url": "https://www.nature.com/articles/s41586-023-06377-x",
+            "doi": "10.1038/s41586-023-06377-x",
+            "locator": "Abstract; large-vocabulary decoding; communication rate; single-participant boundary"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Metzger, S. L. et al. (2023), A high-performance neuroprosthesis for speech decoding and avatar control, Nature 620, 1037–1046.",
+            "url": "https://www.nature.com/articles/s41586-023-06443-4",
+            "doi": "10.1038/s41586-023-06443-4",
+            "locator": "Abstract; online decoding; speech synthesis and avatar-control results; study limitations"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "description": "Card et al. demonstrated a speech neuroprosthesis in a participant with ALS that achieved useful real-time accuracy after comparatively limited calibration data and improved as additional data accumulated. The result addressed a practical barrier exposed by earlier systems: a communication interface cannot be independently useful if extensive supervised retraining is continually required. It remains supportive but bounded evidence because calibration and performance were demonstrated in one participant with a participant-specific intracortical system.",
+      "qualifiedEvent": "Rapidly calibrating speech neuroprosthesis — high accuracy after limited enrolment data",
+      "claimFingerprint": "caa129b7c2a33cc8041ec3a5ce6316016aa9fb714499dfaff0ba177b18228efc",
+      "sourceReference": "Card et al., New England Journal of Medicine 391 (2024), doi:10.1056/NEJMoa2314132",
+      "structuredSources": [
+        {
+          "citation": "Card, N. S. et al. (2024), An Accurate and Rapidly Calibrating Speech Neuroprosthesis, New England Journal of Medicine 391, 609–618.",
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2314132",
+          "doi": "10.1056/NEJMoa2314132",
+          "locator": "Abstract; calibration trajectory; online decoding performance; single-participant design"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Card et al., New England Journal of Medicine 391 (2024), doi:10.1056/NEJMoa2314132",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Card, N. S. et al. (2024), An Accurate and Rapidly Calibrating Speech Neuroprosthesis, New England Journal of Medicine 391, 609–618.",
+            "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2314132",
+            "doi": "10.1056/NEJMoa2314132",
+            "locator": "Abstract; calibration trajectory; online decoding performance; single-participant design"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "description": "Independent 2025 studies advanced communication output from completed-text decoding towards continuously generated speech. Littlejohn et al. reported streaming synthesis and text decoding from a chronically implanted electrocorticography interface, including unprompted attempted speech. Wairagkar et al. separately generated near-instantaneous personalised voice from intracortical activity; human listeners transcribed the synthetic output substantially more accurately than the participant's residual dysarthric speech. These systems strengthen the functional-communication claim by reducing latency and restoring expressive voice characteristics, but each was evaluated in one participant and neither established sustained independent everyday operation.",
+      "qualifiedEvent": "Streaming brain-to-voice systems — lower-latency and personalised synthetic speech",
+      "claimFingerprint": "05574413a7fc843eedfe1cf130846c1d11bb0c0a322d4499c4821f1528a949bb",
+      "sourceReference": "Littlejohn et al., Nature Neuroscience 28 (2025); Wairagkar et al., Nature 644 (2025)",
+      "structuredSources": [
+        {
+          "citation": "Littlejohn, K. T. et al. (2025), A streaming brain-to-voice neuroprosthesis to restore naturalistic communication, Nature Neuroscience 28, 902–912.",
+          "url": "https://www.nature.com/articles/s41593-025-01905-6",
+          "doi": "10.1038/s41593-025-01905-6",
+          "locator": "Abstract; streaming architecture; real-time and unprompted communication results; limitations"
+        },
+        {
+          "citation": "Wairagkar, M. et al. (2025), An instantaneous voice-synthesis neuroprosthesis, Nature 644, 145–152.",
+          "url": "https://www.nature.com/articles/s41586-025-09127-3",
+          "doi": "10.1038/s41586-025-09127-3",
+          "locator": "Abstract; real-time brain-to-voice pipeline; human-listener evaluation; single-participant boundary"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Littlejohn et al., Nature Neuroscience 28 (2025); Wairagkar et al., Nature 644 (2025)",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Littlejohn, K. T. et al. (2025), A streaming brain-to-voice neuroprosthesis to restore naturalistic communication, Nature Neuroscience 28, 902–912.",
+            "url": "https://www.nature.com/articles/s41593-025-01905-6",
+            "doi": "10.1038/s41593-025-01905-6",
+            "locator": "Abstract; streaming architecture; real-time and unprompted communication results; limitations"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Wairagkar, M. et al. (2025), An instantaneous voice-synthesis neuroprosthesis, Nature 644, 145–152.",
+            "url": "https://www.nature.com/articles/s41586-025-09127-3",
+            "doi": "10.1038/s41586-025-09127-3",
+            "locator": "Abstract; real-time brain-to-voice pipeline; human-listener evaluation; single-participant boundary"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-005",
+      "description": "Card et al. report that one participant with ALS used an intracortical speech-and-cursor BCI independently at home for more than 3,800 hours over nearly two years. The system supported 183,060 communicated sentences totalling almost two million words, together with email, internet access and employment-related computer use; the participant rated most sentences as at least mostly correct. This is the strongest direct evidence that an implanted BCI can cross from supervised laboratory performance into sustained everyday communication. It does not establish population-level reliability: the result concerns one highly supported participant, retained percutaneous connections and substantial external equipment, and has not been independently reproduced at comparable duration.",
+      "qualifiedEvent": "Long-term independent home use — 3,800 hours of speech and computer access",
+      "claimFingerprint": "5a42b1a2275c11a884d1e2a4d86dd01b750de3cfd1cb963173a6f8d501324e84",
+      "sourceReference": "Card et al., Nature Medicine (2026), doi:10.1038/s41591-026-04414-6",
+      "structuredSources": [
+        {
+          "citation": "Card, N. S. et al. (2026), Long-term independent use of an intracortical brain–computer interface for speech and cursor control, Nature Medicine.",
+          "url": "https://www.nature.com/articles/s41591-026-04414-6",
+          "doi": "10.1038/s41591-026-04414-6",
+          "locator": "Abstract; independent-use duration; personal-use communication results; system and generalisability limitations"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Card et al., Nature Medicine (2026), doi:10.1038/s41591-026-04414-6",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Card, N. S. et al. (2026), Long-term independent use of an intracortical brain–computer interface for speech and cursor control, Nature Medicine.",
+            "url": "https://www.nature.com/articles/s41591-026-04414-6",
+            "doi": "10.1038/s41591-026-04414-6",
+            "locator": "Abstract; independent-use duration; personal-use communication results; system and generalisability limitations"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "description": "Brosler et al. showed that one high-density electrocorticography implant could support simultaneous attempted-speech and communicative-gesture decoding. Three participants contributed multi-effector representation data and two used parallel decoders to control personalised avatars in real time. The result broadens the possible communication channel beyond speech alone, but also exposes context dependence: models trained only on isolated behaviours did not automatically generalise to simultaneous attempts, and performance improved when both contexts were represented in training. Restricted vocabularies, two real-time users and the experimental setting make this a bounded capability-extension instance rather than evidence of independent everyday use.",
+      "qualifiedEvent": "Simultaneous speech-and-gesture decoding — multimodal avatar proof of concept",
+      "claimFingerprint": "0012e8aa7da36d67f5f7f6ee6eb6386ec2384d0bcc4c66defd36a5baa5fb643c",
+      "sourceReference": "Brosler et al., Nature Neuroscience (2026), doi:10.1038/s41593-026-02446-2",
+      "structuredSources": [
+        {
+          "citation": "Brosler, S. C. et al. (2026), Simultaneous speech and gesture decoding for multimodal communication in paralysis, Nature Neuroscience.",
+          "url": "https://www.nature.com/articles/s41593-026-02446-2",
+          "doi": "10.1038/s41593-026-02446-2",
+          "locator": "Abstract; participant and vocabulary descriptions; context-generalisation analysis; real-time conversation paradigm; limitations"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Brosler et al., Nature Neuroscience (2026), doi:10.1038/s41593-026-02446-2",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Brosler, S. C. et al. (2026), Simultaneous speech and gesture decoding for multimodal communication in paralysis, Nature Neuroscience.",
+            "url": "https://www.nature.com/articles/s41593-026-02446-2",
+            "doi": "10.1038/s41593-026-02446-2",
+            "locator": "Abstract; participant and vocabulary descriptions; context-generalisation analysis; real-time conversation paradigm; limitations"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-007",
+      "description": "Patrick-Krueger et al. identified 28 implanted-BCI clinical trials conducted by 21 research groups, involving 67 implanted participants and four electrode-array types through 2023. The review establishes institutional durability and increasing implant longevity, but reports variable consistency and performance across individuals, severe participant under-representation, weak shared standards and no regulatory approval for an implanted BCI medical device. The broad participant count must not be mistaken for replication of sustained speech communication: it combines communication, motor-control and sensory-restoration studies. This is field-level contesting evidence that isolated high-performance results have not yet become a reproducible clinical modality.",
+      "qualifiedEvent": "Clinical-trials review — growing field remains heterogeneous and unapproved",
+      "claimFingerprint": "d91a32329cdaf14a1215aaa466fbdd29a65d3c2f12e1d6bb52639dbf56097ce7",
+      "sourceReference": "Patrick-Krueger, Burkhart and Contreras-Vidal, Nature Reviews Bioengineering 3 (2025), doi:10.1038/s44222-024-00239-5",
+      "structuredSources": [
+        {
+          "citation": "Patrick-Krueger, K. M., Burkhart, I. and Contreras-Vidal, J. L. (2025), The state of clinical trials of implantable brain–computer interfaces, Nature Reviews Bioengineering 3, 50–67.",
+          "url": "https://www.nature.com/articles/s44222-024-00239-5",
+          "doi": "10.1038/s44222-024-00239-5",
+          "locator": "Abstract; key points; trial and participant inventory; variability, representation, standards and regulatory constraints"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Patrick-Krueger, Burkhart and Contreras-Vidal, Nature Reviews Bioengineering 3 (2025), doi:10.1038/s44222-024-00239-5",
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Patrick-Krueger, K. M., Burkhart, I. and Contreras-Vidal, J. L. (2025), The state of clinical trials of implantable brain–computer interfaces, Nature Reviews Bioengineering 3, 50–67.",
+            "url": "https://www.nature.com/articles/s44222-024-00239-5",
+            "doi": "10.1038/s44222-024-00239-5",
+            "locator": "Abstract; key points; trial and participant inventory; variability, representation, standards and regulatory constraints"
+          },
+          "retained": null
+        }
+      ]
+    }
+  ]
+}
