@@ -30,8 +30,8 @@
     },
     {
       "instanceId": "IN-002",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Supports bounded professional-writing gains and narrowing quality differences. The publisher page redirected to a cookie wall.",
       "corrections": {
         "description": null,
         "title": null,
@@ -46,16 +46,16 @@
             "doi": "10.1126/science.adh2586",
             "locator": "Abstract and experimental results"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Published abstract in institutional repository; MIT study summary",
+          "finding": "The published abstract gives preregistration, random assignment, 453 professionals, 40% less time, 18% higher quality and reduced between-worker inequality. MIT describes the occupational writing tasks and the larger gains among lower-baseline performers."
         }
       ]
     },
     {
       "instanceId": "IN-003",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Both disclosures establish deployment and investment without controlled productivity or autonomous performance measurements.",
       "corrections": {
         "description": null,
         "title": null,
@@ -69,9 +69,9 @@
             "url": "https://www.aoshearman.com/en/news/ao-announces-exclusive-launch-partnership-with-harvey",
             "locator": "15 February announcement; trial usage and lawyer-review requirement"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full firm announcement",
+          "finding": "A&O reports about 3,500 trial users and 40,000 queries, and explicitly requires lawyer review."
         },
         {
           "kind": "structured",
@@ -80,16 +80,16 @@
             "url": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
             "locator": "17 August announcement; acquisition value and CoCounsel task descriptions"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full acquisition announcement",
+          "finding": "The August 17 release confirms the $650 million acquisition and identifies CoCounsel use in document review, legal research and contract analysis."
         }
       ]
     },
     {
       "instanceId": "IN-004",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Both sources substantiate the bounded legal and clinical examples. Neither establishes a general failure rate.",
       "corrections": {
         "description": null,
         "title": null,
@@ -103,9 +103,9 @@
             "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2022cv01461/575368/54/",
             "locator": "Opinion and Order on Sanctions, 22 June 2023"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full sanctions opinion, findings and order",
+          "finding": "The court describes submission and defence of fictitious cases and imposes sanctions."
         },
         {
           "kind": "structured",
@@ -115,16 +115,16 @@
             "doi": "10.1038/s41746-023-00939-z",
             "locator": "Abstract; Results; Discussion"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Published abstract as indexed; publisher and PMC direct views restricted",
+          "finding": "The final abstract reports four models, nine questions repeated five times, examples of harmful race-based responses in all models and inconsistent responses across repeats."
         }
       ]
     },
     {
       "instanceId": "IN-005",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The final published estimates support the deployment claim. The overall surveyed satisfaction finding differs from the transcript sentiment finding.",
       "corrections": {
         "description": null,
         "title": null,
@@ -139,16 +139,16 @@
             "doi": "10.1093/qje/qjae044",
             "locator": "Abstract; Table I; surveyed satisfaction results; Section VII.A customer sentiment"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Final publisher full text, abstract, tables and outcome sections",
+          "finding": "The final QJE report gives 5,172 agents and 15% higher issues resolved per hour, with stronger gains among lower-skilled and less experienced agents. It distinguishes transcript sentiment from surveyed satisfaction."
         }
       ]
     },
     {
       "instanceId": "IN-006",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Both sources support the limited benchmark result. They do not establish a human comparison or general supervision threshold.",
       "corrections": {
         "description": null,
         "title": null,
@@ -162,9 +162,9 @@
             "url": "https://arxiv.org/abs/2310.06770",
             "locator": "Abstract; benchmark construction and baseline evaluations"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "arXiv abstract",
+          "finding": "SWE-bench reports 2,294 real GitHub issues, multi-file and multi-function fixes and low baseline solve rates."
         },
         {
           "kind": "structured",
@@ -173,16 +173,16 @@
             "url": "https://arxiv.org/abs/2405.15793",
             "locator": "Abstract; full SWE-bench pass@1 result and agent-interface method"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "arXiv abstract, evaluation result",
+          "finding": "SWE-agent reports 12.5% pass@1 on SWE-bench with an agent-computer interface."
         }
       ]
     },
     {
       "instanceId": "IN-007",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "The benchmark is identifiable, but the detailed v1 metrics still require direct verification.",
       "corrections": {
         "description": null,
         "title": null,
@@ -196,16 +196,16 @@
             "url": "https://arxiv.org/abs/2607.28545v1",
             "locator": "Abstract; benchmark construction; evaluation and human rescoring; results and limitations"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "Repository landing page and indexed preprint extracts; cited version unavailable",
+          "finding": "Versioned and unversioned arXiv, PDF, HTML, alternate index and exact-title routes did not yield the cited v1 as readable full text. Verify v1 task count, human agreement, difficulty splits, hallucination range, code-access ablation and author affiliations against the paper."
         }
       ]
     },
     {
       "instanceId": "IN-008",
-      "disposition": "",
-      "finding": "",
+      "disposition": "unresolved",
+      "finding": "Indexed material supports the headline figures. The v1 methodological details remain unresolved.",
       "corrections": {
         "description": null,
         "title": null,
@@ -219,16 +219,16 @@
             "url": "https://arxiv.org/abs/2609.24890v1",
             "locator": "Sections 2–6; Tables 1–2; action-level failure analysis"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "unresolved",
+          "depth": "Indexed abstract and table extracts; cited v1 full text unavailable",
+          "finding": "arXiv landing, HTML and PDF, alternate mirror, exact-title and literature searches returned indexed material and table extracts consistent with the counts and headline scores. Verify the v1 evaluator agreement breakdown, feasibility denominator and action-level findings in the paper itself."
         }
       ]
     },
     {
       "instanceId": "IN-009",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "Supports the bounded cost–success trade-off and the uncertainty around observed reversals.",
       "corrections": {
         "description": null,
         "title": null,
@@ -242,16 +242,16 @@
             "url": "https://arxiv.org/abs/2610.34491v1",
             "locator": "Sections 2–3; corrected SWE-Bench environment; external-feedback laddering; modeled waiting costs; Appendix J repeated-run uncertainty; submitted 25 October 2026."
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "arXiv v1 full HTML, agentic analysis and appendix",
+          "finding": "The paper covers eight models, single-attempt settings, cleaned software environment, externally verified escalation, token cost and waiting-cost modelling. Appendix J reports repeated-run reversals at rates comparable with chance."
         }
       ]
     },
     {
       "instanceId": "IN-010",
-      "disposition": "",
-      "finding": "",
+      "disposition": "verified",
+      "finding": "The same preprint supports both citations. Fact recall and whole-answer error rates have distinct denominators and interpretations.",
       "corrections": {
         "description": null,
         "title": null,
@@ -261,9 +261,9 @@
         {
           "kind": "sourceReference",
           "reference": "Ozturk et al. (2026), Archi, arXiv:2612.21129v1",
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full preprint PDF recovered by exact-title search; arXiv landing/HTML/PDF routes did not render",
+          "finding": "The paper reports 127 real-user questions, best grounded fact recall of 81–90%, and 41% off-reference errors versus 7% contradicted reference facts in 150 CompOps answers. Sections 5–7 discuss grading and generalisation constraints."
         },
         {
           "kind": "structured",
@@ -273,9 +273,9 @@
             "locator": "Sections 3, 5–7; Table 1, Fig. 3, off-reference check and limitations; v1 submitted 13 December 2026.",
             "doi": "10.48550/arXiv.2612.21129"
           },
-          "status": "",
-          "depth": "",
-          "finding": ""
+          "status": "verified",
+          "depth": "Full preprint PDF recovered by exact-title search; arXiv landing/HTML/PDF routes did not render",
+          "finding": "The paper reports 127 real-user questions, best grounded fact recall of 81–90%, and 41% off-reference errors versus 7% contradicted reference facts in 150 CompOps answers. Sections 5–7 discuss grading and generalisation constraints."
         }
       ]
     }
