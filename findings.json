@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "LPR-FINDINGS-2",
+  "auditId": "AUD-20261230-FR-AI-0002",
+  "recordId": "FR-AI-0002",
+  "auditor": "ChatGPT",
+  "operatorIssue": null,
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "disposition": "verified",
+      "finding": "The controlled experiment reports 55.8% lower completion time conditional on success, with an imprecise seven-point success difference. The code-test criterion is distinct from an assessment of code quality.",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Peng, S., Kalliamvakou, E., Cihon, P., and Demirer, M. (2023), The Impact of AI on Developer Productivity: Evidence from GitHub Copilot, arXiv:2302.06590.",
+            "url": "https://arxiv.org/abs/2302.06590",
+            "locator": "Study Design; Results; Discussion"
+          },
+          "status": "verified",
+          "depth": "arXiv full PDF, study design, results and discussion",
+          "finding": "The paper reports 95 Upwork recruits, randomised Copilot access on a JavaScript HTTP server task, automated success checks, and the completion-time and success results. The authors explicitly leave code quality outside the study."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Noy, S. and Zhang, W. (2023), Experimental evidence on the productivity effects of generative artificial intelligence, Science 381(6654), 187–192.",
+            "url": "https://www.science.org/doi/10.1126/science.adh2586",
+            "doi": "10.1126/science.adh2586",
+            "locator": "Abstract and experimental results"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Allen & Overy (2023), A&O announces exclusive launch partnership with Harvey.",
+            "url": "https://www.aoshearman.com/en/news/ao-announces-exclusive-launch-partnership-with-harvey",
+            "locator": "15 February announcement; trial usage and lawyer-review requirement"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Thomson Reuters (2023), Thomson Reuters Completes Acquisition of Casetext, Inc.",
+            "url": "https://www.thomsonreuters.com/en/press-releases/2023/august/thomson-reuters-completes-acquisition-of-casetext-inc",
+            "locator": "17 August announcement; acquisition value and CoCounsel task descriptions"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023), Opinion and Order on Sanctions.",
+            "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2022cv01461/575368/54/",
+            "locator": "Opinion and Order on Sanctions, 22 June 2023"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Omiye, J. A. et al. (2023), Large language models propagate race-based medicine, npj Digital Medicine 6, 195.",
+            "url": "https://www.nature.com/articles/s41746-023-00939-z",
+            "doi": "10.1038/s41746-023-00939-z",
+            "locator": "Abstract; Results; Discussion"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-005",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Brynjolfsson, E., Li, D. and Raymond, L. (2025), Generative AI at Work, Quarterly Journal of Economics 140(2), 889–942.",
+            "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+            "doi": "10.1093/qje/qjae044",
+            "locator": "Abstract; Table I; surveyed satisfaction results; Section VII.A customer sentiment"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Jimenez, C. E. et al. (2024), SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, ICLR 2024; arXiv:2310.06770.",
+            "url": "https://arxiv.org/abs/2310.06770",
+            "locator": "Abstract; benchmark construction and baseline evaluations"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Yang, J. et al. (2024), SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, NeurIPS 2024; arXiv:2405.15793.",
+            "url": "https://arxiv.org/abs/2405.15793",
+            "locator": "Abstract; full SWE-bench pass@1 result and agent-interface method"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-007",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Gong, A. et al. (2026), ORCA-bench: How Ready Are Language Model Agents for Oncall?, arXiv:2607.28545v1.",
+            "url": "https://arxiv.org/abs/2607.28545v1",
+            "locator": "Abstract; benchmark construction; evaluation and human rescoring; results and limitations"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-008",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Wang et al. (2026), OSWorld-Pro: Process-based Evaluation for Computer Use Agents, arXiv:2609.24890v1.",
+            "url": "https://arxiv.org/abs/2609.24890v1",
+            "locator": "Sections 2–6; Tables 1–2; action-level failure analysis"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-009",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Sun, K. et al. (2026), What Effort Level Should I Choose? On the Economics of Reasoning Effort in LLM Agents, arXiv:2610.34491v1.",
+            "url": "https://arxiv.org/abs/2610.34491v1",
+            "locator": "Sections 2–3; corrected SWE-Bench environment; external-feedback laddering; modeled waiting costs; Appendix J repeated-run uncertainty; submitted 25 October 2026."
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-010",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Ozturk et al. (2026), Archi, arXiv:2612.21129v1",
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Ozturk, H. et al. (2026), Evaluating AI Assistants for Scientific Computing with Archi, arXiv:2612.21129v1.",
+            "url": "https://arxiv.org/html/2612.21129v1",
+            "locator": "Sections 3, 5–7; Table 1, Fig. 3, off-reference check and limitations; v1 submitted 13 December 2026.",
+            "doi": "10.48550/arXiv.2612.21129"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    }
+  ]
+}
