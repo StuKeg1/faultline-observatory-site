@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "LPR-PACKET-2",
+  "auditId": "AUD-20261231-FR-AI-0001",
+  "recordId": "FR-AI-0001",
+  "baseCommit": "e718c0974109b7054163b5dfa9a5bb726d55130a",
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "description": "Wei et al. (2022, NeurIPS) demonstrate that prompting large language models with intermediate reasoning steps (\"chain-of-thought\") substantially improves performance on arithmetic, commonsense, and symbolic reasoning benchmarks. On GSM8K, PaLM 540B improves from 17.9% accuracy under standard prompting to 58.1% with chain-of-thought prompting. The paper presents this as evidence that chain-of-thought can elicit multi-step reasoning in sufficiently large language models. The benchmark result does not by itself resolve whether the underlying capability generalises beyond memorised or structurally familiar training examples.",
+      "qualifiedEvent": "Chain-of-thought prompting — Wei et al. (Google Brain)",
+      "claimFingerprint": "d5aa5899024b18506febe0ab1539ba361834fc79b20548df1693ed528eeb3992",
+      "sourceReference": null,
+      "structuredSources": [
+        {
+          "citation": "Wei, J. et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, NeurIPS 2022.",
+          "url": "https://arxiv.org/abs/2201.11903",
+          "locator": "GSM8K results for PaLM 540B"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Wei, J. et al. (2022), Chain-of-Thought Prompting Elicits Reasoning in Large Language Models, NeurIPS 2022.",
+            "url": "https://arxiv.org/abs/2201.11903",
+            "locator": "GSM8K results for PaLM 540B"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "description": "Shi et al. (2023) introduce GSM-IC, a variant of grade-school mathematics problems that adds irrelevant information to the problem description while preserving the underlying arithmetic task. They find that large-language-model problem-solving accuracy can decrease dramatically when irrelevant context is included, and test mitigation approaches including self-consistency and explicit instructions to ignore irrelevant information. The result is direct evidence of distractibility under a bounded distribution shift; it does not establish that all surface-form changes produce the same degradation or by itself distinguish lack of abstract generalisation from other robustness failures.",
+      "qualifiedEvent": "GSM-IC — irrelevant-context robustness evaluation",
+      "claimFingerprint": "ef14c647d1533fc7d7ffea36c24960b04bbe3eadc40f64466ad53986280f0651",
+      "sourceReference": null,
+      "structuredSources": [
+        {
+          "citation": "Shi, F. et al. (2023), Large Language Models Can Be Easily Distracted by Irrelevant Context, arXiv:2302.00093.",
+          "url": "https://arxiv.org/abs/2302.00093",
+          "locator": "GSM-IC dataset and evaluation results"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Shi, F. et al. (2023), Large Language Models Can Be Easily Distracted by Irrelevant Context, arXiv:2302.00093.",
+            "url": "https://arxiv.org/abs/2302.00093",
+            "locator": "GSM-IC dataset and evaluation results"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "description": "The earlier record asserted that independent evaluators tested GPT-4 on IMO 2023 and AIME 2023 problems published after its training cutoff and found it solved a non-trivial fraction. The intended evaluations, exact problems, scoring result, and basis for the attribution to researchers at MIT and elsewhere could not be identified from available sources. This is retained as an unverified legacy report, not as attributable evidence that GPT-4 solved post-cutoff problems. Without a traceable source, the claimed novelty and training-contamination status cannot be assessed.",
+      "qualifiedEvent": "GPT-4 on 2023 competition-math problems — unattributed legacy report",
+      "claimFingerprint": "b9438713ebde0e1c3d083b4502d9a0c2f931dcf2471c7138fe880ca604c27f1e",
+      "sourceReference": null,
+      "structuredSources": [],
+      "retained": null,
+      "sources": []
+    },
+    {
+      "instanceId": "IN-004",
+      "description": "Dziri et al. (2023, NeurIPS) investigate transformer limits across three representative compositional tasks: multi-digit multiplication, logic-grid puzzles, and a classic dynamic-programming problem. They formulate these tasks as computation graphs, decompose them into intermediate sub-procedures, and report empirical results consistent with models reducing multi-step compositional reasoning to linearized subgraph matching rather than developing systematic problem-solving skills. Their theoretical analysis further shows how autoregressive-generation performance can rapidly decay as task complexity increases. This is strong contesting evidence about systematic compositional generalisation, but it is bounded to the studied task families and does not establish a universal inability to generalise.",
+      "qualifiedEvent": "Compositional generalisation limits — Dziri et al.",
+      "claimFingerprint": "8896daa669d150443812f5e6568d37102f464f76b4eee8ce558d37cb4dd5fa2e",
+      "sourceReference": null,
+      "structuredSources": [
+        {
+          "citation": "Dziri, N. et al. (2023), Faith and Fate: Limits of Transformers on Compositionality, NeurIPS 2023, arXiv:2305.18654.",
+          "url": "https://arxiv.org/abs/2305.18654",
+          "locator": "Compositional tasks; empirical findings; theoretical analysis"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Dziri, N. et al. (2023), Faith and Fate: Limits of Transformers on Compositionality, NeurIPS 2023, arXiv:2305.18654.",
+            "url": "https://arxiv.org/abs/2305.18654",
+            "locator": "Compositional tasks; empirical findings; theoretical analysis"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-005",
+      "description": "ARC Prize reports that OpenAI's December 2024 o3-preview system scored 75.7% on the ARC-AGI-1 Semi-Private Evaluation set under the public-leaderboard compute limit and 87.5% in a low-efficiency configuration using 1,024 samples and roughly 172 times the compute. ARC Prize also reports that OpenAI trained the tested o3-preview system on 75% of the ARC-AGI-1 Public Training set and had not disclosed enough detail to determine how much of the result was attributable to that exposure. The result remains strong supportive evidence of adaptation to novel ARC tasks, but the 87.5% figure should not be read as an efficiency-neutral or contamination-free measure of generalisation. Whether the system's test-time search and extended reasoning constitute a qualitatively different general mechanism remains unresolved.",
+      "qualifiedEvent": "OpenAI o3-preview — ARC-AGI-1 generalisation benchmark",
+      "claimFingerprint": "2ca61de30d31cdeb7ade01b8b289bd72452169b3240317cc16f9205043f44fb1",
+      "sourceReference": null,
+      "structuredSources": [
+        {
+          "citation": "ARC Prize, ‘OpenAI o3 Breakthrough High Score on ARC-AGI-Pub’ (20 Dec 2024)",
+          "url": "https://arcprize.org/blog/oai-o3-pub-breakthrough",
+          "locator": "OpenAI o3 ARC-AGI Results; note on training exposure and compute"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "ARC Prize, ‘OpenAI o3 Breakthrough High Score on ARC-AGI-Pub’ (20 Dec 2024)",
+            "url": "https://arcprize.org/blog/oai-o3-pub-breakthrough",
+            "locator": "OpenAI o3 ARC-AGI Results; note on training exposure and compute"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-006",
+      "description": "Studies of chain-of-thought faithfulness identify cases where a stated reasoning trace fails to reflect computation used to produce an answer. Chen et al. (2025) and Arcuschin et al. (2025) examine contemporary reasoning models, while Lanham et al. (2023) and Turpin et al. (2023) provide earlier behavioral evaluations of chain-of-thought faithfulness. Lindsey et al. (2025) use mechanistic interpretability to identify cases in Claude 3.5 Haiku where answer-relevant information is read directly from the prompt rather than from preceding chain-of-thought text. Together, this work establishes faithfulness as a separate issue when interpreting reasoning traces. Only Lindsey et al. is mechanistic-interpretability research, and these studies do not resolve whether o1/o3-class models implement a qualitatively different reasoning mechanism or scaled pattern matching. The evidence informs OQ-002 without deciding either mechanism hypothesis, and adds faithfulness as a distinct axis alongside contamination (RM-001) and distribution-shift sensitivity (RM-002).",
+      "qualifiedEvent": "Reasoning-trace faithfulness — evidence that chain-of-thought can diverge from answer-producing computation",
+      "claimFingerprint": "933f84d257383fcdf3f0755bc6f66d4a435de5f0a260d0e0c3d8508ac5be1a3c",
+      "sourceReference": null,
+      "structuredSources": [
+        {
+          "citation": "Chen et al., ‘Reasoning Models Don't Always Say What They Think’ (Anthropic, 2025)",
+          "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think"
+        },
+        {
+          "citation": "Arcuschin et al., ‘Chain-of-Thought Reasoning In The Wild Is Not Always Faithful’ (2025)",
+          "url": "https://arxiv.org/abs/2503.08679"
+        },
+        {
+          "citation": "Lanham et al., ‘Measuring Faithfulness in Chain-of-Thought Reasoning’ (2023)",
+          "url": "https://arxiv.org/abs/2307.13702"
+        },
+        {
+          "citation": "Turpin et al., ‘Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting’ (NeurIPS 2023)",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/ed3fea9033a80fea1376299fa7863f4a-Abstract.html",
+          "doi": "10.52202/075280-3275"
+        },
+        {
+          "citation": "Lindsey et al., ‘On the Biology of a Large Language Model’ (Transformer Circuits, 2025)",
+          "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+          "locator": "Chain-of-thought Faithfulness"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Chen et al., ‘Reasoning Models Don't Always Say What They Think’ (Anthropic, 2025)",
+            "url": "https://www.anthropic.com/research/reasoning-models-dont-say-think"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Arcuschin et al., ‘Chain-of-Thought Reasoning In The Wild Is Not Always Faithful’ (2025)",
+            "url": "https://arxiv.org/abs/2503.08679"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lanham et al., ‘Measuring Faithfulness in Chain-of-Thought Reasoning’ (2023)",
+            "url": "https://arxiv.org/abs/2307.13702"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Turpin et al., ‘Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting’ (NeurIPS 2023)",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/ed3fea9033a80fea1376299fa7863f4a-Abstract.html",
+            "doi": "10.52202/075280-3275"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Lindsey et al., ‘On the Biology of a Large Language Model’ (Transformer Circuits, 2025)",
+            "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+            "locator": "Chain-of-thought Faithfulness"
+          },
+          "retained": null
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-007",
+      "description": "OpenAI reported on 20 February 2026 that, in July 2025, a general-purpose reasoning model achieved gold-medal-level performance on the International Mathematical Olympiad, scoring 35/42. The official IMO 2025 results set the gold-medal threshold at 35 points. This is bounded supportive evidence of high performance on competition-style mathematics as reported by OpenAI. The sources recorded here do not independently validate a model score or provide enough evaluation detail to assess model identity, training exposure, inference and compute conditions, or scoring and independent grading. The result therefore does not by itself establish generalisation beyond memorised examples or resolve the record's class-level claim.",
+      "qualifiedEvent": "OpenAI-reported gold-medal-level performance at IMO 2025",
+      "claimFingerprint": "fad4a4b914b74181c1f927f35ed3a6102086c213a51fecd02df3464fb284d425",
+      "sourceReference": null,
+      "structuredSources": [
+        {
+          "citation": "OpenAI, ‘Our First Proof submissions’ (20 February 2026), reporting July 2025 IMO performance of 35/42 by a general-purpose reasoning model.",
+          "url": "https://openai.com/index/first-proof-submissions/",
+          "locator": "Paragraph beginning ‘This work builds on earlier results’; links to OpenAI’s original July 2025 announcement"
+        },
+        {
+          "citation": "International Mathematical Olympiad, ‘IMO 2025 — Results’ (2025).",
+          "url": "https://www.imo-official.org/editions/2025/",
+          "locator": "Awards: gold medals at scores of 35 points or more"
+        }
+      ],
+      "retained": null,
+      "sources": [
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "OpenAI, ‘Our First Proof submissions’ (20 February 2026), reporting July 2025 IMO performance of 35/42 by a general-purpose reasoning model.",
+            "url": "https://openai.com/index/first-proof-submissions/",
+            "locator": "Paragraph beginning ‘This work builds on earlier results’; links to OpenAI’s original July 2025 announcement"
+          },
+          "retained": null
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "International Mathematical Olympiad, ‘IMO 2025 — Results’ (2025).",
+            "url": "https://www.imo-official.org/editions/2025/",
+            "locator": "Awards: gold medals at scores of 35 points or more"
+          },
+          "retained": null
+        }
+      ]
+    }
+  ]
+}
