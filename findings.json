@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "LPR-FINDINGS-2",
+  "auditId": "AUD-20261230-FR-BT-0006",
+  "recordId": "FR-BT-0006",
+  "auditor": "ChatGPT",
+  "operatorIssue": null,
+  "instances": [
+    {
+      "instanceId": "IN-001",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Fletcher, Diggines and Elani, Nature Chemistry 18 (2026), 'Molecular systems engineering of synthetic cells'",
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Fletcher, M., Diggines, B. and Elani, Y. (2026), Molecular systems engineering of synthetic cells, Nature Chemistry 18, 14–22.",
+            "url": "https://www.nature.com/articles/s41557-025-02019-z",
+            "doi": "10.1038/s41557-025-02019-z",
+            "locator": "Field synthesis; modular construction approaches; systems-integration constraint"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-002",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Restrepo Sierra et al., Nature Communications 17, 2727 (2026), doi:10.1038/s41467-026-69531-9",
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Restrepo Sierra, A. M. et al. (2026), A synthetic cell with integrated DNA self-replication and lipid biosynthesis, Nature Communications 17, 2727.",
+            "url": "https://www.nature.com/articles/s41467-026-69531-9",
+            "doi": "10.1038/s41467-026-69531-9",
+            "locator": "Abstract; Introduction; Results, integration of DNArep and PLsyn modules; liposome-growth limitation"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-003",
+      "disposition": "verified",
+      "finding": "The preprint distinguishes the externally divided multigeneration selection experiment from the separate genetically encoded division demonstration. It does not establish autonomous repeated reproduction.",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Gaut et al., bioRxiv preprint 2026.07.01.735724, doi:10.64898/2026.07.01.735724",
+          "status": "verified",
+          "depth": "Full v1 bioRxiv PDF via public mirror, abstract and main results",
+          "finding": "The full preprint confirms the reported system-level functions and distinguishes the multigeneration selection evidence from the separate division demonstration. The bioRxiv landing and full-text routes did not render."
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Gaut, N. J. et al. (2026), A Chemically Defined Synthetic Cell Capable Of Growth And Replication, bioRxiv preprint 2026.07.01.735724.",
+            "url": "https://www.biorxiv.org/content/10.64898/2026.07.01.735724v1",
+            "doi": "10.64898/2026.07.01.735724",
+            "locator": "Abstract; system architecture; growth and division experiments; multi-generation selection protocol; stated limitations"
+          },
+          "status": "verified",
+          "depth": "Full v1 bioRxiv PDF via public mirror, abstract and main results",
+          "finding": "The full preprint confirms the reported system-level functions and distinguishes the multigeneration selection evidence from the separate division demonstration. The bioRxiv landing and full-text routes did not render."
+        }
+      ]
+    },
+    {
+      "instanceId": "IN-004",
+      "disposition": "",
+      "finding": "",
+      "corrections": {
+        "description": null,
+        "title": null,
+        "source": null
+      },
+      "sources": [
+        {
+          "kind": "sourceReference",
+          "reference": "Fletcher, Diggines and Elani, Nature Chemistry 18 (2026), 'Molecular systems engineering of synthetic cells'",
+          "status": "",
+          "depth": "",
+          "finding": ""
+        },
+        {
+          "kind": "structured",
+          "reference": {
+            "citation": "Fletcher, M., Diggines, B. and Elani, Y. (2026), Molecular systems engineering of synthetic cells, Nature Chemistry 18, 14–22.",
+            "url": "https://www.nature.com/articles/s41557-025-02019-z",
+            "doi": "10.1038/s41557-025-02019-z",
+            "locator": "Systems-engineering framework; module integration; complexity and compatibility constraints"
+          },
+          "status": "",
+          "depth": "",
+          "finding": ""
+        }
+      ]
+    }
+  ]
+}
