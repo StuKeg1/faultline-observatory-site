@@ -1,0 +1,40 @@
+{
+  "date": "2027-01-02",
+  "cycle": "2 January 2027",
+  "authority": {
+    "operator": "Stuart",
+    "instruction": "Execute implementation",
+    "scope": "Implementation of the three approved INSTANCE decisions"
+  },
+  "reviewedBase": "e718c0974109b7054163b5dfa9a5bb726d55130a",
+  "decisions": [
+    {
+      "flag": "01",
+      "record": "FR-QE-0008",
+      "decision": "INSTANCE",
+      "instance": "IN-018",
+      "mutation": "M-034",
+      "source": "arXiv:2612.47748v1",
+      "qualification": "Simulated decoding under modeled faults; no measured hardware scaling."
+    },
+    {
+      "flag": "02",
+      "record": "FR-AI-0007",
+      "decision": "INSTANCE",
+      "instance": "IN-028",
+      "mutation": "M-043",
+      "source": "arXiv:2612.44011v1",
+      "qualification": "Supplied tasks and sealed outcomes; no independently verified novel discovery."
+    },
+    {
+      "flag": "03",
+      "record": "FR-AI-0007",
+      "decision": "INSTANCE",
+      "instance": "IN-029",
+      "mutation": "M-044",
+      "source": "arXiv:2612.48285v1",
+      "qualification": "Supplied chemistry questions; computational job success and scientific judgment are separate."
+    }
+  ],
+  "merge": "NOT AUTHORISED"
+}
