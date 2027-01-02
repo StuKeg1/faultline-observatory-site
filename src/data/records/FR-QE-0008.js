@@ -265,6 +265,23 @@ export const FR_QE_0008 = {
         }
       ]
     },
+    {
+      "id": "IN-018",
+      "qualifiedEvent": "Neural calibration improves simulated qLDPC decoding across code and noise settings",
+      "description": "Mi, Zhou and Mueller compare syndrome-conditioned and original decoder priors on matched simulated memory shots across three bivariate bicycle codes, distances 6, 12 and 18, at seven physical error rates. They report mean relative reductions of 71.7% in logical error per round for belief propagation and 48.8% for belief propagation with ordered-statistics decoding across settings with nonzero baseline error for the latter. They report 95% time-uniform confidence sequences at the setting level. Code size, distance and extraction-round count vary together, so this is bounded evidence about decoder design under modeled faults. It does not isolate a scaling law or demonstrate measured hardware scaling.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-30",
+      "sources": [
+        {
+          "citation": "Mi, X., Zhou, H. and Mueller, F. (2026), Neural Calibration of Priors for Circuit-Level Quantum LDPC Decoding, arXiv:2612.47748v1.",
+          "url": "https://arxiv.org/pdf/2612.47748v1",
+          "doi": "10.48550/arXiv.2612.47748",
+          "locator": "Abstract and §5, tested settings, matched shots, per-round logical errors and confidence bounds."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -368,6 +385,14 @@ export const FR_QE_0008 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-034",
+      "date": "2027-01-02",
+      "field": "instance_appended",
+      "from": "IN-017",
+      "to": "IN-018",
+      "note": "Post-Scout flag 2027-01-02-01: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2027-01-02-APPROVED-INSTANCES.json."
+    },
     {"id":"M-033","date":"2026-12-29","field":"provenance_review","from":"LPR-001-D88","to":"LPR-001-D120","note":"pass_after_correction / completed. Auditor: ChatGPT; reviewer: Claude. Assessments, Pressure State, Verification Stage and vectors unchanged."},
     {"id":"M-032","date":"2026-12-29","field":"description_corrected","from":"Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below an assumed positive threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001.","to":"Zhao, Han and Liu establish a conditional sustainable quantum-memory threshold for linearly confined qLDPC code families under circuit-level local channel noise, including coherent and non-Pauli faults. Below this threshold, logical error is exponentially suppressed in the smaller of confinement scale and distance, up to system-size and cycle-count prefactors; specified expander, Tanner and locally testable code families admit efficient decoders. The model assumes independent local channels across locations and cycles, noiseless instantaneous classical decoding and ideal terminal recovery. It does not measure hardware scaling, test full logical computation or establish robustness to non-Markovian correlated noise. This theoretical result strengthens the bounded suppression pathway without satisfying AT-001 or removing RM-001.","note":"LPR-001-D120 IN-016 (description): Claude confirmed that the authors prove a positive sustainable threshold, supporting the existing description correction. Below threshold the bound has the form nT exp(−Ω(min(t,d))). Decoding is treated as noiseless and instantaneous, terminal recovery is ideal, and local channels act independently across locations and cycles. Non-Markovian noise is left for future work."},
     {"id":"M-031","date":"2026-12-29","field":"provenance_correction","from":"{\"sourceReference\":\"Microsoft and Quantinuum logical-qubit demonstrations, 2024\",\"sources\":[{\"citation\":\"Microsoft, ‘Advancing science: Microsoft and Quantinuum demonstrate the most reliable logical qubits on record with an error rate 800x better than physical qubits’ (3 Apr 2024)\",\"url\":\"https://blogs.microsoft.com/blog/2024/04/03/advancing-science-microsoft-and-quantinuum-demonstrate-the-most-reliable-logical-qubits-on-record-with-an-error-rate-800x-better-than-physical-qubits/\",\"locator\":\"Four logical qubits; 800× comparison; active syndrome extraction\"},{\"citation\":\"Microsoft, ‘Microsoft announces the best performing logical qubits on record…’ (10 Sep 2024)\",\"url\":\"https://blogs.microsoft.com/blog/2024/09/10/microsoft-announces-the-best-performing-logical-qubits-on-record-and-will-provide-priority-access-to-reliable-quantum-hardware-in-azure-quantum/\",\"locator\":\"Twelve logical qubits and 22× circuit-error improvement\"}]}","to":"{\"sourceReference\":\"Microsoft and Quantinuum logical-qubit demonstrations, 2024\",\"sources\":[{\"citation\":\"Microsoft, ‘Advancing science: Microsoft and Quantinuum demonstrate the most reliable logical qubits on record with an error rate 800x better than physical qubits’ (3 Apr 2024)\",\"url\":\"https://blogs.microsoft.com/blog/2024/04/03/advancing-science-microsoft-and-quantinuum-demonstrate-the-most-reliable-logical-qubits-on-record-with-an-error-rate-800x-better-than-physical-qubits/\",\"locator\":\"Four logical qubits; 800× comparison; active syndrome extraction\"},{\"citation\":\"Microsoft, ‘Microsoft announces the best performing logical qubits on record…’ (10 Sep 2024)\",\"url\":\"https://blogs.microsoft.com/blog/2024/09/10/microsoft-announces-the-best-performing-logical-qubits-on-record-and-will-provide-priority-access-to-reliable-quantum-hardware-in-azure-quantum/\",\"locator\":\"Twelve logical qubits and 22× circuit-error improvement\"},{\"citation\":\"Microsoft Azure Quantum, ‘How Microsoft and Quantinuum achieved reliable quantum computing’ (3 Apr 2024)\",\"url\":\"https://azure.microsoft.com/en-us/blog/quantum/2024/04/03/how-microsoft-and-quantinuum-achieved-reliable-quantum-computing/\",\"locator\":\"Four logical qubits from 30 physical qubits; entangled-qubit circuit error rates of 10⁻⁵ and 8×10⁻³; 14,000 runs\"}]}","note":"LPR-001-D120 IN-004 (complete source list): The April Azure Quantum technical post supports the 30-physical-qubit count and the entangled-state circuit comparison underlying the 800× result. The April announcement separately reports the four logical qubits, active syndrome extraction and over 14,000 experiments without an observed error. The September announcement supports the 12-logical-qubit result and 22× circuit comparison."},
