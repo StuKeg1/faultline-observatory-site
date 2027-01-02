@@ -441,6 +441,40 @@ export const FR_AI_0007 = {
         }
       ]
     },
+    {
+      "id": "IN-028",
+      "qualifiedEvent": "Science Intelligence Index tests bounded program improvements on sealed inputs",
+      "description": "The authors compare ten agents on 124 supplied scientific and engineering tasks using inherited programs and predefined scoring metrics. Authors scored final programs on sealed inputs. GPT 6.3 Astra led Claude Opus 5.6 by 19.7 rating points, with a paired 95% interval spanning −26 to +67; removing 17 tasks identified for dataset- or generator-specific patterns changed the estimate to −3.9. One run per agent per task precludes measuring run-to-run variance. This is bounded evidence of independent program improvement on specified tasks, not autonomous question selection or independently confirmed novel scientific discovery.",
+      "vectors": [
+        "PARTIAL"
+      ],
+      "date": "2026-12-27",
+      "sources": [
+        {
+          "citation": "Geng, H. and Huang, Z. (2026), Science Intelligence Index: Measuring How AI Agents Discover, Test, and Improve Scientific Programs, arXiv:2612.44011v1.",
+          "url": "https://arxiv.org/html/2612.44011v1",
+          "doi": "10.48550/arXiv.2612.44011",
+          "locator": "Abstract, Sections 2, 4 and 10; sealed evaluation, paired interval, task-removal sensitivity and limits."
+        }
+      ]
+    },
+    {
+      "id": "IN-029",
+      "qualifiedEvent": "ChemScientistBench separates computational job success from scientific judgment",
+      "description": "Across 40 supplied computational chemistry questions and 14 agents, mean autonomous-research scores ranged from 13.54 to 64.67 out of 100. Computational jobs averaged 82.45% success, with only weak rank correlation to scientific scores (Spearman ρ = 0.22). Three model judges each scored every output three times; the authors compared scoring with human experts on a subset. This documents a gap between running calculations and obtaining adequate evidence for conclusions. Supplied questions, known reference findings and benchmark scoring bound inference to the evaluated setting.",
+      "vectors": [
+        "CONTESTING"
+      ],
+      "date": "2026-12-30",
+      "sources": [
+        {
+          "citation": "Li et al. (2026), ChemScientistBench: can AI agents work as computational chemists?, arXiv:2612.48285v1.",
+          "url": "https://arxiv.org/html/2612.48285v1",
+          "doi": "10.48550/arXiv.2612.48285",
+          "locator": "Sections 1–3, Figures 4–5 and Supplementary Section S5.2; scoring, comparison with experts and rank correlation."
+        }
+      ]
+    },
   ],
 
   assessments: [
@@ -535,6 +569,22 @@ export const FR_AI_0007 = {
   ],
 
   mutationLog: [
+    {
+      "id": "M-044",
+      "date": "2027-01-02",
+      "field": "instance_appended",
+      "from": "IN-028",
+      "to": "IN-029",
+      "note": "Post-Scout flag 2027-01-02-03: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2027-01-02-APPROVED-INSTANCES.json."
+    },
+    {
+      "id": "M-043",
+      "date": "2027-01-02",
+      "field": "instance_appended",
+      "from": "IN-027",
+      "to": "IN-028",
+      "note": "Post-Scout flag 2027-01-02-02: operator decision INSTANCE and separate implementation authorisation. Assessment, state and stage preserved. Receipt: docs/reviews/SCOUT-2027-01-02-APPROVED-INSTANCES.json."
+    },
     {
       "id": "M-042",
       "date": "2026-12-26",
